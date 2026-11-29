@@ -165,6 +165,9 @@
 - For a chemistry subset screen, pairwise compatibility admits a group to
   a whole-target check. Distinguish a found clique, an exhausted search,
   and a node cap. Freeze the exact angle table for each receipt.
+- A joint omission bound charges all groups together. Retain the full
+  dictionary bound and scope any cutoff-filtered bound to its eligible
+  pool. Label floating-point exclusions as working-precision results.
 - For DQI pair-fusion screens, transport controls and output directions in
   the same affine frame. End the screen at phase, measurement or guard
   boundaries and distinguish ceilings from emitted savings.

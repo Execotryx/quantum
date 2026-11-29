@@ -237,6 +237,13 @@ The newer chemistry table requires re-binding any subset analysis to its
 decoded projector rows.
 [Clique and full-target screen](../../../docs/degree35-chemistry-clique-screen-30-11-2026-03-52-03.md)
 
+The cloud joint omission bound rules out `(9,95,46)` on both pinned
+dictionaries in working precision. A changed basis or another shape
+requires its own decoded witness. The 105-row shape uses ten ANGLE address
+bits and at most 3,048 optimistic ANGLE gates per pass for a 230M component
+cost at 405 qubits. That shape remains open under the omission bound.
+[Joint bound and ten-bit layout budget](../../../docs/degree35-chemistry-joint-bound-30-11-2026-04-01-20.md)
+
 ## Verification and delivery
 
 Register a `portfolio-v5` archive with `--at-least-35` after qualifying a full

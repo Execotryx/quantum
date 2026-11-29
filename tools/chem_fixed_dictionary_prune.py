@@ -22,6 +22,10 @@ SOURCE_PINS = {
 BASES_TO_KEEP = (119, 95, 63)
 PAIR_LIMIT = 0.020000001  # Keep near-boundary exclusions out of this numerical screen.
 CLIQUE_NODE_LIMIT = 100_000
+CONTROL_RESIDUALS = {
+    CONTROL_SHA256: 0.01999999999000222,
+    "cb4ff0b9874b5939800771691cd546242d4df2ac81f90697ded147ac30461dcf": 0.01999999975118899,
+}
 
 
 class Projection(NamedTuple):
@@ -153,6 +157,53 @@ def target_guided_omissions(reduced: Floats, dual: Floats, full_residual: float,
     return {"status": "relaxed_witness", "residual": float(np.sqrt(residual_squared)), "removed": removed}
 
 
+def joint_omission_bound(dual: Floats, action: Floats, residual: float, group_width: int,
+                         omit: int) -> dict[str, dict[str, object]]:
+    """Use normalized single-omission witnesses to bound every simultaneous omission set."""
+    overlap = dual.T @ dual
+    images = action.T @ action
+    coupling = dual.T @ action
+    coupling = (coupling + coupling.T) * 0.5
+    diagonal = np.diag(coupling)
+    loss = np.maximum(0, 2 * np.diag(images) - diagonal ** 2)
+    nonzero = loss > 0
+    frame = (2 * (overlap * images + coupling ** 2)
+             - 2 * overlap * coupling * (diagonal[:, None] + diagonal)
+             + overlap ** 2 * diagonal[:, None] * diagonal)
+    frame = frame[np.ix_(nonzero, nonzero)] / np.sqrt(np.outer(loss[nonzero], loss[nonzero]))
+    residual_squared = residual ** 2
+    reports: dict[str, dict[str, object]] = {}
+    for name, eligible in (
+        ("all_rows", np.ones(len(loss), dtype=bool)),
+        ("singleton_eligible", residual_squared + loss <= PAIR_LIMIT ** 2),
+    ):
+        eligible_loss = np.where(eligible, loss, np.inf).reshape(-1, group_width)
+        cumulative = np.cumsum(np.sort(eligible_loss, axis=1), axis=1).sum(axis=0)
+        required = float(cumulative[omit - 1])
+        if not np.isfinite(required):
+            reports[name] = {"status": "insufficient_rows"}
+            continue
+        restricted = eligible[nonzero]
+        gram = frame[np.ix_(restricted, restricted)]
+        spectral = 0.0
+        if len(gram):
+            absolute = np.abs(gram)
+            scale = np.ones(len(gram))
+            for _ in range(20):
+                image = absolute @ scale
+                scale = np.maximum(image / image.max(), 1e-12)
+            # Positive diagonal scaling bounds every eigenvalue by the largest row sum.
+            spectral = float(np.max((absolute @ scale) / scale))
+        extra = required / spectral if spectral > 0 else 0.0
+        excluded_counts = np.flatnonzero(cumulative > spectral * max(0, PAIR_LIMIT ** 2 - residual_squared))
+        reports[name] = {"status": "working_precision", "eligible_rows": int(eligible.sum()),
+                         "minimum_witness_weight": required, "frame_bound": spectral,
+                         "residual_lower": float(np.sqrt(residual_squared + extra)),
+                         "first_excluded_uniform_omissions_at_cutoff": int(excluded_counts[0]) + 1 if len(excluded_counts) else None,
+                         "frame_diagonal_error": float(np.max(abs(np.diag(gram) - 1))) if len(gram) else 0.0}
+    return reports
+
+
 def omission_bounds(features: Floats, target: Floats, group_width: int) -> dict[str, object]:
     """Bound simultaneous row omissions using relaxed singleton and pair residuals."""
     basis, triangular = np.linalg.qr(features.T, mode="reduced")
@@ -189,6 +240,11 @@ def omission_bounds(features: Floats, target: Floats, group_width: int) -> dict[
             "pair_compatible_omissions_upper": len(colors),
             "pair_clique_search": clique,
         })
+    joint_bound = joint_omission_bound(dual, action, full_residual, group_width, omit) if omit > 0 else None
+    if joint_bound is not None:
+        passing = joint_bound["singleton_eligible"]
+        lower = passing.get("residual_lower")
+        excluded |= passing["status"] == "insufficient_rows" or (isinstance(lower, float) and lower > PAIR_LIMIT)
     target_search = target_guided_omissions(reduced, dual, full_residual, group_width, omit) if omit > 0 and not excluded else None
     if target_search is not None and target_search["status"] == "relaxed_witness":
         keep = np.delete(features, np.asarray(target_search["removed"], dtype=np.int64), axis=0)
@@ -199,12 +255,14 @@ def omission_bounds(features: Floats, target: Floats, group_width: int) -> dict[
         "condition": float(singular[0] / singular[-1]), "unrestricted_full_span_residual": full_residual,
         "maximum_dual_leakage": float(np.max(np.linalg.norm(off_diagonal, axis=0))),
         "pair_screen_residual_cutoff": PAIR_LIMIT, "groups": groups, "target_guided_search": target_search,
+        "joint_witness_bound": joint_bound,
     }
 
 
 def run(factorization: Path, output: Path) -> None:
     verifier = OFFICIAL / "dfthcsos"
-    if sha256(factorization) != CONTROL_SHA256 or any(
+    factorization_hash = sha256(factorization)
+    if factorization_hash not in CONTROL_RESIDUALS or any(
         sha256(verifier / name) != digest for name, digest in SOURCE_PINS.items()
     ):
         raise ValueError("Unexpected factorization or verifier source")
@@ -232,7 +290,7 @@ def run(factorization: Path, output: Path) -> None:
                                            energy_upper=reference.UPPER_ENERGY)
 
     control = evaluate(vectors, w)
-    if abs(float(control["error_2"]) - 0.01999999999000222) > 1e-9:
+    if abs(float(control["error_2"]) - CONTROL_RESIDUALS[factorization_hash]) > 1e-9:
         raise ValueError("The decoded two-body control did not reproduce")
     outcomes = []
     for keep in BASES_TO_KEEP:
@@ -255,7 +313,7 @@ def run(factorization: Path, output: Path) -> None:
     omission = omission_bounds(features, target, w.shape[1])
     write_json(output, {
         "scope": "fixed decoded dictionary and native offsets; greedy per-group projection, no emitted loader",
-        "driver_sha256": sha256(Path(__file__)), "factorization_sha256": CONTROL_SHA256,
+        "driver_sha256": sha256(Path(__file__)), "factorization_sha256": factorization_hash,
         "source_pins": SOURCE_PINS, "fcidump_sha256": reference.FCIDUMP_SHA256,
         "fixed_shifts_sha256": reference.FIXED_SHIFTS_SHA256, "control": control, "outcomes": outcomes,
         "relaxed_omissions": omission,

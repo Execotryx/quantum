@@ -359,6 +359,11 @@ groups. Its combined relaxed search reached the accuracy limit after
 50 of the required 288 omissions.
 [Cloud clique and complete-target checks](docs/degree35-chemistry-clique-screen-30-11-2026-03-52-03.md)
 
+The joint cloud bound rules out 95 rows per group for both tested frozen
+dictionaries at working precision. It leaves the 105-row, 10-bit address
+layout open.
+[Joint residual bounds and loader budget](docs/degree35-chemistry-joint-bound-30-11-2026-04-01-20.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

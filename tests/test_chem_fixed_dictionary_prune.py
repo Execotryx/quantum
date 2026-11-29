@@ -4,6 +4,7 @@ import unittest
 import numpy as np
 
 from tools.chem_fixed_dictionary_prune import find_clique, omission_bounds, pair_colors, pair_edges, prune, target_guided_omissions
+from tools.chem_fixed_dictionary_prune import joint_omission_bound
 
 
 class ChemistryPruneTests(unittest.TestCase):
@@ -61,6 +62,15 @@ class ChemistryPruneTests(unittest.TestCase):
         self.assertEqual(result["status"], "relaxed_witness")
         self.assertEqual(result["removed"], [0, 2])
         self.assertEqual(result["residual"], float(np.linalg.norm([0.001, 0.003])))
+
+    def test_joint_bound_matches_clear_group_minimum(self) -> None:
+        action = np.diag([0.005, 0.006, 0.007, 0.008])
+        report = joint_omission_bound(np.eye(4), action, 0.001, group_width=2, omit=1)
+        lower = report["all_rows"]["residual_lower"]
+        upper = report["all_rows"]["frame_bound"]
+        assert isinstance(lower, float) and isinstance(upper, float)
+        self.assertAlmostEqual(lower, float(np.linalg.norm([0.001, 0.005, 0.007])))
+        self.assertAlmostEqual(upper, 1.0)
 
 
 if __name__ == "__main__":
