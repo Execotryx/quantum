@@ -87,6 +87,18 @@ The bounded coefficient solver therefore used zero evaluations. The
   The 49-qubit, 1,740-gate measured divider is already outside both gates.
   [Measured return](degree35-invsqrt-checkpoint-return-27-11-2026-03-24-19.md)
   · [Native divider and source research](degree35-invsqrt-reciprocal-research-27-11-2026-04-04-28.md)
+- **DQI.** The archived 900-qubit source profile reconciles all 15 stages
+  to the complete executed totals on both 256-shot panels. Its top three
+  stages account for 86.84% of charged execution. This receipt identifies
+  the Tony Li build by its complete circuit hash. The v227 comparison
+  selects a different DQI member, which needs its own full profile.
+  The bespoke serial route already fails the plan's independent raw
+  extraction screen. The measured nine-pair prefix costs 218,856 gates
+  across both directions at 891 qubits, before chart selection. This
+  exceeds the 20,000-gate limit for extraction and cleanup at 888 qubits.
+  A new extraction architecture needs a symbolic price before emission.
+  [Archived stage profile](evidence/aggregate36-20261126/dqi-source-stage-execution.json)
+  · [Blocked extraction](degree35-blocked-extraction-27-11-2026-01-15-15.md)
 
 The work covers the input freeze, score budget, one of the saved
 checkpoint models, and the merged-table chemistry screen. Low-rank
