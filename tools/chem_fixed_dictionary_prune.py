@@ -22,6 +22,7 @@ SOURCE_PINS = {
 BASES_TO_KEEP = (119, 95, 63)
 PAIR_LIMIT = 0.020000001  # Keep near-boundary exclusions out of this numerical screen.
 CLIQUE_NODE_LIMIT = 100_000
+TEN_BIT_OMISSIONS = 22
 CONTROL_RESIDUALS = {
     CONTROL_SHA256: 0.01999999999000222,
     "cb4ff0b9874b5939800771691cd546242d4df2ac81f90697ded147ac30461dcf": 0.01999999975118899,
@@ -173,35 +174,54 @@ def joint_omission_bound(dual: Floats, action: Floats, residual: float, group_wi
     frame = frame[np.ix_(nonzero, nonzero)] / np.sqrt(np.outer(loss[nonzero], loss[nonzero]))
     residual_squared = residual ** 2
     reports: dict[str, dict[str, object]] = {}
-    for name, eligible in (
+    scopes = (
         ("all_rows", np.ones(len(loss), dtype=bool)),
         ("singleton_eligible", residual_squared + loss <= PAIR_LIMIT ** 2),
-    ):
-        eligible_loss = np.where(eligible, loss, np.inf).reshape(-1, group_width)
-        cumulative = np.cumsum(np.sort(eligible_loss, axis=1), axis=1).sum(axis=0)
-        required = float(cumulative[omit - 1])
-        if not np.isfinite(required):
-            reports[name] = {"status": "insufficient_rows"}
-            continue
+    )
+    for scope, eligible in scopes:
         restricted = eligible[nonzero]
         gram = frame[np.ix_(restricted, restricted)]
-        spectral = 0.0
-        if len(gram):
-            absolute = np.abs(gram)
-            scale = np.ones(len(gram))
-            for _ in range(20):
-                image = absolute @ scale
-                scale = np.maximum(image / image.max(), 1e-12)
-            # Positive diagonal scaling bounds every eigenvalue by the largest row sum.
-            spectral = float(np.max((absolute @ scale) / scale))
-        extra = required / spectral if spectral > 0 else 0.0
-        excluded_counts = np.flatnonzero(cumulative > spectral * max(0, PAIR_LIMIT ** 2 - residual_squared))
-        reports[name] = {"status": "working_precision", "eligible_rows": int(eligible.sum()),
-                         "minimum_witness_weight": required, "frame_bound": spectral,
-                         "residual_lower": float(np.sqrt(residual_squared + extra)),
-                         "first_excluded_uniform_omissions_at_cutoff": int(excluded_counts[0]) + 1 if len(excluded_counts) else None,
-                         "frame_diagonal_error": float(np.max(abs(np.diag(gram) - 1))) if len(gram) else 0.0}
+        positive_loss = loss[eligible & nonzero]
+        scales = [(scope, 1.0, np.ones(len(loss)))]
+        if len(positive_loss):
+            floor = float(np.quantile(positive_loss, 0.25))
+            scales.append((f"{scope}_weighted", floor, 1 / np.sqrt(np.maximum(loss, floor))))
+        for name, floor, weight in scales:
+            scaled = gram * np.outer(weight[eligible & nonzero], weight[eligible & nonzero])
+            reports[name] = frame_bound_report(scaled, eligible, weight ** 2 * loss, residual_squared,
+                                               group_width, omit, floor)
     return reports
+
+
+def frame_bound_report(gram: Floats, eligible: NDArray[np.bool_], loss: Floats, residual_squared: float,
+                       group_width: int, omit: int, weight_floor: float) -> dict[str, object]:
+    eligible_loss = np.where(eligible, loss, np.inf).reshape(-1, group_width)
+    cumulative = np.cumsum(np.sort(eligible_loss, axis=1), axis=1).sum(axis=0)
+    required = float(cumulative[omit - 1])
+    if not np.isfinite(required):
+        return {"status": "insufficient_rows"}
+    spectral = 0.0
+    if len(gram):
+        absolute = np.abs(gram)
+        scale = np.ones(len(gram))
+        for _ in range(20):
+            image = absolute @ scale
+            scale = np.maximum(image / image.max(), 1e-12)
+        # Positive diagonal scaling bounds every eigenvalue by the largest row sum.
+        spectral = float(np.max((absolute @ scale) / scale))
+    extra = required / spectral if spectral > 0 else 0.0
+    ten_bit_lower = None
+    if len(cumulative) >= TEN_BIT_OMISSIONS and spectral > 0:
+        at_transition = float(cumulative[TEN_BIT_OMISSIONS - 1])
+        if np.isfinite(at_transition):
+            ten_bit_lower = float(np.sqrt(residual_squared + at_transition / spectral))
+    excluded_counts = np.flatnonzero(cumulative > spectral * max(0, PAIR_LIMIT ** 2 - residual_squared))
+    return {"status": "working_precision", "eligible_rows": int(eligible.sum()), "weight_floor": weight_floor,
+                     "minimum_witness_weight": required, "frame_bound": spectral,
+                     "residual_lower": float(np.sqrt(residual_squared + extra)),
+                     "residual_lower_at_22_omissions": ten_bit_lower,
+                     "first_excluded_uniform_omissions_at_cutoff": int(excluded_counts[0]) + 1 if len(excluded_counts) else None,
+                     "maximum_frame_diagonal": float(np.diag(gram).max()) if len(gram) else 0.0}
 
 
 def omission_bounds(features: Floats, target: Floats, group_width: int) -> dict[str, object]:

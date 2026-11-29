@@ -241,8 +241,31 @@ The cloud joint omission bound rules out `(9,95,46)` on both pinned
 dictionaries in working precision. A changed basis or another shape
 requires its own decoded witness. The 105-row shape uses ten ANGLE address
 bits and at most 3,048 optimistic ANGLE gates per pass for a 230M component
-cost at 405 qubits. That shape remains open under the omission bound.
+cost at 405 qubits. The stronger weighted all-row calculation exceeds
+the accuracy limit on both pinned dictionaries at that shape. Close
+fixed-dictionary deletion for the ten-bit layout and require a changed
+decoded basis before its loader pricing.
 [Joint bound and ten-bit layout budget](../../../docs/degree35-chemistry-joint-bound-30-11-2026-04-01-20.md)
+· [Weighted omission bound](../../../docs/degree35-chemistry-ten-bit-address-bound-30-11-2026-04-09-04.md)
+
+For a changed 105-row basis, retain the nine v227 channel banks and use
+near-collinear channel weight rows to propose paired projector merges.
+For old unit orbitals `u` and `v` and channel weight rows `a` and `b`,
+the least-squares merged weight for unit orbital `x` is
+`a*(x dot u)^2 + b*(x dot v)^2`. Maximize its squared norm over
+the plane spanned by `u` and `v`. In a tangent coordinate it is a
+quartic divided by `(1+t^2)^2`. Check its real stationary points and
+the missing coordinate direction, then encode the selected orbital in
+the v227 seven-bit tree. The continuous pair loss ranks initializers.
+Choose replacement seven-bit words by their packed shifted-target error
+after refitting coefficients. Recompute the relaxed joint-span residual
+after a group-balanced reduction, then check both pinned decoded residuals,
+gap and normalization on the exact same table. Price that table's native
+loaders in both directions. Separate a ten-bit compiler feasibility fixture
+from the physical checkpoint. At 405 qubits the projected chemistry-only
+target allows about 2,632 ANGLE gates per pass, while the 230M joint target
+allows 3,048. An unchanged v227 ANGLE charge would still cost about 240M
+at the normalization floor after the shape change.
 
 ## Verification and delivery
 

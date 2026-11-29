@@ -292,6 +292,7 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   complete retained span before using it for a constrained physical fit.
 - In joint chemistry omission bounds, retain the numerical scope and
   distinguish the all-row bound from the cutoff-specific eligible pool.
+  Scale the witness Gram and numerator together.
 - Hold terminal loader products fixed when interpreting relaxed deletion
   feasibility. A changed control or cache requires a new emitted comparison.
 - Treat DQI affine transport counts as bounds on the screened stretches.

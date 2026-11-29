@@ -71,6 +71,10 @@ class ChemistryPruneTests(unittest.TestCase):
         assert isinstance(lower, float) and isinstance(upper, float)
         self.assertAlmostEqual(lower, float(np.linalg.norm([0.001, 0.005, 0.007])))
         self.assertAlmostEqual(upper, 1.0)
+        weighted = report["all_rows_weighted"]["residual_lower"]
+        assert isinstance(weighted, float)
+        self.assertGreater(weighted, 0.0)
+        self.assertLessEqual(weighted, lower)
 
 
 if __name__ == "__main__":

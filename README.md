@@ -359,10 +359,10 @@ groups. Its combined relaxed search reached the accuracy limit after
 50 of the required 288 omissions.
 [Cloud clique and complete-target checks](docs/degree35-chemistry-clique-screen-30-11-2026-03-52-03.md)
 
-The joint cloud bound rules out 95 rows per group for both tested frozen
-dictionaries at working precision. It leaves the 105-row, 10-bit address
-layout open.
-[Joint residual bounds and loader budget](docs/degree35-chemistry-joint-bound-30-11-2026-04-01-20.md)
+The weighted joint cloud bound rules out deleting rows to reach the
+105-row, 10-bit address layout in either frozen dictionary at working
+precision. That layout needs changed projectors.
+[Weighted residual bounds and loader budget](docs/degree35-chemistry-ten-bit-address-bound-30-11-2026-04-09-04.md)
 
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
