@@ -21,6 +21,7 @@ SOURCE_PINS = {
 }
 BASES_TO_KEEP = (119, 95, 63)
 PAIR_LIMIT = 0.020000001  # Keep near-boundary exclusions out of this numerical screen.
+CLIQUE_NODE_LIMIT = 100_000
 
 
 class Projection(NamedTuple):
@@ -48,7 +49,7 @@ def prune(gram: Floats, weights: Floats, keep: int) -> Projection:
     return Projection(selected, weights, loss)
 
 
-def pair_colors(dual: Floats, action: Floats, residual: float) -> list[list[int]]:
+def pair_edges(dual: Floats, action: Floats, residual: float) -> NDArray[np.bool_]:
     overlap = dual.T @ dual
     overlap_squared = 1 - overlap ** 2
     nearly_parallel = overlap_squared < 1e-10
@@ -64,6 +65,10 @@ def pair_colors(dual: Floats, action: Floats, residual: float) -> list[list[int]
     # Keep an edge if either ordering makes the rounded result compatible.
     edges = (np.minimum(pair_error, pair_error.T) <= PAIR_LIMIT ** 2) | nearly_parallel
     np.fill_diagonal(edges, False)
+    return edges
+
+
+def pair_colors(edges: NDArray[np.bool_]) -> list[list[int]]:
     order = np.argsort(-edges.sum(axis=1), kind="stable")
     colors: list[list[int]] = []
     for index in order:
@@ -75,6 +80,77 @@ def pair_colors(dual: Floats, action: Floats, residual: float) -> list[list[int]
         else:
             colors.append([row])
     return colors
+
+
+def find_clique(edges: NDArray[np.bool_], size: int, node_limit: int = CLIQUE_NODE_LIMIT) -> dict[str, object]:
+    """Find a clique or exhaust a deterministic, coloring-pruned search."""
+    adjacency = [sum(1 << int(i) for i in np.flatnonzero(row)) for row in edges]
+    visited = 0
+    capped = False
+
+    def search(candidates: int, selected: tuple[int, ...]) -> tuple[int, ...] | None:
+        nonlocal visited, capped
+        if len(selected) == size:
+            return selected
+        if visited == node_limit:
+            capped = True
+            return None
+        visited += 1
+        ordered = []
+        remaining = candidates
+        color = 0
+        while remaining:
+            color += 1
+            available = remaining
+            while available:
+                bit = available & -available
+                vertex = bit.bit_length() - 1
+                ordered.append((bit, vertex, color))
+                remaining ^= bit
+                available &= ~(bit | adjacency[vertex])
+        for bit, vertex, upper in reversed(ordered):
+            if len(selected) + upper < size:
+                break
+            result = search(candidates & adjacency[vertex], (*selected, vertex))
+            if result is not None or capped:
+                return result
+            candidates ^= bit
+        return None
+
+    witness = search((1 << len(edges)) - 1, ())
+    return {"status": "found" if witness is not None else "capped" if capped else "excluded",
+            "nodes": visited, "target": size, "witness": witness}
+
+
+def target_guided_omissions(reduced: Floats, dual: Floats, full_residual: float,
+                            group_width: int, omit: int) -> dict[str, object]:
+    """Seek one complete relaxed witness by greedily deleting the least harmful row."""
+    groups = np.arange(dual.shape[1]) // group_width
+    counts = np.zeros(int(groups[-1]) + 1, dtype=np.int64)
+    removed: list[int] = []
+    active = np.ones(dual.shape[1], dtype=bool)
+    residual_squared = full_residual ** 2
+    while len(removed) < int(len(counts)) * omit:
+        indices = np.flatnonzero(active & (counts[groups] < omit))
+        directions = dual[:, indices]
+        image = reduced @ directions
+        diagonal = np.sum(directions * image, axis=0)
+        increments = 2 * np.sum(image ** 2, axis=0) - diagonal ** 2
+        choice = int(increments.argmin())
+        residual_squared += float(increments[choice])
+        row = int(indices[choice])
+        removed.append(row)
+        if residual_squared > PAIR_LIMIT ** 2:
+            return {"status": "greedy_residual_exceeded", "first_failed_residual": float(np.sqrt(residual_squared)),
+                    "removed": removed}
+        direction, value = directions[:, choice], image[:, choice]
+        reduced = (reduced - np.outer(direction, value) - np.outer(value, direction)
+                   + diagonal[choice] * np.outer(direction, direction))
+        dual = dual - np.outer(direction, direction @ dual)
+        active[row] = False
+        dual[:, active] /= np.linalg.norm(dual[:, active], axis=0)
+        counts[groups[row]] += 1
+    return {"status": "relaxed_witness", "residual": float(np.sqrt(residual_squared)), "removed": removed}
 
 
 def omission_bounds(features: Floats, target: Floats, group_width: int) -> dict[str, object]:
@@ -95,21 +171,34 @@ def omission_bounds(features: Floats, target: Floats, group_width: int) -> dict[
     off_diagonal = triangular.T @ dual
     np.fill_diagonal(off_diagonal, 0)
     groups = []
+    excluded = False
+    omit = group_width - 95
     for start in range(0, len(features), group_width):
         local = bounds[start:start + group_width]
         eligible = np.flatnonzero(local <= PAIR_LIMIT)
         indices = start + eligible
-        colors = pair_colors(dual[:, indices], action[:, indices], full_residual)
+        edges = pair_edges(dual[:, indices], action[:, indices], full_residual)
+        colors = pair_colors(edges)
+        clique = find_clique(edges, omit) if omit > 0 else None
+        if clique is not None and isinstance(clique["witness"], tuple):
+            clique["witness"] = [int(eligible[index]) for index in clique["witness"]]
+        excluded |= clique is not None and clique["status"] == "excluded"
         groups.append({
             "singleton_residuals": local.tolist(), "singleton_eligible": len(eligible),
             "pair_compatibility_coloring": [[int(eligible[index]) for index in color] for color in colors],
             "pair_compatible_omissions_upper": len(colors),
+            "pair_clique_search": clique,
         })
+    target_search = target_guided_omissions(reduced, dual, full_residual, group_width, omit) if omit > 0 and not excluded else None
+    if target_search is not None and target_search["status"] == "relaxed_witness":
+        keep = np.delete(features, np.asarray(target_search["removed"], dtype=np.int64), axis=0)
+        retained, _ = np.linalg.qr(keep.T, mode="reduced")
+        target_search["recomputed_residual"] = float(np.linalg.norm(target - retained @ (retained.T @ target @ retained) @ retained.T))
     return {
         "status": "working_precision", "rank": rank, "smallest_singular_value": float(singular[-1]),
         "condition": float(singular[0] / singular[-1]), "unrestricted_full_span_residual": full_residual,
         "maximum_dual_leakage": float(np.max(np.linalg.norm(off_diagonal, axis=0))),
-        "pair_screen_residual_cutoff": PAIR_LIMIT, "groups": groups,
+        "pair_screen_residual_cutoff": PAIR_LIMIT, "groups": groups, "target_guided_search": target_search,
     }
 
 

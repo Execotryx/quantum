@@ -162,6 +162,9 @@
 - For a chemistry shape budget, reproduce the control with the pinned
   PREPARE model. Keep the loader charge projection separate from decoded
   accuracy, and scope greedy pruning evidence to its selected subsets.
+- For a chemistry subset screen, pairwise compatibility admits a group to
+  a whole-target check. Distinguish a found clique, an exhausted search,
+  and a node cap. Freeze the exact angle table for each receipt.
 - For DQI pair-fusion screens, transport controls and output directions in
   the same affine frame. End the screen at phase, measurement or guard
   boundaries and distinguish ceilings from emitted savings.

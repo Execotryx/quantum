@@ -350,6 +350,15 @@ rows per chemistry group. The fixed-dictionary pruning trial reached
 **0.72864 Ha** there against the **0.020 Ha** two-body limit.
 [Shape budgets and decoded results](docs/degree35-chemistry-shape-resource-27-11-2026-15-12-36.md)
 
+The latest public component comparison projects **33.28695**. The best
+complete cloud comparison remains **33.20483975**.
+[Component costs, attribution, and score-35 limits](docs/degree35-v227-resource-comparison-30-11-2026-03-52-03.md)
+
+The v222 95-row screen found pair-compatible omissions in all nine
+groups. Its combined relaxed search reached the accuracy limit after
+50 of the required 288 omissions.
+[Cloud clique and complete-target checks](docs/degree35-chemistry-clique-screen-30-11-2026-03-52-03.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

@@ -1,8 +1,9 @@
+from itertools import combinations
 import unittest
 
 import numpy as np
 
-from tools.chem_fixed_dictionary_prune import omission_bounds, pair_colors, prune
+from tools.chem_fixed_dictionary_prune import find_clique, omission_bounds, pair_colors, pair_edges, prune, target_guided_omissions
 
 
 class ChemistryPruneTests(unittest.TestCase):
@@ -34,7 +35,32 @@ class ChemistryPruneTests(unittest.TestCase):
         dual = np.asarray([[1.0, 0.6], [0.0, 0.8]])
         for diagonal, expected_colors in ((0.010, 2), (0.016, 1)):
             action = diagonal * dual
-            self.assertEqual(len(pair_colors(dual, action, 0.0)), expected_colors)
+            self.assertEqual(len(pair_colors(pair_edges(dual, action, 0.0))), expected_colors)
+
+    def test_clique_search_distinguishes_exhaustion_and_node_cap(self) -> None:
+        edges = np.asarray([[0, 1, 1, 1], [1, 0, 1, 0], [1, 1, 0, 0], [1, 0, 0, 0]], dtype=bool)
+        witness = find_clique(edges, 3)["witness"]
+        assert isinstance(witness, tuple)
+        self.assertEqual(set(witness), {0, 1, 2})
+        self.assertEqual(find_clique(edges, 4)["status"], "excluded")
+        self.assertEqual(find_clique(edges, 3, node_limit=1)["status"], "capped")
+
+    def test_clique_search_matches_small_exhaustive_graphs(self) -> None:
+        rng = np.random.default_rng(713)
+        for density in (0.2, 0.5, 0.8):
+            upper = np.triu(rng.random((8, 8)) < density, k=1)
+            edges = upper | upper.T
+            for size in range(1, 9):
+                brute = any(all(edges[i, j] for i, j in combinations(vertices, 2))
+                            for vertices in combinations(range(8), size))
+                self.assertEqual(find_clique(edges, size)["status"], "found" if brute else "excluded")
+
+    def test_target_guided_omission_respects_group_sizes(self) -> None:
+        target = np.diag([0.001, 0.002, 0.003, 0.004])
+        result = target_guided_omissions(target, np.eye(4), 0.0, group_width=2, omit=1)
+        self.assertEqual(result["status"], "relaxed_witness")
+        self.assertEqual(result["removed"], [0, 2])
+        self.assertEqual(result["residual"], float(np.linalg.norm([0.001, 0.003])))
 
 
 if __name__ == "__main__":

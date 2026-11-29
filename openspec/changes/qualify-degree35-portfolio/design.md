@@ -228,6 +228,15 @@ checkpoint with a basis-selection or basis-change witness before pricing
 any replacement family.
 [Shape budget and pruning receipts](../../../docs/degree35-chemistry-shape-resource-27-11-2026-15-12-36.md)
 
+Every v222 group has a size-32 compatibility clique. The joint greedy
+relaxed lane exceeded the residual limit at 50 omissions, well before
+the required 288. A candidate needs a complete retained-span witness or
+a changed basis that clears the decoded gate. The latest public component
+prices project 33.28695 and leave roughly 14% of the cost product to remove.
+The newer chemistry table requires re-binding any subset analysis to its
+decoded projector rows.
+[Clique and full-target screen](../../../docs/degree35-chemistry-clique-screen-30-11-2026-03-52-03.md)
+
 ## Verification and delivery
 
 Register a `portfolio-v5` archive with `--at-least-35` after qualifying a full
