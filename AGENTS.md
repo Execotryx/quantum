@@ -406,3 +406,6 @@
 - Frozen baseline bundles retain raw records and original inputs by hash, include
   one original archive rather than duplicate per-run input copies, and verify
   independent deterministic builds plus a clean Git source-bundle restore.
+- Share the exact cost-product ceiling between score-budget projections and
+  release acceptance. Keep the saved zero-measurement checkpoint model and
+  the fixed merged-table span replay scoped to development evidence.

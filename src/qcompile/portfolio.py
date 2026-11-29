@@ -20,15 +20,25 @@ def is_digest(value: object) -> bool:
     return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
 
 
+def cost_product_ceiling(baselines: dict, target: int) -> Fraction:
+    """Return the exact aggregate cost-product boundary."""
+    if type(target) is not int or target <= 0 or set(baselines) != set(BENCHMARKS):
+        raise ValueError("A positive integer score and all three baseline costs are required")
+    values = tuple(map(Fraction, baselines.values()))
+    if any(value <= 0 for value in values):
+        raise ValueError("Baseline costs must be positive")
+    return prod(values, start=Fraction(1)) / (target * target * target)
+
+
 def clears_target(score: float, target: int, baselines: dict, costs: dict, *, inclusive: bool = False) -> bool:
     """Check the exact cost-product inequality after the numeric score calculation."""
     if (inclusive and target != 35) or (not inclusive and score <= target):
         return False
     if target not in (35, 36):
         return True
-    baseline_product = prod(map(Fraction, baselines.values()))
-    scaled_cost = target**3 * prod(map(Fraction, costs.values()))
-    return baseline_product >= scaled_cost if inclusive else baseline_product > scaled_cost
+    ceiling = cost_product_ceiling(baselines, target)
+    product = prod(map(Fraction, costs.values()))
+    return ceiling >= product if inclusive else ceiling > product
 
 
 def portfolio_target(record: dict) -> int:

@@ -269,6 +269,16 @@ at the normalization floor after the shape change.
 
 ## Verification and delivery
 
+The new implementation tranche freezes the development controls, shares
+the exact score-product boundary with the release checks, and replays
+the pinned weighted-word checkpoint model over the legal domain. The
+other saved phase formulations retain their own numerical drivers.
+Require a costed reversible checkpoint emitter before native promotion.
+The 126-row merge's relaxed decoded span also exceeds 0.020 Ha.
+Change the projector basis before another constrained fit on its words.
+Require the decoded accuracy gate before pricing the new loader.
+[Implementation and validation status](../../../docs/degree35-plan-foundations-30-11-2026-04-28-50.md)
+
 Register a `portfolio-v5` archive with `--at-least-35` after qualifying a full
 decoder. Use the existing shape-derived coverage, independent source and
 build bindings, and separate metric and confirmation salts. Audit both

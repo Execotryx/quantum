@@ -364,6 +364,15 @@ The weighted joint cloud bound rules out deleting rows to reach the
 precision. That layout needs changed projectors.
 [Weighted residual bounds and loader budget](docs/degree35-chemistry-ten-bit-address-bound-30-11-2026-04-09-04.md)
 
+The score-35 development run reproduced the saved inverse-square-root
+checkpoint model on all 3,133,452 legal inputs. Its worst tolerance use
+remains **85.14%**. The 126-row chemistry merge raised the two-body
+residual from **0.02000 Ha** to **0.05288 Ha**. Even an unrestricted
+coefficient fit on that exact table has a **0.02107 Ha** relaxed residual,
+so the table did not qualify for loader compilation. The best complete
+cloud comparison remains **33.20483975**.
+[Cloud results and follow-up research](docs/degree35-plan-foundations-30-11-2026-04-28-50.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

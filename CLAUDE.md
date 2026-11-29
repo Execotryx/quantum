@@ -297,3 +297,6 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   feasibility. A changed control or cache requires a new emitted comparison.
 - Treat DQI affine transport counts as bounds on the screened stretches.
   Match emitted value, phase and width before pricing a replacement.
+- Share the exact cost-product ceiling between score-budget projections and
+  release acceptance. Keep the saved zero-measurement checkpoint model and
+  the fixed merged-table span replay scoped to development evidence.
