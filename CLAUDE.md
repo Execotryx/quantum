@@ -316,3 +316,7 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
 - A common-slope phase must account for the six weighted-word bits
   overwritten by curvature. Bind the refit and charge the reversible
   lifetime of both operands before claiming a fused native saving.
+- For the fixed-shape chemistry screen, compare continuous, quantized and
+  refitted residuals against the same frozen control. Use old one-body words
+  as an initializer and rematch eigenvalues after discrete edits. Count XOR
+  transitions for ranking and verify native loader cost separately.

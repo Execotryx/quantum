@@ -406,6 +406,13 @@ curvature correction passes the full legal domain at **94.7815%**
 worst-case tolerance use. Native integration remains open.
 [Common-slope phase and cloud replay](docs/score35-common-slope-phase-01-12-2026-03-11-45.md)
 
+The fixed-shape chemistry screen reproduced v227 on Google Cloud.
+Refitting its unchanged 127-row two-body dictionary passed the decoded
+limits and raised effective normalization by **2.05%**. Each of the
+three moved dictionaries exceeded both decoded residual limits. The
+best complete cloud comparison remains **33.20483975**.
+[Fixed-shape optimizer and cloud comparison](docs/degree35-chemistry-fixed-shape-01-12-2026-03-24-12.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh
