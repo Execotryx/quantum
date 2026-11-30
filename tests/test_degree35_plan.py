@@ -127,13 +127,24 @@ class PlanTests(unittest.TestCase):
                 quantum = 1 << (40 - fractional)
                 const, slope, curve = [(value + quantum // 2) // quantum for value in row]
                 expected = []
+                unrounded = []
                 for r, raw in enumerate(read_word(states, WORD_WIRES)):
                     low = r % cell
                     square = r*r + low*(cell-low) - cell*cell//8
                     word = (int(raw) ^ 1) - 1
                     phase = const + (slope*word + 2**18)//2**19 + (curve*square + 2**19)//2**20
                     expected.append((phase << (54 - fractional)) % (1 << 64))
+                    if fractional == 28:
+                        unrounded.append(((const << 26) + (slope*word << 7) + (curve*square << 6)) % (1 << 64))
                 np.testing.assert_array_equal(model.phase64(states), np.asarray(expected, dtype=np.uint64))
+                if fractional == 28:
+                    exact = InterpolatedCurvature(control, low_bits, fractional, round_products=False)
+                    np.testing.assert_array_equal(exact.phase64(states), np.asarray(unrounded, dtype=np.uint64))
+                    for cut in (24, 27, 30):
+                        rounded = InterpolatedCurvature(control, low_bits, fractional,
+                                                       round_products=False, drop_phase64_bits=cut)
+                        expected_once = [((v + (1 << (cut - 1))) & -(1 << cut)) % (1 << 64) for v in unrounded]
+                        np.testing.assert_array_equal(rounded.phase64(states), np.asarray(expected_once, dtype=np.uint64))
 
 
 if __name__ == "__main__":

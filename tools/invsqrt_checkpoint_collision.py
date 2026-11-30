@@ -110,6 +110,16 @@ def run(assembly: Path, simulator: Path, coefficients: Path, output: Path) -> No
          **scan(InterpolatedCurvature(control, bits, fractional).phase64(full_states))}
         for bits, fractional in ((5, 40), (5, 28), (6, 28), (7, 28))
     ]
+    unrounded_lanes = [
+        {"low_bits": bits, "coefficient_fractional_bits": 28,
+         **scan(InterpolatedCurvature(control, bits, 28, round_products=False).phase64(full_states))}
+        for bits in (5, 6)
+    ]
+    final_rounding_lanes = [
+        {"drop_normalized_phase64_bits": cut,
+         **scan(InterpolatedCurvature(control, 5, 28, round_products=False, drop_phase64_bits=cut).phase64(full_states))}
+        for cut in range(24, 31)
+    ]
     write_json(output, {"assembly_sha256": CONTROL, "simulator_sha256": SIMULATOR,
                         "coefficient_sha256": COEFFICIENTS,
                         "driver_sha256": sha256(Path(__file__)),
@@ -117,6 +127,8 @@ def run(assembly: Path, simulator: Path, coefficients: Path, output: Path) -> No
                         "scope": "arbitrary phase of the key, up to a quarter turn from the retained circuit",
                         "fixed_fine_site_bound": {"input_range": [first_phase_input, MAX_X], **bound},
                         "curvature_numerical_control": baseline, "curvature_numerical_lanes": curvature_lanes,
+                        "curvature_unrounded_lanes": unrounded_lanes,
+                        "curvature_final_rounding_lanes": final_rounding_lanes,
                         "full_key_control": collision(states, target, tolerance,
                                                       ROOT_WIRES + REMAINDER_WIRES + WORD_WIRES),
                         "lanes": rows})

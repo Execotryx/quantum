@@ -303,3 +303,7 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
 - Verify the versioned score-35 development registration against its
   independent digest. The development cost-product margin does not replace
   the exact release floor.
+- The checkpoint curvature handoff may overwrite the five low remainder
+  wires after the weighted-word stage has consumed them. Restore the
+  15-bit product extension before the retained return and borrow upper
+  square wires only above the proved partial-sum ceiling.

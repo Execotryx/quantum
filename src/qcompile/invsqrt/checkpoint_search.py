@@ -22,12 +22,18 @@ class InterpolatedCurvature:
     control: WeightedWordCheckpoint
     low_bits: int
     fractional: int
+    round_products: bool = True
+    drop_phase64_bits: int = 0
 
     def __post_init__(self) -> None:
         if self.control.remainder_bits != 10 or self.low_bits not in (5, 6, 7):
             raise ValueError("Expected a ten-bit remainder and a registered chord width")
         if self.fractional not in (28, 40):
             raise ValueError("Expected one of the registered coefficient formats")
+        if not self.round_products and self.fractional != 28:
+            raise ValueError("Exact dyadic products require the registered Q28 table")
+        if self.drop_phase64_bits and (self.round_products or not 24 <= self.drop_phase64_bits <= 30):
+            raise ValueError("The final-rounding screen expects unrounded Q28 products and a registered cut")
 
     def phase64(self, states: Unsigned) -> Unsigned:
         root = read_word(states, ROOT_WIRES) ^ 1
@@ -47,6 +53,12 @@ class InterpolatedCurvature:
             table = (table + (1 << (shift - 1))) >> shift
         constant, slope, curvature = table[root].T
         curvature_bits = 20 - self.low_bits
+        if not self.round_products:
+            # With Q28 coefficients both products fit exactly in phase64 units.
+            exact = (constant << 26) + (slope * word << 7) + (curvature * curvature_word << (26 - curvature_bits))
+            if cut := self.drop_phase64_bits:
+                exact = ((exact + (1 << (cut - 1))) >> cut) << cut
+            return exact.astype(np.uint64) << exponent.astype(np.uint64)
         phase = (constant + ((slope * word + (1 << 18)) >> 19)
                  + ((curvature * curvature_word + (1 << (curvature_bits - 1))) >> curvature_bits))
         return phase.astype(np.uint64) << (54 - self.fractional + exponent).astype(np.uint64)

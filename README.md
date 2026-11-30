@@ -379,6 +379,14 @@ of phase tolerance at worst. The fixed fine-rotation lower bound is
 **22 sites**. Native cost and paired archive certification remain open.
 [OpenSpec implementation and cloud evidence](docs/score35-openspec-implementation-30-11-2026-13-37-46.md)
 
+The in-place checkpoint curvature word passes native forward and inverse
+fixtures at **41 qubits** and **319 round-trip Toffoli-like gates**.
+Removing intermediate rounding lowered the numerical model's worst
+tolerance use from **86.87%** to **83.90%**. Rounding the combined phase
+once at bit 28 passes at **94.08%** and leaves **182.35 charged
+equivalents** for the remaining phase correction at the 56,000 target.
+[Native arithmetic and phase budget](docs/score35-checkpoint-curvature-30-11-2026-15-04-05.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh
