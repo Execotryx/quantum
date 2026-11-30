@@ -413,6 +413,13 @@ three moved dictionaries exceeded both decoded residual limits. The
 best complete cloud comparison remains **33.20483975**.
 [Fixed-shape optimizer and cloud comparison](docs/degree35-chemistry-fixed-shape-01-12-2026-03-24-12.md)
 
+The follow-up seven-bit lattice search found four exact two-body word
+edits that passed the decoded limits. The better cost projection
+was **249.069M**, compared with **249.036M** for v227 at the same
+width and gate count. The changed table still needs a native loader
+saving to improve the complete score.
+[Lattice search and cloud receipt](docs/degree35-chemistry-angle-lattice-01-12-2026-03-36-43.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

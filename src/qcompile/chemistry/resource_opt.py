@@ -46,3 +46,24 @@ def replacement_loss(residual: Floats, weight: float, old: Floats, candidates: F
     shifted = np.sum((candidates @ residual) * candidates, axis=1) - old @ residual @ old
     projector_delta = 1 - (candidates @ old) ** 2
     return 2 * weight * shifted + 2 * weight**2 * projector_delta
+
+
+def gram_replacement_loss(residual: Floats, channels: Floats, weights: Floats,
+                          deltas: Floats) -> Floats:
+    """Score one changed packed projector per trial with fixed channel weights."""
+    z = weights @ channels
+    a = float(weights @ weights)
+    dd = np.einsum("ij,ij->i", deltas, deltas)
+    zd = deltas @ z
+    ed = np.einsum("ij,ij->i", deltas @ residual, deltas)
+    return (4 * (deltas @ (residual @ z)) + 2 * a * ed
+            + 2 * (z @ z) * dd + 2 * zd**2 + 4 * a * zd * dd + (a * dd)**2)
+
+
+def word_neighbors(row: Words) -> Words:
+    """All single-coordinate steps on the seven-bit angle lattice."""
+    columns = np.tile(np.arange(len(row)), 2)
+    positions = np.arange(len(columns))
+    trials = np.repeat(row[None], len(columns), axis=0)
+    trials[positions, columns] = (trials[positions, columns] + np.repeat([-1, 1], len(row))) % 128
+    return trials

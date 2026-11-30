@@ -429,3 +429,7 @@
   refitted residuals against the same frozen control. Use old one-body words
   as an initializer and rematch eigenvalues after discrete edits. Count XOR
   transitions for ranking and verify native loader cost separately.
+- For a single-projector word edit, hold the channel weights fixed through
+  the Gram displacement and refresh the full residual after acceptance.
+  Bind continuation receipts to the registered control and separate the
+  frozen-weight observation from coefficient and offset refits.

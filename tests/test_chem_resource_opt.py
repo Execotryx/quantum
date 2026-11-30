@@ -1,7 +1,13 @@
 import numpy as np
 
 from qcompile.chemistry.factorization import joint_residual
-from qcompile.chemistry.resource_opt import replacement_loss, tangent_step, transition_bits
+from qcompile.chemistry.resource_opt import (
+    gram_replacement_loss,
+    replacement_loss,
+    tangent_step,
+    transition_bits,
+    word_neighbors,
+)
 
 
 def test_tangent_step_descends_the_normalized_residual() -> None:
@@ -39,3 +45,25 @@ def test_transition_bits_counts_address_changes_in_xor_packets() -> None:
     words[:, 0] = [1, 3, 1]
     words[:, 5] = [1, 1, 1]
     assert transition_bits(words) == 5
+
+
+def test_gram_replacement_matches_direct_reconstruction() -> None:
+    rng = np.random.default_rng(35105)
+    factors = rng.normal(size=(5, 6))
+    weights = rng.normal(size=3)
+    target = np.eye(6)
+    deltas = rng.normal(size=(9, 6))
+    deltas[0] = 0
+    residual = factors.T @ factors - target
+    expected = []
+    for delta in deltas:
+        moved = factors.copy()
+        moved[:3] += weights[:, None] * delta
+        expected.append(np.linalg.norm(moved.T @ moved - target)**2 - np.linalg.norm(residual)**2)
+    np.testing.assert_allclose(gram_replacement_loss(residual, factors[:3], weights, deltas), expected,
+                               atol=1e-12, rtol=2e-13)
+
+
+def test_word_neighbors_wrap_at_both_ends() -> None:
+    words = np.array([0, 127], dtype=np.int64)
+    np.testing.assert_array_equal(word_neighbors(words), [[127, 127], [0, 126], [1, 127], [0, 0]])

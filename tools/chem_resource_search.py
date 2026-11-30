@@ -1,10 +1,11 @@
-"""Screen the first registered fixed-shape chemistry lanes on the frozen v227 control."""
+"""Screen continuous and seven-bit lattice proposals on the frozen v227 control."""
 
 import argparse
 import os
 import resource
 import sys
 import time
+from collections.abc import Callable
 from importlib import import_module
 from pathlib import Path
 
@@ -12,15 +13,23 @@ import numpy as np
 from scipy.optimize import brentq
 
 from qcompile.artifacts import deterministic_npz
-from qcompile.chemistry.factorization import joint_residual, shifted_target
+from qcompile.chemistry.factorization import (
+    direct_residual,
+    factor_rows,
+    joint_residual,
+    shifted_target,
+    svec,
+)
 from qcompile.chemistry.precision import passes_margins, refit_weights
 from qcompile.chemistry.refit import encode_vectors
 from qcompile.chemistry.resource_opt import (
     Words,
+    gram_replacement_loss,
     one_body_residual,
     replacement_loss,
     tangent_step,
     transition_bits,
+    word_neighbors,
 )
 from qcompile.io import sha256, write_json
 from tools.chem_projector_merge import CONTROL, OFFICIAL, SOURCE_PINS, Floats
@@ -41,12 +50,8 @@ def regenerate_one_body(target: Floats, initializer: Words, edges: Words, decode
     decoded = decode(words)
     residual, matched = one_body_residual(target, eig, ideal, decoded)
     if np.linalg.norm(residual) > 0.0195 or np.array_equal(words, initializer):
-        columns = np.tile(np.arange(words.shape[1]), 2)
-        steps = np.repeat([-1, 1], words.shape[1])
-        indices = np.arange(len(columns))
         for row in np.argsort(-np.abs(matched), kind="stable"):
-            trials = np.repeat(words[row:row + 1], len(columns), axis=0)
-            trials[indices, columns] = (trials[indices, columns] + steps) % 128
+            trials = word_neighbors(words[row])
             vectors = decode(trials)
             weight = float(matched[row])
             losses = replacement_loss(residual, weight, decoded[row], vectors)
@@ -66,7 +71,70 @@ def regenerate_one_body(target: Floats, initializer: Words, edges: Words, decode
     return words, {"initializer_errors": errors, "accepted_edits": changed}
 
 
-def run(factorization: Path, output: Path) -> None:
+def lattice_search(target: Floats, weights: Floats, vectors: Floats, words: Words,
+                   gradient: Floats, decode: Callable[[Words], Floats]) -> tuple[Words, dict]:
+    """Poll eight ranked rows and refresh the full residual after each accepted edit."""
+    _, selected = tangent_step(vectors, gradient, 8, 0.0, 35105)
+    widths = weights.shape
+    table = words.copy()
+    features = svec(vectors[..., :, None] * vectors[..., None, :])
+    candidates = []
+    derivative = gradient.reshape(-1, vectors.shape[-1])
+    for row in selected.tolist():
+        group, basis = divmod(row, widths[1])
+        trials = word_neighbors(words[row])
+        decoded = decode(trials)
+        old = vectors[group, basis]
+        overlap = decoded @ old
+        aligned = decoded * np.where(overlap[:, None] < 0, -1.0, 1.0)
+        displacement = aligned - old
+        # A first-order decrease per squared move favors small legal changes.
+        motion = np.einsum("ij,ij->i", displacement, displacement)
+        ranking = (displacement @ derivative[row]) / np.maximum(motion, 1e-14)
+        indices = np.argsort(ranking, kind="stable")[:16]
+        trials = trials[indices]
+        decoded = decoded[indices]
+        packed = svec(decoded[..., :, None] * decoded[..., None, :])
+        candidates.append((row, group, basis, indices, trials, packed))
+
+    history = []
+    polls = []
+    for _ in range(4):
+        factors = factor_rows(features, weights)
+        residual = factors.T @ factors
+        residual -= target
+        squared = float(np.vdot(residual, residual))
+        ranked = []
+        for row, group, basis, indices, trials, packed in candidates:
+            channels = factors.reshape(widths[0], widths[2], -1)[group]
+            losses = gram_replacement_loss(residual, channels, weights[group, basis],
+                                            packed - features[group, basis])
+            best = int(np.argmin(losses))
+            ranked.append((float(losses[best]), row, group, basis, int(indices[best]), trials[best], packed[best]))
+        if not ranked:
+            break
+        loss, row, group, basis, index, updated_words, updated_feature = min(ranked, key=lambda item: item[:2])
+        explored = sum(len(item[3]) for item in candidates)
+        polls.append({"neighbors": explored, "best_squared_delta": loss})
+        # Check the contraction on the best neighbor even if there is no improving edit.
+        original_feature = features[group, basis].copy()
+        features[group, basis] = updated_feature
+        observed = direct_residual(target, factor_rows(features, weights))
+        if not np.isclose(observed**2 - squared, loss, rtol=1e-7, atol=1e-12):
+            raise ValueError("Packed lattice update disagrees with direct reconstruction")
+        if loss >= -1e-12:
+            features[group, basis] = original_feature
+            break
+        history.append({"row": row, "angle_column": index % words.shape[1],
+                        "word_change": -1 if index < words.shape[1] else 1,
+                        "squared_delta": loss, "direct_error_2": observed})
+        table[row] = updated_words
+        candidates = [candidate for candidate in candidates if candidate[0] != row]
+    return table, {"ranked_rows": selected.tolist(), "first_order_candidates": len(selected) * 2 * words.shape[1],
+                   "polls": polls, "accepted": history}
+
+
+def run(factorization: Path, output: Path, lattice: bool = False) -> None:
     start = time.monotonic()
     official = OFFICIAL / "dfthcsos"
     if sha256(factorization) != CONTROL or any(sha256(official / path) != pin for path, pin in SOURCE_PINS.items()):
@@ -118,19 +186,38 @@ def run(factorization: Path, output: Path) -> None:
     if not np.isclose(predicted, finite_difference, rtol=0.005, atol=1e-7):
         raise ValueError("Real-control tangent failed the directional derivative check")
 
+    lattice_receipt = {}
+    proposals = []
+    if lattice:
+        backtrack = []
+        for exponent in range(8):
+            step = 0.002 / (1 << exponent)
+            moved, _ = tangent_step(original, gradient, 8, step, 35105)
+            value, _, _ = joint_residual(target, moved, weights, norm)
+            backtrack.append({"radians": step, "error_2": float(np.sqrt(value))})
+            if value < squared:
+                break
+        body, lattice_receipt = lattice_search(target, weights, original, words[ORBITALS:], gradient, decode)
+        lattice_receipt["continuous_backtracking"] = backtrack
+        for refit in (False, True):
+            proposals.append((35105 + int(refit), None, lattice_receipt["ranked_rows"], None, body, refit))
+    else:
+        for seed, count, angle in LANES:
+            moved, selected = tangent_step(original, gradient, count, angle, seed)
+            body = words[ORBITALS:].copy()
+            if selected.size:
+                body[selected] = encode_vectors(moved.reshape(-1, ORBITALS)[selected], edges, 7)
+            continuous, _, _ = joint_residual(target, moved, weights, norm)
+            proposals.append((seed, angle, selected.tolist(), float(np.sqrt(continuous)), body, True))
+
     attempts: list[dict] = []
     feasible = []
-    for seed, count, angle in LANES:
+    for seed, angle, selected_rows, continuous_error, body, refit in proposals:
         began = time.monotonic()
-        moved, selected = tangent_step(original, gradient, count, angle, seed)
-        body = words[ORBITALS:].copy()
-        if selected.size:
-            body[selected] = encode_vectors(moved.reshape(-1, ORBITALS)[selected], edges, 7)
         decoded = decode(body).reshape(original.shape)
-        continuous, _, _ = joint_residual(target, moved, weights, norm)
         quantized, _, _ = joint_residual(target, decoded, weights, norm)
-        fit = refit_weights(target, decoded, weights, max_evaluations=32, deadline=time.monotonic() + 180)
-        fitted = fit.pop("weights")
+        fit = refit_weights(target, decoded, weights, max_evaluations=32, deadline=time.monotonic() + 180) if refit else {}
+        fitted = fit.pop("weights", weights)
         physical = math.reconstruct_x(decoded, fitted)
         offset_matrix = np.einsum("rc,rcpq->pq", offsets, physical, optimize=True)
         offset_norm = float(np.vdot(offsets, offsets))
@@ -140,9 +227,11 @@ def run(factorization: Path, output: Path) -> None:
             return float(gap_base + np.abs(eig).sum() - eig.sum() + 0.5 * scale**2 * offset_norm - 3.916)
 
         scale = 1.0
-        if gap_delta(1.0) < 0:
-            for bound in (1.002, 0.998):
-                if gap_delta(bound) >= 0:
+        starting_gap_delta = gap_delta(1.0)
+        if lattice or starting_gap_delta < 0:
+            bounds = (0.998, 1.002, 0.98, 1.02) if lattice else (1.002, 0.998)
+            for bound in bounds:
+                if starting_gap_delta * gap_delta(bound) <= 0:
                     root, _ = brentq(gap_delta, min(1.0, bound), max(1.0, bound), full_output=True)
                     scale = float(root)
                     break
@@ -157,9 +246,9 @@ def run(factorization: Path, output: Path) -> None:
         eligible = bool(regenerated and e1 <= 0.020 and e2 <= 0.020 and lam > 49
                         and 3.914898 < gap < 2 * lam and metrics["gap_in_domain"])
         proxy = transition_bits(table)
-        record = {"seed": seed, "selected_rows": selected.tolist(), "step_radians": angle,
+        record = {"seed": seed, "selected_rows": selected_rows, "step_radians": angle,
                   "changed_body_rows": int(np.count_nonzero(np.any(body != words[ORBITALS:], axis=1))),
-                  "continuous_error_2": float(np.sqrt(continuous)), "quantized_error_2": float(np.sqrt(quantized)),
+                  "continuous_error_2": continuous_error, "quantized_error_2": float(np.sqrt(quantized)),
                   "fit": fit, "offset_scale": scale, "one_body_refinement": refinement, "metrics": metrics,
                   "eligible": eligible, "one_body_regenerated": regenerated,
                   "preferred_margin": eligible and passes_margins(metrics),
@@ -176,7 +265,8 @@ def run(factorization: Path, output: Path) -> None:
             deterministic_npz(snapshot, arrays)
             record["snapshot_sha256"] = sha256(snapshot)
             best_effective = effective
-    write_json(output, {"scope": "registered first C2 update; transition bits are a ranking proxy",
+    write_json(output, {"scope": "C2 lattice poll" if lattice else "registered first C2 update",
+                        "lattice_search": lattice_receipt, "transition_bits_scope": "ranking proxy",
                         "factorization_sha256": CONTROL, "source_pins": SOURCE_PINS,
                         "driver_sha256": sha256(Path(__file__)),
                         "kernel_sha256": sha256(Path(__file__).parents[1] / "src/qcompile/chemistry/resource_opt.py"),
@@ -192,4 +282,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("factorization", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--lattice", action="store_true")
     run(**vars(parser.parse_args()))
