@@ -400,6 +400,12 @@ correction. Separate exact phasing also exceeds its allowance once
 coefficient and product registers are included.
 [Checkpoint lookup and phase budget](docs/score35-checkpoint-lookup-budget-01-12-2026-03-03-00.md)
 
+Factoring the checkpoint phase through a common slope reduces the
+encoded coefficient table from **61 to 41 bits per row**. A six-bit
+curvature correction passes the full legal domain at **94.7815%**
+worst-case tolerance use. Native integration remains open.
+[Common-slope phase and cloud replay](docs/score35-common-slope-phase-01-12-2026-03-11-45.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

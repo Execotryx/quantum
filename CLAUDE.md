@@ -313,3 +313,6 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
 - Price checkpoint coefficient lookup with its output and flag workspace.
   Boolean rank bounds apply to the materialized words in the measured
   schedule. A fused schedule needs its own resource estimate.
+- A common-slope phase must account for the six weighted-word bits
+  overwritten by curvature. Bind the refit and charge the reversible
+  lifetime of both operands before claiming a fused native saving.
