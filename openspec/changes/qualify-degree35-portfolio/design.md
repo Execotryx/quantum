@@ -269,6 +269,12 @@ at the normalization floor after the shape change.
 
 ## Verification and delivery
 
+The companion [component optimization change](../optimize-degree35-components/proposal.md)
+qualifies the measured source components before this release workflow.
+Either a qualifying existing-source DQI improvement or a qualifying new
+decoder may enter the unchanged two-role release gate. The bespoke
+degree-35 extraction route is optional.
+
 The new implementation tranche freezes the development controls, shares
 the exact score-product boundary with the release checks, and replays
 the pinned weighted-word checkpoint model over the legal domain. The

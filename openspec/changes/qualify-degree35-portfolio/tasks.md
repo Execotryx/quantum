@@ -7,8 +7,12 @@
 
 ## 2. Qualify the circuit and portfolio
 
-- [ ] 2.1 Produce a complete raw-syndrome decoder with exceptional-chart
-  recovery and qualify its full native value, phase, and cost.
+- [ ] 2.1 Qualify a complete, source-backed raw-syndrome DQI decoder with
+  full native value, phase, scratch, and measured cost. Require correct
+  handling of every legal chart and exceptional path used by that decoder.
+  Select a qualified existing-source improvement or a new architecture.
+  The bespoke degree-35 quotient-extraction route is optional and may
+  proceed only after its complete symbolic resource gate passes.
 - [ ] 2.2 Choose source-qualified companions and reconstruct all three
   components twice. Bind the exact resulting archives and fresh salts.
 - [ ] 2.3 Run the full cloud metric and independent confirmation. Require a

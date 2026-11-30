@@ -1,13 +1,28 @@
+import unittest
 from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 
 import numpy as np
 
-from qcompile.invsqrt.checkpoint_model import ROOT_WIRES, SCALE_WIRES, WORD_WIRES, WeightedWordCheckpoint
+from qcompile.invsqrt.checkpoint_model import (
+    REMAINDER_WIRES,
+    ROOT_WIRES,
+    SCALE_WIRES,
+    WORD_WIRES,
+    WeightedWordCheckpoint,
+    read_word,
+)
+from qcompile.invsqrt.checkpoint_search import InterpolatedCurvature
 from qcompile.io import sha256, write_json
-from tools.degree35_budget import allowance, verify_freeze
+from tools.degree35_budget import (
+    OPTIMIZATION_BASE,
+    OPTIMIZATION_FREEZE,
+    OPTIMIZATION_SHA256,
+    allowance,
+    verify_freeze,
+    verify_optimization_freeze,
+)
 
 
 class PlanTests(unittest.TestCase):
@@ -19,7 +34,50 @@ class PlanTests(unittest.TestCase):
         self.assertAlmostEqual(first["component_ceiling"] / 1e9, 308.411848622, places=8)
         self.assertAlmostEqual(second["component_ceiling"] / 1e9, 297.776957290, places=8)
         self.assertLess(second["mean_gate_ceiling"], first["mean_gate_ceiling"])
-        self.assertTrue(allowance(baselines, {**costs, "dqi": Fraction(first["exact_component_ceiling"])})["clears_35"])
+        bound = Fraction(first["exact_component_ceiling"])
+        dev_bound = Fraction(first["exact_development_component_ceiling"])
+        self.assertEqual(dev_bound, bound * Fraction(19, 20))
+        self.assertTrue(allowance(baselines, {**costs, "dqi": bound})["clears_35"])
+        self.assertFalse(allowance(baselines, {**costs, "dqi": bound + Fraction(1, 100)})["clears_35"])
+        self.assertTrue(allowance(baselines, {**costs, "dqi": dev_bound})["clears_development_margin"])
+        self.assertFalse(allowance(baselines, {**costs, "dqi": dev_bound + Fraction(1, 100)})[
+            "clears_development_margin"])
+        remaining = allowance(baselines, {"dfthcsos": costs["dfthcsos"], "dqi": Fraction("305778717495.14")})
+        self.assertAlmostEqual(remaining["component_ceiling"], 56482.23, places=2)
+        for invalid in (lambda: allowance(baselines, costs, width=0),
+                        lambda: allowance(baselines, costs, width=900, shots=0),
+                        lambda: allowance(baselines, costs, width=900, failures=-1),
+                        lambda: allowance(baselines, costs, width=900, shots=1024, failures=1025),
+                        lambda: allowance(baselines, costs, margin=Fraction(1))):
+            with self.assertRaises(ValueError):
+                invalid()
+
+    def test_versioned_freeze_requires_independent_manifest_and_canonical_inputs(self) -> None:
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "registration.json"
+            self.assertEqual(sha256(OPTIMIZATION_FREEZE), OPTIMIZATION_SHA256)
+            trusted = OPTIMIZATION_FREEZE.read_bytes()
+            for raw in (trusted.replace(b'"7e1d1d91fe04"', b'"substituted"'),
+                        trusted.replace(b'"uv.lock"', b'"omitted.lock"'),
+                        trusted.replace(OPTIMIZATION_BASE.encode(), b"0" * 40)):
+                path.write_bytes(raw)
+                with self.assertRaisesRegex(ValueError, "trusted digest"):
+                    verify_optimization_freeze(root, path)
+            path.write_bytes(b'{"format":"wrong","format":"degree35-optimization-freeze-v1"}')
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                verify_optimization_freeze(root, path, sha256(path))
+            path.write_bytes(trusted)
+            with self.assertRaisesRegex(ValueError, "Missing pinned input"):
+                verify_optimization_freeze(root, path)
+            # Model an independently pinned but defective registration, with prior paths present.
+            record = {"format": "degree35-optimization-freeze-v1", "parent_commit": OPTIMIZATION_BASE,
+                      "controls_registration": "../uv.lock", "selected_controls": dict.fromkeys(
+                          ("invsqrt", "dfthcsos", "dqi"), "test"), "inputs": {"../uv.lock": "a" * 64}}
+            path.unlink()
+            write_json(path, record)
+            with self.assertRaisesRegex(ValueError, "Invalid pinned input"):
+                verify_optimization_freeze(root, path, sha256(path))
 
     def test_freeze_rejects_changed_backend_and_metric(self) -> None:
         with TemporaryDirectory() as temp:
@@ -55,6 +113,27 @@ class PlanTests(unittest.TestCase):
         tie = first | (1 << WORD_WIRES[0])
         np.testing.assert_array_equal(model.phase64(np.array([first, second, tie], dtype=np.uint64)),
                                       np.array([9 << 14, 22 << 15, 10 << 14], dtype=np.uint64))
+
+
+    def test_curvature_matches_scalar_for_every_remainder(self) -> None:
+        row = ((1 << 41) + 2048, -(1 << 41) + 2048, (1 << 42) - 2048)
+        control = WeightedWordCheckpoint((row,) * 256, 10)
+        states = np.array([sum(((r >> bit) & 1) << wire for bit, wire in enumerate(REMAINDER_WIRES[3:]))
+                           for r in range(1024)], dtype=np.uint64)
+        for low_bits in (5, 6, 7):
+            cell = 1 << low_bits
+            for fractional in (28, 40):
+                model = InterpolatedCurvature(control, low_bits, fractional)
+                quantum = 1 << (40 - fractional)
+                const, slope, curve = [(value + quantum // 2) // quantum for value in row]
+                expected = []
+                for r, raw in enumerate(read_word(states, WORD_WIRES)):
+                    low = r % cell
+                    square = r*r + low*(cell-low) - cell*cell//8
+                    word = (int(raw) ^ 1) - 1
+                    phase = const + (slope*word + 2**18)//2**19 + (curve*square + 2**19)//2**20
+                    expected.append((phase << (54 - fractional)) % (1 << 64))
+                np.testing.assert_array_equal(model.phase64(states), np.asarray(expected, dtype=np.uint64))
 
 
 if __name__ == "__main__":

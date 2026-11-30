@@ -373,6 +373,12 @@ so the table did not qualify for loader compilation. The best complete
 cloud comparison remains **33.20483975**.
 [Cloud results and follow-up research](docs/degree35-plan-foundations-30-11-2026-04-28-50.md)
 
+The follow-up OpenSpec run passed the full-domain numerical checkpoint
+screen with a five-bit curvature split. The Q28 version used **86.87%**
+of phase tolerance at worst. The fixed fine-rotation lower bound is
+**22 sites**. Native cost and paired archive certification remain open.
+[OpenSpec implementation and cloud evidence](docs/score35-openspec-implementation-30-11-2026-13-37-46.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

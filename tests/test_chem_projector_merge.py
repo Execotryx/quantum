@@ -2,7 +2,17 @@ import unittest
 
 import numpy as np
 
+from qcompile.chemistry.fixed_dictionary import retained_span
 from tools.chem_projector_merge import change_terms, delta_squared, merge_orbital
+
+
+def test_retained_span_ignores_duplicate_and_near_zero_directions() -> None:
+    features = np.array([[1.0, 0.0, 0.0], [2.0, 1e-17, 0.0], [0.0, 0.0, 1.0]])
+    target = np.diag([1.0, 0.02, 3.0])
+    result = retained_span(target, features)
+    assert result.rank == 2
+    np.testing.assert_allclose(result.residual, 0.02, atol=1e-14, rtol=0)
+    assert result.smallest_singular_value < 1e-16
 
 
 class ProjectorMergeTests(unittest.TestCase):

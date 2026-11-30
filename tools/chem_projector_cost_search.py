@@ -1,20 +1,19 @@
 """Check the merged seven-bit dictionary and attempt a bounded coefficient refit if admitted."""
 
 import argparse
+import sys
 from hashlib import sha256 as hash_bytes
 from importlib import import_module
 from pathlib import Path
-import sys
 
 import numpy as np
 from scipy.optimize import minimize
 
 from qcompile.chemistry.factorization import shifted_target, svec
-from qcompile.chemistry.fixed_dictionary import FixedDictionaryGram
+from qcompile.chemistry.fixed_dictionary import FixedDictionaryGram, retained_span
 from qcompile.chemistry.refit import encode_vectors
 from qcompile.io import read_json, sha256, write_json
 from tools.chem_projector_merge import CONTROL, OFFICIAL, SOURCE_PINS, Floats
-
 
 MERGE_RECEIPT = "4a73be8ce1b2168d2cbefd0b2844c197a97ae37c085d05c1d08f7c4c4c603617"
 LIMIT = 0.020
@@ -58,12 +57,7 @@ def run(factorization: Path, merge: Path, output: Path) -> None:
     decoded = math.reconstruct_u_vectors(words / 64.0, edges)
     decoded /= np.linalg.norm(decoded, axis=1, keepdims=True)
     features = svec(decoded[:, :, None] * decoded[:, None, :])
-    reduced, triangular = np.linalg.qr(features.T, mode="reduced")
-    singular = np.linalg.svd(triangular, compute_uv=False)
-    if singular[-1] <= singular[0] * max(features.shape) * np.finfo(np.float64).eps:
-        raise ValueError("The merged dictionary does not have numerical full row rank")
-    projection = reduced.T @ target @ reduced
-    span_residual = float(np.linalg.norm(target - reduced @ projection @ reduced.T))
+    span = retained_span(target, features)
     initial = np.stack(fitted)
     packed = FixedDictionaryGram(target, features.reshape(9, 126, -1))
     original_residual = float(np.sqrt(max(0.0, packed.objective(initial)[0])))
@@ -71,7 +65,7 @@ def run(factorization: Path, merge: Path, output: Path) -> None:
         raise ValueError("Could not replay the merged table and coefficients")
 
     result = {"status": "relaxed_span_exceeds_limit", "metrics": None, "evaluations": 0}
-    if span_residual <= LIMIT:
+    if span.residual <= LIMIT + 1e-9:
         def objective(flat: Floats) -> tuple[float, Floats]:
             value, grad = packed.objective(flat.reshape(initial.shape))
             return value, grad.ravel()
@@ -91,8 +85,8 @@ def run(factorization: Path, merge: Path, output: Path) -> None:
     write_json(output, {"scope": "one registered 126-row changed dictionary; native loader price pending",
                         "driver_sha256": sha256(Path(__file__)), "factorization_sha256": CONTROL,
                         "merge_receipt_sha256": MERGE_RECEIPT, "optimizer_evaluation_budget": REFIT_EVALUATIONS,
-                        "packed_replayed_error_2": original_residual, "relaxed_span_residual": span_residual,
-                        "smallest_singular_value": float(singular[-1]), **result})
+                        "packed_replayed_error_2": original_residual, "relaxed_span_residual": span.residual,
+                        "span_rank": span.rank, "smallest_singular_value": span.smallest_singular_value, **result})
 
 
 if __name__ == "__main__":

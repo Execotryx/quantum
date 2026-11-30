@@ -409,3 +409,6 @@
 - Share the exact cost-product ceiling between score-budget projections and
   release acceptance. Keep the saved zero-measurement checkpoint model and
   the fixed merged-table span replay scoped to development evidence.
+- Verify the versioned score-35 development registration against its
+  independent digest. The development cost-product margin does not replace
+  the exact release floor.

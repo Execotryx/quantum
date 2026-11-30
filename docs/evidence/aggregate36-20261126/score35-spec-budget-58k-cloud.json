@@ -1,0 +1,28 @@
+{
+  "component": "dqi",
+  "component_ceiling": 297776957289.8948,
+  "component_cost_evidence": "user_supplied_development",
+  "costs": {
+    "dfthcsos": "230000000",
+    "invsqrt": "58000"
+  },
+  "development_component_ceiling": 282888109425.4,
+  "development_margin": "1/20",
+  "development_mean_gate_ceiling": 285560.5743065834,
+  "dqi_width": 900,
+  "exact_component_ceiling": "4268673703880549597798934927657361094155170327/14335137757905383587840000000000000",
+  "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+  "exact_development_component_ceiling": "81104800373730442358179763625489860788948236213/286702755158107671756800000000000000",
+  "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+  "failures": 8,
+  "kind": "development_budget",
+  "mean_gate_ceiling": 300590.07821745623,
+  "registration_sha256": "f70195a24a85fde47d5a6635533497e4a7db2fdc144b7db9a3582d0425379836",
+  "repetition": 1.2230139975925918,
+  "selected_controls": {
+    "dfthcsos": "7e1d1d91fe04",
+    "dqi": "6f292c66cf0b",
+    "invsqrt": "5d6f5f723a03"
+  },
+  "shots": 102400
+}

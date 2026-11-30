@@ -1,0 +1,1231 @@
+{
+  "assembly_sha256": "af8ac5051ff136df4e2a96260f6eb79e4eadda995fa706ea39835a78a06c1c3e",
+  "chemistry_limits": {
+    "joint": "230000000",
+    "measured_companions": "212762708.586"
+  },
+  "control_duplicate_inventory": [
+    {
+      "duplicate_active_word_rows": 0,
+      "zero_weight_rows": 0
+    },
+    {
+      "duplicate_active_word_rows": 0,
+      "zero_weight_rows": 0
+    },
+    {
+      "duplicate_active_word_rows": 0,
+      "zero_weight_rows": 0
+    },
+    {
+      "duplicate_active_word_rows": 0,
+      "zero_weight_rows": 0
+    },
+    {
+      "duplicate_active_word_rows": 0,
+      "zero_weight_rows": 0
+    },
+    {
+      "duplicate_active_word_rows": 0,
+      "zero_weight_rows": 0
+    },
+    {
+      "duplicate_active_word_rows": 0,
+      "zero_weight_rows": 0
+    },
+    {
+      "duplicate_active_word_rows": 0,
+      "zero_weight_rows": 0
+    },
+    {
+      "duplicate_active_word_rows": 0,
+      "zero_weight_rows": 0
+    }
+  ],
+  "cost_model_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+  "driver_sha256": "768a37784610207254e917d8c635f274940bae78718a0711a0fcfe73854a66e9",
+  "factorization_sha256": "cb4ff0b9874b5939800771691cd546242d4df2ac81f90697ded147ac30461dcf",
+  "normalization_floor": "46.78617",
+  "published_control_cost": 249036492.05325946,
+  "published_control_loader_toffolis": 6608,
+  "published_control_total_toffolis": 13108,
+  "resource_rows": [
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 6500,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 110,
+      "minimum_task_qubits": 377,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3269.870889162513,
+        "measured_companions": 2781.2408261270803
+      },
+      "projected_cost_at_control_loader_charge": 231203964.86772,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 6500,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 96,
+      "minimum_task_qubits": 391,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3036.422826634955,
+        "measured_companions": 2565.2884691813533
+      },
+      "projected_cost_at_control_loader_charge": 239789788.49676,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6500,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2819.114383245105,
+        "measured_companions": 2364.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 248375612.1258,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 6500,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 68,
+      "minimum_task_qubits": 419,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2616.3277451414497,
+        "measured_companions": 2176.677306563029
+      },
+      "projected_cost_at_control_loader_charge": 256961435.75484,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 6024,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 110,
+      "minimum_task_qubits": 377,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3507.870889162513,
+        "measured_companions": 3019.2408261270803
+      },
+      "projected_cost_at_control_loader_charge": 222808093.08888,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 6024,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 96,
+      "minimum_task_qubits": 391,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3274.422826634955,
+        "measured_companions": 2803.2884691813533
+      },
+      "projected_cost_at_control_loader_charge": 231082133.68104,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6024,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3057.114383245105,
+        "measured_companions": 2602.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 239356174.2732,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 6024,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 68,
+      "minimum_task_qubits": 419,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2854.3277451414497,
+        "measured_companions": 2414.677306563029
+      },
+      "projected_cost_at_control_loader_charge": 247630214.86536,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 6484,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1147,
+      "max_loader_temporary_under_cap": 110,
+      "minimum_task_qubits": 377,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3277.870889162513,
+        "measured_companions": 2789.2408261270803
+      },
+      "projected_cost_at_control_loader_charge": 230921750.69028,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        119,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 6484,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1147,
+      "max_loader_temporary_under_cap": 96,
+      "minimum_task_qubits": 391,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3044.422826634955,
+        "measured_companions": 2573.2884691813533
+      },
+      "projected_cost_at_control_loader_charge": 239497094.21724,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        119,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6484,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1147,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2827.114383245105,
+        "measured_companions": 2372.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 248072437.7442,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        119,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 6484,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1147,
+      "max_loader_temporary_under_cap": 68,
+      "minimum_task_qubits": 419,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2624.3277451414497,
+        "measured_companions": 2184.677306563029
+      },
+      "projected_cost_at_control_loader_charge": 256647781.27116,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        119,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 6024,
+      "heuristic_temporary": 287,
+      "legal_addresses": 940,
+      "max_loader_temporary_under_cap": 111,
+      "minimum_task_qubits": 377,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3507.870889162513,
+        "measured_companions": 3019.2408261270803
+      },
+      "projected_cost_at_control_loader_charge": 222808093.08888,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        96,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 6024,
+      "heuristic_temporary": 287,
+      "legal_addresses": 940,
+      "max_loader_temporary_under_cap": 97,
+      "minimum_task_qubits": 391,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3274.422826634955,
+        "measured_companions": 2803.2884691813533
+      },
+      "projected_cost_at_control_loader_charge": 231082133.68104,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        96,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6024,
+      "heuristic_temporary": 287,
+      "legal_addresses": 940,
+      "max_loader_temporary_under_cap": 83,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3057.114383245105,
+        "measured_companions": 2602.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 239356174.2732,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        96,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 6024,
+      "heuristic_temporary": 287,
+      "legal_addresses": 940,
+      "max_loader_temporary_under_cap": 69,
+      "minimum_task_qubits": 419,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2854.3277451414497,
+        "measured_companions": 2414.677306563029
+      },
+      "projected_cost_at_control_loader_charge": 247630214.86536,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        96,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 5608,
+      "heuristic_temporary": 287,
+      "legal_addresses": 931,
+      "max_loader_temporary_under_cap": 111,
+      "minimum_task_qubits": 377,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3715.870889162513,
+        "measured_companions": 3227.2408261270803
+      },
+      "projected_cost_at_control_loader_charge": 215470524.47544,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        95,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 5608,
+      "heuristic_temporary": 287,
+      "legal_addresses": 931,
+      "max_loader_temporary_under_cap": 97,
+      "minimum_task_qubits": 391,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3482.422826634955,
+        "measured_companions": 3011.2884691813533
+      },
+      "projected_cost_at_control_loader_charge": 223472082.41352,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        95,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 5608,
+      "heuristic_temporary": 287,
+      "legal_addresses": 931,
+      "max_loader_temporary_under_cap": 83,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3265.114383245105,
+        "measured_companions": 2810.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 231473640.3516,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        95,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 5608,
+      "heuristic_temporary": 287,
+      "legal_addresses": 931,
+      "max_loader_temporary_under_cap": 69,
+      "minimum_task_qubits": 419,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3062.3277451414497,
+        "measured_companions": 2622.677306563029
+      },
+      "projected_cost_at_control_loader_charge": 239475198.28968,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        95,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 4691,
+      "heuristic_temporary": 270,
+      "legal_addresses": 643,
+      "max_loader_temporary_under_cap": 111,
+      "minimum_task_qubits": 358,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 4520.397556464434,
+        "measured_companions": 4005.834612988573
+      },
+      "projected_cost_at_control_loader_charge": 189252022.66914,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        63,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 4691,
+      "heuristic_temporary": 270,
+      "legal_addresses": 643,
+      "max_loader_temporary_under_cap": 97,
+      "minimum_task_qubits": 372,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 4262.003562403945,
+        "measured_companions": 3766.8058909943798
+      },
+      "projected_cost_at_control_loader_charge": 196652939.75676,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        63,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 4691,
+      "heuristic_temporary": 270,
+      "legal_addresses": 643,
+      "max_loader_temporary_under_cap": 83,
+      "minimum_task_qubits": 386,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 4022.3531741302263,
+        "measured_companions": 3545.1160400256717
+      },
+      "projected_cost_at_control_loader_charge": 204053856.84438,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        63,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 4691,
+      "heuristic_temporary": 270,
+      "legal_addresses": 643,
+      "max_loader_temporary_under_cap": 69,
+      "minimum_task_qubits": 400,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3799.4783130356686,
+        "measured_companions": 3338.944478624773
+      },
+      "projected_cost_at_control_loader_charge": 211454773.932,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        63,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 5812,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1092,
+      "max_loader_temporary_under_cap": 110,
+      "minimum_task_qubits": 376,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3631.210971314541,
+        "measured_companions": 3141.28136023912
+      },
+      "projected_cost_at_control_loader_charge": 218487671.0064,
+      "selection_qubits": 11,
+      "shape": [
+        8,
+        127,
+        42
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 5812,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1092,
+      "max_loader_temporary_under_cap": 96,
+      "minimum_task_qubits": 390,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3396.5418595237625,
+        "measured_companions": 2924.1994652561775
+      },
+      "projected_cost_at_control_loader_charge": 226622850.246,
+      "selection_qubits": 11,
+      "shape": [
+        8,
+        127,
+        42
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 5812,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1092,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 404,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3178.1369435996717,
+        "measured_companions": 2722.1628501235377
+      },
+      "projected_cost_at_control_loader_charge": 234758029.4856,
+      "selection_qubits": 11,
+      "shape": [
+        8,
+        127,
+        42
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 5812,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1092,
+      "max_loader_temporary_under_cap": 68,
+      "minimum_task_qubits": 418,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2974.362022043702,
+        "measured_companions": 2533.6597881576777
+      },
+      "projected_cost_at_control_loader_charge": 242893208.7252,
+      "selection_qubits": 11,
+      "shape": [
+        8,
+        127,
+        42
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 5657,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1036,
+      "max_loader_temporary_under_cap": 110,
+      "minimum_task_qubits": 376,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3708.710971314541,
+        "measured_companions": 3218.78136023912
+      },
+      "projected_cost_at_control_loader_charge": 215760973.0188,
+      "selection_qubits": 11,
+      "shape": [
+        8,
+        120,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 5657,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1036,
+      "max_loader_temporary_under_cap": 96,
+      "minimum_task_qubits": 390,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3474.0418595237625,
+        "measured_companions": 3001.6994652561775
+      },
+      "projected_cost_at_control_loader_charge": 223794626.2695,
+      "selection_qubits": 11,
+      "shape": [
+        8,
+        120,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 5657,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1036,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 404,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3255.6369435996717,
+        "measured_companions": 2799.6628501235377
+      },
+      "projected_cost_at_control_loader_charge": 231828279.5202,
+      "selection_qubits": 11,
+      "shape": [
+        8,
+        120,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 5657,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1036,
+      "max_loader_temporary_under_cap": 68,
+      "minimum_task_qubits": 418,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3051.862022043702,
+        "measured_companions": 2611.1597881576777
+      },
+      "projected_cost_at_control_loader_charge": 239861932.7709,
+      "selection_qubits": 11,
+      "shape": [
+        8,
+        120,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 6441,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1363,
+      "max_loader_temporary_under_cap": 110,
+      "minimum_task_qubits": 395,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3002.2628486437147,
+        "measured_companions": 2535.8994720250867
+      },
+      "projected_cost_at_control_loader_charge": 241152529.27035,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        143,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 6441,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1363,
+      "max_loader_temporary_under_cap": 96,
+      "minimum_task_qubits": 409,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2789.258741355177,
+        "measured_companions": 2338.8589033005114
+      },
+      "projected_cost_at_control_loader_charge": 249699707.52297,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        143,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6441,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1363,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 423,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2590.3541967240362,
+        "measured_companions": 2154.86120910144
+      },
+      "projected_cost_at_control_loader_charge": 258246885.77559,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        143,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 6441,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1363,
+      "max_loader_temporary_under_cap": 68,
+      "minimum_task_qubits": 437,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2404.194108041802,
+        "measured_companions": 1982.6528408464742
+      },
+      "projected_cost_at_control_loader_charge": 266794064.02821,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        143,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 6413,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1237,
+      "max_loader_temporary_under_cap": 110,
+      "minimum_task_qubits": 395,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3016.2628486437147,
+        "measured_companions": 2549.8994720250867
+      },
+      "projected_cost_at_control_loader_charge": 240635074.23015,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        129,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 6413,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1237,
+      "max_loader_temporary_under_cap": 96,
+      "minimum_task_qubits": 409,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2803.258741355177,
+        "measured_companions": 2352.8589033005114
+      },
+      "projected_cost_at_control_loader_charge": 249163912.30413,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        129,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6413,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1237,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 423,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2604.3541967240362,
+        "measured_companions": 2168.86120910144
+      },
+      "projected_cost_at_control_loader_charge": 257692750.37811,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        129,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 6413,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1237,
+      "max_loader_temporary_under_cap": 68,
+      "minimum_task_qubits": 437,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2418.194108041802,
+        "measured_companions": 1996.6528408464742
+      },
+      "projected_cost_at_control_loader_charge": 266221588.45209,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        129,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 6805,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1366,
+      "max_loader_temporary_under_cap": 110,
+      "minimum_task_qubits": 395,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2820.2628486437147,
+        "measured_companions": 2353.8994720250867
+      },
+      "projected_cost_at_control_loader_charge": 247879444.79295,
+      "selection_qubits": 11,
+      "shape": [
+        10,
+        129,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 6805,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1366,
+      "max_loader_temporary_under_cap": 96,
+      "minimum_task_qubits": 409,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2607.258741355177,
+        "measured_companions": 2156.8589033005114
+      },
+      "projected_cost_at_control_loader_charge": 256665045.36789,
+      "selection_qubits": 11,
+      "shape": [
+        10,
+        129,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6805,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1366,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 423,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2408.3541967240362,
+        "measured_companions": 1972.8612091014402
+      },
+      "projected_cost_at_control_loader_charge": 265450645.94283,
+      "selection_qubits": 11,
+      "shape": [
+        10,
+        129,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 6805,
+      "heuristic_temporary": 303,
+      "legal_addresses": 1366,
+      "max_loader_temporary_under_cap": 68,
+      "minimum_task_qubits": 437,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2222.194108041802,
+        "measured_companions": 1800.6528408464742
+      },
+      "projected_cost_at_control_loader_charge": 274236246.51777,
+      "selection_qubits": 11,
+      "shape": [
+        10,
+        129,
+        40
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 6498,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1210,
+      "max_loader_temporary_under_cap": 110,
+      "minimum_task_qubits": 377,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3270.870889162513,
+        "measured_companions": 2782.2408261270803
+      },
+      "projected_cost_at_control_loader_charge": 231168688.09554,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        126,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 6498,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1210,
+      "max_loader_temporary_under_cap": 96,
+      "minimum_task_qubits": 391,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3037.422826634955,
+        "measured_companions": 2566.2884691813533
+      },
+      "projected_cost_at_control_loader_charge": 239753201.71182,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        126,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6498,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1210,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2820.114383245105,
+        "measured_companions": 2365.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 248337715.3281,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        126,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 6498,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1210,
+      "max_loader_temporary_under_cap": 68,
+      "minimum_task_qubits": 419,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2617.3277451414497,
+        "measured_companions": 2177.677306563029
+      },
+      "projected_cost_at_control_loader_charge": 256922228.94438,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        126,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 6472,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1093,
+      "max_loader_temporary_under_cap": 110,
+      "minimum_task_qubits": 377,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3283.870889162513,
+        "measured_companions": 2795.2408261270803
+      },
+      "projected_cost_at_control_loader_charge": 230710090.0572,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        113,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 6472,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1093,
+      "max_loader_temporary_under_cap": 96,
+      "minimum_task_qubits": 391,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3050.422826634955,
+        "measured_companions": 2579.2884691813533
+      },
+      "projected_cost_at_control_loader_charge": 239277573.5076,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        113,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6472,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1093,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2833.114383245105,
+        "measured_companions": 2378.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 247845056.958,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        113,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 6472,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1093,
+      "max_loader_temporary_under_cap": 68,
+      "minimum_task_qubits": 419,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2630.3277451414497,
+        "measured_companions": 2190.677306563029
+      },
+      "projected_cost_at_control_loader_charge": 256412540.4084,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        113,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 75,
+      "batch": 1,
+      "brot": 7,
+      "fixed_toffolis": 6042,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1021,
+      "max_loader_temporary_under_cap": 111,
+      "minimum_task_qubits": 377,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3498.870889162513,
+        "measured_companions": 3010.2408261270803
+      },
+      "projected_cost_at_control_loader_charge": 223125584.0385,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        105,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 25,
+      "batch": 3,
+      "brot": 7,
+      "fixed_toffolis": 6042,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1021,
+      "max_loader_temporary_under_cap": 97,
+      "minimum_task_qubits": 391,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3265.422826634955,
+        "measured_companions": 2794.2884691813533
+      },
+      "projected_cost_at_control_loader_charge": 231411414.7455,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        105,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6042,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1021,
+      "max_loader_temporary_under_cap": 83,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3048.114383245105,
+        "measured_companions": 2593.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 239697245.4525,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        105,
+        46
+      ]
+    },
+    {
+      "angle_family_size": 11,
+      "batch": 7,
+      "brot": 7,
+      "fixed_toffolis": 6042,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1021,
+      "max_loader_temporary_under_cap": 69,
+      "minimum_task_qubits": 419,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2845.3277451414497,
+        "measured_companions": 2405.677306563029
+      },
+      "projected_cost_at_control_loader_charge": 247983076.1595,
+      "selection_qubits": 10,
+      "shape": [
+        9,
+        105,
+        46
+      ]
+    }
+  ],
+  "scope": "optimistic PREPARE and ANGLE budget, plus exact zero-weight or identical-word inventory"
+}
