@@ -387,6 +387,13 @@ once at bit 28 passes at **94.08%** and leaves **182.35 charged
 equivalents** for the remaining phase correction at the 56,000 target.
 [Native arithmetic and phase budget](docs/score35-checkpoint-curvature-30-11-2026-15-04-05.md)
 
+The six-bit split reduces the curvature stage from **41 to 39 qubits**
+at **324 round-trip Toffoli-like gates**, up from 319. The adjusted
+bit-28 phase model passes every legal input at **94.9954%** worst-case
+tolerance use. At the 56,000 target the estimated budget for the
+remaining phase correction increases to **245.51 charged equivalents**.
+[Fourteen-bit curvature evidence](docs/score35-fourteen-bit-curvature-01-12-2026-02-51-00.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

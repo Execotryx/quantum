@@ -140,6 +140,14 @@ class PlanTests(unittest.TestCase):
                 if fractional == 28:
                     exact = InterpolatedCurvature(control, low_bits, fractional, round_products=False)
                     np.testing.assert_array_equal(exact.phase64(states), np.asarray(unrounded, dtype=np.uint64))
+                    midpoint = InterpolatedCurvature(control, low_bits, fractional, round_products=False,
+                                                     omit_low_remainder_bits=1)
+                    corrections = [(curve * (2 * (r >> low_bits) + 1) * (1 - 2 * (r & 1))) << (5 + low_bits)
+                                   for r in range(1024)]
+                    expected_midpoint = [(v + adjustment) % (1 << 64)
+                                         for v, adjustment in zip(unrounded, corrections, strict=True)]
+                    np.testing.assert_array_equal(midpoint.phase64(states, normalized=True),
+                                                  np.asarray(expected_midpoint, dtype=np.uint64))
                     for cut in (24, 27, 30):
                         rounded = InterpolatedCurvature(control, low_bits, fractional,
                                                        round_products=False, drop_phase64_bits=cut)

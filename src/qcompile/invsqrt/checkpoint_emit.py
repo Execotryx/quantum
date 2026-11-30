@@ -1,32 +1,37 @@
-"""Native arithmetic for the five-bit checkpoint curvature handoff."""
+"""Native arithmetic for the checkpoint curvature handoff."""
 
 from functools import cache
 from typing import Any
 
 from .rounded_product import add_with_borrowed_carry
 
-SQUARE_ROWS = (
+SQUARE_ROWS_5 = (
     ((0,), 0), ((1,), 2), ((2,), 4), ((0, 1), 2), ((0, 2), 3),
     ((1, 2), 4), ((0, 3), 4), ((1, 3), 5), ((2, 3), 6), ((0, 4), 5),
     ((3,), 6), ((1, 4), 6), ((2, 4), 7), ((4,), 8), ((3, 4), 8),
+)
+SQUARE_ROWS_4 = (
+    ((0,), 0), ((1,), 2), ((0, 1), 2), ((0, 2), 3), ((1, 2), 4),
+    ((2,), 4), ((0, 3), 4), ((1, 3), 5), ((3,), 6), ((2, 3), 6),
 )
 
 
 def odd_product_in_place(builder: Any, high: Any, low_extended: Any, carry: Any, dirty: Any,
                          *, inverse: bool = False) -> None:
     """Map b to (2h+1)b using eleven low/output wires and disjoint workspace."""
-    if len(high) != 5 or len(low_extended) != 11 or len(carry) != 2 or len(dirty) < 5:
-        raise ValueError("Expected h[5], b[11], carry[2], and at least five disjoint dirty wires")
+    top = 9 - len(high)
+    if len(high) not in (4, 5) or len(low_extended) != 11 or len(carry) != 2 or len(dirty) < top + 1:
+        raise ValueError("Invalid high, low, carry, or dirty register width for the odd product")
     # The top row writes into clean padding on entry, so it needs no ripple.
     if not inverse:
-        builder.init_and(low_extended[4], high, low_extended[5:10])
+        builder.init_and(low_extended[top], high, low_extended[top + 1:10])
     # Descending rows touch only higher bits. The active low bit still
     # holds the original control, including during the reversed traversal.
-    for bit in (range(4) if inverse else range(3, -1, -1)):
+    for bit in (range(top) if inverse else range(top - 1, -1, -1)):
         add_with_borrowed_carry(builder, high, low_extended[bit + 1:], carry, control=low_extended[bit],
                                 subtract=inverse, dirty=dirty)
     if inverse:
-        builder.del_and(low_extended[4], high, low_extended[5:10])
+        builder.del_and(low_extended[top], high, low_extended[top + 1:10])
 
 
 def _toggle(builder: Any, controls: list[Any], target: Any, clean: Any, dirty: Any) -> None:
@@ -87,15 +92,18 @@ def _increment(builder: Any, controls: list[Any], word: Any, clean: Any, dirty: 
 
 
 def add_curvature_square(builder: Any, high: Any, product: Any, dirty: Any, *, inverse: bool = False) -> None:
-    """Add 32h² to an in-place odd product padded to 15 bits, or undo the addition."""
-    if len(high) != 5 or len(product) != 15 or len(dirty) < 10:
-        raise ValueError("Expected h[5], product[15], and at least ten disjoint dirty wires")
-    word = product[5:]
-    # The upper word initially holds at most floor(63*31/32) = 61.
+    """Add the shifted square to a padded odd product, or undo the addition."""
+    high_bits = len(high)
+    if high_bits not in (4, 5) or len(product) != 10 + high_bits or len(dirty) < 2 * high_bits:
+        raise ValueError("Invalid register width for the shifted curvature square")
+    low_bits = 10 - high_bits
+    word = product[low_bits:]
+    rows = SQUARE_ROWS_4 if high_bits == 4 else SQUARE_ROWS_5
+    # The upper word initially holds at most floor(max((2h+1)b)/2^low_bits).
     # Each row increases this conservative ceiling, identifying the clean suffix.
-    ceiling = 61
+    ceiling = (((1 << (high_bits + 1)) - 1) * ((1 << low_bits) - 1)) >> low_bits
     schedule = []
-    for controls, shift in SQUARE_ROWS:
+    for controls, shift in rows:
         ceiling += 1 << shift
         schedule.append((controls, shift, ceiling.bit_length()))
     for controls, shift, width in (reversed(schedule) if inverse else schedule):

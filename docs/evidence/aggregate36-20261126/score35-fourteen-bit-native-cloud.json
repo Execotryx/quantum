@@ -1,0 +1,98 @@
+{
+  "adder_sha256": "2efaf8efbf7a3372efc959ecc927c3823121393a8b7f4cb6758ca79c9188bff0",
+  "driver_sha256": "ec95c5984cdf56ae657da458f11610de086bebf87e0244bd39c2e7e7634263b5",
+  "emitter_sha256": "cdd34da6987c15afe637ee62d8a3d385358977074a55e225182ba15d6e0354a5",
+  "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "lanes": [
+    {
+      "executed_toffoli_like_mean": 109.0,
+      "fixtures": 16384,
+      "inverse": false,
+      "kind": "odd_product",
+      "kmb_sha256": "02e65d819e9bb42a06de015de524abb1b1ab2e2e79d42c2c8ddeebc1dbcd63f1",
+      "low_bits": 5,
+      "qubits": 39,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 109
+    },
+    {
+      "executed_toffoli_like_mean": 104.0,
+      "fixtures": 16384,
+      "inverse": true,
+      "kind": "odd_product",
+      "kmb_sha256": "b26d5ecb775aa02387cdf770fcf204d77f734a35f04d6aadf74f6c55d9de0004",
+      "low_bits": 5,
+      "qubits": 39,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 104
+    },
+    {
+      "executed_toffoli_like_mean": 162.0,
+      "fixtures": 16384,
+      "inverse": false,
+      "kind": "unbiased_curvature",
+      "kmb_sha256": "01a71de983cb9f74c1724d73c9b1ac717a52b4544303cd4e61fb5a5c103e3be9",
+      "low_bits": 5,
+      "qubits": 41,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 162
+    },
+    {
+      "executed_toffoli_like_mean": 157.0,
+      "fixtures": 16384,
+      "inverse": true,
+      "kind": "unbiased_curvature",
+      "kmb_sha256": "a5905de0d53623c83b55a16cf709673f19474a9ca410e5cf924c79a98a65fd34",
+      "low_bits": 5,
+      "qubits": 41,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 157
+    },
+    {
+      "executed_toffoli_like_mean": 129.0,
+      "fixtures": 16384,
+      "inverse": false,
+      "kind": "odd_product",
+      "kmb_sha256": "aef75b281f03e91ac8b5c3cc5e9c3dee44ff1b9ae64b7ac1ae2427933550cccb",
+      "low_bits": 6,
+      "qubits": 39,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 129
+    },
+    {
+      "executed_toffoli_like_mean": 125.0,
+      "fixtures": 16384,
+      "inverse": true,
+      "kind": "odd_product",
+      "kmb_sha256": "8e692bff742ba228ba540a7a3c4c9792bad29c2985030a609b517cd842909da0",
+      "low_bits": 6,
+      "qubits": 39,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 125
+    },
+    {
+      "executed_toffoli_like_mean": 164.0,
+      "fixtures": 16384,
+      "inverse": false,
+      "kind": "unbiased_curvature",
+      "kmb_sha256": "a7afadc5247c2c8cdae36e97d57aeb84b7036f75ed998d8047b3ca658afe95dc",
+      "low_bits": 6,
+      "qubits": 39,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 164
+    },
+    {
+      "executed_toffoli_like_mean": 160.0,
+      "fixtures": 16384,
+      "inverse": true,
+      "kind": "unbiased_curvature",
+      "kmb_sha256": "70b642f15fa0912efe3cad4c987c496b0aac6dc2a8048048ee6153adf4196dd9",
+      "low_bits": 6,
+      "qubits": 39,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 160
+    }
+  ],
+  "scope": "in-place curvature arithmetic with supplied checkpoint registers",
+  "seed": 35101
+}

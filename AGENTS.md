@@ -416,3 +416,6 @@
   wires after the weighted-word stage has consumed them. Restore the
   15-bit product extension before the retained return and borrow upper
   square wires only above the proved partial-sum ceiling.
+- A six-bit curvature handoff has four high remainder controls and a
+  14-bit product. Keep its native arithmetic price separate from the
+  root-intercept fit and restore all eight extension wires.

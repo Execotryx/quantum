@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from invsqrt_checkpoint_phase import CUT, OCTAVE_START
 from invsqrt_phase_margin import CONTROL, MAX_X, SIMULATOR, verify_rotation_prefix
+from scipy.optimize import Bounds, LinearConstraint, milp
 
 from qcompile.invsqrt.checkpoint_model import (
     REMAINDER_WIRES,
@@ -15,12 +16,76 @@ from qcompile.invsqrt.checkpoint_model import (
     SCALE_WIRES,
     WORD_WIRES,
     WeightedWordCheckpoint,
+    read_word,
 )
 from qcompile.invsqrt.checkpoint_search import InterpolatedCurvature
 from qcompile.invsqrt.direct_screen import UnsignedWords, beta_one_targets, scan_phase
 from qcompile.io import read_json, sha256, write_json
 
 COEFFICIENTS = "b030ae5b716ffea3131e4df1db35322aa8e45c13f66d020765d06f93521eac40"
+
+
+def phase_windows(normalized, exponent, targets, tolerances, cut: int):
+    """Unwrap safe integer phase offsets and account for final rounding."""
+    origin = normalized.astype(np.int64)
+    delta = (targets - (normalized << exponent.astype(np.uint64))).view(np.int64)
+    scale = np.left_shift(1, exponent)
+    allowed = (tolerances * np.uint64(19) // np.uint64(20)).astype(np.int64)
+    lower = origin + (delta - allowed + scale - 1) // scale
+    upper = origin + (delta + allowed) // scale
+    if cut:
+        step = 1 << cut
+        # Rounding maps each half-open interval to the enclosed lattice point.
+        first = (lower + step - 1) // step * step
+        last = upper // step * step
+        lower = first - step // 2
+        upper = last + step // 2 - 1
+    return lower - origin, upper - origin
+
+
+def intercept_windows(lower, upper, roots):
+    """Intersect the exact allowable Q28 intercept shifts for each root."""
+    unit = 1 << 26
+    low = np.full(256, np.iinfo(np.int64).min, dtype=np.int64)
+    high = np.full(256, np.iinfo(np.int64).max, dtype=np.int64)
+    np.maximum.at(low, roots, (lower + unit - 1) // unit)
+    np.minimum.at(high, roots, upper // unit)
+    return low, high
+
+
+def refit_six_bit(states, roots, native, control, windows, shifts, rejected):
+    """Refit the existing three Q28 coefficients only at failed root codes."""
+    lower, upper = windows
+    word = (read_word(states, WORD_WIRES) ^ 1) - 1
+    remainder = read_word(states, REMAINDER_WIRES) >> 3
+    high, low = remainder >> 6, remainder & 63
+    curvature = (64 * high * high + (2 * high + 1) * low - 8) << 12
+    coefficients = (np.asarray(control.coefficients, dtype=np.int64) + 2048) >> 12
+    updates = np.column_stack((shifts, np.zeros((256, 2), dtype=np.int64)))
+    maxima = np.array([(1 << 28) - 1, (1 << 20) - 1, (1 << 13) - 1])
+    unattained = []
+    for root in rejected:
+        mask = roots == root
+        design = np.column_stack((np.full(mask.sum(), 1 << 26), word[mask] << 7, curvature[mask]))
+        initial = coefficients[root]
+        result = milp(np.zeros(3), integrality=np.ones(3),
+                      bounds=Bounds(-np.inf, np.inf),
+                      # SciPy broadcasts vector bounds; the shipped stub only declares scalar bounds.
+                      constraints=(LinearConstraint(np.eye(3), -initial, maxima - initial),  # pyright: ignore[reportArgumentType]
+                                   LinearConstraint(design / (1 << 26), lower[mask] / (1 << 26),
+                                                    upper[mask] / (1 << 26))),
+                      options={"time_limit": 5.0})
+        if result.x is not None:
+            proposal = np.rint(result.x).astype(np.int64)
+            delta = design @ proposal
+            final = initial + proposal
+            if np.all((final >= 0) & (final <= maxima)) and np.all((delta >= lower[mask]) & (delta <= upper[mask])):
+                updates[root] = proposal
+                continue
+        unattained.append({"root": root, "solver_status": result.status})
+    exact = native.astype(np.int64) + (updates[roots, 0] << 26)
+    exact += (updates[roots, 1] * word << 7) + updates[roots, 2] * curvature
+    return exact, updates, unattained
 
 
 def collision(states: UnsignedWords, target: UnsignedWords, tolerance: UnsignedWords,
@@ -120,6 +185,38 @@ def run(assembly: Path, simulator: Path, coefficients: Path, output: Path) -> No
          **scan(InterpolatedCurvature(control, 5, 28, round_products=False, drop_phase64_bits=cut).phase64(full_states))}
         for cut in range(24, 31)
     ]
+    midpoint_lanes = [
+        {"omitted_low_remainder_bits": omit, "drop_normalized_phase64_bits": cut,
+         **scan(InterpolatedCurvature(control, 5, 28, round_products=False, drop_phase64_bits=cut,
+                                      omit_low_remainder_bits=omit).phase64(full_states))}
+        for omit, cut in product(range(1, 6), (0, 27, 28))
+    ]
+    roots = read_word(full_states, ROOT_WIRES) ^ 1
+    exponent = read_word(full_states, SCALE_WIRES)
+    recentered = []
+    refitted = []
+    for bits in (6, 7):
+        native = InterpolatedCurvature(control, bits, 28, round_products=False).phase64(full_states, normalized=True)
+        for cut in (0, 26, 27, 28):
+            windows = phase_windows(native, exponent, targets, tolerances, cut)
+            lower, upper = intercept_windows(*windows, roots)
+            rejected = np.flatnonzero(lower > upper).tolist()
+            row = {"low_bits": bits, "drop_normalized_phase64_bits": cut, "infeasible_root_codes": rejected}
+            if not rejected:
+                shifts = np.clip(0, lower, upper)
+                exact = native.astype(np.int64) + (shifts[roots] << 26)
+                if cut:
+                    exact = ((exact + (1 << (cut - 1))) >> cut) << cut
+                row.update(offsets_q28=shifts.tolist(), **scan(exact.astype(np.uint64) << exponent.astype(np.uint64)))
+            recentered.append(row)
+            if bits == 6 and cut in (27, 28):
+                initial = np.where(lower <= upper, np.clip(0, lower, upper), 0)
+                exact, updates, unattained = refit_six_bit(full_states, roots, native, control, windows,
+                                                           initial, rejected)
+                rounded = ((exact + (1 << (cut - 1))) >> cut) << cut
+                refitted.append({"low_bits": bits, "drop_normalized_phase64_bits": cut,
+                                 "unattained_root_codes": unattained, "offsets_q28": updates.tolist(),
+                                 **scan(rounded.astype(np.uint64) << exponent.astype(np.uint64))})
     write_json(output, {"assembly_sha256": CONTROL, "simulator_sha256": SIMULATOR,
                         "coefficient_sha256": COEFFICIENTS,
                         "driver_sha256": sha256(Path(__file__)),
@@ -129,6 +226,9 @@ def run(assembly: Path, simulator: Path, coefficients: Path, output: Path) -> No
                         "curvature_numerical_control": baseline, "curvature_numerical_lanes": curvature_lanes,
                         "curvature_unrounded_lanes": unrounded_lanes,
                         "curvature_final_rounding_lanes": final_rounding_lanes,
+                        "curvature_midpoint_lanes": midpoint_lanes,
+                        "curvature_recentered_lanes": recentered,
+                        "curvature_refitted_lanes": refitted,
                         "full_key_control": collision(states, target, tolerance,
                                                       ROOT_WIRES + REMAINDER_WIRES + WORD_WIRES),
                         "lanes": rows})
