@@ -419,3 +419,6 @@
 - A six-bit curvature handoff has four high remainder controls and a
   14-bit product. Keep its native arithmetic price separate from the
   root-intercept fit and restore all eight extension wires.
+- Price checkpoint coefficient lookup with its output and flag workspace.
+  Boolean rank bounds apply to the materialized words in the measured
+  schedule. A fused schedule needs its own resource estimate.

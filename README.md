@@ -394,6 +394,12 @@ tolerance use. At the 56,000 target the estimated budget for the
 remaining phase correction increases to **245.51 charged equivalents**.
 [Fourteen-bit curvature evidence](docs/score35-fourteen-bit-curvature-01-12-2026-02-51-00.md)
 
+For the 39-qubit candidate, an ordinary unary coefficient load needs
+**254 gates** against **245.51 equivalents** for the complete remaining
+correction. Separate exact phasing also exceeds its allowance once
+coefficient and product registers are included.
+[Checkpoint lookup and phase budget](docs/score35-checkpoint-lookup-budget-01-12-2026-03-03-00.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh
