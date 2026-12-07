@@ -420,6 +420,13 @@ width and gate count. The changed table still needs a native loader
 saving to improve the complete score.
 [Lattice search and cloud receipt](docs/degree35-chemistry-angle-lattice-01-12-2026-03-36-43.md)
 
+For the residual-only coefficient refit, independent identity offsets
+leave a working-precision gap floor of **4.04230**, above the **3.916**
+target. At the incumbent width and gate charge the refit's projected
+chemistry cost is at least **252.38M**, compared with **249.04M** for
+v227. The best complete cloud comparison remains **33.20483975**.
+[Independent-offset search and cost floor](docs/degree35-chemistry-independent-offsets-07-12-2026-05-39-59.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

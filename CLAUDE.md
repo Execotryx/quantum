@@ -324,3 +324,6 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   the Gram displacement and refresh the full residual after acceptance.
   Bind continuation receipts to the registered control and separate the
   frozen-weight observation from coefficient and offset refits.
+- When retargeting the chemistry gap at fixed physical factors, verify the
+  selected offsets with the exact evaluator. Scope the convex minimum bound
+  to the pinned factors and floating-point arithmetic.

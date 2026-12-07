@@ -6,12 +6,59 @@ from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
-from scipy.optimize import minimize
+from scipy.optimize import brentq, minimize
 
 from .factorization import direct_residual, factor_rows, svec
 
 Floats = NDArray[np.float64]
 ExactMetrics = Callable[[Floats], dict[str, Any]]
+
+
+def retarget_gap(initial: Floats, physical: Floats, h1_base: Floats, gap_base: float,
+                 target: float) -> tuple[Floats, dict[str, Any]]:
+    """Search the convex offset gap and bracket a target when the minimum crosses it."""
+    matrices = physical.reshape(initial.size, -1)
+    identity = np.eye(len(h1_base))
+    epsilon = 1e-8
+
+    def h1(flat: Floats) -> Floats:
+        return h1_base - (flat @ matrices).reshape(h1_base.shape)
+
+    def exact(flat: Floats) -> float:
+        eig = np.linalg.eigvalsh(h1(flat))
+        return float(gap_base + np.sum(np.abs(eig) - eig) + 0.5 * (flat @ flat))
+
+    def objective(flat: Floats) -> tuple[float, Floats]:
+        eig, rotation = np.linalg.eigh(h1(flat))
+        magnitude = np.hypot(eig, epsilon)
+        gap = gap_base + np.sum(magnitude - eig) + 0.5 * (flat @ flat)
+        signed = (rotation * (eig / magnitude)) @ rotation.T
+        return float(gap), flat - matrices @ (signed - identity).ravel()
+
+    start = initial.ravel()
+    before = exact(start)
+    result = minimize(objective, start, jac=True, method="L-BFGS-B",
+                      options={"maxiter": 64, "maxfun": 64, "gtol": 1e-10})
+    endpoint = np.asarray(result.x, dtype=np.float64)
+    after = exact(endpoint)
+    smoothed, gradient = objective(endpoint)
+    # Strong convexity bounds the smooth minimum. Smoothing adds at most epsilon per eigenvalue.
+    lower_bound = smoothed - 0.5 * float(gradient @ gradient) - len(h1_base) * epsilon
+    used = start
+    fraction = None
+    if after <= target <= before:
+        direction = endpoint - start
+
+        def bracket(t: float) -> float:
+            return exact(start + t * direction) - target
+
+        root, _ = brentq(bracket, 0.0, 1.0, full_output=True)
+        fraction = float(root)
+        used = start + fraction * direction
+    return used.reshape(initial.shape), {"initial_gap": before, "minimizer_gap": after,
+                                         "working_precision_gap_lower_bound": lower_bound,
+                                         "fraction": fraction, "evaluations": int(result.nfev),
+                                         "optimizer_status": str(result.message)}
 
 
 def require_s1(target: Floats, vectors: Floats, weights: Floats, status: str,

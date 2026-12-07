@@ -20,6 +20,7 @@ from qcompile.chemistry.factorization import (
     shifted_target,
     svec,
 )
+from qcompile.chemistry.offset_restoration import retarget_gap
 from qcompile.chemistry.precision import passes_margins, refit_weights
 from qcompile.chemistry.refit import encode_vectors
 from qcompile.chemistry.resource_opt import (
@@ -134,7 +135,9 @@ def lattice_search(target: Floats, weights: Floats, vectors: Floats, words: Word
                    "polls": polls, "accepted": history}
 
 
-def run(factorization: Path, output: Path, lattice: bool = False) -> None:
+def run(factorization: Path, output: Path, lattice: bool = False, independent_offsets: bool = False) -> None:
+    if independent_offsets and not lattice:
+        raise ValueError("Independent offsets require the registered lattice screen")
     start = time.monotonic()
     official = OFFICIAL / "dfthcsos"
     if sha256(factorization) != CONTROL or any(sha256(official / path) != pin for path, pin in SOURCE_PINS.items()):
@@ -235,7 +238,11 @@ def run(factorization: Path, output: Path, lattice: bool = False) -> None:
                     root, _ = brentq(gap_delta, min(1.0, bound), max(1.0, bound), full_output=True)
                     scale = float(root)
                     break
-        identity = scale * offsets + fitted.sum(axis=1)
+        offset_receipt = None
+        selected_offsets = scale * offsets
+        if independent_offsets and gap_delta(scale) > 1e-8:
+            selected_offsets, offset_receipt = retarget_gap(selected_offsets, physical, h1_base, gap_base, 3.916)
+        identity = selected_offsets + fitted.sum(axis=1)
         constant = identity - fitted.sum(axis=1)
         one_body_target = math.build_h1_prime(h1, shift, beta, ref["electrons"], constant, physical)
         one_body, refinement = regenerate_one_body(one_body_target, words[:ORBITALS], edges, decode)
@@ -250,6 +257,7 @@ def run(factorization: Path, output: Path, lattice: bool = False) -> None:
                   "changed_body_rows": int(np.count_nonzero(np.any(body != words[ORBITALS:], axis=1))),
                   "continuous_error_2": continuous_error, "quantized_error_2": float(np.sqrt(quantized)),
                   "fit": fit, "offset_scale": scale, "one_body_refinement": refinement, "metrics": metrics,
+                  "independent_offsets": offset_receipt,
                   "eligible": eligible, "one_body_regenerated": regenerated,
                   "preferred_margin": eligible and passes_margins(metrics),
                   "transition_bits": proxy, "elapsed_seconds": time.monotonic() - began}
@@ -267,6 +275,9 @@ def run(factorization: Path, output: Path, lattice: bool = False) -> None:
             best_effective = effective
     write_json(output, {"scope": "C2 lattice poll" if lattice else "registered first C2 update",
                         "lattice_search": lattice_receipt, "transition_bits_scope": "ranking proxy",
+                        "independent_offsets_enabled": independent_offsets,
+                        "offset_solver_sha256": sha256(
+                            Path(__file__).parents[1] / "src/qcompile/chemistry/offset_restoration.py"),
                         "factorization_sha256": CONTROL, "source_pins": SOURCE_PINS,
                         "driver_sha256": sha256(Path(__file__)),
                         "kernel_sha256": sha256(Path(__file__).parents[1] / "src/qcompile/chemistry/resource_opt.py"),
@@ -283,4 +294,5 @@ if __name__ == "__main__":
     parser.add_argument("factorization", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--lattice", action="store_true")
+    parser.add_argument("--independent-offsets", action="store_true")
     run(**vars(parser.parse_args()))

@@ -1,6 +1,7 @@
 import numpy as np
 
 from qcompile.chemistry.factorization import joint_residual
+from qcompile.chemistry.offset_restoration import retarget_gap
 from qcompile.chemistry.resource_opt import (
     gram_replacement_loss,
     replacement_loss,
@@ -67,3 +68,19 @@ def test_gram_replacement_matches_direct_reconstruction() -> None:
 def test_word_neighbors_wrap_at_both_ends() -> None:
     words = np.array([0, 127], dtype=np.int64)
     np.testing.assert_array_equal(word_neighbors(words), [[127, 127], [0, 126], [1, 127], [0, 0]])
+
+
+def test_independent_offsets_retarget_gap_and_bound_the_minimum() -> None:
+    initial = np.array([[1.0]])
+    restored, record = retarget_gap(initial, np.ones((1, 1, 1, 1)), np.array([[0.4]]), 0.0, 0.045)
+    np.testing.assert_allclose(restored, [[0.3]], atol=1e-10)
+    assert -1e-8 <= record["working_precision_gap_lower_bound"] <= 0.0
+    assert record["minimizer_gap"] <= 1e-12
+
+
+def test_independent_offsets_preserve_input_when_gap_cannot_reach_target() -> None:
+    initial = np.array([[1.0]])
+    restored, record = retarget_gap(initial, np.zeros((1, 1, 1, 1)), np.ones((1, 1)), 4.0, 3.916)
+    np.testing.assert_array_equal(restored, initial)
+    assert record["fraction"] is None
+    assert record["working_precision_gap_lower_bound"] > 3.916
