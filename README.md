@@ -427,6 +427,15 @@ chemistry cost is at least **252.38M**, compared with **249.04M** for
 v227. The best complete cloud comparison remains **33.20483975**.
 [Independent-offset search and cost floor](docs/degree35-chemistry-independent-offsets-07-12-2026-05-39-59.md)
 
+The exact v227 three-anchor DQI member reconciled against unsplit
+execution on both 256-shot development panels. At 900 qubits it
+executed **316,085.73** and **316,121.19** charged gates per shot,
+about **16 fewer** than the earlier Tony Li circuit on matched draws.
+Decoder return was the largest measured interval. The current score-35
+development budget requires about **12,479 fewer gates per shot** at
+that width and the conditional companion targets.
+[v227 DQI stage profile and cost budget](docs/degree35-dqi-v227-landmarks-07-12-2026-05-47-06.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

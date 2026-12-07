@@ -58,6 +58,65 @@ def stages(source: Path, scratch: Path):
     return result
 
 
+def profile_panels(km, api, full, segments: list[tuple[str, Path]]) -> list[dict]:
+    """Reconcile staged and unsplit native execution under matched draws."""
+    batch_size = api.DEFAULT_BATCH_SIZE
+    spec = api.ProblemSpecDQI.benchmark_instance()
+    syndrome, masks, ancilla = api.validate_registers(full, spec)
+    syndrome, masks = km.array(syndrome), km.array(masks)
+    tables = api.FieldTables(km.GF2Field(spec.degree))
+    weights = api.optimal_dqi_weights(spec.m, spec.max_errors, spec.degree, spec.r) ** 2
+    lane = []
+    for seed in SEEDS:
+        sampled, mbuc, expected_phase = api.sample_shots(
+            spec, tables, np.random.default_rng(seed), batch_size, weights,
+        )
+        inputs = api.to_bits(sampled, spec.degree)
+        mask_bits = api.to_bits(mbuc, spec.degree)
+
+        def simulator():
+            sim = km.Simulator(batch_size=batch_size, counting_operations=True, seed=seed)
+            sim.use_same_registers_as(full)
+            sim.write_across_shots(syndrome, inputs)
+            sim.write_across_shots(masks, mask_bits)
+            return sim
+
+        control = simulator()
+        control.do(full)
+        split = simulator()
+        rows = []
+        operation_counts: Counter[str] = Counter()
+        for name, path in segments:
+            part = km.Circuit.from_file(path, format="kmx")
+            split.clear_operation_statistics()
+            split.do(part)
+            stats = split.operation_statistics()
+            operation_counts.update(dict(stats))
+            occupied = split.read_across_shots(ancilla)
+            rows.append({"stage": name, "instructions": len(part),
+                         "static_toffolis": int(part.operation_statistics().num_toffoli_like),
+                         "executed_toffolis": int(stats.num_toffoli_like),
+                         "sampled_nonzero_ancilla_ordinals": np.flatnonzero(occupied.any(axis=1)).tolist(),
+                         "sampled_peak_nonzero_ancillas": int(occupied.sum(axis=0).max())})
+        phase = split.read_phase_flipped_across_shots()
+        final_syndrome = split.read_across_shots(syndrome)
+        scratch = split.read_across_shots(ancilla)
+        total = int(control.operation_statistics().num_toffoli_like)
+        if (sum(row["executed_toffolis"] for row in rows) != total
+                or operation_counts != Counter(dict(control.operation_statistics()))
+                or sum(row["static_toffolis"] for row in rows) != full.operation_statistics().num_toffoli_like
+                or not np.array_equal(phase, control.read_phase_flipped_across_shots())
+                or not np.array_equal(final_syndrome, control.read_across_shots(syndrome))
+                or not np.array_equal(scratch, control.read_across_shots(ancilla))
+                or not np.array_equal(split.read_across_shots(masks), control.read_across_shots(masks))):
+            raise ValueError("Stage execution does not reconcile with the complete circuit")
+        value_errors = (final_syndrome ^ inputs).any(axis=0) | scratch.any(axis=0)
+        lane.append({"seed": seed, "stages": rows, "full_executed_toffolis": total,
+                     "value_errors": int(value_errors.sum()),
+                     "phase_errors": int(((phase ^ expected_phase) & ~value_errors).sum())})
+    return lane
+
+
 def profile(source: Path, circuit: Path, backend: Path, output: Path) -> None:
     settings = read_json(backend)
     validate_backend(settings)
@@ -67,67 +126,14 @@ def profile(source: Path, circuit: Path, backend: Path, output: Path) -> None:
     km = importlib.import_module("kickmix")
     api = importlib.import_module("dqi.verify_submission_dqi")
     full = km.Circuit.from_file(circuit, format="kmb")
-    batch_size = api.DEFAULT_BATCH_SIZE
-    spec = api.ProblemSpecDQI.benchmark_instance()
-    syndrome, masks, ancilla = api.validate_registers(full, spec)
-    syndrome, masks = km.array(syndrome), km.array(masks)
-    tables = api.FieldTables(km.GF2Field(spec.degree))
-    weights = api.optimal_dqi_weights(spec.m, spec.max_errors, spec.degree, spec.r) ** 2
     with tempfile.TemporaryDirectory(prefix="qcompile-dqi-stages-") as work:
         segments = stages(source.resolve(), Path(work))
-        lane = []
-        for seed in SEEDS:
-            sampled, mbuc, expected_phase = api.sample_shots(
-                spec, tables, np.random.default_rng(seed), batch_size, weights,
-            )
-            inputs = api.to_bits(sampled, spec.degree)
-            mask_bits = api.to_bits(mbuc, spec.degree)
-
-            def simulator():
-                sim = km.Simulator(batch_size=batch_size, counting_operations=True, seed=seed)
-                sim.use_same_registers_as(full)
-                sim.write_across_shots(syndrome, inputs)
-                sim.write_across_shots(masks, mask_bits)
-                return sim
-
-            control = simulator()
-            control.do(full)
-            split = simulator()
-            rows = []
-            operation_counts: Counter[str] = Counter()
-            for name, path in segments:
-                part = km.Circuit.from_file(path, format="kmx")
-                split.clear_operation_statistics()
-                split.do(part)
-                stats = split.operation_statistics()
-                operation_counts.update(dict(stats))
-                occupied = split.read_across_shots(ancilla)
-                rows.append({"stage": name, "instructions": len(part),
-                             "static_toffolis": int(part.operation_statistics().num_toffoli_like),
-                             "executed_toffolis": int(stats.num_toffoli_like),
-                             "sampled_nonzero_ancilla_ordinals": np.flatnonzero(occupied.any(axis=1)).tolist(),
-                             "sampled_peak_nonzero_ancillas": int(occupied.sum(axis=0).max())})
-            phase = split.read_phase_flipped_across_shots()
-            final_syndrome = split.read_across_shots(syndrome)
-            scratch = split.read_across_shots(ancilla)
-            total = int(control.operation_statistics().num_toffoli_like)
-            if (sum(row["executed_toffolis"] for row in rows) != total
-                    or operation_counts != Counter(dict(control.operation_statistics()))
-                    or sum(row["static_toffolis"] for row in rows) != full.operation_statistics().num_toffoli_like
-                    or not np.array_equal(phase, control.read_phase_flipped_across_shots())
-                    or not np.array_equal(final_syndrome, control.read_across_shots(syndrome))
-                    or not np.array_equal(scratch, control.read_across_shots(ancilla))
-                    or not np.array_equal(split.read_across_shots(masks), control.read_across_shots(masks))):
-                raise ValueError("Stage execution does not reconcile with the complete circuit")
-            value_errors = (final_syndrome ^ inputs).any(axis=0) | scratch.any(axis=0)
-            lane.append({"seed": seed, "stages": rows, "full_executed_toffolis": total,
-                         "value_errors": int(value_errors.sum()),
-                         "phase_errors": int(((phase ^ expected_phase) & ~value_errors).sum())})
+        lane = profile_panels(km, api, full, segments)
     write_json(output, {"classification": "source_stage_development_profile", "circuit_sha256": RELEASE,
                         "assembly_sha256": ASSEMBLY, "backend_sha256": sha256(backend),
                         "ancilla_scope": "Observed nonzero ancillas use verifier ordering. "
                                           "Zero on sampled trajectories does not prove an available scratch slot.",
-                        "qubits": full.num_qubits, "batch_size": batch_size, "batches": lane})
+                        "qubits": full.num_qubits, "batch_size": api.DEFAULT_BATCH_SIZE, "batches": lane})
 
 
 def main() -> None:

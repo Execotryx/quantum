@@ -327,3 +327,6 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
 - When retargeting the chemistry gap at fixed physical factors, verify the
   selected offsets with the exact evaluator. Scope the convex minimum bound
   to the pinned factors and floating-point arithmetic.
+- A public DQI landmark must be exact, unique and ordered in the serialized
+  member. Reconcile the resulting intervals with whole-circuit execution
+  before using their measured cost to prioritize source changes.
