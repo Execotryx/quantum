@@ -1,16 +1,20 @@
 """Optimistically count CCX deletions before X-basis measurements in an affine frame."""
 
 import argparse
-from collections import Counter
 import lzma
 import mmap
-from pathlib import Path
 import shutil
+from collections import Counter
+from pathlib import Path
 from tempfile import TemporaryFile
 
 from qcompile.io import sha256, write_json
-
 from tools.dqi_return_measurement_screen import CONTROL
+
+VALUE_TRANSPARENT = frozenset({
+    b"Z", b"CZ", b"CCZ", b"NEG", b"BIT_INVERT", b"BIT_STORE0", b"BIT_STORE1",
+    b"PUSH_CONDITION", b"POP_CONDITION",
+})
 
 
 class Displacements:
@@ -59,58 +63,60 @@ class Displacements:
         self.constraints[left], self.constraints[right] = self.constraints[right], self.constraints[left]
 
 
-def screen(source: Path, width: int = 900) -> dict[str, object]:
+def scan(body: mmap.mmap, width: int, *, beginning: int = 0, end: int | None = None,
+         relaxed: bool = False) -> dict[str, object]:
+    """Scan a native slice while granting phase and classical repairs in the relaxed model."""
     counts: Counter[str] = Counter()
     space: Displacements | None = None
     first_opportunity: dict[str, int] | None = None
     depth = 0
-    with TemporaryFile() as assembly:
-        with lzma.open(source, "rb") as compressed:
-            shutil.copyfileobj(compressed, assembly, length=1 << 20)
-        assembly.flush()
-        with mmap.mmap(assembly.fileno(), 0, access=mmap.ACCESS_READ) as body:
-            end = len(body) - int(body[-1] == 10)
-            while end > 0:
-                start = body.rfind(b"\n", 0, end) + 1
-                op, _, operands = body[start:end].rstrip().partition(b" ")
-                end = start - 1
-                counts["lines"] += 1
-                if op == b"CCX":
-                    counts["ccx"] += 1
-                if op == b"POP_CONDITION":
-                    depth += 1
-                elif op == b"PUSH_CONDITION":
-                    depth -= 1
-                    if depth < 0:
-                        raise ValueError("Return-stage guard stack underflow")
-                if depth or op in (b"PUSH_CONDITION", b"POP_CONDITION") or b" if " in operands:
-                    space = None
-                elif op == b"HMR":
-                    if space is None:
-                        space = Displacements(width)
-                    wire = int(operands.split(b" ", 1)[0][1:])
-                    space.measure(wire)
-                    counts["unguarded_measurements"] += 1
-                    counts["peak_dimension"] = max(counts["peak_dimension"], space.dimension)
-                elif space is not None:
-                    if op == b"CCX":
-                        left, right, target = (int(wire[1:]) for wire in operands.split())
-                        if space.constraints[target] == 0:
-                            counts["ccx_savings_ceiling"] += 1
-                            first_opportunity = {"byte_offset": start, "target": target}
-                        else:
-                            space.require_zero(left)
-                            space.require_zero(right)
-                            if space.dimension == 0:
-                                space = None
-                    elif op in (b"CX", b"SWAP"):
-                        left, right = (int(wire[1:]) for wire in operands.split())
-                        if op == b"CX":
-                            space.cx(left, right)
-                        else:
-                            space.swap(left, right)
-                    elif op != b"X":
+    stop = len(body) if end is None else end
+    cursor = stop - int(body[stop - 1] == 10)
+    while cursor > beginning:
+        start = body.rfind(b"\n", beginning, cursor) + 1
+        if not start:
+            start = beginning
+        op, _, operands = body[start:cursor].rstrip().partition(b" ")
+        cursor = start - 1
+        counts["lines"] += 1
+        if op == b"CCX":
+            counts["ccx"] += 1
+        if op == b"POP_CONDITION":
+            depth += 1
+        elif op == b"PUSH_CONDITION":
+            depth -= 1
+            if depth < 0:
+                raise ValueError("Return-stage guard stack underflow")
+        if relaxed and op in VALUE_TRANSPARENT:
+            counts["transparent_phase_and_classical"] += 1
+        elif depth or op in (b"PUSH_CONDITION", b"POP_CONDITION") or b" if " in operands:
+            space = None
+        elif op == b"HMR":
+            if space is None:
+                space = Displacements(width)
+            wire = int(operands.split(b" ", 1)[0][1:])
+            space.measure(wire)
+            counts["unguarded_measurements"] += 1
+            counts["peak_dimension"] = max(counts["peak_dimension"], space.dimension)
+        elif space is not None:
+            if op == b"CCX":
+                left, right, target = (int(wire[1:]) for wire in operands.split())
+                if space.constraints[target] == 0:
+                    counts["ccx_savings_ceiling"] += 1
+                    first_opportunity = {"byte_offset": start, "target": target}
+                else:
+                    space.require_zero(left)
+                    space.require_zero(right)
+                    if space.dimension == 0:
                         space = None
+            elif op in (b"CX", b"SWAP"):
+                left, right = (int(wire[1:]) for wire in operands.split())
+                if op == b"CX":
+                    space.cx(left, right)
+                else:
+                    space.swap(left, right)
+            elif op != b"X":
+                space = None
     if depth:
         raise ValueError("Return-stage guard stack left open")
     return {
@@ -118,6 +124,15 @@ def screen(source: Path, width: int = 900) -> dict[str, object]:
         "ccx_savings_ceiling": counts["ccx_savings_ceiling"],
         "first_opportunity": first_opportunity,
     }
+
+
+def screen(source: Path, width: int = 900) -> dict[str, object]:
+    with TemporaryFile() as assembly:
+        with lzma.open(source, "rb") as compressed:
+            shutil.copyfileobj(compressed, assembly, length=1 << 20)
+        assembly.flush()
+        with mmap.mmap(assembly.fileno(), 0, access=mmap.ACCESS_READ) as body:
+            return scan(body, width)
 
 
 def run(source: Path, output: Path) -> None:

@@ -1,10 +1,11 @@
 import lzma
+import unittest
+from mmap import ACCESS_READ, mmap
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
-import unittest
 
-from tools.dqi_return_bank_screen import Displacements, screen
+from tools.dqi_return_bank_screen import Displacements, scan, screen
 
 
 class ReturnBankScreenTests(unittest.TestCase):
@@ -51,6 +52,20 @@ class ReturnBankScreenTests(unittest.TestCase):
                 with self.subTest(assembly=assembly):
                     source.write_bytes(lzma.compress(assembly))
                     self.assertEqual(screen(source, width=5)["ccx_savings_ceiling"], expected)
+
+    def test_relaxed_scan_crosses_phase_guards_and_fences_guarded_value_gates(self) -> None:
+        prefix = b"CCX q0 q1 q4\n"
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "assembly.kmx"
+            for op, expected in ((b"CZ", 1), (b"CX", 0)):
+                path.write_bytes(prefix + b"CCX q0 q1 q2\nPUSH_CONDITION b0\n"
+                                 + op + b" q2 q3\nPOP_CONDITION\nHMR q2 b1\n")
+                with path.open("rb") as stream, mmap(stream.fileno(), 0, access=ACCESS_READ) as body:
+                    strict = scan(body, 5, beginning=len(prefix))
+                    relaxed = scan(body, 5, beginning=len(prefix), relaxed=True)
+                    self.assertEqual(strict["ccx_savings_ceiling"], 0)
+                    self.assertEqual(relaxed["ccx_savings_ceiling"], expected)
+                    self.assertEqual(relaxed["ccx"], 1)
 
 
 if __name__ == "__main__":

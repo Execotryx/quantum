@@ -436,6 +436,13 @@ development budget requires about **12,479 fewer gates per shot** at
 that width and the conditional companion targets.
 [v227 DQI stage profile and cost budget](docs/degree35-dqi-v227-landmarks-07-12-2026-05-47-06.md)
 
+The exact v227 decoder return has zero compatible affine fusions
+within the screened intervals. Its measured-bank screen found an
+optimistic ceiling of **294** removable CCXs when phase and
+classical repairs are free. The companion-dependent development
+budget needs about **12,479 fewer gates per shot** at Q900.
+[Return screen and root-scan research](docs/degree35-dqi-v227-return-screen-07-12-2026-05-59-30.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

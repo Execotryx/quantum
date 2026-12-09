@@ -1,0 +1,42 @@
+{
+  "affine_pair": {
+    "adjacent_fusible_pairs": 0,
+    "adjacent_gate_savings": 0,
+    "combined_gate_savings_ceiling": 0,
+    "different_direction_equal_plane_pair_ceiling": 0,
+    "disjoint_adjacent_fusions": 0,
+    "extra_savings_from_equal_planes_ceiling": 0,
+    "same_direction_pair_ceiling": 135,
+    "same_direction_rank_pair_ceiling": 0,
+    "unconditional_ccx": 107037,
+    "unrestricted_pair_ceiling": 51520
+  },
+  "backend_sha256": "3d28f8897f156d78bb35ba35d0f79705cc254da82e892647e7a1dacae5629b2a",
+  "bank_solver_sha256": "57d1af010fb16322fd3852ad20c580ff2639feaa397d0b33c7e27a7f9b576812",
+  "circuit_sha256": "6f292c66cf0b24c0c462aafbb499e050c5dd45274fa712bdcdcb59eb6679c03e",
+  "driver_sha256": "0ace3cae847b93f26b79612e751d34ad659f2686e65afff2cc062d7d784307f7",
+  "fusion_solver_sha256": "0226931e5fde717b6a317534e06222405aef9fde409c42c94c4757220d186c1c",
+  "measured_bank_relaxed": {
+    "ccx": 107414,
+    "ccx_savings_ceiling": 294,
+    "first_opportunity": {
+      "byte_offset": 1922934697,
+      "target": 618
+    },
+    "lines": 19804637,
+    "peak_dimension": 60,
+    "transparent_phase_and_classical": 4781790,
+    "unguarded_measurements": 18460
+  },
+  "measured_bank_strict": {
+    "ccx": 107414,
+    "ccx_savings_ceiling": 0,
+    "first_opportunity": null,
+    "lines": 19804637,
+    "peak_dimension": 60,
+    "unguarded_measurements": 18460
+  },
+  "native_kmx_sha256": "f9604288b5e93b2d063d6c3b2b360d084bfc6fb4155b1838887dead1125e6e76",
+  "profile_sha256": "4ce52d9fe8023fcf8cf62dbc6dee489d2716627b130e8327f74699e6b3ab666f",
+  "return_start": 1675952346
+}
