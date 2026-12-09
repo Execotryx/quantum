@@ -443,6 +443,13 @@ classical repairs are free. The companion-dependent development
 budget needs about **12,479 fewer gates per shot** at Q900.
 [Return screen and root-scan research](docs/degree35-dqi-v227-return-screen-07-12-2026-05-59-30.md)
 
+The v227 fixed-outcome wire-state witness reached affine rank **898**
+at field 3 on 1,024 validated weight-35 inputs. That rules out a fixed
+affine representation at Q882 or Q888 at those cuts. Even a reduction
+to Q898 would leave about **11,125 charged gates per shot** to save
+under the conditional development budget.
+[DQI width witness](docs/degree35-dqi-v227-width-witness-10-12-2026-04-09-15.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

@@ -439,3 +439,10 @@
 - A public DQI landmark must be exact, unique and ordered in the serialized
   member. Reconcile the resulting intervals with whole-circuit execution
   before using their measured cost to prioritize source changes.
+- Preserve the exact public return interval when screening DQI rewrites.
+  A relaxed measured-bank scan may grant free phase and classical repairs
+  while fencing guarded value operations. Price and verify those repairs
+  before using any screened site in a native candidate.
+- Fix the runtime mask and measurement outcomes for a DQI affine width
+  witness. Check final phase, syndrome and scratch. A sampled rank can
+  exclude a fixed affine encoding at its cut.
