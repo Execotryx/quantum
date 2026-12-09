@@ -446,3 +446,6 @@
 - Fix the runtime mask and measurement outcomes for a DQI affine width
   witness. Check final phase, syndrome and scratch. A sampled rank can
   exclude a fixed affine encoding at its cut.
+- A runtime-mask interpolation bound must include every adaptive
+  syndrome-linear correction in the union. Price the avoided position
+  body against its own measured architecture.

@@ -450,6 +450,14 @@ to Q898 would leave about **11,125 charged gates per shot** to save
 under the conditional development budget.
 [DQI width witness](docs/degree35-dqi-v227-width-witness-10-12-2026-04-09-15.md)
 
+The runtime-mask analysis bounds even adaptive syndrome-linear
+corrections to **153 matched positions** outside a tail of at most
+**2⁻⁶⁴**. In the published 23-gate point body this caps gross savings
+at **3,519 gates**. All 4,095 nonzero masks retained bilinear rank 12.
+The exact v227 root-phase interval had zero adjacent affine fusions
+and zero relaxed measured-bank candidates.
+[Mask bound and exact cloud replay](docs/degree35-dqi-runtime-mask-bound-10-12-2026-04-27-36.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh
