@@ -458,6 +458,15 @@ The exact v227 root-phase interval had zero adjacent affine fusions
 and zero relaxed measured-bank candidates.
 [Mask bound and exact cloud replay](docs/degree35-dqi-runtime-mask-bound-10-12-2026-04-27-36.md)
 
+The public v245 chemistry family passed all **78,016** cloud verifier
+trajectories and lowered cost from **249.04M** to **244.22M** at 405
+qubits. Credits go to **Ertuğrul Özer** for the factorization and
+**maoxin123** for the 15 ANGLE loaders, with **奶龙 (dennis6886)**,
+**goodpjw2008**, and **Ertuğrul Özer** in the loader lineage. The v245
+component prices project to **33.59920**. The best complete cloud
+comparison remains **33.20483975**.
+[v245 cloud replay, credits, and budget](docs/degree35-v245-cloud-chemistry-10-12-2026-04-36-45.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh
