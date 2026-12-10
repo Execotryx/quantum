@@ -624,6 +624,15 @@ to **0.469 Ha** and still exceeds the **0.1 Ha** fitting gate. The best
 complete cloud comparison remains **33.20483975**.
 [Source rebuild, router screen, and chemistry comparison](docs/degree35-q37-routing-and-chemistry-shapes-10-12-2026-10-48-18.md)
 
+One pair of Q37 fine rotations can share an angle within the conditional
+budget on the full fixed-outcome input domain, given a free Boolean
+control. The native affine and tested single-product controls fail to
+realize that phase. A separate chemistry representation models **190.364M**
+and **212.058M** at two layouts. Both tested initializers exceed **8.7 Ha**
+two-body error. The latest public chemistry comparison improves v245 by
+**0.0447%**, with its source regeneration still open.
+[Phase merge, chemistry representation, and public comparison](docs/degree35-phase-merge-and-orbital-closure-10-12-2026-11-04-53.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

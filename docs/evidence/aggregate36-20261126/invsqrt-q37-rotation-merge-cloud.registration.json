@@ -1,0 +1,10 @@
+{
+  "assembly_sha256": "bb0d661114abbb4d43f8182c494338a7f06e6be098bab71ac283e5ac3224e3af",
+  "budget": "3039933/50",
+  "driver_sha256": "0d4bb628418b67efeebaf74c2b159c2a3dc98afbb68aa25f0fb55010b3e38c58",
+  "legal_inputs": 3133452,
+  "pair_count": 528,
+  "probe": "zero outcomes, each original insertion cut, fixed factor one live wire",
+  "retained_charge": "22535/16",
+  "simulator_sha256": "4ab84ece02dd83ae4fa19054e5506f81924b47f5abee55f58d5de51528d8bb1c"
+}

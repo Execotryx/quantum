@@ -409,3 +409,7 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   product bound must name its operand model and legal chart domains. For a
   chemistry initializer, record the exact tensor residual before quantization
   and hold the registered fitting gate before launching a full refit.
+- For a merged rotation, derive mandatory predicate rows over the entire
+  angle interval before screening local controls. Price predicate creation
+  and cleanup separately. For local projector closure, check the per-channel
+  matrix rank and the dimension of the combined orbital support.

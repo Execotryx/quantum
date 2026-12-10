@@ -1,0 +1,4429 @@
+{
+  "assembly_sha256": "bb0d661114abbb4d43f8182c494338a7f06e6be098bab71ac283e5ac3224e3af",
+  "cost_at_required_margin": 60798.65999354218,
+  "driver_sha256": "0d4bb628418b67efeebaf74c2b159c2a3dc98afbb68aa25f0fb55010b3e38c58",
+  "legal_inputs": 3133452,
+  "modeled_allowance": "3039933/50",
+  "pairs": [
+    {
+      "lines": [
+        13699,
+        13789
+      ],
+      "sample_lower": 2062814700,
+      "sample_upper": -103287420
+    },
+    {
+      "lines": [
+        13699,
+        13794
+      ],
+      "sample_lower": 34213738712,
+      "sample_upper": -83486524
+    },
+    {
+      "lines": [
+        13699,
+        13935
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -549956026787
+    },
+    {
+      "lines": [
+        13699,
+        13953
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -8796308244028
+    },
+    {
+      "lines": [
+        13699,
+        14009
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -140737696187362
+    },
+    {
+      "lines": [
+        13699,
+        14035
+      ],
+      "sample_lower": -1347436551,
+      "sample_upper": -2251800065112101
+    },
+    {
+      "lines": [
+        13699,
+        14074
+      ],
+      "sample_lower": -576460760659582787,
+      "sample_upper": -576460760790098432
+    },
+    {
+      "lines": [
+        13699,
+        14106
+      ],
+      "sample_lower": -36028797057503854,
+      "sample_upper": -36028797188019499
+    },
+    {
+      "lines": [
+        13699,
+        14208
+      ],
+      "sample_lower": -288230375719445698,
+      "sample_upper": -288230375849961343
+    },
+    {
+      "lines": [
+        13699,
+        14266
+      ],
+      "sample_lower": -18014398634688422,
+      "sample_upper": -18014398765204067
+    },
+    {
+      "lines": [
+        13699,
+        14414
+      ],
+      "sample_lower": -1252365231,
+      "sample_upper": -17226135606
+    },
+    {
+      "lines": [
+        13699,
+        14563
+      ],
+      "sample_lower": -1347436551,
+      "sample_upper": -274966753079
+    },
+    {
+      "lines": [
+        13699,
+        14595
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -4398266389149
+    },
+    {
+      "lines": [
+        13699,
+        14647
+      ],
+      "sample_lower": 888143993,
+      "sample_upper": -207757350
+    },
+    {
+      "lines": [
+        13699,
+        14680
+      ],
+      "sample_lower": -1252365231,
+      "sample_upper": -70368794068116
+    },
+    {
+      "lines": [
+        13699,
+        14719
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -1125900134090831
+    },
+    {
+      "lines": [
+        13699,
+        15055
+      ],
+      "sample_lower": -1252365231,
+      "sample_upper": -4365127730
+    },
+    {
+      "lines": [
+        13699,
+        15332
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -68935534453
+    },
+    {
+      "lines": [
+        13699,
+        15424
+      ],
+      "sample_lower": -1252365231,
+      "sample_upper": -1099575470750
+    },
+    {
+      "lines": [
+        13699,
+        15550
+      ],
+      "sample_lower": -1268031606,
+      "sample_upper": -17592405024007
+    },
+    {
+      "lines": [
+        13699,
+        15595
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -281475164345545
+    },
+    {
+      "lines": [
+        13699,
+        15734
+      ],
+      "sample_lower": -138688653050,
+      "sample_upper": -1152921534920488310
+    },
+    {
+      "lines": [
+        13699,
+        15783
+      ],
+      "sample_lower": -72057593837872610,
+      "sample_upper": -72057593968388255
+    },
+    {
+      "lines": [
+        13699,
+        15872
+      ],
+      "sample_lower": -1632961747,
+      "sample_upper": -4503599910259311
+    },
+    {
+      "lines": [
+        13699,
+        17049
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -9007199372801995
+    },
+    {
+      "lines": [
+        13699,
+        17225
+      ],
+      "sample_lower": -144115188110042107,
+      "sample_upper": -144115188240557752
+    },
+    {
+      "lines": [
+        13699,
+        17405
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -8791804265
+    },
+    {
+      "lines": [
+        13699,
+        17493
+      ],
+      "sample_lower": -1252365231,
+      "sample_upper": -137684840933
+    },
+    {
+      "lines": [
+        13699,
+        17526
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -2199231377834
+    },
+    {
+      "lines": [
+        13699,
+        17621
+      ],
+      "sample_lower": -1240084465,
+      "sample_upper": -35184430484149
+    },
+    {
+      "lines": [
+        13699,
+        17647
+      ],
+      "sample_lower": -1252365231,
+      "sample_upper": -562950167183683
+    },
+    {
+      "full_lower": -1198589716,
+      "full_upper": -681823958,
+      "lines": [
+        13699,
+        17682
+      ],
+      "native_cut_options": [
+        {
+          "charges": [
+            {
+              "angle_interval": [
+                -1198589716,
+                -681823958
+              ],
+              "angles_checked": [
+                -1198589716,
+                -940206837,
+                -681823958
+              ],
+              "control_charge": 0,
+              "factors_checked": 1,
+              "factors_not_excluded": [],
+              "margin": 22274309,
+              "witnesses": []
+            },
+            {
+              "angle_interval": [
+                -1190516881,
+                -685551151
+              ],
+              "angles_checked": [
+                -1190516881,
+                -938034016,
+                -685551151
+              ],
+              "control_charge": 1,
+              "factors_checked": 37,
+              "factors_not_excluded": [],
+              "margin": 26001502,
+              "witnesses": []
+            },
+            {
+              "angle_interval": [
+                -1182243545,
+                -689902020
+              ],
+              "angles_checked": [
+                -1182243545,
+                -936072783,
+                -689902020
+              ],
+              "control_charge": 2,
+              "factors_checked": 37,
+              "factors_not_excluded": [],
+              "margin": 30352371,
+              "witnesses": []
+            }
+          ],
+          "line": 13699
+        },
+        {
+          "charges": [
+            {
+              "angle_interval": [
+                -1198589716,
+                -681823958
+              ],
+              "angles_checked": [
+                -1198589716,
+                -940206837,
+                -681823958
+              ],
+              "control_charge": 0,
+              "factors_checked": 1,
+              "factors_not_excluded": [],
+              "margin": 22274309,
+              "witnesses": []
+            },
+            {
+              "angle_interval": [
+                -1190516881,
+                -685551151
+              ],
+              "angles_checked": [
+                -1190516881,
+                -938034016,
+                -685551151
+              ],
+              "control_charge": 1,
+              "factors_checked": 37,
+              "factors_not_excluded": [],
+              "margin": 26001502,
+              "witnesses": []
+            },
+            {
+              "angle_interval": [
+                -1182243545,
+                -689902020
+              ],
+              "angles_checked": [
+                -1182243545,
+                -936072783,
+                -689902020
+              ],
+              "control_charge": 2,
+              "factors_checked": 37,
+              "factors_not_excluded": [],
+              "margin": 30352371,
+              "witnesses": []
+            }
+          ],
+          "line": 17682
+        }
+      ],
+      "original_predicate_formulae": [
+        {
+          "angle_phase64": 0,
+          "margin_phase64": -659549649,
+          "truth_table": 0
+        },
+        {
+          "angle_phase64": 0,
+          "margin_phase64": -659549649,
+          "truth_table": 1
+        },
+        {
+          "angle_phase64": -222067700,
+          "margin_phase64": -659549649,
+          "truth_table": 2
+        },
+        {
+          "angle_phase64": -111033850,
+          "margin_phase64": -659549649,
+          "truth_table": 3
+        },
+        {
+          "angle_phase64": -474066607,
+          "margin_phase64": -659549649,
+          "truth_table": 4
+        },
+        {
+          "angle_phase64": -237033303,
+          "margin_phase64": -659549649,
+          "truth_table": 5
+        },
+        {
+          "angle_phase64": -348067154,
+          "margin_phase64": -659549649,
+          "truth_table": 6
+        },
+        {
+          "angle_phase64": -237033303,
+          "margin_phase64": -659549649,
+          "truth_table": 7
+        },
+        {
+          "angle_phase64": -696134307,
+          "margin_phase64": -437481949,
+          "truth_table": 8
+        },
+        {
+          "angle_phase64": -348067153,
+          "margin_phase64": -437481949,
+          "truth_table": 9
+        },
+        {
+          "angle_phase64": -459101004,
+          "margin_phase64": -437481949,
+          "truth_table": 10
+        },
+        {
+          "angle_phase64": -348067153,
+          "margin_phase64": -437481949,
+          "truth_table": 11
+        },
+        {
+          "angle_phase64": -585100457,
+          "margin_phase64": -185483042,
+          "truth_table": 12
+        },
+        {
+          "angle_phase64": -348067153,
+          "margin_phase64": -311482496,
+          "truth_table": 13
+        },
+        {
+          "angle_phase64": -459101004,
+          "margin_phase64": -200448646,
+          "truth_table": 14
+        },
+        {
+          "angle_phase64": -348067153,
+          "margin_phase64": -311482496,
+          "truth_table": 15
+        }
+      ],
+      "sample_lower": -1202280928,
+      "sample_upper": -681823957
+    },
+    {
+      "lines": [
+        13789,
+        13794
+      ],
+      "sample_lower": 36411567825,
+      "sample_upper": 2248501156
+    },
+    {
+      "lines": [
+        13789,
+        13935
+      ],
+      "sample_lower": 2071125812,
+      "sample_upper": -549704209891
+    },
+    {
+      "lines": [
+        13789,
+        13953
+      ],
+      "sample_lower": 2062814700,
+      "sample_upper": -8795948655963
+    },
+    {
+      "lines": [
+        13789,
+        14009
+      ],
+      "sample_lower": 2053591050,
+      "sample_upper": -140737417999942
+    },
+    {
+      "lines": [
+        13789,
+        14035
+      ],
+      "sample_lower": 2071125812,
+      "sample_upper": -2251799786924681
+    },
+    {
+      "lines": [
+        13789,
+        14074
+      ],
+      "sample_lower": -576460758511215270,
+      "sample_upper": -576460760538281536
+    },
+    {
+      "lines": [
+        13789,
+        14106
+      ],
+      "sample_lower": 1352603204,
+      "sample_upper": -36028796936202603
+    },
+    {
+      "lines": [
+        13789,
+        14208
+      ],
+      "sample_lower": -288230373571078181,
+      "sample_upper": -288230375598144447
+    },
+    {
+      "lines": [
+        13789,
+        14266
+      ],
+      "sample_lower": 1979947607,
+      "sample_upper": -18014398513387171
+    },
+    {
+      "lines": [
+        13789,
+        14414
+      ],
+      "sample_lower": 2071125812,
+      "sample_upper": -17022686896
+    },
+    {
+      "lines": [
+        13789,
+        14563
+      ],
+      "sample_lower": 1993056993,
+      "sample_upper": -274819406113
+    },
+    {
+      "lines": [
+        13789,
+        14595
+      ],
+      "sample_lower": 2053591050,
+      "sample_upper": -4397966184869
+    },
+    {
+      "lines": [
+        13789,
+        14647
+      ],
+      "sample_lower": 3085973106,
+      "sample_upper": 1210654064
+    },
+    {
+      "lines": [
+        13789,
+        14680
+      ],
+      "sample_lower": 2022548053,
+      "sample_upper": -70368659278346
+    },
+    {
+      "lines": [
+        13789,
+        14719
+      ],
+      "sample_lower": 2062814700,
+      "sample_upper": -1125899833886551
+    },
+    {
+      "lines": [
+        13789,
+        15055
+      ],
+      "sample_lower": 2062814700,
+      "sample_upper": -4211211136
+    },
+    {
+      "lines": [
+        13789,
+        15332
+      ],
+      "sample_lower": 1995818342,
+      "sample_upper": -68683717557
+    },
+    {
+      "lines": [
+        13789,
+        15424
+      ],
+      "sample_lower": 2062814700,
+      "sample_upper": -1099462159905
+    },
+    {
+      "lines": [
+        13789,
+        15550
+      ],
+      "sample_lower": 2062814700,
+      "sample_upper": -17592104819727
+    },
+    {
+      "lines": [
+        13789,
+        15595
+      ],
+      "sample_lower": 2062814700,
+      "sample_upper": -281474912528649
+    },
+    {
+      "lines": [
+        13789,
+        15734
+      ],
+      "sample_lower": -1152921532746075078,
+      "sample_upper": -1152921534773141344
+    },
+    {
+      "lines": [
+        13789,
+        15783
+      ],
+      "sample_lower": 293884274,
+      "sample_upper": -72057593716571359
+    },
+    {
+      "lines": [
+        13789,
+        15872
+      ],
+      "sample_lower": 2071125812,
+      "sample_upper": -4503599658442415
+    },
+    {
+      "lines": [
+        13789,
+        17049
+      ],
+      "sample_lower": 2071125812,
+      "sample_upper": -9007199074142144
+    },
+    {
+      "lines": [
+        13789,
+        17225
+      ],
+      "sample_lower": -144115185961674590,
+      "sample_upper": -144115187988740856
+    },
+    {
+      "lines": [
+        13789,
+        17405
+      ],
+      "sample_lower": 2071125812,
+      "sample_upper": -8539987369
+    },
+    {
+      "lines": [
+        13789,
+        17493
+      ],
+      "sample_lower": 1955121983,
+      "sample_upper": -137358303303
+    },
+    {
+      "lines": [
+        13789,
+        17526
+      ],
+      "sample_lower": 2071125812,
+      "sample_upper": -2198953190414
+    },
+    {
+      "lines": [
+        13789,
+        17621
+      ],
+      "sample_lower": 1995818342,
+      "sample_upper": -35184343543828
+    },
+    {
+      "lines": [
+        13789,
+        17647
+      ],
+      "sample_lower": 2053591050,
+      "sample_upper": -562949866979403
+    },
+    {
+      "lines": [
+        13789,
+        17682
+      ],
+      "sample_lower": 2071125812,
+      "sample_upper": -403636537
+    },
+    {
+      "lines": [
+        13794,
+        13935
+      ],
+      "sample_lower": 34226369357,
+      "sample_upper": -549730951288
+    },
+    {
+      "lines": [
+        13794,
+        13953
+      ],
+      "sample_lower": 34271511420,
+      "sample_upper": -8796083168529
+    },
+    {
+      "lines": [
+        13794,
+        14009
+      ],
+      "sample_lower": 34271511420,
+      "sample_upper": -140737395983082
+    },
+    {
+      "lines": [
+        13794,
+        14035
+      ],
+      "sample_lower": 34271511420,
+      "sample_upper": -2251799840036602
+    },
+    {
+      "lines": [
+        13794,
+        14074
+      ],
+      "sample_lower": 17191087855,
+      "sample_upper": -576460760565022933
+    },
+    {
+      "lines": [
+        13794,
+        14106
+      ],
+      "sample_lower": 33570523574,
+      "sample_upper": -36028796962944000
+    },
+    {
+      "lines": [
+        13794,
+        14208
+      ],
+      "sample_lower": 17884303877,
+      "sample_upper": -288230375624885844
+    },
+    {
+      "lines": [
+        13794,
+        14266
+      ],
+      "sample_lower": 34197867977,
+      "sample_upper": -18014398513387171
+    },
+    {
+      "lines": [
+        13794,
+        14414
+      ],
+      "sample_lower": 34206797051,
+      "sample_upper": -17074810080
+    },
+    {
+      "lines": [
+        13794,
+        14563
+      ],
+      "sample_lower": 34226369357,
+      "sample_upper": -274846147510
+    },
+    {
+      "lines": [
+        13794,
+        14595
+      ],
+      "sample_lower": 34271511420,
+      "sample_upper": -4397966184869
+    },
+    {
+      "lines": [
+        13794,
+        14647
+      ],
+      "sample_lower": 35303893476,
+      "sample_upper": 1224807671
+    },
+    {
+      "lines": [
+        13794,
+        14680
+      ],
+      "sample_lower": 34213738712,
+      "sample_upper": -70368659278346
+    },
+    {
+      "lines": [
+        13794,
+        14719
+      ],
+      "sample_lower": 34213738712,
+      "sample_upper": -1125899909015332
+    },
+    {
+      "lines": [
+        13794,
+        15055
+      ],
+      "sample_lower": 34166174839,
+      "sample_upper": -4189194276
+    },
+    {
+      "lines": [
+        13794,
+        15332
+      ],
+      "sample_lower": 34226369357,
+      "sample_upper": -68710458954
+    },
+    {
+      "lines": [
+        13794,
+        15424
+      ],
+      "sample_lower": 34213738712,
+      "sample_upper": -1099440143045
+    },
+    {
+      "lines": [
+        13794,
+        15550
+      ],
+      "sample_lower": 34226369357,
+      "sample_upper": -17592104819727
+    },
+    {
+      "lines": [
+        13794,
+        15595
+      ],
+      "sample_lower": 34271511420,
+      "sample_upper": -281474939270046
+    },
+    {
+      "lines": [
+        13794,
+        15734
+      ],
+      "sample_lower": 17191087855,
+      "sample_upper": -1152921534799882741
+    },
+    {
+      "lines": [
+        13794,
+        15783
+      ],
+      "sample_lower": 32625128034,
+      "sample_upper": -72057593743312756
+    },
+    {
+      "lines": [
+        13794,
+        15872
+      ],
+      "sample_lower": 34271511420,
+      "sample_upper": -4503599685183812
+    },
+    {
+      "lines": [
+        13794,
+        17049
+      ],
+      "sample_lower": 34271511420,
+      "sample_upper": -9007199372801995
+    },
+    {
+      "lines": [
+        13794,
+        17225
+      ],
+      "sample_lower": 28701655874,
+      "sample_upper": -144115188015482253
+    },
+    {
+      "lines": [
+        13794,
+        17405
+      ],
+      "sample_lower": 34226369357,
+      "sample_upper": -8566728766
+    },
+    {
+      "lines": [
+        13794,
+        17493
+      ],
+      "sample_lower": 34226369357,
+      "sample_upper": -137459765434
+    },
+    {
+      "lines": [
+        13794,
+        17526
+      ],
+      "sample_lower": 34226369357,
+      "sample_upper": -2199006302335
+    },
+    {
+      "lines": [
+        13794,
+        17621
+      ],
+      "sample_lower": 34213738712,
+      "sample_upper": -35184370285225
+    },
+    {
+      "lines": [
+        13794,
+        17647
+      ],
+      "sample_lower": 34271511420,
+      "sample_upper": -562949866979403
+    },
+    {
+      "lines": [
+        13794,
+        17682
+      ],
+      "sample_lower": 34271511420,
+      "sample_upper": -456748458
+    },
+    {
+      "lines": [
+        13935,
+        13953
+      ],
+      "sample_lower": -549834734792,
+      "sample_upper": -9345834445765
+    },
+    {
+      "lines": [
+        13935,
+        14009
+      ],
+      "sample_lower": -549834734792,
+      "sample_upper": -141287222389099
+    },
+    {
+      "lines": [
+        13935,
+        14035
+      ],
+      "sample_lower": -549834734792,
+      "sample_upper": -2252349591313838
+    },
+    {
+      "lines": [
+        13935,
+        14074
+      ],
+      "sample_lower": -586155875752,
+      "sample_upper": -576461310316300169
+    },
+    {
+      "lines": [
+        13935,
+        14106
+      ],
+      "sample_lower": -550535722638,
+      "sample_upper": -36029346714221236
+    },
+    {
+      "lines": [
+        13935,
+        14208
+      ],
+      "sample_lower": -561425544336,
+      "sample_upper": -288230925376163080
+    },
+    {
+      "lines": [
+        13935,
+        14266
+      ],
+      "sample_lower": -549990259923,
+      "sample_upper": -18014948291405804
+    },
+    {
+      "lines": [
+        13935,
+        14414
+      ],
+      "sample_lower": -17260496536,
+      "sample_upper": -566823079517
+    },
+    {
+      "lines": [
+        13935,
+        14563
+      ],
+      "sample_lower": -274932396252,
+      "sample_upper": -824594416947
+    },
+    {
+      "lines": [
+        13935,
+        14595
+      ],
+      "sample_lower": -549834734792,
+      "sample_upper": -4947792590886
+    },
+    {
+      "lines": [
+        13935,
+        14647
+      ],
+      "sample_lower": 893426120,
+      "sample_upper": -549733959087
+    },
+    {
+      "lines": [
+        13935,
+        14680
+      ],
+      "sample_lower": -549892507500,
+      "sample_upper": -70918391549962
+    },
+    {
+      "lines": [
+        13935,
+        14719
+      ],
+      "sample_lower": -549872661378,
+      "sample_upper": -1126449660292568
+    },
+    {
+      "lines": [
+        13935,
+        15055
+      ],
+      "sample_lower": -4350571799,
+      "sample_upper": -553959480573
+    },
+    {
+      "lines": [
+        13935,
+        15332
+      ],
+      "sample_lower": -68796707696,
+      "sample_upper": -618461736190
+    },
+    {
+      "lines": [
+        13935,
+        15424
+      ],
+      "sample_lower": -549872661378,
+      "sample_upper": -1649210429342
+    },
+    {
+      "lines": [
+        13935,
+        15550
+      ],
+      "sample_lower": -549931741220,
+      "sample_upper": -18141931225744
+    },
+    {
+      "lines": [
+        13935,
+        15595
+      ],
+      "sample_lower": -549834734792,
+      "sample_upper": -282024690547282
+    },
+    {
+      "lines": [
+        13935,
+        15734
+      ],
+      "sample_lower": -586228606896,
+      "sample_upper": -1152922084548152178
+    },
+    {
+      "lines": [
+        13935,
+        15783
+      ],
+      "sample_lower": -551481118178,
+      "sample_upper": -72058143494589992
+    },
+    {
+      "lines": [
+        13935,
+        15872
+      ],
+      "sample_lower": -549834734792,
+      "sample_upper": -4504149436461048
+    },
+    {
+      "lines": [
+        13935,
+        17049
+      ],
+      "sample_lower": -549834734792,
+      "sample_upper": -9007749121071432
+    },
+    {
+      "lines": [
+        13935,
+        17225
+      ],
+      "sample_lower": -555589970659,
+      "sample_upper": -144115737766759489
+    },
+    {
+      "lines": [
+        13935,
+        17405
+      ],
+      "sample_lower": -8661288620,
+      "sample_upper": -558318006002
+    },
+    {
+      "lines": [
+        13935,
+        17493
+      ],
+      "sample_lower": -137546014176,
+      "sample_upper": -687211042670
+    },
+    {
+      "lines": [
+        13935,
+        17526
+      ],
+      "sample_lower": -549872661378,
+      "sample_upper": -2748757579571
+    },
+    {
+      "lines": [
+        13935,
+        17621
+      ],
+      "sample_lower": -549892507500,
+      "sample_upper": -35734118554662
+    },
+    {
+      "lines": [
+        13935,
+        17647
+      ],
+      "sample_lower": -549834734792,
+      "sample_upper": -563499693385420
+    },
+    {
+      "lines": [
+        13935,
+        17682
+      ],
+      "sample_lower": -1204849394,
+      "sample_upper": -550208025694
+    },
+    {
+      "lines": [
+        13953,
+        14009
+      ],
+      "sample_lower": -8796217995030,
+      "sample_upper": -149533574606340
+    },
+    {
+      "lines": [
+        13953,
+        14035
+      ],
+      "sample_lower": -8796169417271,
+      "sample_upper": -2260595943531079
+    },
+    {
+      "lines": [
+        13953,
+        14074
+      ],
+      "sample_lower": -8826304997408,
+      "sample_upper": -576469556668517410
+    },
+    {
+      "lines": [
+        13953,
+        14106
+      ],
+      "sample_lower": -8797095901402,
+      "sample_upper": -36037593066438477
+    },
+    {
+      "lines": [
+        13953,
+        14208
+      ],
+      "sample_lower": -8812574159576,
+      "sample_upper": -288239171728380321
+    },
+    {
+      "lines": [
+        13953,
+        14266
+      ],
+      "sample_lower": -8796260595476,
+      "sample_upper": -18023194643623045
+    },
+    {
+      "lines": [
+        13953,
+        14414
+      ],
+      "sample_lower": -17260496536,
+      "sample_upper": -8813104016649
+    },
+    {
+      "lines": [
+        13953,
+        14563
+      ],
+      "sample_lower": -274940707364,
+      "sample_upper": -9070946634188
+    },
+    {
+      "lines": [
+        13953,
+        14595
+      ],
+      "sample_lower": -4398135873504,
+      "sample_upper": -13194144808127
+    },
+    {
+      "lines": [
+        13953,
+        14647
+      ],
+      "sample_lower": 945916701,
+      "sample_upper": -8796086176328
+    },
+    {
+      "lines": [
+        13953,
+        14680
+      ],
+      "sample_lower": -8796217995030,
+      "sample_upper": -79164701786458
+    },
+    {
+      "lines": [
+        13953,
+        14719
+      ],
+      "sample_lower": -8796217995030,
+      "sample_upper": -1134696012509809
+    },
+    {
+      "lines": [
+        13953,
+        15055
+      ],
+      "sample_lower": -4368106561,
+      "sample_upper": -8800225856752
+    },
+    {
+      "lines": [
+        13953,
+        15332
+      ],
+      "sample_lower": -68805018808,
+      "sample_upper": -8864813953431
+    },
+    {
+      "lines": [
+        13953,
+        15424
+      ],
+      "sample_lower": -1099619055330,
+      "sample_upper": -9895435516228
+    },
+    {
+      "lines": [
+        13953,
+        15550
+      ],
+      "sample_lower": -8796217995030,
+      "sample_upper": -26388283442985
+    },
+    {
+      "lines": [
+        13953,
+        15595
+      ],
+      "sample_lower": -8796217995030,
+      "sample_upper": -290271042764523
+    },
+    {
+      "lines": [
+        13953,
+        15734
+      ],
+      "sample_lower": -8832580824137,
+      "sample_upper": -1152930330900369419
+    },
+    {
+      "lines": [
+        13953,
+        15783
+      ],
+      "sample_lower": -8797849543142,
+      "sample_upper": -72066389846807233
+    },
+    {
+      "lines": [
+        13953,
+        15872
+      ],
+      "sample_lower": -8796169417271,
+      "sample_upper": -4512395788678289
+    },
+    {
+      "lines": [
+        13953,
+        17049
+      ],
+      "sample_lower": -8796169417271,
+      "sample_upper": -9015995473288673
+    },
+    {
+      "lines": [
+        13953,
+        17225
+      ],
+      "sample_lower": -8801664533402,
+      "sample_upper": -144123984118976730
+    },
+    {
+      "lines": [
+        13953,
+        17405
+      ],
+      "sample_lower": -8661288620,
+      "sample_upper": -8804670223243
+    },
+    {
+      "lines": [
+        13953,
+        17493
+      ],
+      "sample_lower": -137554325288,
+      "sample_upper": -8933563259911
+    },
+    {
+      "lines": [
+        13953,
+        17526
+      ],
+      "sample_lower": -2199110085839,
+      "sample_upper": -10995109796812
+    },
+    {
+      "lines": [
+        13953,
+        17621
+      ],
+      "sample_lower": -8796244724741,
+      "sample_upper": -43980470771903
+    },
+    {
+      "lines": [
+        13953,
+        17647
+      ],
+      "sample_lower": -8796244724741,
+      "sample_upper": -571746045602661
+    },
+    {
+      "lines": [
+        13953,
+        17682
+      ],
+      "sample_lower": -1204849394,
+      "sample_upper": -8796560242935
+    },
+    {
+      "lines": [
+        14009,
+        14035
+      ],
+      "sample_lower": -140737557360605,
+      "sample_upper": -2392537331474413
+    },
+    {
+      "lines": [
+        14009,
+        14074
+      ],
+      "sample_lower": -140770438708269,
+      "sample_upper": -576601498056460744
+    },
+    {
+      "lines": [
+        14009,
+        14106
+      ],
+      "sample_lower": -140738174968567,
+      "sample_upper": -36169534454381811
+    },
+    {
+      "lines": [
+        14009,
+        14208
+      ],
+      "sample_lower": -140749165704911,
+      "sample_upper": -288371113116323655
+    },
+    {
+      "lines": [
+        14009,
+        14266
+      ],
+      "sample_lower": -140737648538810,
+      "sample_upper": -18155136031566379
+    },
+    {
+      "lines": [
+        14009,
+        14414
+      ],
+      "sample_lower": -17269720186,
+      "sample_upper": -140754511116908
+    },
+    {
+      "lines": [
+        14009,
+        14563
+      ],
+      "sample_lower": -274949931014,
+      "sample_upper": -141012281465601
+    },
+    {
+      "lines": [
+        14009,
+        14595
+      ],
+      "sample_lower": -4398176140151,
+      "sample_upper": -145135532751461
+    },
+    {
+      "lines": [
+        14009,
+        14647
+      ],
+      "sample_lower": 945916701,
+      "sample_upper": -140737474119662
+    },
+    {
+      "lines": [
+        14009,
+        14680
+      ],
+      "sample_lower": -70368838190631,
+      "sample_upper": -211106147708358
+    },
+    {
+      "lines": [
+        14009,
+        14719
+      ],
+      "sample_lower": -140737565671717,
+      "sample_upper": -1266637400453143
+    },
+    {
+      "lines": [
+        14009,
+        15055
+      ],
+      "sample_lower": -4368106561,
+      "sample_upper": -140741699641148
+    },
+    {
+      "lines": [
+        14009,
+        15332
+      ],
+      "sample_lower": -68814242458,
+      "sample_upper": -140806201896765
+    },
+    {
+      "lines": [
+        14009,
+        15424
+      ],
+      "sample_lower": -1099619055330,
+      "sample_upper": -141836950589917
+    },
+    {
+      "lines": [
+        14009,
+        15550
+      ],
+      "sample_lower": -17592283732012,
+      "sample_upper": -158329671386319
+    },
+    {
+      "lines": [
+        14009,
+        15595
+      ],
+      "sample_lower": -140737565671717,
+      "sample_upper": -422212430707857
+    },
+    {
+      "lines": [
+        14009,
+        15734
+      ],
+      "sample_lower": -140773968767471,
+      "sample_upper": -1153062272235200832
+    },
+    {
+      "lines": [
+        14009,
+        15783
+      ],
+      "sample_lower": -140739334602143,
+      "sample_upper": -72198331234750567
+    },
+    {
+      "lines": [
+        14009,
+        15872
+      ],
+      "sample_lower": -140737557360605,
+      "sample_upper": -4644337176621623
+    },
+    {
+      "lines": [
+        14009,
+        17049
+      ],
+      "sample_lower": -140737557360605,
+      "sample_upper": -9147936728124660
+    },
+    {
+      "lines": [
+        14009,
+        17225
+      ],
+      "sample_lower": -140742962009753,
+      "sample_upper": -144255925506920064
+    },
+    {
+      "lines": [
+        14009,
+        17405
+      ],
+      "sample_lower": -8670512270,
+      "sample_upper": -140746058166577
+    },
+    {
+      "lines": [
+        14009,
+        17493
+      ],
+      "sample_lower": -137563548938,
+      "sample_upper": -140874951203245
+    },
+    {
+      "lines": [
+        14009,
+        17526
+      ],
+      "sample_lower": -2199110085839,
+      "sample_upper": -142936497740146
+    },
+    {
+      "lines": [
+        14009,
+        17621
+      ],
+      "sample_lower": -35184474068729,
+      "sample_upper": -175921783586456
+    },
+    {
+      "lines": [
+        14009,
+        17647
+      ],
+      "sample_lower": -140737635429424,
+      "sample_upper": -703687433545995
+    },
+    {
+      "lines": [
+        14009,
+        17682
+      ],
+      "sample_lower": -1214757175,
+      "sample_upper": -140737948186269
+    },
+    {
+      "lines": [
+        14035,
+        14074
+      ],
+      "sample_lower": -2251831903248897,
+      "sample_upper": -578712560425385483
+    },
+    {
+      "lines": [
+        14035,
+        14106
+      ],
+      "sample_lower": -2251800543893306,
+      "sample_upper": -38280596823306550
+    },
+    {
+      "lines": [
+        14035,
+        14208
+      ],
+      "sample_lower": -2251811534629650,
+      "sample_upper": -290482175485248394
+    },
+    {
+      "lines": [
+        14035,
+        14266
+      ],
+      "sample_lower": -2251800017463549,
+      "sample_upper": -20266198400491118
+    },
+    {
+      "lines": [
+        14035,
+        14414
+      ],
+      "sample_lower": -17269720186,
+      "sample_upper": -2251816932164831
+    },
+    {
+      "lines": [
+        14035,
+        14563
+      ],
+      "sample_lower": -274932396252,
+      "sample_upper": -2252074703502261
+    },
+    {
+      "lines": [
+        14035,
+        14595
+      ],
+      "sample_lower": -4398127562392,
+      "sample_upper": -2256197901676200
+    },
+    {
+      "lines": [
+        14035,
+        14647
+      ],
+      "sample_lower": 945916701,
+      "sample_upper": -2251799843044401
+    },
+    {
+      "lines": [
+        14035,
+        14680
+      ],
+      "sample_lower": -70368820655869,
+      "sample_upper": -2322168500635276
+    },
+    {
+      "lines": [
+        14035,
+        14719
+      ],
+      "sample_lower": -1125899995264074,
+      "sample_upper": -3377699769377882
+    },
+    {
+      "lines": [
+        14035,
+        15055
+      ],
+      "sample_lower": -4350571799,
+      "sample_upper": -2251804068565887
+    },
+    {
+      "lines": [
+        14035,
+        15332
+      ],
+      "sample_lower": -68796707696,
+      "sample_upper": -2251868570821504
+    },
+    {
+      "lines": [
+        14035,
+        15424
+      ],
+      "sample_lower": -1099601520568,
+      "sample_upper": -2252899319514656
+    },
+    {
+      "lines": [
+        14035,
+        15550
+      ],
+      "sample_lower": -17592266197250,
+      "sample_upper": -2269392040311058
+    },
+    {
+      "lines": [
+        14035,
+        15595
+      ],
+      "sample_lower": -281475025518788,
+      "sample_upper": -2533274799632596
+    },
+    {
+      "lines": [
+        14035,
+        15734
+      ],
+      "sample_lower": -2251836337692210,
+      "sample_upper": -1155173334657237492
+    },
+    {
+      "lines": [
+        14035,
+        15783
+      ],
+      "sample_lower": -2251801590203492,
+      "sample_upper": -74309393603675306
+    },
+    {
+      "lines": [
+        14035,
+        15872
+      ],
+      "sample_lower": -2251799987981032,
+      "sample_upper": -6755399545546362
+    },
+    {
+      "lines": [
+        14035,
+        17049
+      ],
+      "sample_lower": -2251799934596456,
+      "sample_upper": -11258999230156746
+    },
+    {
+      "lines": [
+        14035,
+        17225
+      ],
+      "sample_lower": -2251805330934492,
+      "sample_upper": -146366987875844803
+    },
+    {
+      "lines": [
+        14035,
+        17405
+      ],
+      "sample_lower": -8670512270,
+      "sample_upper": -2251808427091316
+    },
+    {
+      "lines": [
+        14035,
+        17493
+      ],
+      "sample_lower": -137546014176,
+      "sample_upper": -2251937320127984
+    },
+    {
+      "lines": [
+        14035,
+        17526
+      ],
+      "sample_lower": -2199110085839,
+      "sample_upper": -2253998866664885
+    },
+    {
+      "lines": [
+        14035,
+        17621
+      ],
+      "sample_lower": -35184456533967,
+      "sample_upper": -2286984227639976
+    },
+    {
+      "lines": [
+        14035,
+        17647
+      ],
+      "sample_lower": -562950028356926,
+      "sample_upper": -2814749802470734
+    },
+    {
+      "lines": [
+        14035,
+        17682
+      ],
+      "sample_lower": -1304462696,
+      "sample_upper": -2251800317111008
+    },
+    {
+      "lines": [
+        14074,
+        14106
+      ],
+      "sample_lower": -36028826149625999,
+      "sample_upper": -612489557548292881
+    },
+    {
+      "lines": [
+        14074,
+        14208
+      ],
+      "sample_lower": -288230410118008210,
+      "sample_upper": -864691136210234725
+    },
+    {
+      "lines": [
+        14074,
+        14266
+      ],
+      "sample_lower": -18014427726810567,
+      "sample_upper": -594475159125477449
+    },
+    {
+      "lines": [
+        14074,
+        14414
+      ],
+      "sample_lower": -88104006798,
+      "sample_upper": -576460777657151162
+    },
+    {
+      "lines": [
+        14074,
+        14563
+      ],
+      "sample_lower": -306909359805,
+      "sample_upper": -576461035428488592
+    },
+    {
+      "lines": [
+        14074,
+        14595
+      ],
+      "sample_lower": -4428263142529,
+      "sample_upper": -576465158626662531
+    },
+    {
+      "lines": [
+        14074,
+        14647
+      ],
+      "sample_lower": 14729858,
+      "sample_upper": -576460760568030732
+    },
+    {
+      "lines": [
+        14074,
+        14680
+      ],
+      "sample_lower": -70397921089126,
+      "sample_upper": -576531129241619428
+    },
+    {
+      "lines": [
+        14074,
+        14719
+      ],
+      "sample_lower": -1125929095697331,
+      "sample_upper": -577586660494364213
+    },
+    {
+      "lines": [
+        14074,
+        15055
+      ],
+      "sample_lower": -576460760659582787,
+      "sample_upper": -576460764793552218
+    },
+    {
+      "lines": [
+        14074,
+        15332
+      ],
+      "sample_lower": -107844109324,
+      "sample_upper": -576460829295807835
+    },
+    {
+      "lines": [
+        14074,
+        15424
+      ],
+      "sample_lower": -1129737100705,
+      "sample_upper": -576461860044500987
+    },
+    {
+      "lines": [
+        14074,
+        15550
+      ],
+      "sample_lower": -17621366630507,
+      "sample_upper": -576478352765297389
+    },
+    {
+      "lines": [
+        14074,
+        15595
+      ],
+      "sample_lower": -281504125952045,
+      "sample_upper": -576742235524618927
+    },
+    {
+      "lines": [
+        14074,
+        15734
+      ],
+      "sample_lower": -576460797062678541,
+      "sample_upper": -1729382295382223823
+    },
+    {
+      "lines": [
+        14074,
+        15783
+      ],
+      "sample_lower": -72057622929994755,
+      "sample_upper": -648518354328661637
+    },
+    {
+      "lines": [
+        14074,
+        15872
+      ],
+      "sample_lower": -4503628871865811,
+      "sample_upper": -580964360270532693
+    },
+    {
+      "lines": [
+        14074,
+        17049
+      ],
+      "sample_lower": -9007228559483994,
+      "sample_upper": -585467959955143077
+    },
+    {
+      "lines": [
+        14074,
+        17225
+      ],
+      "sample_lower": -144115217202164252,
+      "sample_upper": -720575948600831134
+    },
+    {
+      "lines": [
+        14074,
+        17405
+      ],
+      "sample_lower": -576460760651271675,
+      "sample_upper": -576460769152077647
+    },
+    {
+      "lines": [
+        14074,
+        17493
+      ],
+      "sample_lower": -166646447433,
+      "sample_upper": -576460898045114315
+    },
+    {
+      "lines": [
+        14074,
+        17526
+      ],
+      "sample_lower": -2228192984334,
+      "sample_upper": -576462959591651216
+    },
+    {
+      "lines": [
+        14074,
+        17621
+      ],
+      "sample_lower": -35213556967224,
+      "sample_upper": -576495944952626307
+    },
+    {
+      "lines": [
+        14074,
+        17647
+      ],
+      "sample_lower": -562980163937063,
+      "sample_upper": -577023710527457065
+    },
+    {
+      "lines": [
+        14074,
+        17682
+      ],
+      "sample_lower": -576460760651271675,
+      "sample_upper": -576460761042097339
+    },
+    {
+      "lines": [
+        14106,
+        14208
+      ],
+      "sample_lower": -36028813319789099,
+      "sample_upper": -324259172608155792
+    },
+    {
+      "lines": [
+        14106,
+        14266
+      ],
+      "sample_lower": -18014399243985272,
+      "sample_upper": -54043195523398516
+    },
+    {
+      "lines": [
+        14106,
+        14414
+      ],
+      "sample_lower": -18136177387,
+      "sample_upper": -36028814055072229
+    },
+    {
+      "lines": [
+        14106,
+        14563
+      ],
+      "sample_lower": -275550004214,
+      "sample_upper": -36029071826409659
+    },
+    {
+      "lines": [
+        14106,
+        14595
+      ],
+      "sample_lower": -4398846085000,
+      "sample_upper": -36033195024583598
+    },
+    {
+      "lines": [
+        14106,
+        14647
+      ],
+      "sample_lower": 36967332,
+      "sample_upper": -36028796965951799
+    },
+    {
+      "lines": [
+        14106,
+        14680
+      ],
+      "sample_lower": -70369759962943,
+      "sample_upper": -36099165639540495
+    },
+    {
+      "lines": [
+        14106,
+        14719
+      ],
+      "sample_lower": -1125900612872036,
+      "sample_upper": -37154696892285280
+    },
+    {
+      "lines": [
+        14106,
+        15055
+      ],
+      "sample_lower": -4968179761,
+      "sample_upper": -36028801191473285
+    },
+    {
+      "lines": [
+        14106,
+        15332
+      ],
+      "sample_lower": -69515230304,
+      "sample_upper": -36028865693728902
+    },
+    {
+      "lines": [
+        14106,
+        15424
+      ],
+      "sample_lower": -1100219128530,
+      "sample_upper": -36029896442422054
+    },
+    {
+      "lines": [
+        14106,
+        15550
+      ],
+      "sample_lower": -17593217691593,
+      "sample_upper": -36046389163218456
+    },
+    {
+      "lines": [
+        14106,
+        15595
+      ],
+      "sample_lower": -281475643126750,
+      "sample_upper": -36310271922539994
+    },
+    {
+      "lines": [
+        14106,
+        15734
+      ],
+      "sample_lower": -36028833460599608,
+      "sample_upper": -1188950331780144890
+    },
+    {
+      "lines": [
+        14106,
+        15783
+      ],
+      "sample_lower": -36028798713110890,
+      "sample_upper": -108086390726582704
+    },
+    {
+      "lines": [
+        14106,
+        15872
+      ],
+      "sample_lower": -4503600389040516,
+      "sample_upper": -40532396668453760
+    },
+    {
+      "lines": [
+        14106,
+        17049
+      ],
+      "sample_lower": -9007200076658699,
+      "sample_upper": -45035996353064144
+    },
+    {
+      "lines": [
+        14106,
+        17225
+      ],
+      "sample_lower": -36028802453841890,
+      "sample_upper": -180143984998752201
+    },
+    {
+      "lines": [
+        14106,
+        17405
+      ],
+      "sample_lower": -9270585470,
+      "sample_upper": -36028805549998714
+    },
+    {
+      "lines": [
+        14106,
+        17493
+      ],
+      "sample_lower": -138430006139,
+      "sample_upper": -36028934443035382
+    },
+    {
+      "lines": [
+        14106,
+        17526
+      ],
+      "sample_lower": -2199710159039,
+      "sample_upper": -36030995989572283
+    },
+    {
+      "lines": [
+        14106,
+        17621
+      ],
+      "sample_lower": -35185074141929,
+      "sample_upper": -36063981350547374
+    },
+    {
+      "lines": [
+        14106,
+        17647
+      ],
+      "sample_lower": -562950645964888,
+      "sample_upper": -36591746925378132
+    },
+    {
+      "lines": [
+        14106,
+        17682
+      ],
+      "sample_lower": -178455497248,
+      "sample_upper": -36028797440018406
+    },
+    {
+      "lines": [
+        14208,
+        14266
+      ],
+      "sample_lower": -18014410234721616,
+      "sample_upper": -306244774185340360
+    },
+    {
+      "lines": [
+        14208,
+        14414
+      ],
+      "sample_lower": -38031053030,
+      "sample_upper": -288230392717014073
+    },
+    {
+      "lines": [
+        14208,
+        14563
+      ],
+      "sample_lower": -287170894200,
+      "sample_upper": -288230650488351503
+    },
+    {
+      "lines": [
+        14208,
+        14595
+      ],
+      "sample_lower": -4409735906698,
+      "sample_upper": -288234773686525442
+    },
+    {
+      "lines": [
+        14208,
+        14647
+      ],
+      "sample_lower": 14729858,
+      "sample_upper": -288230375627893643
+    },
+    {
+      "lines": [
+        14208,
+        14680
+      ],
+      "sample_lower": -70380429000175,
+      "sample_upper": -288300744301482339
+    },
+    {
+      "lines": [
+        14208,
+        14719
+      ],
+      "sample_lower": -1125911603608380,
+      "sample_upper": -289356275554227124
+    },
+    {
+      "lines": [
+        14208,
+        15055
+      ],
+      "sample_lower": -288230375719445698,
+      "sample_upper": -288230379853415129
+    },
+    {
+      "lines": [
+        14208,
+        15332
+      ],
+      "sample_lower": -80405052002,
+      "sample_upper": -288230444355670746
+    },
+    {
+      "lines": [
+        14208,
+        15424
+      ],
+      "sample_lower": -1111209864874,
+      "sample_upper": -288231475104363898
+    },
+    {
+      "lines": [
+        14208,
+        15550
+      ],
+      "sample_lower": -17603874541556,
+      "sample_upper": -288247967825160300
+    },
+    {
+      "lines": [
+        14208,
+        15595
+      ],
+      "sample_lower": -281491296115145,
+      "sample_upper": -288511850584481838
+    },
+    {
+      "lines": [
+        14208,
+        15734
+      ],
+      "sample_lower": -288230412122541452,
+      "sample_upper": -1441151910442086734
+    },
+    {
+      "lines": [
+        14208,
+        15783
+      ],
+      "sample_lower": -72057605437905804,
+      "sample_upper": -360287969388524548
+    },
+    {
+      "lines": [
+        14208,
+        15872
+      ],
+      "sample_lower": -4503614195018465,
+      "sample_upper": -292733975330395604
+    },
+    {
+      "lines": [
+        14208,
+        17049
+      ],
+      "sample_lower": -9007211067395043,
+      "sample_upper": -297237575015005988
+    },
+    {
+      "lines": [
+        14208,
+        17225
+      ],
+      "sample_lower": -144115199710075301,
+      "sample_upper": -432345563660694045
+    },
+    {
+      "lines": [
+        14208,
+        17405
+      ],
+      "sample_lower": -288230375711134586,
+      "sample_upper": -288230384211940558
+    },
+    {
+      "lines": [
+        14208,
+        17493
+      ],
+      "sample_lower": -149784512124,
+      "sample_upper": -288230513104977226
+    },
+    {
+      "lines": [
+        14208,
+        17526
+      ],
+      "sample_lower": -2210700895383,
+      "sample_upper": -288232574651514127
+    },
+    {
+      "lines": [
+        14208,
+        17621
+      ],
+      "sample_lower": -35196064878273,
+      "sample_upper": -288265560012489218
+    },
+    {
+      "lines": [
+        14208,
+        17647
+      ],
+      "sample_lower": -562962266854874,
+      "sample_upper": -288793325587319976
+    },
+    {
+      "lines": [
+        14208,
+        17682
+      ],
+      "sample_lower": -178455497248,
+      "sample_upper": -288230376101960250
+    },
+    {
+      "lines": [
+        14266,
+        14414
+      ],
+      "sample_lower": -17425245317,
+      "sample_upper": -18014415632256797
+    },
+    {
+      "lines": [
+        14266,
+        14563
+      ],
+      "sample_lower": -275105456145,
+      "sample_upper": -18014673376852830
+    },
+    {
+      "lines": [
+        14266,
+        14595
+      ],
+      "sample_lower": -4398314311124,
+      "sample_upper": -18018796601768166
+    },
+    {
+      "lines": [
+        14266,
+        14647
+      ],
+      "sample_lower": 790391570,
+      "sample_upper": -18014398543136367
+    },
+    {
+      "lines": [
+        14266,
+        14680
+      ],
+      "sample_lower": -70368993715762,
+      "sample_upper": -18084767216725063
+    },
+    {
+      "lines": [
+        14266,
+        14719
+      ],
+      "sample_lower": -1125900086442279,
+      "sample_upper": -19140298469469848
+    },
+    {
+      "lines": [
+        14266,
+        15055
+      ],
+      "sample_lower": -4441750004,
+      "sample_upper": -18014402768657853
+    },
+    {
+      "lines": [
+        14266,
+        15332
+      ],
+      "sample_lower": -68969767589,
+      "sample_upper": -18014467270913470
+    },
+    {
+      "lines": [
+        14266,
+        15424
+      ],
+      "sample_lower": -1099869042824,
+      "sample_upper": -18015498019606622
+    },
+    {
+      "lines": [
+        14266,
+        15550
+      ],
+      "sample_lower": -17592357375455,
+      "sample_upper": -18031990740403024
+    },
+    {
+      "lines": [
+        14266,
+        15595
+      ],
+      "sample_lower": -281475198578681,
+      "sample_upper": -18295873499724562
+    },
+    {
+      "lines": [
+        14266,
+        15734
+      ],
+      "sample_lower": -18014435037784176,
+      "sample_upper": -1170935933330588061
+    },
+    {
+      "lines": [
+        14266,
+        15783
+      ],
+      "sample_lower": -18014400290295458,
+      "sample_upper": -90071992303767272
+    },
+    {
+      "lines": [
+        14266,
+        15872
+      ],
+      "sample_lower": -4503599862610759,
+      "sample_upper": -22517998245638328
+    },
+    {
+      "lines": [
+        14266,
+        17049
+      ],
+      "sample_lower": -9007199550228942,
+      "sample_upper": -27021597484627800
+    },
+    {
+      "lines": [
+        14266,
+        17225
+      ],
+      "sample_lower": -18014404121493441,
+      "sample_upper": -162129586575936769
+    },
+    {
+      "lines": [
+        14266,
+        17405
+      ],
+      "sample_lower": -8744155713,
+      "sample_upper": -18014407127183282
+    },
+    {
+      "lines": [
+        14266,
+        17493
+      ],
+      "sample_lower": -137637192381,
+      "sample_upper": -18014536020219950
+    },
+    {
+      "lines": [
+        14266,
+        17526
+      ],
+      "sample_lower": -2199279299809,
+      "sample_upper": -18016597566756851
+    },
+    {
+      "lines": [
+        14266,
+        17621
+      ],
+      "sample_lower": -35184629593860,
+      "sample_upper": -18049582900990545
+    },
+    {
+      "lines": [
+        14266,
+        17647
+      ],
+      "sample_lower": -562950215105658,
+      "sample_upper": -18577348502562700
+    },
+    {
+      "lines": [
+        14266,
+        17682
+      ],
+      "sample_lower": -2121427359,
+      "sample_upper": -18014399017202974
+    },
+    {
+      "lines": [
+        14414,
+        14563
+      ],
+      "sample_lower": -17314862249,
+      "sample_upper": -291886152555
+    },
+    {
+      "lines": [
+        14414,
+        14595
+      ],
+      "sample_lower": -17269720186,
+      "sample_upper": -4415072586848
+    },
+    {
+      "lines": [
+        14414,
+        14647
+      ],
+      "sample_lower": 849463886,
+      "sample_upper": -17022686896
+    },
+    {
+      "lines": [
+        14414,
+        14680
+      ],
+      "sample_lower": -17300763183,
+      "sample_upper": -70385826535356
+    },
+    {
+      "lines": [
+        14414,
+        14719
+      ],
+      "sample_lower": -17260496536,
+      "sample_upper": -1125916949020377
+    },
+    {
+      "lines": [
+        14414,
+        15055
+      ],
+      "sample_lower": -4350571799,
+      "sample_upper": -21356451286
+    },
+    {
+      "lines": [
+        14414,
+        15332
+      ],
+      "sample_lower": -17314862249,
+      "sample_upper": -85731307074
+    },
+    {
+      "lines": [
+        14414,
+        15424
+      ],
+      "sample_lower": -17260496536,
+      "sample_upper": -1116555276871
+    },
+    {
+      "lines": [
+        14414,
+        15550
+      ],
+      "sample_lower": -17260496536,
+      "sample_upper": -17609272076737
+    },
+    {
+      "lines": [
+        14414,
+        15595
+      ],
+      "sample_lower": -17260496536,
+      "sample_upper": -281492031398275
+    },
+    {
+      "lines": [
+        14414,
+        15734
+      ],
+      "sample_lower": -160110518122,
+      "sample_upper": -1152921551892010970
+    },
+    {
+      "lines": [
+        14414,
+        15783
+      ],
+      "sample_lower": -20053343507,
+      "sample_upper": -72057610835440985
+    },
+    {
+      "lines": [
+        14414,
+        15872
+      ],
+      "sample_lower": -17269720186,
+      "sample_upper": -4503616716457010
+    },
+    {
+      "lines": [
+        14414,
+        17049
+      ],
+      "sample_lower": -17260496536,
+      "sample_upper": -9007216356750899
+    },
+    {
+      "lines": [
+        14414,
+        17225
+      ],
+      "sample_lower": -22656834572,
+      "sample_upper": -144115205107610482
+    },
+    {
+      "lines": [
+        14414,
+        17405
+      ],
+      "sample_lower": -8714673196,
+      "sample_upper": -25606733811
+    },
+    {
+      "lines": [
+        14414,
+        17493
+      ],
+      "sample_lower": -17314862249,
+      "sample_upper": -154480613554
+    },
+    {
+      "lines": [
+        14414,
+        17526
+      ],
+      "sample_lower": -17260496536,
+      "sample_upper": -2216037575533
+    },
+    {
+      "lines": [
+        14414,
+        17621
+      ],
+      "sample_lower": -17327492894,
+      "sample_upper": -35201401558423
+    },
+    {
+      "lines": [
+        14414,
+        17647
+      ],
+      "sample_lower": -17269720186,
+      "sample_upper": -562966982113229
+    },
+    {
+      "lines": [
+        14414,
+        17682
+      ],
+      "sample_lower": -1205420307,
+      "sample_upper": -17488021656
+    },
+    {
+      "lines": [
+        14563,
+        14595
+      ],
+      "sample_lower": -274949931014,
+      "sample_upper": -4672829650528
+    },
+    {
+      "lines": [
+        14563,
+        14647
+      ],
+      "sample_lower": 893426120,
+      "sample_upper": -274846147510
+    },
+    {
+      "lines": [
+        14563,
+        14680
+      ],
+      "sample_lower": -274980974011,
+      "sample_upper": -70643522744005
+    },
+    {
+      "lines": [
+        14563,
+        14719
+      ],
+      "sample_lower": -274940707364,
+      "sample_upper": -1126174772480991
+    },
+    {
+      "lines": [
+        14563,
+        15055
+      ],
+      "sample_lower": -4413248624,
+      "sample_upper": -279074676795
+    },
+    {
+      "lines": [
+        14563,
+        15332
+      ],
+      "sample_lower": -68916280726,
+      "sample_upper": -343573924613
+    },
+    {
+      "lines": [
+        14563,
+        15424
+      ],
+      "sample_lower": -274940707364,
+      "sample_upper": -1374325625564
+    },
+    {
+      "lines": [
+        14563,
+        15550
+      ],
+      "sample_lower": -274940707364,
+      "sample_upper": -17866972752036
+    },
+    {
+      "lines": [
+        14563,
+        15595
+      ],
+      "sample_lower": -274940707364,
+      "sample_upper": -281749802735705
+    },
+    {
+      "lines": [
+        14563,
+        15734
+      ],
+      "sample_lower": -346061638323,
+      "sample_upper": -1152921809663348400
+    },
+    {
+      "lines": [
+        14563,
+        15783
+      ],
+      "sample_lower": -276709590515,
+      "sample_upper": -72057868606778415
+    },
+    {
+      "lines": [
+        14563,
+        15872
+      ],
+      "sample_lower": -274932396252,
+      "sample_upper": -4503874548649471
+    },
+    {
+      "lines": [
+        14563,
+        17049
+      ],
+      "sample_lower": -274932396252,
+      "sample_upper": -9007474236267654
+    },
+    {
+      "lines": [
+        14563,
+        17225
+      ],
+      "sample_lower": -280337045400,
+      "sample_upper": -144115462878947912
+    },
+    {
+      "lines": [
+        14563,
+        17405
+      ],
+      "sample_lower": -8723002851,
+      "sample_upper": -283430194425
+    },
+    {
+      "lines": [
+        14563,
+        17493
+      ],
+      "sample_lower": -137616039519,
+      "sample_upper": -412323231093
+    },
+    {
+      "lines": [
+        14563,
+        17526
+      ],
+      "sample_lower": -274932396252,
+      "sample_upper": -2473869767994
+    },
+    {
+      "lines": [
+        14563,
+        17621
+      ],
+      "sample_lower": -275007703722,
+      "sample_upper": -35459233750884
+    },
+    {
+      "lines": [
+        14563,
+        17647
+      ],
+      "sample_lower": -274949931014,
+      "sample_upper": -563224734911712
+    },
+    {
+      "lines": [
+        14563,
+        17682
+      ],
+      "sample_lower": -1205420307,
+      "sample_upper": -275320214117
+    },
+    {
+      "lines": [
+        14595,
+        14647
+      ],
+      "sample_lower": 945916701,
+      "sample_upper": -4398044321449
+    },
+    {
+      "lines": [
+        14595,
+        14680
+      ],
+      "sample_lower": -4398176140151,
+      "sample_upper": -74766717910145
+    },
+    {
+      "lines": [
+        14595,
+        14719
+      ],
+      "sample_lower": -4398135873504,
+      "sample_upper": -1130297970654930
+    },
+    {
+      "lines": [
+        14595,
+        15055
+      ],
+      "sample_lower": -4368106561,
+      "sample_upper": -4402247826075
+    },
+    {
+      "lines": [
+        14595,
+        15332
+      ],
+      "sample_lower": -68814242458,
+      "sample_upper": -4466772098552
+    },
+    {
+      "lines": [
+        14595,
+        15424
+      ],
+      "sample_lower": -1099619055330,
+      "sample_upper": -5497498774844
+    },
+    {
+      "lines": [
+        14595,
+        15550
+      ],
+      "sample_lower": -4398135873504,
+      "sample_upper": -21990241588106
+    },
+    {
+      "lines": [
+        14595,
+        15595
+      ],
+      "sample_lower": -4398135873504,
+      "sample_upper": -285873000909644
+    },
+    {
+      "lines": [
+        14595,
+        15734
+      ],
+      "sample_lower": -4434538969258,
+      "sample_upper": -1152925932783385759
+    },
+    {
+      "lines": [
+        14595,
+        15783
+      ],
+      "sample_lower": -4399791480540,
+      "sample_upper": -72061991804952354
+    },
+    {
+      "lines": [
+        14595,
+        15872
+      ],
+      "sample_lower": -4398127562392,
+      "sample_upper": -4507997746823410
+    },
+    {
+      "lines": [
+        14595,
+        17049
+      ],
+      "sample_lower": -4398127562392,
+      "sample_upper": -9011597298326447
+    },
+    {
+      "lines": [
+        14595,
+        17225
+      ],
+      "sample_lower": -4403532211540,
+      "sample_upper": -144119586077121851
+    },
+    {
+      "lines": [
+        14595,
+        17405
+      ],
+      "sample_lower": -8670512270,
+      "sample_upper": -4406628368364
+    },
+    {
+      "lines": [
+        14595,
+        17493
+      ],
+      "sample_lower": -137563548938,
+      "sample_upper": -4535521405032
+    },
+    {
+      "lines": [
+        14595,
+        17526
+      ],
+      "sample_lower": -2199110085839,
+      "sample_upper": -6597067941933
+    },
+    {
+      "lines": [
+        14595,
+        17621
+      ],
+      "sample_lower": -4398205631211,
+      "sample_upper": -39582353788243
+    },
+    {
+      "lines": [
+        14595,
+        17647
+      ],
+      "sample_lower": -4398205631211,
+      "sample_upper": -567348003747782
+    },
+    {
+      "lines": [
+        14595,
+        17682
+      ],
+      "sample_lower": -1202280928,
+      "sample_upper": -4398518388056
+    },
+    {
+      "lines": [
+        14647,
+        14680
+      ],
+      "sample_lower": 888143993,
+      "sample_upper": -70368601299780
+    },
+    {
+      "lines": [
+        14647,
+        14719
+      ],
+      "sample_lower": 888143993,
+      "sample_upper": -1125899912023131
+    },
+    {
+      "lines": [
+        14647,
+        15055
+      ],
+      "sample_lower": 893426120,
+      "sample_upper": -4193660926
+    },
+    {
+      "lines": [
+        14647,
+        15332
+      ],
+      "sample_lower": 893426120,
+      "sample_upper": -68713466753
+    },
+    {
+      "lines": [
+        14647,
+        15424
+      ],
+      "sample_lower": 893426120,
+      "sample_upper": -1099372022040
+    },
+    {
+      "lines": [
+        14647,
+        15550
+      ],
+      "sample_lower": 893426120,
+      "sample_upper": -17592182956307
+    },
+    {
+      "lines": [
+        14647,
+        15595
+      ],
+      "sample_lower": 945916701,
+      "sample_upper": -281474942277845
+    },
+    {
+      "lines": [
+        14647,
+        15734
+      ],
+      "sample_lower": 14729858,
+      "sample_upper": -1152921534799882741
+    },
+    {
+      "lines": [
+        14647,
+        15783
+      ],
+      "sample_lower": 14729858,
+      "sample_upper": -72057593746320555
+    },
+    {
+      "lines": [
+        14647,
+        15872
+      ],
+      "sample_lower": 945916701,
+      "sample_upper": -4503599688191611
+    },
+    {
+      "lines": [
+        14647,
+        17049
+      ],
+      "sample_lower": 945916701,
+      "sample_upper": -9007199372801995
+    },
+    {
+      "lines": [
+        14647,
+        17225
+      ],
+      "sample_lower": 14729858,
+      "sample_upper": -144115188018490052
+    },
+    {
+      "lines": [
+        14647,
+        17405
+      ],
+      "sample_lower": 888143993,
+      "sample_upper": -8569736565
+    },
+    {
+      "lines": [
+        14647,
+        17493
+      ],
+      "sample_lower": 849463886,
+      "sample_upper": -137462773233
+    },
+    {
+      "lines": [
+        14647,
+        17526
+      ],
+      "sample_lower": 893426120,
+      "sample_upper": -2199009310134
+    },
+    {
+      "lines": [
+        14647,
+        17621
+      ],
+      "sample_lower": 888143993,
+      "sample_upper": -35184370285225
+    },
+    {
+      "lines": [
+        14647,
+        17647
+      ],
+      "sample_lower": 945916701,
+      "sample_upper": -562949945115983
+    },
+    {
+      "lines": [
+        14647,
+        17682
+      ],
+      "sample_lower": 945916701,
+      "sample_upper": -459756257
+    },
+    {
+      "lines": [
+        14680,
+        14719
+      ],
+      "sample_lower": -70368828966981,
+      "sample_upper": -1196268585611827
+    },
+    {
+      "lines": [
+        14680,
+        15055
+      ],
+      "sample_lower": -4399149558,
+      "sample_upper": -70372940919552
+    },
+    {
+      "lines": [
+        14680,
+        15332
+      ],
+      "sample_lower": -68845285455,
+      "sample_upper": -70437387055449
+    },
+    {
+      "lines": [
+        14680,
+        15424
+      ],
+      "sample_lower": -1099650098327,
+      "sample_upper": -71468191868321
+    },
+    {
+      "lines": [
+        14680,
+        15550
+      ],
+      "sample_lower": -17592341504720,
+      "sample_upper": -87960856545003
+    },
+    {
+      "lines": [
+        14680,
+        15595
+      ],
+      "sample_lower": -70368828966981,
+      "sample_upper": -351843615866541
+    },
+    {
+      "lines": [
+        14680,
+        15734
+      ],
+      "sample_lower": -70405232062735,
+      "sample_upper": -1152991903476479236
+    },
+    {
+      "lines": [
+        14680,
+        15783
+      ],
+      "sample_lower": -70370484574017,
+      "sample_upper": -72127962419909251
+    },
+    {
+      "lines": [
+        14680,
+        15872
+      ],
+      "sample_lower": -70368820655869,
+      "sample_upper": -4573968361780307
+    },
+    {
+      "lines": [
+        14680,
+        17049
+      ],
+      "sample_lower": -70368820655869,
+      "sample_upper": -9077567991419924
+    },
+    {
+      "lines": [
+        14680,
+        17225
+      ],
+      "sample_lower": -70374593426498,
+      "sample_upper": -144185556692078748
+    },
+    {
+      "lines": [
+        14680,
+        17405
+      ],
+      "sample_lower": -8701555267,
+      "sample_upper": -70377183847470
+    },
+    {
+      "lines": [
+        14680,
+        17493
+      ],
+      "sample_lower": -137594591935,
+      "sample_upper": -70506090757788
+    },
+    {
+      "lines": [
+        14680,
+        17526
+      ],
+      "sample_lower": -2199167858547,
+      "sample_upper": -72567637294689
+    },
+    {
+      "lines": [
+        14680,
+        17621
+      ],
+      "sample_lower": -35184505111726,
+      "sample_upper": -105553046881720
+    },
+    {
+      "lines": [
+        14680,
+        17647
+      ],
+      "sample_lower": -70368838190631,
+      "sample_upper": -633318618704679
+    },
+    {
+      "lines": [
+        14680,
+        17682
+      ],
+      "sample_lower": -1208056272,
+      "sample_upper": -70369133344953
+    },
+    {
+      "lines": [
+        14719,
+        15055
+      ],
+      "sample_lower": -4399149558,
+      "sample_upper": -1125904119994407
+    },
+    {
+      "lines": [
+        14719,
+        15332
+      ],
+      "sample_lower": -68805018808,
+      "sample_upper": -1125968639800234
+    },
+    {
+      "lines": [
+        14719,
+        15424
+      ],
+      "sample_lower": -1099650098327,
+      "sample_upper": -1126999366476526
+    },
+    {
+      "lines": [
+        14719,
+        15550
+      ],
+      "sample_lower": -17592321658598,
+      "sample_upper": -1143492109289788
+    },
+    {
+      "lines": [
+        14719,
+        15595
+      ],
+      "sample_lower": -281475087214476,
+      "sample_upper": -1407374868611326
+    },
+    {
+      "lines": [
+        14719,
+        15734
+      ],
+      "sample_lower": -1125936406670940,
+      "sample_upper": -1154047434726216222
+    },
+    {
+      "lines": [
+        14719,
+        15783
+      ],
+      "sample_lower": -1125901772458337,
+      "sample_upper": -73183493672654036
+    },
+    {
+      "lines": [
+        14719,
+        15872
+      ],
+      "sample_lower": -1125899995264074,
+      "sample_upper": -5629499614525092
+    },
+    {
+      "lines": [
+        14719,
+        17049
+      ],
+      "sample_lower": -1125899995264074,
+      "sample_upper": -10133099299135476
+    },
+    {
+      "lines": [
+        14719,
+        17225
+      ],
+      "sample_lower": -1125905490380205,
+      "sample_upper": -145241087944823533
+    },
+    {
+      "lines": [
+        14719,
+        17405
+      ],
+      "sample_lower": -8661288620,
+      "sample_upper": -1125908496070046
+    },
+    {
+      "lines": [
+        14719,
+        17493
+      ],
+      "sample_lower": -137554325288,
+      "sample_upper": -1126037389106714
+    },
+    {
+      "lines": [
+        14719,
+        17526
+      ],
+      "sample_lower": -2199167858547,
+      "sample_upper": -1128098935643615
+    },
+    {
+      "lines": [
+        14719,
+        17621
+      ],
+      "sample_lower": -35184464845079,
+      "sample_upper": -1161084296618706
+    },
+    {
+      "lines": [
+        14719,
+        17647
+      ],
+      "sample_lower": -562950036668038,
+      "sample_upper": -1688849871449464
+    },
+    {
+      "lines": [
+        14719,
+        17682
+      ],
+      "sample_lower": -1202280928,
+      "sample_upper": -1125900386089738
+    },
+    {
+      "lines": [
+        15055,
+        15332
+      ],
+      "sample_lower": -4413248624,
+      "sample_upper": -72938988239
+    },
+    {
+      "lines": [
+        15055,
+        15424
+      ],
+      "sample_lower": -4425879269,
+      "sample_upper": -1103743801111
+    },
+    {
+      "lines": [
+        15055,
+        15550
+      ],
+      "sample_lower": -4399149558,
+      "sample_upper": -17596390927583
+    },
+    {
+      "lines": [
+        15055,
+        15595
+      ],
+      "sample_lower": -4368106561,
+      "sample_upper": -281479145782471
+    },
+    {
+      "lines": [
+        15055,
+        15734
+      ],
+      "sample_lower": -147251231562,
+      "sample_upper": -1152921539028412026
+    },
+    {
+      "lines": [
+        15055,
+        15783
+      ],
+      "sample_lower": -8692899302,
+      "sample_upper": -72057597971842041
+    },
+    {
+      "lines": [
+        15055,
+        15872
+      ],
+      "sample_lower": -4350571799,
+      "sample_upper": -4503603913713097
+    },
+    {
+      "lines": [
+        15055,
+        17049
+      ],
+      "sample_lower": -4350571799,
+      "sample_upper": -9007203402074616
+    },
+    {
+      "lines": [
+        15055,
+        17225
+      ],
+      "sample_lower": -21803667246,
+      "sample_upper": -144115192244011538
+    },
+    {
+      "lines": [
+        15055,
+        17405
+      ],
+      "sample_lower": -4350571799,
+      "sample_upper": -12795258051
+    },
+    {
+      "lines": [
+        15055,
+        17493
+      ],
+      "sample_lower": -4413248624,
+      "sample_upper": -141574605212
+    },
+    {
+      "lines": [
+        15055,
+        17526
+      ],
+      "sample_lower": -4350571799,
+      "sample_upper": -2203234831620
+    },
+    {
+      "lines": [
+        15055,
+        17621
+      ],
+      "sample_lower": -4425879269,
+      "sample_upper": -35188576797650
+    },
+    {
+      "lines": [
+        15055,
+        17647
+      ],
+      "sample_lower": -4368106561,
+      "sample_upper": -562954153087259
+    },
+    {
+      "lines": [
+        15055,
+        17682
+      ],
+      "sample_lower": -1211015357,
+      "sample_upper": -4685277743
+    },
+    {
+      "lines": [
+        15332,
+        15424
+      ],
+      "sample_lower": -68805018808,
+      "sample_upper": -1168189937008
+    },
+    {
+      "lines": [
+        15332,
+        15550
+      ],
+      "sample_lower": -68805018808,
+      "sample_upper": -17660910733410
+    },
+    {
+      "lines": [
+        15332,
+        15595
+      ],
+      "sample_lower": -68805018808,
+      "sample_upper": -281543670054948
+    },
+    {
+      "lines": [
+        15332,
+        15734
+      ],
+      "sample_lower": -143054448771,
+      "sample_upper": -1152921603527659844
+    },
+    {
+      "lines": [
+        15332,
+        15783
+      ],
+      "sample_lower": -70460625844,
+      "sample_upper": -72057662474097658
+    },
+    {
+      "lines": [
+        15332,
+        15872
+      ],
+      "sample_lower": -68796707696,
+      "sample_upper": -4503668415968714
+    },
+    {
+      "lines": [
+        15332,
+        17049
+      ],
+      "sample_lower": -68796707696,
+      "sample_upper": -9007268100579098
+    },
+    {
+      "lines": [
+        15332,
+        17225
+      ],
+      "sample_lower": -74201356844,
+      "sample_upper": -144115256746267155
+    },
+    {
+      "lines": [
+        15332,
+        17405
+      ],
+      "sample_lower": -8723002851,
+      "sample_upper": -77297513668
+    },
+    {
+      "lines": [
+        15332,
+        17493
+      ],
+      "sample_lower": -68878956827,
+      "sample_upper": -206190550336
+    },
+    {
+      "lines": [
+        15332,
+        17526
+      ],
+      "sample_lower": -68796707696,
+      "sample_upper": -2267737087237
+    },
+    {
+      "lines": [
+        15332,
+        17621
+      ],
+      "sample_lower": -68878956827,
+      "sample_upper": -35253098062328
+    },
+    {
+      "lines": [
+        15332,
+        17647
+      ],
+      "sample_lower": -68814242458,
+      "sample_upper": -563018672893086
+    },
+    {
+      "lines": [
+        15332,
+        17682
+      ],
+      "sample_lower": -1202280928,
+      "sample_upper": -69187533360
+    },
+    {
+      "lines": [
+        15424,
+        15550
+      ],
+      "sample_lower": -1099650098327,
+      "sample_upper": -18691637409702
+    },
+    {
+      "lines": [
+        15424,
+        15595
+      ],
+      "sample_lower": -1099619055330,
+      "sample_upper": -282574396731240
+    },
+    {
+      "lines": [
+        15424,
+        15734
+      ],
+      "sample_lower": -1173193587806,
+      "sample_upper": -1152922634279360795
+    },
+    {
+      "lines": [
+        15424,
+        15783
+      ],
+      "sample_lower": -1101378714831,
+      "sample_upper": -72058693222790810
+    },
+    {
+      "lines": [
+        15424,
+        15872
+      ],
+      "sample_lower": -1099601520568,
+      "sample_upper": -4504699164661866
+    },
+    {
+      "lines": [
+        15424,
+        17049
+      ],
+      "sample_lower": -1099601520568,
+      "sample_upper": -9008298606732119
+    },
+    {
+      "lines": [
+        15424,
+        17225
+      ],
+      "sample_lower": -1105006169716,
+      "sample_upper": -144116287494960307
+    },
+    {
+      "lines": [
+        15424,
+        17405
+      ],
+      "sample_lower": -8661288620,
+      "sample_upper": -1108046206820
+    },
+    {
+      "lines": [
+        15424,
+        17493
+      ],
+      "sample_lower": -137554325288,
+      "sample_upper": -1236829184542
+    },
+    {
+      "lines": [
+        15424,
+        17526
+      ],
+      "sample_lower": -1099601520568,
+      "sample_upper": -3298485780389
+    },
+    {
+      "lines": [
+        15424,
+        17621
+      ],
+      "sample_lower": -1099683769699,
+      "sample_upper": -36283827746419
+    },
+    {
+      "lines": [
+        15424,
+        17647
+      ],
+      "sample_lower": -1099619055330,
+      "sample_upper": -564049399569378
+    },
+    {
+      "lines": [
+        15424,
+        17682
+      ],
+      "sample_lower": -1202280928,
+      "sample_upper": -1099936226512
+    },
+    {
+      "lines": [
+        15550,
+        15595
+      ],
+      "sample_lower": -17592283732012,
+      "sample_upper": -299067139544502
+    },
+    {
+      "lines": [
+        15550,
+        15734
+      ],
+      "sample_lower": -17665858264488,
+      "sample_upper": -1152939126926487267
+    },
+    {
+      "lines": [
+        15550,
+        15783
+      ],
+      "sample_lower": -17593930115398,
+      "sample_upper": -72075185943587212
+    },
+    {
+      "lines": [
+        15550,
+        15872
+      ],
+      "sample_lower": -17592266197250,
+      "sample_upper": -4521191885458268
+    },
+    {
+      "lines": [
+        15550,
+        17049
+      ],
+      "sample_lower": -17592266197250,
+      "sample_upper": -9024791436961305
+    },
+    {
+      "lines": [
+        15550,
+        17225
+      ],
+      "sample_lower": -17597670846398,
+      "sample_upper": -144132780215756709
+    },
+    {
+      "lines": [
+        15550,
+        17405
+      ],
+      "sample_lower": -8661288620,
+      "sample_upper": -17600767003222
+    },
+    {
+      "lines": [
+        15550,
+        17493
+      ],
+      "sample_lower": -137554325288,
+      "sample_upper": -17729660039890
+    },
+    {
+      "lines": [
+        15550,
+        17526
+      ],
+      "sample_lower": -2199174800208,
+      "sample_upper": -19791206576791
+    },
+    {
+      "lines": [
+        15550,
+        17621
+      ],
+      "sample_lower": -17592341504720,
+      "sample_upper": -52776492423101
+    },
+    {
+      "lines": [
+        15550,
+        17647
+      ],
+      "sample_lower": -17592283732012,
+      "sample_upper": -580542142382640
+    },
+    {
+      "lines": [
+        15550,
+        17682
+      ],
+      "sample_lower": -1204849394,
+      "sample_upper": -17592657022914
+    },
+    {
+      "lines": [
+        15595,
+        15734
+      ],
+      "sample_lower": -281548617586026,
+      "sample_upper": -1153203009756470936
+    },
+    {
+      "lines": [
+        15595,
+        15783
+      ],
+      "sample_lower": -281476705644659,
+      "sample_upper": -72339068702908750
+    },
+    {
+      "lines": [
+        15595,
+        15872
+      ],
+      "sample_lower": -281475025518788,
+      "sample_upper": -4785074644779806
+    },
+    {
+      "lines": [
+        15595,
+        17049
+      ],
+      "sample_lower": -281475025518788,
+      "sample_upper": -9288674329390190
+    },
+    {
+      "lines": [
+        15595,
+        17225
+      ],
+      "sample_lower": -281480612909096,
+      "sample_upper": -144396662975078247
+    },
+    {
+      "lines": [
+        15595,
+        17405
+      ],
+      "sample_lower": -8661288620,
+      "sample_upper": -281483526324760
+    },
+    {
+      "lines": [
+        15595,
+        17493
+      ],
+      "sample_lower": -137554325288,
+      "sample_upper": -281612419361428
+    },
+    {
+      "lines": [
+        15595,
+        17526
+      ],
+      "sample_lower": -2199110085839,
+      "sample_upper": -283673965898329
+    },
+    {
+      "lines": [
+        15595,
+        17621
+      ],
+      "sample_lower": -35184464845079,
+      "sample_upper": -316659326873420
+    },
+    {
+      "lines": [
+        15595,
+        17647
+      ],
+      "sample_lower": -281475100858000,
+      "sample_upper": -844424901704178
+    },
+    {
+      "lines": [
+        15595,
+        17682
+      ],
+      "sample_lower": -1202280928,
+      "sample_upper": -281475416344452
+    },
+    {
+      "lines": [
+        15734,
+        15783
+      ],
+      "sample_lower": -72057667421628736,
+      "sample_upper": -1224979128560513646
+    },
+    {
+      "lines": [
+        15734,
+        15872
+      ],
+      "sample_lower": -4503673363499792,
+      "sample_upper": -1157425134502384702
+    },
+    {
+      "lines": [
+        15734,
+        17049
+      ],
+      "sample_lower": -9007270588292808,
+      "sample_upper": -1161928734190002885
+    },
+    {
+      "lines": [
+        15734,
+        17225
+      ],
+      "sample_lower": -144115259230973066,
+      "sample_upper": -1297036722832683143
+    },
+    {
+      "lines": [
+        15734,
+        17405
+      ],
+      "sample_lower": -143981519866,
+      "sample_upper": -1152921543383929656
+    },
+    {
+      "lines": [
+        15734,
+        17493
+      ],
+      "sample_lower": -208675256247,
+      "sample_upper": -1152921672276966324
+    },
+    {
+      "lines": [
+        15734,
+        17526
+      ],
+      "sample_lower": -2270221793148,
+      "sample_upper": -1152923733823503225
+    },
+    {
+      "lines": [
+        15734,
+        17621
+      ],
+      "sample_lower": -35255585776038,
+      "sample_upper": -1152956719187486115
+    },
+    {
+      "lines": [
+        15734,
+        17647
+      ],
+      "sample_lower": -563021157598997,
+      "sample_upper": -1153484484688646943
+    },
+    {
+      "lines": [
+        15734,
+        17682
+      ],
+      "sample_lower": -138940651957,
+      "sample_upper": -1152921535273949348
+    },
+    {
+      "lines": [
+        15783,
+        15872
+      ],
+      "sample_lower": -4503601435350702,
+      "sample_upper": -76561193448822516
+    },
+    {
+      "lines": [
+        15783,
+        17049
+      ],
+      "sample_lower": -9007201122968885,
+      "sample_upper": -81064793133432900
+    },
+    {
+      "lines": [
+        15783,
+        17225
+      ],
+      "sample_lower": -72057599234210646,
+      "sample_upper": -216172781779120957
+    },
+    {
+      "lines": [
+        15783,
+        17405
+      ],
+      "sample_lower": -10937087525,
+      "sample_upper": -72057602330367470
+    },
+    {
+      "lines": [
+        15783,
+        17493
+      ],
+      "sample_lower": -139209932324,
+      "sample_upper": -72057731223404138
+    },
+    {
+      "lines": [
+        15783,
+        17526
+      ],
+      "sample_lower": -2201422057499,
+      "sample_upper": -72059792769941039
+    },
+    {
+      "lines": [
+        15783,
+        17621
+      ],
+      "sample_lower": -35186120452115,
+      "sample_upper": -72092778130916130
+    },
+    {
+      "lines": [
+        15783,
+        17647
+      ],
+      "sample_lower": -562951692275074,
+      "sample_upper": -72620543705746888
+    },
+    {
+      "lines": [
+        15783,
+        17682
+      ],
+      "sample_lower": -72057593829561498,
+      "sample_upper": -72057594220387162
+    },
+    {
+      "lines": [
+        15872,
+        17049
+      ],
+      "sample_lower": -4503599779743666,
+      "sample_upper": -13510799075303956
+    },
+    {
+      "lines": [
+        15872,
+        17225
+      ],
+      "sample_lower": -4503605266548685,
+      "sample_upper": -148618787720992013
+    },
+    {
+      "lines": [
+        15872,
+        17405
+      ],
+      "sample_lower": -8670512270,
+      "sample_upper": -4503608272238526
+    },
+    {
+      "lines": [
+        15872,
+        17493
+      ],
+      "sample_lower": -137546014176,
+      "sample_upper": -4503737165275194
+    },
+    {
+      "lines": [
+        15872,
+        17526
+      ],
+      "sample_lower": -2199110085839,
+      "sample_upper": -4505798711812095
+    },
+    {
+      "lines": [
+        15872,
+        17621
+      ],
+      "sample_lower": -35184456533967,
+      "sample_upper": -4538784072787186
+    },
+    {
+      "lines": [
+        15872,
+        17647
+      ],
+      "sample_lower": -562950028356926,
+      "sample_upper": -5066549647617944
+    },
+    {
+      "lines": [
+        15872,
+        17682
+      ],
+      "sample_lower": -1580812036,
+      "sample_upper": -4503600162258218
+    },
+    {
+      "lines": [
+        17049,
+        17225
+      ],
+      "sample_lower": -9007204863699885,
+      "sample_upper": -153122387405602397
+    },
+    {
+      "lines": [
+        17049,
+        17405
+      ],
+      "sample_lower": -8661288620,
+      "sample_upper": -9007207956848910
+    },
+    {
+      "lines": [
+        17049,
+        17493
+      ],
+      "sample_lower": -137546014176,
+      "sample_upper": -9007336849885578
+    },
+    {
+      "lines": [
+        17049,
+        17526
+      ],
+      "sample_lower": -2199110085839,
+      "sample_upper": -9009398396422479
+    },
+    {
+      "lines": [
+        17049,
+        17621
+      ],
+      "sample_lower": -35184456533967,
+      "sample_upper": -9042383760405369
+    },
+    {
+      "lines": [
+        17049,
+        17647
+      ],
+      "sample_lower": -562950028356926,
+      "sample_upper": -9570149199120981
+    },
+    {
+      "lines": [
+        17049,
+        17682
+      ],
+      "sample_lower": -1202280928,
+      "sample_upper": -9007199846868602
+    },
+    {
+      "lines": [
+        17225,
+        17405
+      ],
+      "sample_lower": -17481975958,
+      "sample_upper": -144115196602536967
+    },
+    {
+      "lines": [
+        17225,
+        17493
+      ],
+      "sample_lower": -143041130307,
+      "sample_upper": -144115325495573635
+    },
+    {
+      "lines": [
+        17225,
+        17526
+      ],
+      "sample_lower": -2204497200225,
+      "sample_upper": -144117387042110536
+    },
+    {
+      "lines": [
+        17225,
+        17621
+      ],
+      "sample_lower": -35189861183115,
+      "sample_upper": -144150372403085627
+    },
+    {
+      "lines": [
+        17225,
+        17647
+      ],
+      "sample_lower": -562955523473057,
+      "sample_upper": -144678137977916385
+    },
+    {
+      "lines": [
+        17225,
+        17682
+      ],
+      "sample_lower": -144115188101730995,
+      "sample_upper": -144115188492556659
+    },
+    {
+      "lines": [
+        17405,
+        17493
+      ],
+      "sample_lower": -8735226639,
+      "sample_upper": -146046820148
+    },
+    {
+      "lines": [
+        17405,
+        17526
+      ],
+      "sample_lower": -8661288620,
+      "sample_upper": -2207593357049
+    },
+    {
+      "lines": [
+        17405,
+        17621
+      ],
+      "sample_lower": -8731046327,
+      "sample_upper": -35192954332140
+    },
+    {
+      "lines": [
+        17405,
+        17647
+      ],
+      "sample_lower": -8670512270,
+      "sample_upper": -562958529162898
+    },
+    {
+      "lines": [
+        17405,
+        17682
+      ],
+      "sample_lower": -1204849394,
+      "sample_upper": -9043803172
+    },
+    {
+      "lines": [
+        17493,
+        17526
+      ],
+      "sample_lower": -137546014176,
+      "sample_upper": -2336486393717
+    },
+    {
+      "lines": [
+        17493,
+        17621
+      ],
+      "sample_lower": -137621321646,
+      "sample_upper": -35321847368808
+    },
+    {
+      "lines": [
+        17493,
+        17647
+      ],
+      "sample_lower": -137563548938,
+      "sample_upper": -563087422199566
+    },
+    {
+      "lines": [
+        17493,
+        17682
+      ],
+      "sample_lower": -1202280928,
+      "sample_upper": -137936839840
+    },
+    {
+      "lines": [
+        17526,
+        17621
+      ],
+      "sample_lower": -2199167858547,
+      "sample_upper": -37383393905709
+    },
+    {
+      "lines": [
+        17526,
+        17647
+      ],
+      "sample_lower": -2199110085839,
+      "sample_upper": -565148968736467
+    },
+    {
+      "lines": [
+        17526,
+        17682
+      ],
+      "sample_lower": -1202280928,
+      "sample_upper": -2199483376741
+    },
+    {
+      "lines": [
+        17621,
+        17647
+      ],
+      "sample_lower": -35184474068729,
+      "sample_upper": -598134254582777
+    },
+    {
+      "lines": [
+        17621,
+        17682
+      ],
+      "sample_lower": -1205420307,
+      "sample_upper": -35184844351832
+    },
+    {
+      "lines": [
+        17647,
+        17682
+      ],
+      "sample_lower": -1238195550,
+      "sample_upper": -562950419182590
+    }
+  ],
+  "registration_sha256": "42bfd9cd6eef5b62e0e2931fdeb19be5185201ef644adcbee951cae55c5eefac",
+  "required_margin_phase64": 22274309,
+  "sample_inputs": 32811,
+  "scope": "all HMR outcomes zero, replace two rotations with one arbitrary Boolean predicate and exact phase64 angle, other phases fixed"
+}
