@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from qcompile.chemistry.circuit_attribution import catalog_index, make_sidecar, validate_sidecar
+from tools import chem_angle_comparison as comparison
 from tools.chem_angle_comparison import CATALOG_SHA, SCIENTIFIC_BASELINE, _verify_intake
 
 DIGEST = "d" * 64
@@ -32,6 +33,14 @@ def test_frozen_plan_archive_and_attribution(tmp_path: Path) -> None:
     edited["sources"][0]["authors"] = []
     with pytest.raises(ValueError, match="lacks authors"):
         catalog_index(edited)
+
+
+def test_unavailable_pilot_is_hidden_and_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(comparison.OPTIONS, "absent", "tools.nonexistent_angle_pilot_fixture")
+    assert "endpoint_cache" in comparison.available_options()
+    assert "absent" not in comparison.available_options()
+    with pytest.raises(ValueError, match="unavailable in this checkout: absent"):
+        comparison._load_option("absent")
 
 
 @pytest.mark.parametrize(

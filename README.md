@@ -850,6 +850,7 @@ bodies, above the **2,500.725** family allowance. The measurement branch
 passed the native ABI round-trip check and its bounded orientation
 grammar found no witness in either lane.
 [Endpoint-cache comparison and evidence](docs/angle-research/endpoint-cache-checkpoint-11-12-2026-03-40-38.md)
+[Selection for main](docs/angle-research/endpoint-cache-selection-11-12-2026-04-42-42.md)
 
 **Circuit and author acknowledgments.** The static cache relies on the
 temporary logical AND of Craig Gidney and its lineage in Cody Jones's

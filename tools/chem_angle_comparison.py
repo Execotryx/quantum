@@ -9,6 +9,7 @@ import time
 from dataclasses import dataclass
 from fractions import Fraction
 from importlib import import_module
+from importlib.util import find_spec
 from pathlib import Path
 from random import Random
 from zipfile import ZipFile
@@ -78,8 +79,19 @@ class SlotInput:
     binding: dict
 
 
+def available_options() -> tuple[str, ...]:
+    """List pilots whose implementations are present in this checkout."""
+    return tuple(option for option, name in OPTIONS.items() if find_spec(name) is not None)
+
+
+def _load_option(option: str):
+    if option not in available_options():
+        raise ValueError(f"ANGLE comparison option is unavailable in this checkout: {option}")
+    return import_module(OPTIONS[option])
+
+
 def _recipe_policy(option: str) -> dict[str, list[int | None]]:
-    module = import_module(OPTIONS[option])
+    module = _load_option(option)
     recipes = module.PILOT_RECIPES
     if not 1 <= len(recipes) <= MAX_RECIPES or 2 * sum(map(len, recipes.values())) > MAX_PROPOSALS:
         raise ValueError("Too many registered pilot recipes or primary proposals")
@@ -107,7 +119,7 @@ def freeze(option: str, fixture: Path, assets: Path, dependencies: dict[str, Pat
     _verify_intake()
     if revision(ROOT, "merge-base", SCIENTIFIC_BASELINE, "HEAD") != SCIENTIFIC_BASELINE:
         raise ValueError("Option source is outside the frozen scientific lineage")
-    module = import_module(OPTIONS[option])
+    module = _load_option(option)
     if not dependencies.keys() <= set(getattr(module, "DEPENDENCY_ROLES", ())):
         raise ValueError("Unregistered dependency role")
     parent = freeze_followup(ROOT, fixture, assets)
@@ -457,7 +469,7 @@ def run(path: Path, digest: str, fixture: Path, assets: Path, output: Path) -> d
     }
     try:
         session.retain_bytes("registration.json", path.read_bytes())
-        module = import_module(OPTIONS[plan["option_id"]])
+        module = _load_option(plan["option_id"])
         budget = CampaignBudget({**FOLLOWUP_LIMITS, "campaign_wall_seconds": PILOT_SECONDS})
         with budget.compute("two-lane-pilot"):
             detail = module.pilot(session)
@@ -509,7 +521,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     register = commands.add_parser("register")
-    register.add_argument("option", choices=OPTIONS)
+    register.add_argument("option", choices=available_options())
     register.add_argument("registration", type=Path)
     register.add_argument("--dependency", action="append", default=[], metavar="ROLE=PATH")
     execute = commands.add_parser("run")
