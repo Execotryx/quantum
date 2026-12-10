@@ -1,0 +1,85 @@
+{
+  "address_shots": 152320,
+  "backend_inventory_sha256": "132405912244d6232e4ea7fb3c9e941f8cbfbfe8cc51dd49ab3fccb609166237",
+  "budget": {
+    "clears_35": false,
+    "clears_development_margin": false,
+    "component_ceilings": {
+      "dfthcsos": {
+        "development": "151807487678694675637869023713075097505355585359619140625/739651366033719549548414045399269942241039220736",
+        "release": "39949338862814388325755006240282920396146206673583984375/184912841508429887387103511349817485560259805184"
+      },
+      "dqi": {
+        "development": "145735188171546888612354262764552093605141361945234375/1678753703404295506267011117139009655013376",
+        "release": "38351365308301812792724805990671603580300358406640625/419688425851073876566752779284752413753344"
+      },
+      "invsqrt": {
+        "development": "3109017347659666957063557605643777996909682388165/182137985819563593616927555011724957467017216",
+        "release": "818162459910438672911462527800994209713074312675/45534496454890898404231888752931239366754304"
+      }
+    },
+    "costs": {
+      "dfthcsos": "6064684285389887/8388608",
+      "dqi": "1911215361278949/6250",
+      "invsqrt": "6012772656482887/100000000000"
+    },
+    "development_margin": "1/20",
+    "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+    "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+    "exact_fractional_headroom": "-93736488876777871331399503835197167483173979823293608201/39949338862814388325755006240282920396146206673583984375",
+    "kind": "development_budget",
+    "projected_score": 23.399654948475852
+  },
+  "chemistry_observation": 722966705.0111159,
+  "clean_return": true,
+  "exact_total_t_times_q": "15245332",
+  "factorization_sha256": "8135499808c04fd940b2a5663581d1d6e8f4872d5a93e6d1bc984d953e0a9004",
+  "forward_charge": "12485",
+  "legal_addresses": 2380,
+  "measurement": "banked XOR reference",
+  "members": [
+    [
+      "angle_k_0.kmb",
+      "ecc8115ab5d215b43750ade2823f6ecea711be8a904ea5c061ea9c398ee3a4fc",
+      125
+    ],
+    [
+      "angle_k_1.kmb",
+      "71d2107fc05a1577b6bc2692d6c4a09c084e52b0e8141b070ada6b659cc8e7da",
+      125
+    ],
+    [
+      "angle_k_2.kmb",
+      "b70d3bc2a6156f2c39cd5642c8c3a7e5b3f0e98819092ea165b0aaed60e8d4f9",
+      125
+    ],
+    [
+      "angle_k_3.kmb",
+      "f95489e971738539ecff9212b043103fcc7e09b49d73e397cbeb4e681afdd3a3",
+      125
+    ],
+    [
+      "angle_k_4.kmb",
+      "a23919b2666b89db7a55056938c28984d0385db36885e380c4fca7be8bd14fc7",
+      125
+    ]
+  ],
+  "official_receipt_sha256": "6cdff5171fae0fd4f1be0bac1bc5782466764a4235aa7f9817909d97d5b07f09",
+  "paired_visits": true,
+  "parent_observations": [
+    "q36-retuned",
+    "tony-dqi"
+  ],
+  "phase_ok": true,
+  "protocol": "angle-native-family-development-v1",
+  "reference_comparison": "absolute only",
+  "registration_sha256": "42ef752a735f01fc1b2272ba9758da716455d54ef68c328d52d1303f6d1aa34a",
+  "reverse_charge": "12485",
+  "role": "development",
+  "scratch_ok": true,
+  "selection_ok": true,
+  "source_eligible": false,
+  "status": "PASS",
+  "table_sha256": "84f55458ceeb84878fc4b84825a3d2ea4ab323817ed4194ea1feac656129825e",
+  "tree_sha256": "497f9ba748f28dbb7d3d9ca645341347963afe9e9c45103b3c26180907963ada"
+}

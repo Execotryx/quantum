@@ -547,3 +547,9 @@
   receipt identity. Compare window schedules on both reachable cuts of the
   same member. Reject unproved guard or phase dependencies and distinguish
   search exhaustion from an independently checked exclusion.
+- Bind post-review ANGLE executions to the complete source and pricing
+  dependency closure. Keep raw artifact recovery, decoded comparison,
+  native development and portfolio qualification as separate evidence.
+- Canonicalize recovery in the common affine frame before pricing or
+  leasing a word. Price the same restored factor schedule that is emitted.
+  Bind a writer floor to its cache and transition premises before applying it.

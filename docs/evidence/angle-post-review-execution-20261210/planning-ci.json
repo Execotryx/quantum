@@ -1,0 +1,27 @@
+{
+  "scope": "hosted planning revision evidence distinct from science",
+  "head": "e77135d01f2693a06563ead5bd992ba6e4619939",
+  "workflow": "https://github.com/Execotryx/quantum/actions/runs/48559398550",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "test (macos-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Execotryx/quantum/actions/runs/48559398550/job/149197322329"
+    },
+    {
+      "name": "test (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Execotryx/quantum/actions/runs/48559398550/job/149197322901"
+    },
+    {
+      "name": "plugin",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Execotryx/quantum/actions/runs/48559398550/job/149197323068"
+    }
+  ]
+}

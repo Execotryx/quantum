@@ -1,0 +1,747 @@
+{
+  "attempt_id": "b128-completion-audit-01",
+  "blockers": [],
+  "change_id": "complete-b128-zero-weight-rows",
+  "command": [
+    "/mnt/e/sources/python/quantum/tools/chem_b128_complete_padding.py",
+    "audit",
+    "runs/angle-research-2026-12-10/b128-completion-registration.json",
+    "1959f82a0c894735cca25060a8cd66f62d191045b0dc75e8099d9dc5cba18bfd",
+    "runs/angle-research-2026-12-10/b128-completion-audit-01",
+    "runs/angle-research-2026-12-10/b128-completion-attempt-01/receipt.json",
+    "3c091916fcf8dbaa4c536b29ce667033490dd30bddb4dce7f5cb5b058fa4e8af"
+  ],
+  "control_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+  "counterexamples": [],
+  "cwd": "/mnt/e/sources/python/quantum",
+  "diagnostic_code": "verified_b128_padding_support",
+  "editable_rows": [
+    {
+      "children": [
+        0,
+        1
+      ],
+      "folded": 127,
+      "group_row": 51,
+      "physical": [
+        127,
+        255
+      ],
+      "pre_shift_row": 127,
+      "zero_weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "children": [
+        14,
+        15
+      ],
+      "folded": 255,
+      "group_row": 51,
+      "physical": [
+        1919,
+        2047
+      ],
+      "pre_shift_row": 127,
+      "zero_weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "children": [
+        4,
+        5
+      ],
+      "folded": 383,
+      "group_row": 51,
+      "physical": [
+        639,
+        767
+      ],
+      "pre_shift_row": 127,
+      "zero_weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "children": [
+        10,
+        11
+      ],
+      "folded": 511,
+      "group_row": 51,
+      "physical": [
+        1407,
+        1535
+      ],
+      "pre_shift_row": 127,
+      "zero_weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "children": [
+        8,
+        9
+      ],
+      "folded": 639,
+      "group_row": 51,
+      "physical": [
+        1151,
+        1279
+      ],
+      "pre_shift_row": 127,
+      "zero_weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "children": [
+        6,
+        7
+      ],
+      "folded": 767,
+      "group_row": 51,
+      "physical": [
+        895,
+        1023
+      ],
+      "pre_shift_row": 127,
+      "zero_weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "children": [
+        12,
+        13
+      ],
+      "folded": 895,
+      "group_row": 51,
+      "physical": [
+        1663,
+        1791
+      ],
+      "pre_shift_row": 127,
+      "zero_weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "children": [
+        2,
+        3
+      ],
+      "folded": 1023,
+      "group_row": 51,
+      "physical": [
+        383,
+        511
+      ],
+      "pre_shift_row": 127,
+      "zero_weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "children": [
+        16,
+        17
+      ],
+      "folded": 1151,
+      "group_row": 51,
+      "physical": [
+        2175,
+        2303
+      ],
+      "pre_shift_row": 127,
+      "zero_weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "elapsed_seconds": 1.4150956510000015,
+  "ended_utc": "2026-12-10T09:49:28.926612+00:00",
+  "environment": {
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.13.15"
+  },
+  "evidence_claims": {
+    "proof": {
+      "path": "runs/angle-research-2026-12-10/b128-completion-audit-01/support.json",
+      "sha256": "82748014dab6a114bf16eb37dad4c8cf3ad038f118ae70ca24197875d08356a2"
+    }
+  },
+  "evidence_level": "portable_algebra",
+  "execution_revision": "f44a665641ca8962cac0b7382ee0900d1b82e3ce",
+  "execution_sources": {
+    "contracts/contract.json": "9a2e0016cd6bdb1519cac904574ba2f8dfc0e01969a2d1129ce0f0d836852a8f",
+    "contracts/sources.lock.json": "853fed1590dd7d1b5579ebfcf19e3c6be357b2752655f678a5870ffb2dd8b1d4",
+    "src/qcompile/artifacts.py": "e22e2e031575fdef975a29bfbe6ebefc52e9ef0ba63b863b8153f96513eecc19",
+    "src/qcompile/chemistry/padding_completion.py": "30f67b12aaf5b6b152b7042945cf4d0920fe157551dd6b49b0f2a86b5a5489f5",
+    "src/qcompile/chemistry/representation.py": "66031849c8610c475e7a41032525dcb3f8a7a020f167fc099467c41c73e3d76d",
+    "src/qcompile/official.py": "e1469339e67e657edca4dde283907ce83a60095e99b6e84d31e8f97020b9dd6f",
+    "tools/banked_chemistry.py": "c9d9baad3f23951bb1b1a120a281adb2ccdd465485f107d797911f3ade3e9e48",
+    "tools/chem_angle_research.py": "78ca4648bdcb644eff7e7e1bcf012a1b2cd2ed5aed53ecc0385c9b0700808212",
+    "tools/chem_b128_complete_padding.py": "5804ab726f9a68cad3887e91910344aa703db4fa9872896bfe78f42e49182259",
+    "tools/chem_b128_pad_address.py": "c5a6a0fc8e2fb70f4e3d7bb7b976ae8299b041c10e5a9310601b4e9cb9edcfd5",
+    "uv.lock": "4f06a31150b1944e0818a5260aedee16c28cbfd233dd0baa4f7d0ce03b657ea8"
+  },
+  "format": "b128-padding-completion-v1",
+  "handoff": {
+    "address_shots_required_for_native_family": 152320,
+    "candidate_npz_sha256": "8135499808c04fd940b2a5663581d1d6e8f4872d5a93e6d1bc984d953e0a9004",
+    "decoded_receipt_sha256": "3c091916fcf8dbaa4c536b29ce667033490dd30bddb4dce7f5cb5b058fa4e8af",
+    "open_parent_tasks": [
+      "3.8",
+      "3.9",
+      "3.12"
+    ],
+    "physical_rows": 2380,
+    "qualification": "decoded_table",
+    "registration_sha256": "1959f82a0c894735cca25060a8cd66f62d191045b0dc75e8099d9dc5cba18bfd"
+  },
+  "implementation_status": "complete",
+  "inputs": {
+    "control_tables": {
+      "H1_I": {
+        "dtype": "<f4",
+        "sha256": "b1480fa93b70900bc613596cf676b4234ef8111deebf6517a772127bdd85c20c",
+        "shape": []
+      },
+      "H2_I": {
+        "dtype": "<f8",
+        "sha256": "c71e3b760c0bba89c8e508eb25ca5bba5a9714b769ddbd3771a51c33451cee37",
+        "shape": [
+          18,
+          23
+        ]
+      },
+      "Hsym_lower": {
+        "dtype": "<f4",
+        "sha256": "57e9c7d9cb56f823975bab9f56d986e4c9bd166324ffb281068a3c5646f38cdd",
+        "shape": [
+          2926
+        ]
+      },
+      "U": {
+        "dtype": "<f8",
+        "sha256": "3762712d7e12ef881ff9f677ea8a0e0f7a8d1b0cd58f0b223df065458e89025b",
+        "shape": [
+          18,
+          128,
+          76
+        ]
+      },
+      "W": {
+        "dtype": "<f8",
+        "sha256": "16fc3f8b93d7f3644ddb2d1afddbb7aeb35adf1bc811e283e2d86ff4e0605e36",
+        "shape": [
+          18,
+          128,
+          23
+        ]
+      },
+      "angle_words": {
+        "dtype": "<i8",
+        "sha256": "213db9c34e806cbb690705545974befbb054fcdbd43faa1849be591227c46f45",
+        "shape": [
+          2380,
+          75
+        ]
+      },
+      "tree_edges": {
+        "dtype": "<i8",
+        "sha256": "005008d033fd87c46849756bf14e61eef3b3f53301f9dbea8efdd078aa600aeb",
+        "shape": [
+          75,
+          2
+        ]
+      }
+    },
+    "endpoint_frame": {
+      "dtype": "<i8",
+      "sha256": "82c8b8711a4c4064e46c5e0f7a59d3678884942a5686809943dc6539c74842b3",
+      "shape": [
+        2380
+      ]
+    },
+    "folded_mapping": {
+      "dtype": "<i8",
+      "sha256": "1e9906f1e44e86341bca9e7ed78a945d07ad8f41b236e0750812ebaa92fec04d",
+      "shape": [
+        2380
+      ]
+    },
+    "historical_inputs": {
+      "docs/evidence/aggregate36-20261126/chem-b128-compact-header-cloud.json": "95ef4529c062684ddb40417fa563b41b6bcf5cd18b503d9504d5635d0e12a795",
+      "docs/evidence/aggregate36-20261126/chem-b128-six-cache-lifetimes-wsl.json": "97591d2885375f96b22b06bffcbe62c84851497b8672b2436a94f544965685f9",
+      "docs/evidence/aggregate36-20261126/degree35-optimization-freeze-v2.json": "127bb343b9a96dd477b109c77e18b981670d29ef30b3af2732944a7abdd57bae"
+    },
+    "registered_backend_inventory_sha256": "132405912244d6232e4ea7fb3c9e941f8cbfbfe8cc51dd49ab3fccb609166237"
+  },
+  "limits": {
+    "completions": 1,
+    "controls": 1,
+    "decoded_comparison_atol": 1e-10,
+    "threads": 1
+  },
+  "outcome": "completed",
+  "preflight": {
+    "path": "runs/angle-research-2026-12-10/b128-completion-audit-01/preflight.json",
+    "sha256": "ebc1e76658958eb5bba64bcb9a3fbd647d922fd320c24e138dfef37921c79b6c"
+  },
+  "receipt_id": "cbc54584a64a8d26092d9fab8bf122e640a3d1973480489979f1757a398f8194",
+  "registration_sha256": "1959f82a0c894735cca25060a8cd66f62d191045b0dc75e8099d9dc5cba18bfd",
+  "requested_stage": "audit",
+  "reviewed_baseline": "f44a665641ca8962cac0b7382ee0900d1b82e3ce",
+  "run_id": "b128-completion-audit-01",
+  "schema_version": 1,
+  "scope": {
+    "data_kind": "registered_table"
+  },
+  "started_utc": "2026-12-10T09:49:27.612312+00:00"
+}

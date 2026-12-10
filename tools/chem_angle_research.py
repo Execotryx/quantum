@@ -7,6 +7,7 @@ import platform
 import secrets
 import subprocess
 from datetime import UTC, datetime
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -44,6 +45,29 @@ BACKEND_CONFIG = "vendor/backend.json"
 METRIC = "vendor/metric/google-quantum-ai-metric.ipynb"
 KICKMIX = "vendor/official/kickmix/kickmix.so"
 CONTRACT = "contracts/contract.json"
+
+
+# The router control predated typed dependency receipts. It is the only
+# supported legacy native fragment and can be adapted only at its audited digests.
+HISTORICAL_ROUTER = {
+    "members": "481651291132a9d03fbb2132c3bd2e6a280ca49ade1dd315964e8110e71184eb",
+    "native": "384063adb7ea9519b923dafd7badfa5de80e5fe768cae657163b1b5e80236baf",
+    "phase": "5cf028868041695d4b0cd56dd9f5aa15899405a8b0a1d9720426f58862beee9a",
+}
+RECEIPT_PREREQUISITES = {
+    "portable_algebra": frozenset({"proof"}),
+    "decoded_pass": frozenset({"table", "decoded"}),
+    "native_fragment_pass": frozenset({"members", "native", "phase"}),
+    "native_slot_pass": frozenset({"members", "native", "phase", "endpoint_support"}),
+    "native_family_pass": frozenset({"members", "native", "phase", "endpoint_support", "decoded", "resources"}),
+}
+NATIVE_SCOPES = {
+    "native_fragment_pass": "router_fragment",
+    "native_slot_pass": "angle_slot",
+    "native_family_pass": "angle_family",
+}
+NATIVE_IDENTITY = ("table_sha256", "backend_inventory_sha256", "member_inventory_sha256")
+NATIVE_CHECKS = ("phase_ok", "scratch_ok", "selection_ok")
 
 
 def official_angle_inputs(contract: dict) -> dict[str, str]:
@@ -208,72 +232,190 @@ def verify_continuation(parent: Path, expected_sha256: str, receipt: dict) -> No
         raise ValueError("Unrelated, stale, or completed attempt cannot be resumed")
 
 
+def _completed(record: dict) -> bool:
+    return (
+        record.get("outcome") == "completed"
+        and not record.get("blockers")
+        and not record.get("skipped")
+        and record.get("status", "PASS") == "PASS"
+    )
+
+
+def _chemistry_metrics(root: Path, metrics: dict) -> None:
+    bounds = read_json(root / CONTRACT)["fields"]["chemistry.residual_bound"]["value"]
+    measured = [metrics[key] for key in ("error_1", "error_2", "Lambda", "E_gap", "lambda_eff")]
+    if (
+        metrics["gap_in_domain"] is not True
+        or any(type(value) not in (int, float) or not math.isfinite(value) for value in measured)
+        or not (0 <= metrics["error_1"] <= bounds["error_1_max"])
+        or not (0 <= metrics["error_2"] <= bounds["error_2_max"])
+        or metrics["Lambda"] <= bounds["Lambda_floor"]
+        or not bounds["E_gap_floor"] < metrics["E_gap"] < 2 * metrics["Lambda"]
+        or metrics["lambda_eff"] <= 0
+    ):
+        raise ValueError("Decoded evidence fails the pinned chemistry accuracy contract")
+
+
+def _historical_router(record: dict, dependencies: dict) -> None:
+    scope = record["scope"]
+    execution = dependencies["phase"]
+    result = dependencies["native"]
+    registered = dependencies["members"]
+    if (
+        {key: record["evidence_claims"][key]["sha256"] for key in HISTORICAL_ROUTER} != HISTORICAL_ROUTER
+        or record["registration_sha256"] != result["registration_sha256"]
+        or execution["research_registration_sha256"] != HISTORICAL_ROUTER["members"]
+        or registered["format"] != FORMAT
+        or scope.get("table_sha256") != execution["table_sha256"]
+        or scope.get("backend_sha256") != execution["backend_sha256"]
+    ):
+        raise ValueError("Legacy router receipt differs from the original audited inputs")
+    modes = [row for row in result["router_modes"] if row["mode"] == scope.get("mode")]
+    if (
+        len(modes) != 1
+        or modes[0]["legal_points"] != scope.get("legal_addresses")
+        or modes[0]["trajectories"] != modes[0]["legal_points"] * execution["shots_per_address"]
+    ):
+        raise ValueError("Legacy router fragment coverage changed")
+
+
+def _native_dependencies(root: Path, level: str, record: dict, dependencies: dict) -> None:
+    scope = record["scope"]
+    if level == "native_fragment_pass" and scope.get("adapter") == "router-native-original-v1":
+        _historical_router(record, dependencies)
+        return
+    binding = {"registration_sha256": record["registration_sha256"], **{key: scope.get(key) for key in NATIVE_IDENTITY}}
+    if scope.get("kind") != NATIVE_SCOPES[level] or not all(is_digest(item) for item in binding.values()):
+        raise ValueError("Native receipt lacks an exact scope, table, backend or member identity")
+    for role, dependency in dependencies.items():
+        if (
+            dependency.get("format") != f"angle-native-{role}-v1"
+            or dependency.get("scope") != scope
+            or dependency.get("binding") != binding
+            or dependency.get("evidence_level") != level
+            or not _completed(dependency)
+        ):
+            raise ValueError(f"{role} dependency is not completed same-artifact native evidence")
+    members = dependencies["members"]["members"]
+    if (
+        not isinstance(members, dict)
+        or not members
+        or identity(members) != binding["member_inventory_sha256"]
+        or any(
+            Path(name).name != name
+            or "/" in name
+            or chr(92) in name
+            or not name.endswith(".kmb")
+            or not is_digest(member["sha256"])
+            or not 1 <= positive_int(member["declared_width"], "declared native width") <= 128
+            for name, member in members.items()
+        )
+    ):
+        raise ValueError("Native member inventory is invalid")
+    native, phase = dependencies["native"], dependencies["phase"]
+    addresses = positive_int(scope["legal_addresses"], "legal addresses")
+    shots = positive_int(native["shots_per_address"], "shots per address")
+    if (
+        native.get("address_shots") != addresses * shots
+        or any(native.get(key) is not True for key in NATIVE_CHECKS)
+        or phase.get("phase_ok") is not True
+        or phase.get("verified_trajectories") != addresses * shots
+    ):
+        raise ValueError("Native coverage, phase, scratch or selection proof is incomplete")
+    if level == "native_fragment_pass":
+        return
+    endpoints = dependencies["endpoint_support"]
+    if (
+        native.get("paired_visits") is not True
+        or endpoints.get("physical_coverage") != addresses
+        or endpoints.get("same_serialized_members") is not True
+        or endpoints.get("all_words_verified") is not True
+    ):
+        raise ValueError("Native endpoint support does not prove both visits")
+    if level == "native_slot_pass":
+        return
+    decoded, resources = dependencies["decoded"], dependencies["resources"]
+    slots = positive_int(scope["slots"], "ANGLE slots")
+    expected_members = {f"angle_k_{index}.kmb" for index in range(slots)}
+    if (
+        set(members) != expected_members
+        or shots != 64
+        or native.get("clean_return") is not True
+        or decoded.get("official_numeric_pass") is not True
+    ):
+        raise ValueError("Native family member, decoded accuracy, coverage or return is incomplete")
+    _chemistry_metrics(root, decoded["metrics"])
+    width = positive_int(resources["full_Q_total"], "whole-task width")
+    forward, reverse, fixed, total = (
+        Fraction(resources[key]) for key in ("forward_mean", "reverse_mean", "fixed_charge", "full_T_total")
+    )
+    if (
+        width < max(member["declared_width"] for member in members.values())
+        or min(forward, reverse, fixed) < 0
+        or total <= 0
+        or total != forward + reverse + fixed
+    ):
+        raise ValueError("Native family resources do not reconcile")
+
+
 def check_receipt(root: Path, record: dict, require_level: str) -> None:
-    """Check typed evidence and the hashes of the records that supply it."""
+    """Check receipt prerequisites at their own scope and evidence level."""
     level = record["evidence_level"]
     if (require_level not in LEVELS or level not in LEVELS or record["outcome"] not in OUTCOMES
-            or record["registration_sha256"] is None or not is_digest(record["registration_sha256"])):
+            or not is_digest(record["registration_sha256"])):
         raise ValueError("Invalid ANGLE receipt vocabulary or registration")
-    if require_level == "none":
-        return
     if require_level in {"source_qualified", "release_verified"}:
         raise ValueError("Evaluate source qualification and release with the existing portfolio lineage and paired auditor")
-    scope = record.get("scope", {})
+    if type(record.get("schema_version")) is not int or record["schema_version"] != 1:
+        raise ValueError("Unsupported ANGLE receipt schema version")
+    if require_level == "none":
+        return
     claims = record.get("evidence_claims", {})
-    if (record["outcome"] != "completed" or record.get("blockers") or record.get("skipped")
-            or require_level != level or not claims):
+    if not _completed(record) or require_level != level or not claims:
         raise ValueError("Requested evidence level has not been established")
-    required = {
-        "portable_algebra": {"proof"},
-        "decoded_pass": {"table", "decoded"},
-        "native_fragment_pass": {"members", "native", "phase"},
-        "native_slot_pass": {"members", "native", "phase", "endpoint_support"},
-        "native_family_pass": {"members", "native", "phase", "endpoint_support", "decoded", "resources"},
-    }[level]
+    required = RECEIPT_PREREQUISITES[level]
     if not required <= claims.keys():
         raise ValueError("Receipt is missing required evidence references")
-    references = {}
-    for ref in claims.values():
-        if ref["path"] in references:
-            raise ValueError("Evidence references must identify distinct records")
-        references[ref["path"]] = ref["sha256"]
+    references = {ref["path"]: ref["sha256"] for ref in claims.values()}
+    if len(references) != len(claims):
+        raise ValueError("Evidence references must identify distinct records")
     check_input_paths(root, references)
+    if level in NATIVE_SCOPES:
+        dependencies = {
+            role: trusted_registration(root / claims[role]["path"], claims[role]["sha256"]) for role in required
+        }
+        for role, ref in claims.items():
+            if role not in required and sha256(root / ref["path"]) != ref["sha256"]:
+                raise ValueError(f"Evidence changed: {ref['path']}")
+        _native_dependencies(root, level, record, dependencies)
+        return
     for name, digest in references.items():
         if sha256(root / name) != digest:
             raise ValueError(f"Evidence changed: {name}")
-    if level == "decoded_pass":
-        decoded = read_json(root / claims["decoded"]["path"])
-        expected = record["artifacts"]
-        if (scope.get("data_kind") != "registered_table"
-                or not is_digest(record.get("control_sha256"))
-                or not is_digest(scope.get("table_sha256"))
-                or scope["table_sha256"] != expected["candidate_folded_table"]["sha256"]
-                or claims["table"]["sha256"] != expected["research_npz"]["sha256"]
-                or decoded != record.get("decoded")):
-            raise ValueError("Decoded evidence differs from the frozen control and candidate")
-        bounds = read_json(root / CONTRACT)["fields"]["chemistry.residual_bound"]["value"]
-        for item in (decoded["control"], decoded["candidate"]):
-            metrics = item["metrics"]
-            if (item["official_numeric_pass"] is not True or metrics["gap_in_domain"] is not True
-                    or not all(math.isfinite(value) for value in metrics.values())
-                    or not (0 <= metrics["error_1"] <= bounds["error_1_max"])
-                    or not (0 <= metrics["error_2"] <= bounds["error_2_max"])
-                    or metrics["Lambda"] <= bounds["Lambda_floor"]
-                    or not bounds["E_gap_floor"] < metrics["E_gap"] < 2 * metrics["Lambda"]
-                    or metrics["lambda_eff"] <= 0):
-                raise ValueError("Decoded evidence fails the pinned chemistry accuracy contract")
-    if level in {"native_slot_pass", "native_family_pass"}:
-        native = read_json(root / claims["native"]["path"])
-        if (native.get("status") != "PASS" or not is_digest(scope.get("table_sha256"))
-                or native.get("table_sha256") != scope["table_sha256"]
-                or native.get("registration_sha256") != record["registration_sha256"]
-                or native.get("paired_visits") is not True or native.get("phase_ok") is not True
-                or native.get("scratch_ok") is not True or native.get("selection_ok") is not True):
-            raise ValueError("Native evidence must prove both visits with clean phase, scratch and selection")
-        if level == "native_family_pass":
-            addresses = positive_int(scope["legal_addresses"], "legal addresses")
-            if native.get("address_shots") != addresses * 64 or native.get("clean_return") is not True:
-                raise ValueError("Native family coverage or clean return is incomplete")
+    if level == "portable_algebra":
+        proof = read_json(root / claims["proof"]["path"])
+        if any(key in proof for key in ("outcome", "status")) and (
+            proof.get("outcome", "completed") != "completed" or proof.get("status", "PASS") != "PASS"
+        ):
+            raise ValueError("Portable proof records a negative outcome")
+        return
+    scope = record["scope"]
+    decoded = read_json(root / claims["decoded"]["path"])
+    expected = record["artifacts"]
+    if (
+        scope.get("data_kind") != "registered_table"
+        or not is_digest(record.get("control_sha256"))
+        or not is_digest(scope.get("table_sha256"))
+        or scope["table_sha256"] != expected["candidate_folded_table"]["sha256"]
+        or claims["table"]["sha256"] != expected["research_npz"]["sha256"]
+        or decoded != record.get("decoded")
+    ):
+        raise ValueError("Decoded evidence differs from the frozen control and candidate")
+    for item in (decoded["control"], decoded["candidate"]):
+        if item["official_numeric_pass"] is not True:
+            raise ValueError("Decoded evidence records failure")
+        _chemistry_metrics(root, item["metrics"])
+
 
 
 def limit_outcome(observed: dict[str, int], limits: dict[str, int]) -> dict:
@@ -309,6 +451,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.action == "check-receipt":
         try:
             record = trusted_registration(args.path, args.expected_sha256)
+            if not is_digest(record.get('registration_sha256')):
+                raise ValueError('Invalid ANGLE receipt registration identity')
         except (OSError, ValueError) as error:
             parser.exit(2, f"{error}\n")
         try:

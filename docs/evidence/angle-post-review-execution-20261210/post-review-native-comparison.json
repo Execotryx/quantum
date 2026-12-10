@@ -1,0 +1,154 @@
+{
+  "backend_inventory_sha256": "132405912244d6232e4ea7fb3c9e941f8cbfbfe8cc51dd49ab3fccb609166237",
+  "companion_registration_sha256": "b9e1636e5bc7e2c7ce5c676b37503dcce95ea3e81a014d267a68367e9d0622aa",
+  "cost_delta_exact": "0",
+  "evidence_level": "native_reference_comparison",
+  "implementation_state": "implemented",
+  "metric_deltas": {
+    "E_SOS": 0.0,
+    "E_gap": 0.0,
+    "Lambda": 0.0,
+    "error_1": 0.0,
+    "error_2": 0.0,
+    "lambda_eff": 0.0
+  },
+  "observations": {
+    "completed": {
+      "address_shots": 152320,
+      "family_receipt_sha256": "c6437e92b74ad697a02bddf65b5dddef29e598b0d0238cd138a837b3be36e5b2",
+      "mean_angle_forward": "12485",
+      "mean_angle_reverse": "12485",
+      "member_width": 125,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 289.17592509550525,
+        "error_1": 0.019999990000000512,
+        "error_2": 0.019903430876783805,
+        "gap_in_domain": true,
+        "lambda_eff": 47.42216863569229
+      },
+      "official_score_cost": 722966705.0111159,
+      "official_submission_sha256": "7a9eed5dedb42469b062bb3c2c8322965f4dad50058f791c91716f00aa7a8b49",
+      "physical_addresses": 2380,
+      "resource_comparison": {
+        "chemistry_cost": "99363787331827917117/137438953472",
+        "cost_product": "260020064309885359278276387268507429648965415278423/19342813113834066795298816",
+        "directional_sum": "24970",
+        "equal_integer_cap": 1250,
+        "fixed_non_angle_charge": "6924",
+        "forward": "12485",
+        "normalization": "26070612914649/549755813888",
+        "remaining_sum_room": "-5236002041442819942807167156653111784756040797193588702/233029415298307618550116011457479067038719762966125",
+        "reserve_equal_integer_cap": 1014,
+        "reserve_met": false,
+        "reserve_sum_cap": "2364652760259255651138590019007771201159736589640762228/1165147076491538092750580057287395335193598814830625",
+        "reverse": "12485",
+        "source_eligible": false,
+        "sum_cap": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+        "threshold_met": false,
+        "whole_task_width": 478
+      },
+      "serialized_members": [
+        [
+          "angle_k_0.kmb",
+          "ecc8115ab5d215b43750ade2823f6ecea711be8a904ea5c061ea9c398ee3a4fc",
+          125
+        ],
+        [
+          "angle_k_1.kmb",
+          "71d2107fc05a1577b6bc2692d6c4a09c084e52b0e8141b070ada6b659cc8e7da",
+          125
+        ],
+        [
+          "angle_k_2.kmb",
+          "b70d3bc2a6156f2c39cd5642c8c3a7e5b3f0e98819092ea165b0aaed60e8d4f9",
+          125
+        ],
+        [
+          "angle_k_3.kmb",
+          "f95489e971738539ecff9212b043103fcc7e09b49d73e397cbeb4e681afdd3a3",
+          125
+        ],
+        [
+          "angle_k_4.kmb",
+          "a23919b2666b89db7a55056938c28984d0385db36885e380c4fca7be8bd14fc7",
+          125
+        ]
+      ],
+      "source_eligible": false,
+      "whole_task_width": 478
+    },
+    "original": {
+      "address_shots": 152320,
+      "family_receipt_sha256": "4b6f924708570778987c28575680e70bfaa530e19cf291325c9f23744009a97e",
+      "mean_angle_forward": "12485",
+      "mean_angle_reverse": "12485",
+      "member_width": 125,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 289.17592509550525,
+        "error_1": 0.019999990000000512,
+        "error_2": 0.019903430876783805,
+        "gap_in_domain": true,
+        "lambda_eff": 47.42216863569229
+      },
+      "official_score_cost": 722966705.0111159,
+      "official_submission_sha256": "947b37c419f7da23f8a24757a9c10c58664e3aa3f2089e0211d97660e234eba7",
+      "physical_addresses": 2380,
+      "resource_comparison": {
+        "chemistry_cost": "99363787331827917117/137438953472",
+        "cost_product": "260020064309885359278276387268507429648965415278423/19342813113834066795298816",
+        "directional_sum": "24970",
+        "equal_integer_cap": 1250,
+        "fixed_non_angle_charge": "6924",
+        "forward": "12485",
+        "normalization": "26070612914649/549755813888",
+        "remaining_sum_room": "-5236002041442819942807167156653111784756040797193588702/233029415298307618550116011457479067038719762966125",
+        "reserve_equal_integer_cap": 1014,
+        "reserve_met": false,
+        "reserve_sum_cap": "2364652760259255651138590019007771201159736589640762228/1165147076491538092750580057287395335193598814830625",
+        "reverse": "12485",
+        "source_eligible": false,
+        "sum_cap": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+        "threshold_met": false,
+        "whole_task_width": 478
+      },
+      "serialized_members": [
+        [
+          "angle_k_0.kmb",
+          "e4fd4b5421d6cfa6368600ef559685a9d65daad0203f67cfc0207b2c77e63008",
+          125
+        ],
+        [
+          "angle_k_1.kmb",
+          "90da2da2a254097b504f767558a83668423426ef7a0b6ebacdf954495cb2d27f",
+          125
+        ],
+        [
+          "angle_k_2.kmb",
+          "5cc0c8233252ac77babac9246d7640bc10f5b4c19beeac6a01967e1d0aeec17f",
+          125
+        ],
+        [
+          "angle_k_3.kmb",
+          "d2cf3c95f520cdf21ce33f2828c468df1690f9cb6b6dd5bfd4e04ab174ac2bc3",
+          125
+        ],
+        [
+          "angle_k_4.kmb",
+          "66f4861156da39e7b357327d1faa3e86be781d6dd5defbf81094d85505042b5c",
+          125
+        ]
+      ],
+      "source_eligible": false,
+      "whole_task_width": 478
+    }
+  },
+  "outcome": "completed",
+  "promotion_eligible": false,
+  "registration_sha256": "b26e98bd6c16c105d5b890fc2bdf02ae8def3adc0b8b0508961d2f5f25bf6266",
+  "schema": "angle-post-review-native-comparison-v1",
+  "scope": "complete development references with the banked XOR writer"
+}
