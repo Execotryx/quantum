@@ -1,0 +1,42 @@
+{
+  "factorization_hash": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "scope": "contiguous J5, both legal endpoints on 76 complete 16-address blocks. All first controls with one or two active bits in address+word coordinates, arbitrary affine second control, and arbitrary constant target fanout. Rank drop is an output coefficient observation with no demonstrated CCX savings.",
+  "slots": [
+    {
+      "slot": 0,
+      "previous_endpoint_sha256": "a351c7378575758c3c7843a60281a2a25c68cd5762615affdec25405bec1e2f7",
+      "next_endpoint_sha256": "beea36b9cde1d425f3538677e11defa4affe72839f6eeb548ec3559693452ef5",
+      "word_bits": 35,
+      "mixed_output_rank": 30,
+      "quadratic_derivative_span_rank": 980,
+      "quadratic_intersection_rank": 30,
+      "first_controls_tested": 1081,
+      "hits_count": 0,
+      "first_hits": []
+    },
+    {
+      "slot": 1,
+      "previous_endpoint_sha256": "beea36b9cde1d425f3538677e11defa4affe72839f6eeb548ec3559693452ef5",
+      "next_endpoint_sha256": "6f8116a0333d8ab2954a5b605375aac558fc099def04c4c7b769437f9784de78",
+      "word_bits": 35,
+      "mixed_output_rank": 30,
+      "quadratic_derivative_span_rank": 945,
+      "quadratic_intersection_rank": 30,
+      "first_controls_tested": 1081,
+      "hits_count": 0,
+      "first_hits": []
+    },
+    {
+      "slot": 5,
+      "previous_endpoint_sha256": "3fd5466dc5abd681c927850b3d23ea1701560d6697369927e57542fe39bcb00b",
+      "next_endpoint_sha256": "b7b039ec2e7da929e439b0d2f63ea9c21cd94ff098b5b3410777956ef6fbb233",
+      "word_bits": 35,
+      "mixed_output_rank": 30,
+      "quadratic_derivative_span_rank": 945,
+      "quadratic_intersection_rank": 30,
+      "first_controls_tested": 1081,
+      "hits_count": 0,
+      "first_hits": []
+    }
+  ]
+}

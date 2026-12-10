@@ -1,5 +1,9 @@
 # Project guidance
 
+The v2 score-35 budget reads prices from pinned receipts. Its portable replay
+and explicit native inventory check are development evidence. Use the existing
+paired portfolio workflow for release qualification.
+
 An inverse-square-root modular phase certificate cancels every retained
 predicate and includes the verifier's rounding uncertainty. Price the result
 at the pinned arithmetic charge and scope it to that value trace.

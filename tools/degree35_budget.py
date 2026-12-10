@@ -17,6 +17,10 @@ FREEZE = ROOT / "docs/evidence/aggregate36-20261126/degree35-plan-freeze.json"
 OPTIMIZATION_FREEZE = FREEZE.with_name("degree35-optimization-freeze-v1.json")
 OPTIMIZATION_SHA256 = "f70195a24a85fde47d5a6635533497e4a7db2fdc144b7db9a3582d0425379836"
 OPTIMIZATION_BASE = "7028d879d9bc9f54e94b101e364f2b1030f6f4be"
+CURRENT_FREEZE = FREEZE.with_name("degree35-optimization-freeze-v2.json")
+CURRENT_SHA256 = "127bb343b9a96dd477b109c77e18b981670d29ef30b3af2732944a7abdd57bae"
+CURRENT_BASE = "7d60603426691a846b7e7f8e4cf47750390e614e"
+RUNTIME_LOCKED = ("vendor/backend.json", "vendor/metric/google-quantum-ai-metric.ipynb")
 DEFAULT_MARGIN = Fraction(1, 20)
 
 
@@ -41,25 +45,37 @@ def verify_freeze(root: Path, record: dict) -> dict:
     return read_json(root / record["controls_registration"])["baseline_costs"]
 
 
-def verify_optimization_freeze(root: Path, path: Path, expected_sha256: str = OPTIMIZATION_SHA256) -> dict:
+def trusted_registration(path: Path, expected_sha256: str) -> dict:
     raw = path.read_bytes()
     record = json.loads(raw, object_pairs_hook=unique_object)
     if hash_bytes(raw).hexdigest() != expected_sha256:
         raise ValueError("Optimization registration differs from its trusted digest")
-    if (set(record) != {"format", "parent_commit", "controls_registration", "selected_controls", "inputs"}
-            or record["format"] != "degree35-optimization-freeze-v1" or record["parent_commit"] != OPTIMIZATION_BASE
-            or set(record["selected_controls"]) != set(TASKS)):
-        raise ValueError("Unexpected optimization registration")
+    if not isinstance(record, dict):
+        raise ValueError("Expected an optimization registration object")
+    return record
+
+
+def check_input_paths(root: Path, pins: dict) -> None:
     root = root.resolve()
-    pins = record["inputs"]
-    if record["controls_registration"] not in pins:
-        raise ValueError("Baseline registration is missing from the trusted inventory")
     for name, digest in pins.items():
         relative = PurePosixPath(name)
         if (relative.as_posix() != name or relative.is_absolute() or not relative.parts
                 or ".." in relative.parts or "\\" in name or ":" in name or not is_digest(digest)
                 or not (root / name).resolve().is_relative_to(root)):
             raise ValueError(f"Invalid pinned input: {name}")
+
+
+def verify_optimization_freeze(root: Path, path: Path, expected_sha256: str = OPTIMIZATION_SHA256) -> dict:
+    record = trusted_registration(path, expected_sha256)
+    if (set(record) != {"format", "parent_commit", "controls_registration", "selected_controls", "inputs"}
+            or record["format"] != "degree35-optimization-freeze-v1" or record["parent_commit"] != OPTIMIZATION_BASE
+            or set(record["selected_controls"]) != set(TASKS)):
+        raise ValueError("Unexpected optimization registration")
+    pins = record["inputs"]
+    if record["controls_registration"] not in pins:
+        raise ValueError("Baseline registration is missing from the trusted inventory")
+    check_input_paths(root, pins)
+    for name in pins:
         if not (root / name).is_file():
             raise ValueError(f"Missing pinned input: {name}")
     baselines = verify_freeze(root, {**record, "format": AT_LEAST_35})
@@ -68,6 +84,97 @@ def verify_optimization_freeze(root: Path, path: Path, expected_sha256: str = OP
     cost_product_ceiling(baselines, 35)
     return {"baseline_costs": baselines, "selected_controls": record["selected_controls"],
             "registration_sha256": expected_sha256}
+
+
+def pinned_inputs(root: Path, pins: dict) -> None:
+    check_input_paths(root, pins)
+    for name, expected in pins.items():
+        if not (root / name).is_file():
+            raise ValueError(f"Missing pinned input: {name}")
+        if sha256(root / name) != expected:
+            raise ValueError(f"Frozen bytes changed: {name}")
+
+
+def receipt_cost(value: object) -> Fraction:
+    if not isinstance(value, (str, float, int)) or isinstance(value, bool):
+        raise ValueError("Expected a numeric receipt cost")
+    try:
+        result = Fraction(value)
+    except (ValueError, OverflowError, ZeroDivisionError) as exc:
+        raise ValueError("Expected a finite receipt cost") from exc
+    if result <= 0:
+        raise ValueError("Receipt cost must be positive")
+    return result
+
+
+def verify_current_freeze(root: Path, path: Path, expected_sha256: str = CURRENT_SHA256, *,
+                          verify_runtime: bool = False) -> dict:
+    record = trusted_registration(path, expected_sha256)
+    if record.get("format") != "degree35-optimization-freeze-v2" or record.get("parent_commit") != CURRENT_BASE:
+        raise ValueError("Unexpected current optimization registration")
+    inputs = record["inputs"]
+    legacy = OPTIMIZATION_FREEZE.relative_to(ROOT).as_posix()
+    if inputs.get(legacy) != OPTIMIZATION_SHA256:
+        raise ValueError("Previous optimization registration is missing or changed")
+    mandatory = {"contracts/sources.lock.json", "contracts/contract.json", "uv.lock", "configs/release-zlib.json"}
+    if not mandatory <= inputs.keys():
+        raise ValueError("Current registration is missing trusted environment inputs")
+    pinned_inputs(root, inputs)
+    runtime = record["runtime_inputs"]
+    check_input_paths(root, runtime)
+    lock = read_json(root / "contracts/sources.lock.json")["sources"]
+    locked_hashes = {item["path"]: item["sha256"] for item in lock.values()}
+    if any(not runtime.get(item) or runtime[item] != locked_hashes.get(item) for item in RUNTIME_LOCKED):
+        raise ValueError("Lock and current runtime inventory disagree")
+    if verify_runtime:
+        pinned_inputs(root, runtime)
+
+    def receipt(name: str) -> dict:
+        if name not in inputs:
+            raise ValueError(f"Receipt is outside the trusted inventory: {name}")
+        return read_json(root / name)
+
+    control = receipt(record["controls_registration"])
+    baselines = control["baseline_costs"]
+    cost_product_ceiling(baselines, 35)
+    observed = receipt(record["public_comparison"])
+    if (observed["registration_sha256"] != inputs[record["controls_registration"]]
+            or observed["archive_sha256"] != control["public_comparison"]["archive_sha256"]):
+        raise ValueError("Public comparison differs from its registered archive")
+    previous = receipt(record["source_archive_certificate"])
+    rebuilt = receipt(record["source_archive_rebuild"])
+    if (previous["status"] != "verified_above_20" or previous["metric_sha256"] != runtime[RUNTIME_LOCKED[1]]
+            or set(previous["verifications"]) != {"metric", "confirmation"}
+            or previous["archive_sha256"] != rebuilt["archive_sha256"] or previous["members"] != rebuilt["member_sha256"]):
+        raise ValueError("Source archive evidence needs both roles under the pinned metric")
+
+    components = {}
+    for name, component in record["components"].items():
+        data = receipt(component["receipt"])
+        key = component.get("entry")
+        if key:
+            data = data["entries"][key]
+        identity = data[component["identity_field"]]
+        task = component["task"]
+        source = component.get("source_rebuild")
+        if not is_digest(identity) or (key and key != identity) or task not in TASKS:
+            raise ValueError(f"Invalid component identity: {name}")
+        if source:
+            builds_record = receipt(source)
+            builds = builds_record["builds"]
+            intake = receipt(component["source_intake"])["dqi_source"]
+            if (intake["archive_sha256"] != builds_record["archive_sha256"] or intake["dqi_sha256"] != identity
+                    or len(builds) != 2 or builds[0]["build"] == builds[1]["build"]
+                    or any(build["members"].get(f"{task}.kmb") != identity for build in builds)):
+                raise ValueError(f"Source rebuilds do not bind the same component: {name}")
+        components[name] = {**component, "artifact_sha256": identity,
+                            "exact_cost": str(receipt_cost(data[component["cost_field"]]))}
+
+    return {"baseline_costs": baselines, "components": components, "projections": record["projections"],
+            "public_comparison": observed, "source_archive": previous,
+            "runtime_inputs_verified": verify_runtime, "runtime_input_count": len(runtime),
+            "registration_sha256": expected_sha256, "parent_commit": record["parent_commit"],
+            "research_base": record["research_base"]}
 
 
 def allowance(baselines: dict, supplied: dict[str, Fraction], *, width: int | None = None,
@@ -114,6 +221,35 @@ def allowance(baselines: dict, supplied: dict[str, Fraction], *, width: int | No
     return result
 
 
+def current_frontier(registration: dict, *, margin: Fraction = DEFAULT_MARGIN) -> dict:
+    components = registration["components"]
+    baselines = registration["baseline_costs"]
+
+    def price(costs: dict) -> dict:
+        budget = allowance(baselines, {task: receipt_cost(cost) for task, cost in costs.items()}, margin=margin)
+        headroom = Fraction(budget["exact_fractional_headroom"])
+        budget["exact_required_cost_product_reduction"] = str(max(Fraction(0), -headroom / (1 - headroom)))
+        return budget
+
+    observed = registration["public_comparison"]
+    source = registration["source_archive"]
+    projections = {}
+    for name, selected in registration["projections"].items():
+        if set(selected) != set(TASKS) or any(task != components[key]["task"] for task, key in selected.items()):
+            raise ValueError(f"Projection does not reference one observation per task: {name}")
+        projections[name] = {"components": selected, "budget": price({
+            task: components[key]["exact_cost"] for task, key in selected.items()})}
+    return {"kind": "development_frontier", "registration_sha256": registration["registration_sha256"],
+            "parent_commit": registration["parent_commit"], "research_base": registration["research_base"],
+            "runtime_input_count": registration["runtime_input_count"], "runtime_inputs_verified": registration["runtime_inputs_verified"],
+            "public_cloud_comparison": {"archive_sha256": observed["archive_sha256"],
+                                        "observed_score": observed["aggregate"], "budget": price(observed["costs"])},
+            "historical_rebuilt_archive": {"archive_sha256": source["archive_sha256"], "roles": {
+                role: {"observed_score": result["aggregate"], "budget": price(result["costs"])}
+                for role, result in source["verifications"].items()}},
+            "component_observations": components, "projections": projections}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for component in TASKS:
@@ -122,11 +258,25 @@ if __name__ == "__main__":
     parser.add_argument("--failures", type=int, default=0)
     parser.add_argument("--shots", type=int, default=102400)
     parser.add_argument("--margin", type=Fraction, default=DEFAULT_MARGIN)
-    parser.add_argument("--registration", choices=("historical", "optimization-v1"), default="historical")
+    parser.add_argument("--registration", choices=("historical", "optimization-v1", "optimization-v2"), default="historical")
+    parser.add_argument("--verify-runtime", action="store_true", help="Verify the v2 native asset inventory as well")
     args = parser.parse_args()
     costs = {name: getattr(args, name) for name in TASKS if getattr(args, name) is not None}
-    registration = (verify_optimization_freeze(ROOT, OPTIMIZATION_FREEZE) if args.registration == "optimization-v1"
-                    else {"baseline_costs": verify_freeze(ROOT, read_json(FREEZE))})
+    if args.verify_runtime and args.registration != "optimization-v2":
+        parser.error("--verify-runtime requires --registration optimization-v2")
+    if args.registration == "optimization-v2":
+        registration = verify_current_freeze(ROOT, CURRENT_FREEZE, verify_runtime=args.verify_runtime)
+        if not costs:
+            if args.width is not None or args.failures or args.shots != 102400:
+                parser.error("Supply two component costs when deriving a DQI allowance")
+            print(json.dumps(current_frontier(registration, margin=args.margin), indent=2, sort_keys=True))
+            raise SystemExit(0)
+        registration = {key: registration[key] for key in (
+            "baseline_costs", "registration_sha256", "parent_commit", "runtime_input_count", "runtime_inputs_verified")}
+    elif args.registration == "optimization-v1":
+        registration = verify_optimization_freeze(ROOT, OPTIMIZATION_FREEZE)
+    else:
+        registration = {"baseline_costs": verify_freeze(ROOT, read_json(FREEZE))}
     baselines = registration.pop("baseline_costs")
     report = allowance(baselines, costs, width=args.width, failures=args.failures, shots=args.shots, margin=args.margin)
     print(json.dumps({**report, **registration, "component_cost_evidence": "user_supplied_development"},

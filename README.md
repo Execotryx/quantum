@@ -525,6 +525,13 @@ For the v245 ANGLE family, the separated four-word lookup requires at least
 four-word compiler emitted **4,472** per pass before native phase verification.
 [Rotation and ANGLE resource bounds](docs/degree35-phase-and-angle-resource-bounds-10-12-2026-07-33-00.md)
 
+The score-35 v2 registration derives the current limits from hashed receipts.
+The **33.59920** public projection needs an **11.53%** lower cost product.
+Using Tony Li's twice-rebuilt DQI projects **33.59861** with the measured v245
+chemistry and public Q36 price. Its 96-draw expected DQI cost is **305.794B**,
+compared with a **270.514B** allowance at those companion prices.
+[Reproducible frontier and endpoint screens](docs/degree35-evidence-frontier-v2-10-12-2026-07-44-00.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

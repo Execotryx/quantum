@@ -1,5 +1,8 @@
 # Project instructions
 
+- Keep the v2 score-35 development registration pinned separately from v1.
+  Derive prices from the bound receipts and distinguish portable budget replay
+  from native asset checks and paired release verification.
 - For a fixed inverse-square-root rotation schedule, a modular deletion
   witness must cancel every retained predicate and allow verifier rounding.
   The resulting bound is scoped to the pinned value trace.

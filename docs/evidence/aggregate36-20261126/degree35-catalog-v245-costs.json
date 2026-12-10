@@ -1,0 +1,67 @@
+{
+  "catalog_sha256": "02d35b7046311ffeff48225e5237fc257f79ef21059ea9b1ebf03c5bc30630f7",
+  "catalog_url": "https://www.kaggle.com/datasets/manwithacat/vqcc-apache-public-circuits/versions/245",
+  "catalog_version": 245,
+  "entries": {
+    "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1": {
+      "dqi_expected_basis": "",
+      "dqi_expected_cost": "",
+      "licence": "Apache-2.0",
+      "local_report_sha256": "0b7f19934582dfbcc6ece291fd641d80e46329bae9c287eb4fee938713cbca2f",
+      "local_score_tier": "local official verifier, default salt",
+      "local_task_score": "60127.786384860774",
+      "qubits": "36",
+      "sha256": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1",
+      "source_notebook_url": "https://www.kaggle.com/code/ozertuu/google-quantum-ai-vqcc-33-62172-sota-apex",
+      "task": "invsqrt"
+    },
+    "1e3077c34b0888390dbaeff60eda4748d7e47a14359cff04137bda3495743019": {
+      "dqi_expected_basis": "",
+      "dqi_expected_cost": "",
+      "licence": "Apache-2.0",
+      "local_report_sha256": "7eba20ed39bbac6613c5360f68ecf7248cc2230f170e50a63b5be874f02a6fc4",
+      "local_score_tier": "local official verifier, default salt",
+      "local_task_score": "60127.72656482887",
+      "qubits": "36",
+      "sha256": "1e3077c34b0888390dbaeff60eda4748d7e47a14359cff04137bda3495743019",
+      "source_notebook_url": "https://www.kaggle.com/code/mos3santos/quantum-ai-vqcc-33-62344",
+      "task": "invsqrt"
+    },
+    "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52": {
+      "dqi_expected_basis": "96-draw sweep",
+      "dqi_expected_cost": "305794457804.63184",
+      "external_full_default_draw": {
+        "circuit_sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+        "num_qubits": 900,
+        "phase_errors": 0,
+        "receipt_sha256": "b76a54ac42139e064629428e2c1818d6d895974980dff39cb4cc8afb284d5dba",
+        "receipt_url": "https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-11-26-exp074-source-built-v20-chemistry.json",
+        "score": 305041647011.3978,
+        "status": "PASS",
+        "value_errors": 0,
+        "verified_shots": 102400
+      },
+      "licence": "Apache-2.0",
+      "local_report_sha256": "f84d162bcbf084a148cc0a8a8e357ebec9fd39356500c338655ff6cf350fd6bc",
+      "local_score_tier": "local official verifier, default salt",
+      "local_task_score": "305041647011.3978",
+      "qubits": "900",
+      "sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+      "source_notebook_url": "https://www.kaggle.com/code/tonylica/quantum-ai-32-85306-ready",
+      "task": "dqi"
+    },
+    "6f292c66cf0b24c0c462aafbb499e050c5dd45274fa712bdcdcb59eb6679c03e": {
+      "dqi_expected_basis": "96-draw sweep",
+      "dqi_expected_cost": "305778717495.14294",
+      "licence": "Apache-2.0",
+      "local_report_sha256": "399080554bef8f086ae3dec8b095d50f0e64422d0f136f80d0ce721fa5c12150",
+      "local_score_tier": "local official verifier, default salt",
+      "local_task_score": "306425274449.66595",
+      "qubits": "900",
+      "sha256": "6f292c66cf0b24c0c462aafbb499e050c5dd45274fa712bdcdcb59eb6679c03e",
+      "source_notebook_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+      "task": "dqi"
+    }
+  },
+  "scope": "exact public catalog price cells and a reported external default-salt draw"
+}

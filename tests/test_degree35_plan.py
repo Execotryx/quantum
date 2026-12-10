@@ -16,10 +16,16 @@ from qcompile.invsqrt.checkpoint_model import (
 from qcompile.invsqrt.checkpoint_search import InterpolatedCurvature
 from qcompile.io import sha256, write_json
 from tools.degree35_budget import (
+    CURRENT_FREEZE,
+    CURRENT_SHA256,
     OPTIMIZATION_BASE,
     OPTIMIZATION_FREEZE,
     OPTIMIZATION_SHA256,
+    ROOT,
     allowance,
+    current_frontier,
+    receipt_cost,
+    verify_current_freeze,
     verify_freeze,
     verify_optimization_freeze,
 )
@@ -101,6 +107,37 @@ class PlanTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Frozen bytes changed"):
                     verify_freeze(root, record)
                 path.write_bytes(before)
+
+    def test_current_frontier_uses_bound_receipts_and_preserves_evidence_classes(self) -> None:
+        record = verify_current_freeze(ROOT, CURRENT_FREEZE)
+        result = current_frontier(record)
+        self.assertEqual(result["registration_sha256"], CURRENT_SHA256)
+        self.assertFalse(result["runtime_inputs_verified"])
+        self.assertAlmostEqual(result["public_cloud_comparison"]["observed_score"], 33.20483975308007)
+        self.assertAlmostEqual(result["historical_rebuilt_archive"]["roles"]["confirmation"]["observed_score"], 26.783031917711348)
+        components = result["component_observations"]
+        self.assertEqual(components["v245-chemistry"]["evidence_class"], "official_component")
+        self.assertEqual(components["tony-dqi"]["source_status"], "rebuilt_pending_qualification")
+        self.assertEqual(Fraction(components["tony-dqi"]["exact_cost"]), Fraction("305794457804.63184"))
+        planning = result["projections"]["v245-public-combination"]["budget"]
+        self.assertAlmostEqual(planning["projected_score"], 33.5992006960155)
+        dqi = Fraction(planning["component_ceilings"]["dqi"]["release"])
+        self.assertAlmostEqual(float(dqi) / 1e9, 270.51413279, places=4)
+        self.assertAlmostEqual(float(Fraction(planning["exact_required_cost_product_reduction"])), 0.11532688, places=6)
+        self.assertFalse(planning["clears_35"])
+
+    def test_current_freeze_rejects_replaced_bytes_before_reading_receipts(self) -> None:
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "registration.json"
+            path.write_bytes(CURRENT_FREEZE.read_bytes().replace(b"v245-chemistry", b"replaced"))
+            with self.assertRaisesRegex(ValueError, "trusted digest"):
+                verify_current_freeze(ROOT, path)
+            path.write_bytes(CURRENT_FREEZE.read_bytes())
+            with self.assertRaisesRegex(ValueError, "Missing pinned input"):
+                verify_current_freeze(Path(temp), path)
+        for value in (True, "Infinity", -1, "0", float("nan"), "1/0"):
+            with self.assertRaises(ValueError):
+                receipt_cost(value)
 
     def test_checkpoint_bit_order_and_rounding(self) -> None:
         coefficients = [(0, 0, 0)] * 256
