@@ -796,6 +796,19 @@ directions. The paired-child control costs **12,470**. The measured
 recovery benefit gate remains open.
 [Block-bilinear comparison and evidence](docs/angle-research/block-bilinear-writer-11-12-2026-00-23-10.md)
 
+**2026-12-11 02:01:31 +05:00 — follow-up and independent Astra plan review.**
+The portable dictionary control lowers the frozen families to **25,084 / 24,780**
+combined charged gates. Astra's stronger legal block-local argument still gives
+an affine floor of **7,438** against the held **2,500.725** allowance. A verified
+cross-block witness exists, but its specified residual completion already costs
+at least **2,550** for slot zero's two visits before preparation. The new plan
+corrects response attribution, ports the control and scoped certificates, then
+preserves the witness with an early rejection gate and isolated primitive tests.
+Implementation and native qualification remain separate future work.
+[Codex follow-up plan](docs/angle-research/writer-followup-implementation-plan-11-12-2026.md) ·
+[OpenSpec tasks](openspec/changes/implement-angle-writer-followup/tasks.md) ·
+[Review and Astra evidence](docs/evidence/angle-writer-followup-review-20261211/README.md)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
