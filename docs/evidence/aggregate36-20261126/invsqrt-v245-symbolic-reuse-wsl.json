@@ -1,0 +1,24 @@
+{
+  "advanced_unconditional_resets": 449,
+  "candidate_sample_arithmetic_total": 1502875248,
+  "candidate_sample_phase_margin_phase64": 58803258,
+  "candidate_static_arithmetic": 1714,
+  "classification": "symbolic_width_screen",
+  "control_sample_arithmetic_total": 1502875248,
+  "input_assembly_sha256": "d2b2322d6499ba2ff77d94581c5336a66f946eda66e65ba73c87436b42d449af",
+  "interval_peak": 36,
+  "lent_input_segments": 28,
+  "original_width": 36,
+  "output_assembly_sha256": "927a66acac3b89a739169d7518dc1b96ff62747b1b1cc6266a9b3bf01e0d1dfc",
+  "pruned_identities": 447,
+  "released_scratch_intervals": 1125,
+  "sample_driver_sha256": "b0dde4113ab46cf3af3e9716bade2bc96f32b339a9663ce771dd5d30ad24821d",
+  "sample_shots": 1048576,
+  "seeds": [
+    35107,
+    35111
+  ],
+  "shared_product_replacements": 0,
+  "width": 36,
+  "width_optimizer_sha256": "6f845697a55178c57a81fdbba41789616b7ca1bb830bf0acc66d77f201ed3f5a"
+}

@@ -460,11 +460,20 @@ and zero relaxed measured-bank candidates.
 
 The proposed 45-gate field multiplier would add **15,357** charged
 gates per shot to banked D4, which already uses 42 gates per product.
-The four exposed field entry intervals in public v227
-execute **850** gates per shot in total. Pricing a larger substitution
-requires proving and counting eligible operations in the inherited
-native stages.
+The exact public v227 decoder's direct multiply-accumulate windows
+also cap at **42** CCXs, giving a 42-gate transplant zero potential
+savings in that scope. Google Cloud reproduced the bound.
 [Field multiplication research and credits](docs/degree35-dqi-field-substitution-10-12-2026-05-55-00.md)
+· [Native DQI screen](docs/degree35-native-arithmetic-screens-10-12-2026-06-22-00.md#direct-field-products-in-the-public-v227-dqi-decoder)
+
+**Ertuğrul Özer**'s Q36 inverse-square-root circuit and **Márcio Santos**'s
+retuned version differ at 29 angles with identical arithmetic. At least
+**19** fine rotations are needed on the fixed unguarded schedule. The
+optimistic cost floor with the measured arithmetic is **56,024.86**,
+above the **56,000** development allocation. The symbolic reuse pass
+retained Q36 and reproduced the same executed arithmetic over the
+development sample.
+[Phase bound, cloud receipt and credits](docs/degree35-native-arithmetic-screens-10-12-2026-06-22-00.md#fine-rotation-count-in-the-public-q36-inverse-square-root)
 
 The public v245 chemistry family passed all **78,016** cloud verifier
 trajectories and lowered cost from **249.04M** to **244.22M** at 405

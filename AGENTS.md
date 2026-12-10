@@ -454,3 +454,9 @@
   tail. Scope finite-precision bounds to that exact dictionary.
 - A fixed-word channel continuation pins its exact starting factorization,
   descending channel stages and starts in the reference registration.
+- A direct DQI field-transplant ceiling transports control forms and
+  output directions through the same affine frame. Test all feasible
+  suffixes and keep guarded value gates and measurements as boundaries.
+- An inverse-square-root phase-count bound checks the circular gap at
+  every legal input. Bind the available exact phase grid and the measured
+  arithmetic cost before pricing a fixed unguarded rotation schedule.
