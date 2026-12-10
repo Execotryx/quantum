@@ -1,0 +1,92 @@
+{
+  "baseline": {
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "Lambda": 282.42443715178246,
+    "error_1": 0.01999998999999991,
+    "error_2": 0.019999990000000054,
+    "gap_in_domain": true,
+    "lambda_eff": 46.861490637288696
+  },
+  "levels": [
+    {
+      "accepted_checkpoint_sha256": null,
+      "break_even_angle_per_pass_at_held_companions": 2427.5442063074697,
+      "exact_refit_residuals_ha": [
+        0.02728393971661065,
+        0.025653859931359928,
+        0.02516116016024043,
+        0.024838438887871114,
+        0.024570890745302016,
+        0.02434232998721544,
+        0.02414391318503666,
+        0.023969833831376932,
+        0.023815586990454655,
+        0.02367802200885098,
+        0.023554441210069617,
+        0.023442920812345176,
+        0.02334169884159487
+      ],
+      "initial_residual_ha": 0.027283939716610757,
+      "maximum_offset_contraction_error": 6.661338147750939e-16,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 282.53561007391426,
+        "error_1": 0.01999998999999982,
+        "error_2": 0.023341698841595003,
+        "gap_in_domain": true,
+        "lambda_eff": 46.870777314344
+      },
+      "omitted_parent_rows": [
+        122,
+        16,
+        41,
+        7,
+        65,
+        20,
+        56,
+        110,
+        8,
+        42,
+        121,
+        100,
+        44,
+        124,
+        88,
+        46,
+        108,
+        5
+      ],
+      "passes_decoded_accuracy": false,
+      "resource_projection": {
+        "angle_family_size": 15,
+        "batch": 5,
+        "brot": 7,
+        "fixed_toffolis": 6498,
+        "heuristic_temporary": 287,
+        "legal_addresses": 2344,
+        "max_loader_temporary_under_cap": 81,
+        "minimum_task_qubits": 406,
+        "optimistic_angle_toffolis_per_pass": {
+          "joint": 2805.165825650905,
+          "measured_companions": 2351.437909975146
+        },
+        "projected_cost_at_control_loader_charge": 248988885.24216,
+        "selection_qubits": 12,
+        "shape": [
+          18,
+          126,
+          23
+        ]
+      },
+      "shape": [
+        18,
+        126,
+        23
+      ]
+    }
+  ],
+  "registration_sha256": "e03c0d856dfba89b2fdc846271eec1f1a6a441744a9ea02c64c2e380b90e2df2",
+  "scope": "decoded projector pruning with frozen words and offsets"
+}

@@ -1,0 +1,18 @@
+{
+  "compiler_sha256": "b183352b347455bd121c2e3cd5587f72b82ebfb1c94b0ccce494c5c16465f04f",
+  "driver_sha256": "2d24f76b225ede03ed3033038d4d7e11ad6694ee9c943b1a3f2754f1a01d4400",
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "loader_low_bits": 4,
+  "native_metrics_salt": "score35-chem-v245-address-order-1210",
+  "official_backend_sha256": "1c804910c45671b803044bb2182f7dd9e5caece811ba8b9f0857eb4369278973",
+  "probe_slots": [
+    0,
+    3,
+    5,
+    11,
+    14
+  ],
+  "source_effort": 2,
+  "source_seed": 534,
+  "variants": "two bank widths, both residue and one-body policies"
+}

@@ -1,0 +1,132 @@
+{
+  "scope": "local whole chemistry component only; exact gauge and v245 retained factorization",
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "compiler_sha256": "b183352b347455bd121c2e3cd5587f72b82ebfb1c94b0ccce494c5c16465f04f",
+  "angle_table_sha256": "8c12e26a4aaded6743b79c2cdb2d0d199e4242ae23ce3b3efd410dfc9cd8bbcc",
+  "seed": 35275,
+  "compiler_seed": 534,
+  "compiler_effort": 2,
+  "elapsed_seconds": 25.42306436300001,
+  "slots": [
+    {
+      "slot": 0,
+      "width": 128,
+      "charge": 324,
+      "sha256": "014baf0d0294c3f3389ec12f59e6573c30e531f7c3f072c6d969fb14052bce18"
+    },
+    {
+      "slot": 1,
+      "width": 127,
+      "charge": 303,
+      "sha256": "b557bcf3d92dc1375cabe186a460ba599ff09f27682ce3be3bbb2ce9624ebf12"
+    },
+    {
+      "slot": 2,
+      "width": 127,
+      "charge": 291,
+      "sha256": "f29bee1d0b46c0304c9c51ead4c07fac50161709f0c38317df385b7e8bb08c54"
+    },
+    {
+      "slot": 3,
+      "width": 127,
+      "charge": 291,
+      "sha256": "8659be350578c1a4d2cf370356bcbd47e38ba755c2cdd196ec82e5998744c090"
+    },
+    {
+      "slot": 4,
+      "width": 127,
+      "charge": 302,
+      "sha256": "690e3d11b2e9ffd91324037e42f748e63e98f29b7f4e9272475495c93e3d5586"
+    },
+    {
+      "slot": 5,
+      "width": 127,
+      "charge": 302,
+      "sha256": "a129d38465384cef3edbe51fe29a2f483e25ccda1f6a46094d0a0d4a18c5d6d5"
+    },
+    {
+      "slot": 6,
+      "width": 127,
+      "charge": 302,
+      "sha256": "2c2d6d288a58338f4017e4760c393e51b22b97ab8a09b259b1e8dde3116d5a3c"
+    },
+    {
+      "slot": 7,
+      "width": 127,
+      "charge": 291,
+      "sha256": "9677271591dea6d8bb7dbfd0d32c81f0b220259587cc7e783e4a9aef794f159d"
+    },
+    {
+      "slot": 8,
+      "width": 127,
+      "charge": 291,
+      "sha256": "13dfc0a96d5764cea8b93b46279da6c5387211b5b73454d32e93c468e1fc547a"
+    },
+    {
+      "slot": 9,
+      "width": 127,
+      "charge": 302,
+      "sha256": "b31a85a13d16e6d01bb3265f00ad7f60b830647c6097cc5b6b4f1e74b798956d"
+    },
+    {
+      "slot": 10,
+      "width": 127,
+      "charge": 301,
+      "sha256": "c87bf72304a0f63d2239449f694eae5d378049c3a664e069dd0099c7ed5f5ff1"
+    },
+    {
+      "slot": 11,
+      "width": 127,
+      "charge": 291,
+      "sha256": "db965141c946d7b9d15068d4de3e78270813a0509b107ff9fc38643ef4b57dcc"
+    },
+    {
+      "slot": 12,
+      "width": 128,
+      "charge": 308,
+      "sha256": "c1515a34ba561008d2e54b60a1f099226abc5756d6d1b28c66dba3ea9cfa6522"
+    }
+  ],
+  "brot": 7,
+  "batch_size": 6,
+  "metrics": {
+    "error_1": 0.019999990000000138,
+    "error_2": 0.019999990000000224,
+    "Lambda": 282.4244371517825,
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "lambda_eff": 46.861490637288696,
+    "gap_in_domain": true
+  },
+  "resources": {
+    "brot": 7,
+    "keep_bits": 10,
+    "angles_toffoli_per_pass": 3899.0,
+    "angles_toffoli": 7798.0,
+    "angles_qubits": 128,
+    "angles_selection_qubits": 11,
+    "angles_persistent_qubits": 42,
+    "angles_temporary_qubits": 75,
+    "outer_state_prep_toffoli": 335,
+    "inner_state_prep_toffoli": 4137,
+    "givens_rotations_toffoli": 1950,
+    "outer_state_prep_persistent_qubits": 40,
+    "outer_state_prep_temporary_qubits": 90,
+    "outer_state_prep_qubits": 130,
+    "inner_state_prep_persistent_qubits": 43,
+    "inner_state_prep_temporary_qubits": 287,
+    "inner_state_prep_qubits": 330,
+    "heuristic_persistent_qubits": 83,
+    "heuristic_temporary_qubits": 287,
+    "heuristic_toffoli": 6422,
+    "heuristic_qubits": 370,
+    "persistent_qubits": 125,
+    "temporary_qubits": 287,
+    "toffoli": 14220.0,
+    "qubits": 412,
+    "angles_within_cap": true
+  },
+  "score": 274544603.50724506,
+  "submission_sha256": "d3e9fb4776271bd2ea883d4915b80f164b1c6317e7170fa910460f9b039fbad5",
+  "verified_shots": 78016
+}

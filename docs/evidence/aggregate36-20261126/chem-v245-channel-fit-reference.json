@@ -1,0 +1,14 @@
+{
+  "classification": "public_v245_frozen_word_channel_fit",
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "public_comparison": {
+    "member_sha256": {
+      "dfthcsos/submission.npz": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d"
+    }
+  },
+  "fixed_dictionary_channels": {
+    "source_shape": [9, 127, 45],
+    "stages": [35],
+    "seeds": [36043]
+  }
+}

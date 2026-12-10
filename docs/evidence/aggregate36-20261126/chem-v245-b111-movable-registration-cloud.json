@@ -1,0 +1,13 @@
+{
+  "continuous_gate_ha": 0.019,
+  "driver_sha256": "088ea7ff486a1897c4ac5c88945c40053678d3c079570e2daa1986522df41ffe",
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "initializer": "reference channel pursuit",
+  "omission_receipt_sha256": "413ac81e0485b5d5fa4e0c462f82a13598161287582773433f713adfb468c9e2",
+  "polish_evaluations": 128,
+  "shape": [
+    9,
+    111,
+    45
+  ]
+}

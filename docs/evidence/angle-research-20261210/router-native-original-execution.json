@@ -1,0 +1,14 @@
+{
+  "backend_sha256": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+  "driver_sha256": "c7aa5f54a05d1bfd1229f394bbeb6179c437be3ff23db5e510814e71548ec2b0",
+  "frame_source_sha256": "0d2669606f7c90b63cafbfe1d428329f117368e3271b13065e0b0888d28a0609",
+  "full_family_development_salt": null,
+  "full_family_shots_per_address": 64,
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "reference_slots": 0,
+  "research_registration_sha256": "481651291132a9d03fbb2132c3bd2e6a280ca49ade1dd315964e8110e71184eb",
+  "router_source_sha256": "c5a6a0fc8e2fb70f4e3d7bb7b976ae8299b041c10e5a9310601b4e9cb9edcfd5",
+  "seed": 35120610,
+  "shots_per_address": 4,
+  "table_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca"
+}

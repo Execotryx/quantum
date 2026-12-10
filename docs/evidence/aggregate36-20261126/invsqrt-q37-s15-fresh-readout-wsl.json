@@ -1,0 +1,86 @@
+{
+  "scope": "Any free linear replacement at one node, independently selected chart masks and arbitrary free input-to-output XOR transfer. All other operand/readout coefficients fixed.",
+  "cap": 4096,
+  "records": [
+    {
+      "j": 0,
+      "chart0_probes": 4096,
+      "matching_chart1": 0,
+      "global_nodes": 0
+    },
+    {
+      "j": 1,
+      "chart0_probes": 4096,
+      "matching_chart1": 136,
+      "global_nodes": 0
+    },
+    {
+      "j": 2,
+      "chart0_probes": 4096,
+      "matching_chart1": 0,
+      "global_nodes": 0
+    },
+    {
+      "j": 3,
+      "chart0_probes": 4096,
+      "matching_chart1": 0,
+      "global_nodes": 0
+    },
+    {
+      "j": 4,
+      "chart0_probes": 4096,
+      "matching_chart1": 0,
+      "global_nodes": 0
+    },
+    {
+      "j": 5,
+      "chart0_probes": 4096,
+      "matching_chart1": 64,
+      "global_nodes": 0
+    },
+    {
+      "j": 6,
+      "chart0_probes": 4096,
+      "matching_chart1": 0,
+      "global_nodes": 0
+    },
+    {
+      "j": 7,
+      "chart0_probes": 4096,
+      "matching_chart1": 0,
+      "global_nodes": 0
+    },
+    {
+      "j": 8,
+      "chart0_probes": 4096,
+      "matching_chart1": 0,
+      "global_nodes": 0
+    },
+    {
+      "j": 9,
+      "chart0_probes": 4096,
+      "matching_chart1": 32,
+      "global_nodes": 0
+    },
+    {
+      "j": 10,
+      "chart0_probes": 4096,
+      "matching_chart1": 16,
+      "global_nodes": 0
+    },
+    {
+      "j": 11,
+      "chart0_probes": 4096,
+      "matching_chart1": 0,
+      "global_nodes": 0
+    },
+    {
+      "j": 12,
+      "chart0_probes": 4096,
+      "matching_chart1": 16,
+      "global_nodes": 0
+    }
+  ],
+  "winner": null,
+  "seconds": 6.2723046
+}

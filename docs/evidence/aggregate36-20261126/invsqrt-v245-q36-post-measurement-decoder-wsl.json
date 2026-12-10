@@ -1,0 +1,56 @@
+{
+  "counter_sources": {
+    "engine/branch_prover.py": "3d009334f8d4f37e10368ea5d46b21fa67eace7c3076f476a0b83f166cc769c2",
+    "tests/fourier_resource_expectation.py": "5a1b70a4a3153becf0013a42fbecdc1b442a0924cc4d971be2cc96fbfb0c1134"
+  },
+  "hashes": {
+    "runs/astra-q36-cube-fold-1210.kmx": "76e5b61e004341239d50fd46bb539018f8628a8347151c94fff77f777c8ff727",
+    "runs/astra-q36-cube-fold-1210.py": "29624e7c9051a6c90a9d10de310fd7cc5da32f6f8caf66dd9b2db8dedeacf651",
+    "runs/astra-q36-handoff-receipt-1210.py": "982b914c27aa122b0ea95b55ade891640d933f3306f194e74abc201a3bc278ed",
+    "runs/astra-q36-local-synth-1210.json": "44e1d5fc0c16dd57ff2200ae700583540e81be189331995b8bd1f5eb53c994ef",
+    "runs/astra-q36-local-synth-1210.py": "a2ec8ee64d7e3d4c629161a15dc230a09788076962418d2ea913d9de1641f0b8",
+    "runs/astra-q36-seven-input-tree-1210.json": "3f5bbc0c9dd35d422c9d8aa14a763bcdcbafc96c83eba4658dfd0c52b882da69",
+    "runs/astra-q36-seven-input-tree-1210.py": "8cbc516047f661d6f0f65de346326e8937dd20e5eb1cad0dba2a12028c25a538",
+    "runs/astra-q36-tree-native-1210.kmx": "bb1d7f1e5c247c6c3cc098e4d8258ef154abef3d01ed314411c11f45d0dafe45",
+    "runs/astra-q36-tree-native-1210.py": "59b66e97ace0795f0260ad98d2e06d988e0727f0adafa5aeea165f9986845e09"
+  },
+  "legal_patterns": 191,
+  "legal_zero_outcome_inputs": 3133452,
+  "reports": {
+    "runs/astra-q36-cube-fold-1210.kmx": {
+      "all_phases_zero": true,
+      "all_survivors_and_dirty_restored": true,
+      "charged": {
+        "T": "0",
+        "generic_rotations": "0",
+        "toffoli_like": "61"
+      },
+      "native_instructions": 203,
+      "truth_cases": 3056
+    },
+    "runs/astra-q36-tree-native-1210.kmx": {
+      "all_phases_zero": true,
+      "all_survivors_and_dirty_restored": true,
+      "charged": {
+        "T": "0",
+        "generic_rotations": "0",
+        "toffoli_like": "69"
+      },
+      "native_instructions": 229,
+      "truth_cases": 3056
+    }
+  },
+  "sampled_inputs": 8688,
+  "sampled_shared_seed_errors": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+  },
+  "scope": "Supplied 34 compressed survivors after physical line 12093. Toggle q30 by t; original b534 retained externally. KMX snippets have only X, CX and CCX. No complete Q35 archive or full-transcript certification.",
+  "source_sha256": "d2b2322d6499ba2ff77d94581c5336a66f946eda66e65ba73c87436b42d449af"
+}

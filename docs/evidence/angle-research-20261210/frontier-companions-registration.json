@@ -1,0 +1,34 @@
+{
+  "backend_inventory_sha256": "132405912244d6232e4ea7fb3c9e941f8cbfbfe8cc51dd49ab3fccb609166237",
+  "components": {
+    "dqi": {
+      "batch_size": 256,
+      "build_evidence": {
+        "docs/evidence/aggregate34-20261126/intake.json": "56daf29b9af50ed3e5bf9ec71b1b884749a461010364b50e580de4ed4351d9c2",
+        "docs/evidence/aggregate34-20261126/tonylica-builds.json": "f67c2d071e471ee42bcb001a00404dfbe1913cdd0e0cef24a91ea7d655d0b17e"
+      },
+      "circuit_sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+      "qubits": 900,
+      "salt": "03b7c48ff210724f484c8b646b5ab68e1c9dfa97bc3480beec4ce103e03d9b6a",
+      "shots": 102400,
+      "wall_seconds": 2400,
+      "workers": 2
+    },
+    "invsqrt": {
+      "batch_size": 256,
+      "build_evidence": {
+        "docs/evidence/aggregate36-20261126/invsqrt-q37-authentic-rebuild-cloud.json": "311caee823233940a7e5a54109e7a9a0055179580707ab18456755b2aa9bc213",
+        "docs/evidence/aggregate36-20261126/invsqrt-q37-authentic-source-restoration.json": "b2a91d85713eb450b96a12192401048085baa56e1203946264dfe59037df121f"
+      },
+      "circuit_sha256": "d2148a7cd7a4d0a004eca1e7b18f9fd1282df4ed3be4a9aa970842f9119fa307",
+      "qubits": 37,
+      "salt": "499570d5b0f0fd49a25c4af6c0161dee6cc6a05efdcd0aeb8a963336fd08fdc8",
+      "shots": 200540928,
+      "wall_seconds": 5400,
+      "workers": 4
+    }
+  },
+  "driver_sha256": "e514900da106b59dd7fb14ef0205e28cb45b64509509c23ea69d2fae8bf65f94",
+  "role": "development",
+  "scope": "source controls and one full role draw per control"
+}

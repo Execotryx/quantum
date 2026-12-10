@@ -1,0 +1,22 @@
+{
+  "backend_sha256": null,
+  "bank_bits": 5,
+  "basis_attempts_per_bank": [
+    1,
+    2,
+    2
+  ],
+  "driver_sha256": "0d5cde01d3c01470a7a614c870979cc8e8692a13e03253b2adda2a8429f407ce",
+  "family_allowance": "1250",
+  "frame_source_sha256": "0d2669606f7c90b63cafbfe1d428329f117368e3271b13065e0b0888d28a0609",
+  "max_native_prototypes": 0,
+  "maximum_slots": 5,
+  "per_slot_routing_charge": "16",
+  "research_registration_sha256": "3f8128a7deec4b89dfb4deae4caa2187128d0947b49dc0e6fd4ddf3fc54554d4",
+  "strategies": [
+    "direct",
+    "global-first",
+    "global-first-small-extension"
+  ],
+  "table_sha256": "8135499808c04fd940b2a5663581d1d6e8f4872d5a93e6d1bc984d953e0a9004"
+}

@@ -1,0 +1,242 @@
+{
+  "chart_report_sha256": "895c0ad3c003740fc42e71f8b1070d578d6198c2d8d2c78961eee1ce8c98ae80",
+  "chartwise_raw_product_equivalences": {
+    "0": {
+      "affine_basis_count_including_anchor": 21,
+      "equal_product_pairs": [],
+      "individually_active_nontrivial_products": []
+    },
+    "1": {
+      "affine_basis_count_including_anchor": 21,
+      "equal_product_pairs": [],
+      "individually_active_nontrivial_products": [
+        59093,
+        59108,
+        59132,
+        59148,
+        59169,
+        59184,
+        59214,
+        59231,
+        59248,
+        59295,
+        59310,
+        59334,
+        59350,
+        59371,
+        59386,
+        59416,
+        59433,
+        59450
+      ]
+    },
+    "1023": {
+      "affine_basis_count_including_anchor": 3,
+      "equal_product_pairs": [
+        [
+          59093,
+          59132
+        ],
+        [
+          59295,
+          59334
+        ]
+      ],
+      "individually_active_nontrivial_products": [
+        59093,
+        59132,
+        59295,
+        59334
+      ]
+    },
+    "127": {
+      "affine_basis_count_including_anchor": 9,
+      "equal_product_pairs": [],
+      "individually_active_nontrivial_products": [
+        59093,
+        59108,
+        59121,
+        59148,
+        59169,
+        59184,
+        59197,
+        59261,
+        59270,
+        59295,
+        59310,
+        59323,
+        59350,
+        59371,
+        59386,
+        59399,
+        59463,
+        59472
+      ]
+    },
+    "15": {
+      "affine_basis_count_including_anchor": 15,
+      "equal_product_pairs": [],
+      "individually_active_nontrivial_products": [
+        59093,
+        59108,
+        59197,
+        59214,
+        59231,
+        59261,
+        59295,
+        59310,
+        59399,
+        59416,
+        59433,
+        59463
+      ]
+    },
+    "255": {
+      "affine_basis_count_including_anchor": 7,
+      "equal_product_pairs": [
+        [
+          59093,
+          59248
+        ],
+        [
+          59295,
+          59450
+        ]
+      ],
+      "individually_active_nontrivial_products": [
+        59079,
+        59093,
+        59214,
+        59248,
+        59261,
+        59270,
+        59281,
+        59295,
+        59416,
+        59450,
+        59463,
+        59472
+      ]
+    },
+    "3": {
+      "affine_basis_count_including_anchor": 19,
+      "equal_product_pairs": [],
+      "individually_active_nontrivial_products": [
+        59079,
+        59093,
+        59121,
+        59132,
+        59184,
+        59197,
+        59261,
+        59270,
+        59281,
+        59295,
+        59323,
+        59334,
+        59386,
+        59399,
+        59463,
+        59472
+      ]
+    },
+    "31": {
+      "affine_basis_count_including_anchor": 13,
+      "equal_product_pairs": [],
+      "individually_active_nontrivial_products": [
+        59079,
+        59093,
+        59132,
+        59148,
+        59169,
+        59281,
+        59295,
+        59334,
+        59350,
+        59371
+      ]
+    },
+    "511": {
+      "affine_basis_count_including_anchor": 5,
+      "equal_product_pairs": [
+        [
+          59132,
+          59197
+        ],
+        [
+          59334,
+          59399
+        ]
+      ],
+      "individually_active_nontrivial_products": [
+        59132,
+        59148,
+        59197,
+        59214,
+        59334,
+        59350,
+        59399,
+        59416
+      ]
+    },
+    "63": {
+      "affine_basis_count_including_anchor": 11,
+      "equal_product_pairs": [],
+      "individually_active_nontrivial_products": [
+        59121,
+        59132,
+        59184,
+        59214,
+        59231,
+        59248,
+        59323,
+        59334,
+        59386,
+        59416,
+        59433,
+        59450
+      ]
+    },
+    "7": {
+      "affine_basis_count_including_anchor": 17,
+      "equal_product_pairs": [],
+      "individually_active_nontrivial_products": [
+        59121,
+        59148,
+        59169,
+        59214,
+        59248,
+        59261,
+        59270,
+        59323,
+        59350,
+        59371,
+        59416,
+        59450,
+        59463,
+        59472
+      ]
+    }
+  },
+  "driver_sha256": "eab311508fe3fd6e87ce76664f91aa7b54361244660ba239eca48d4f42d4dd8f",
+  "entry_affine_feature_rank": 31,
+  "exact_function_basis_points": 141,
+  "native_inclusive_lines": [
+    59073,
+    59476
+  ],
+  "output_rank_beyond_free_entry_affine": 18,
+  "output_rank_by_block_then_both_groups": [
+    2,
+    3,
+    4,
+    2,
+    3,
+    4,
+    9,
+    9
+  ],
+  "scope": "Actual legal chart affine basis on fixed-zero earlier outcomes, guard active",
+  "shared_raw_products_modulo_affine": [],
+  "source_sha256": "bb0d661114abbb4d43f8182c494338a7f06e6be098bab71ac283e5ac3224e3af"
+}

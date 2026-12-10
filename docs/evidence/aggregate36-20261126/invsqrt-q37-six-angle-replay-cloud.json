@@ -1,0 +1,20 @@
+{
+  "status": "EXACT_NONZERO_LABEL_PARITY_ZERO_GENERATOR_PARITIES",
+  "source_sha256": "bb0d661114abbb4d43f8182c494338a7f06e6be098bab71ac283e5ac3224e3af",
+  "driver_sha256": "0fc926a49a47cfd8e2f857d3728e48f65ebd54c7be5fd377e2237a65962de709",
+  "certificate_sha256": "c7ca794809f98ff3342253ab3b5efaaa00d23a298bdf9208cde701bdd218a33a",
+  "witness_inputs": 9408,
+  "baseline_zero_outcomes": true,
+  "anchors": [
+    302488,
+    1238035
+  ],
+  "anchor_upper_phase64": -681823957,
+  "anchor_lower_phase64": -14310349,
+  "common_six_site_signature": 79692672,
+  "left_count": 2337,
+  "right_count": 7071,
+  "linear_generators": 1352,
+  "mixed_generators": 144664,
+  "elapsed_seconds": 0.4633619149990409
+}

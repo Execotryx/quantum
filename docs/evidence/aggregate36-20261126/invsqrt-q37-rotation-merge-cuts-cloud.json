@@ -1,0 +1,11 @@
+{
+  "affine_cuts_passing_sample": [],
+  "affine_cuts_rejected_full_domain": [],
+  "checked_forced_ones": 1024,
+  "checked_forced_zeros": 1024,
+  "forced_ones": 322631,
+  "forced_zeros": 286833,
+  "full_domain_witnesses": [],
+  "registration_sha256": "088c39c08b5f27c94419f5418a1e06e86ce0b25818860aa0497351851b359c0e",
+  "sample_span_tests": 2791
+}

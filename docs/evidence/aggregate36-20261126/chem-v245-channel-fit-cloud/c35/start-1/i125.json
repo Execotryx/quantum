@@ -1,0 +1,31 @@
+{
+  "iteration": 125,
+  "observations": [
+    {
+      "accuracy_passed": false,
+      "metrics": {
+        "E_SOS": -22144.586037699595,
+        "E_gap": 4.312687699595699,
+        "Lambda": 470.5039508803272,
+        "error_1": 0.0700527075793913,
+        "error_2": 0.042583444153004454,
+        "gap_in_domain": true,
+        "lambda_eff": 63.55842924389564
+      },
+      "offset_lane": "truncated_offsets"
+    },
+    {
+      "accuracy_passed": false,
+      "metrics": {
+        "E_SOS": -22144.614456464526,
+        "E_gap": 4.341106464526092,
+        "Lambda": 471.3987776962816,
+        "error_1": 0.031188500512784594,
+        "error_2": 0.042583444153004454,
+        "gap_in_domain": true,
+        "lambda_eff": 63.82741853715927
+      },
+      "offset_lane": "restored_contraction"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "budget_arithmetic_ceiling_with_minimum_rotations": 1430.9335505236697,
+  "control_sha256": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1",
+  "current_rotation_cost_floor_at_mean_lower": 59463.093984837455,
+  "driver_sha256": "b0dde4113ab46cf3af3e9716bade2bc96f32b339a9663ce771dd5d30ad24821d",
+  "legal_inputs": 3133452,
+  "max_margin_turns": 3.367197422580667e-11,
+  "mean_arithmetic_lower_at_tail_2p_minus_32": 1431.6241893889062,
+  "min_circular_interval_separation_phase64": 420581691,
+  "minimum_rotation_cost_floor_at_mean_lower": 56024.862999148514,
+  "minimum_unconditional_fine_rotations": 19,
+  "native_z_pow_classes": {
+    "clifford": 5,
+    "rotation": 33,
+    "t": 8
+  },
+  "phase_only_difference_lines": [
+    10608,
+    10625,
+    10638,
+    10657,
+    10670,
+    10690,
+    10699,
+    10834,
+    10843,
+    10860,
+    10867,
+    10884,
+    10897,
+    10916,
+    10929,
+    10984,
+    11016,
+    11022,
+    11068,
+    11108,
+    11121,
+    11137,
+    11496,
+    11504,
+    11529,
+    11546,
+    11585,
+    11637,
+    11643
+  ],
+  "sample_arithmetic_total": 1502875248,
+  "sample_phase_margin_phase64": 58803258,
+  "sample_shots": 1048576,
+  "seeds": [
+    35107,
+    35111
+  ],
+  "stage_budget": 56000,
+  "static_arithmetic_range": [
+    1261,
+    1762
+  ],
+  "variant_sha256": "1e3077c34b0888390dbaeff60eda4748d7e47a14359cff04137bda3495743019",
+  "width": 36
+}

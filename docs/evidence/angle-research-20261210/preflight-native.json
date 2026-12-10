@@ -1,0 +1,25 @@
+{
+  "archive_path": "/mnt/e/sources/python/quantum/runs/aggregate34/cloud-reference/submission.zip",
+  "archive_sha256": "f1f47061167d4a1f03f89387b823ed53c19871f39b40c7a375d4348f3d141c13",
+  "backend_path": "/mnt/e/sources/python/quantum/vendor/backend.json",
+  "backend_sha256": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+  "driver_sha256": "604e26c7650c3ee08e5901a9cd7d75e656cb349991d4037fe2df271e5be67a1e",
+  "kind": "execution_preflight",
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "runtime": {
+    "machine": "x86_64",
+    "platform": "linux",
+    "python": "3.13.15"
+  },
+  "schema_version": 1,
+  "serialization": {
+    "completed": true,
+    "member": "dfthcsos/angle_k_5.kmb",
+    "member_sha256": "e20c07df8b86f5c5752eaf38bc3f9e8e5e4ca3f12abe36272a5542d534ffaad6",
+    "requested": true,
+    "temp_available_bytes": 4063285248,
+    "temp_directory": "/tmp"
+  },
+  "stage": "structural_preflight",
+  "status": "passed"
+}

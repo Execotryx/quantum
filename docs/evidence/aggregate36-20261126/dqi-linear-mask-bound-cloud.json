@@ -1,0 +1,33 @@
+{
+  "bilinear_rank_histogram": {
+    "0": 1,
+    "12": 4095
+  },
+  "independent_uniform_mask_values_per_point": 4096,
+  "matches_required_for_12479_gates_in_comparator": 543,
+  "points": 4095,
+  "published_point_body_charge": 23,
+  "source_sha256": "208ded92d0a1a06cedc8341c4fec900403666c7a0d17acaba755e079dd7ae20a",
+  "syndrome_linear_dimension_over_gf4096": 70,
+  "tail_bounds": [
+    {
+      "at_least_matches": 150,
+      "comparator_gate_ceiling_below_threshold": 3427,
+      "match_ceiling_below_threshold": 149,
+      "tail_probability_at_most_power_of_two": -32
+    },
+    {
+      "at_least_matches": 154,
+      "comparator_gate_ceiling_below_threshold": 3519,
+      "match_ceiling_below_threshold": 153,
+      "tail_probability_at_most_power_of_two": -64
+    },
+    {
+      "at_least_matches": 163,
+      "comparator_gate_ceiling_below_threshold": 3726,
+      "match_ceiling_below_threshold": 162,
+      "tail_probability_at_most_power_of_two": -128
+    }
+  ],
+  "tail_exponent_at_required_matches": 3370
+}

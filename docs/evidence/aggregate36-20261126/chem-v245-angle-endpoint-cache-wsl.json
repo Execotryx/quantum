@@ -1,0 +1,321 @@
+{
+  "scope": "exact legal endpoint pairs, all pure low functions granted; only linear combinations of existing endpoints",
+  "factorization_hash": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "results": [
+    {
+      "slot": 0,
+      "low_bits": 3,
+      "invariant_combinations": 0,
+      "pure_high_plus_low": 0,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 1,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 2,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 3,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 4,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 5,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 6,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 7,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 8,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 9,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 10,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 11,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 12,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 13,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 14,
+      "low_bits": 3,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 3,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 0,
+      "low_bits": 4,
+      "invariant_combinations": 0,
+      "pure_high_plus_low": 0,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 1,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 2,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 3,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 4,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 5,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 6,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 7,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 8,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 9,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 10,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 11,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 12,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 13,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 14,
+      "low_bits": 4,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 0,
+      "low_bits": 5,
+      "invariant_combinations": 0,
+      "pure_high_plus_low": 0,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 1,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 2,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 3,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 4,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 5,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 6,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 7,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 8,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 9,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 10,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 11,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 12,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 13,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    },
+    {
+      "slot": 14,
+      "low_bits": 5,
+      "invariant_combinations": 5,
+      "pure_high_plus_low": 5,
+      "free_nonlinear_high_functions": 0
+    }
+  ]
+}

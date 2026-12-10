@@ -1,0 +1,6039 @@
+{
+  "assembly_sha256": "d2b2322d6499ba2ff77d94581c5336a66f946eda66e65ba73c87436b42d449af",
+  "driver_sha256": "3c59830eda6321a24ca8369934265ad83074214e7fd40fa8bea785a3b2d56d8c",
+  "exact_blocked_site_mean": "2895/4",
+  "guard_driver_sha256": "b4e59a247637a73e2edf98a834a793c24c445ff62e15e41b0ab9cb6f78824c35",
+  "guarded_sites": 415,
+  "guarded_sites_with_obstruction": 415,
+  "input_seed": 20261210,
+  "legal_inputs": 4605,
+  "scope": "fixed-transcript single-site affine value or quadratic diagonal phase replacement",
+  "shared_transcripts": 84,
+  "simulator_sha256": "4ab84ece02dd83ae4fa19054e5506f81924b47f5abee55f58d5de51528d8bb1c",
+  "site_count": 1003,
+  "sites": [
+    {
+      "kind": "CSWAP",
+      "line": 11666,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11667,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 11669,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11670,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 11672,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11673,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 11675,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11676,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 11678,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11679,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 11681,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11682,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11685,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11687,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11689,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11691,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11693,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11695,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11724,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11759,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11803,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11859,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11918,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11959,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11974,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11977,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11986,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 11999,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12016,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12031,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCZ",
+      "line": 12099,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 12164,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12190,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12199,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12209,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12258,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12268,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12277,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12293,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12303,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12319,
+      "mean": "1/2",
+      "witness_seed": 8
+    },
+    {
+      "kind": "CCX",
+      "line": 12385,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12392,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12412,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12422,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12438,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12447,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12463,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCZ",
+      "line": 12493,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 12541,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12550,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12559,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12584,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12593,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12609,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12618,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12632,
+      "mean": "1/2",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 12655,
+      "mean": "1/2",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 12662,
+      "mean": "1/2",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 12742,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12751,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12760,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12783,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12792,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12808,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12817,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12843,
+      "mean": "1/4",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 12849,
+      "mean": "1/4",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 12879,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12910,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 12916,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13000,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13009,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13025,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13034,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13050,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13062,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13085,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13099,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13134,
+      "mean": "1/8",
+      "witness_seed": 26
+    },
+    {
+      "kind": "CCX",
+      "line": 13140,
+      "mean": "1/8",
+      "witness_seed": 26
+    },
+    {
+      "kind": "CCX",
+      "line": 13146,
+      "mean": "1/8",
+      "witness_seed": 26
+    },
+    {
+      "kind": "CCX",
+      "line": 13185,
+      "mean": "1/4",
+      "witness_seed": 9
+    },
+    {
+      "kind": "CCX",
+      "line": 13216,
+      "mean": "1/8",
+      "witness_seed": 12
+    },
+    {
+      "kind": "CCX",
+      "line": 13222,
+      "mean": "1/8",
+      "witness_seed": 12
+    },
+    {
+      "kind": "CCX",
+      "line": 13228,
+      "mean": "1/8",
+      "witness_seed": 12
+    },
+    {
+      "kind": "CCX",
+      "line": 13267,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13290,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13304,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13319,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13360,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 13366,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 13405,
+      "mean": "1/4",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13445,
+      "mean": "1/8",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13451,
+      "mean": "1/8",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13552,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13563,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13582,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13591,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13607,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13619,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13642,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13656,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 13692,
+      "mean": "1/8",
+      "witness_seed": 10
+    },
+    {
+      "kind": "CCX",
+      "line": 13700,
+      "mean": "1/8",
+      "witness_seed": 10
+    },
+    {
+      "kind": "CCX",
+      "line": 13706,
+      "mean": "1/8",
+      "witness_seed": 10
+    },
+    {
+      "kind": "CCX",
+      "line": 13748,
+      "mean": "1/4",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 13780,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 13788,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 13794,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 13836,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13859,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13873,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13889,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 13935,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 13941,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 13983,
+      "mean": "1/4",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 14026,
+      "mean": "1/8",
+      "witness_seed": 7
+    },
+    {
+      "kind": "CCX",
+      "line": 14032,
+      "mean": "1/8",
+      "witness_seed": 7
+    },
+    {
+      "kind": "CCX",
+      "line": 14139,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14150,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14169,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14178,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14194,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14206,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14229,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14243,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14279,
+      "mean": "1/8",
+      "witness_seed": 9
+    },
+    {
+      "kind": "CCX",
+      "line": 14287,
+      "mean": "1/8",
+      "witness_seed": 9
+    },
+    {
+      "kind": "CCX",
+      "line": 14293,
+      "mean": "1/8",
+      "witness_seed": 9
+    },
+    {
+      "kind": "CCX",
+      "line": 14335,
+      "mean": "1/4",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 14367,
+      "mean": "1/8",
+      "witness_seed": 7
+    },
+    {
+      "kind": "CCX",
+      "line": 14375,
+      "mean": "1/8",
+      "witness_seed": 7
+    },
+    {
+      "kind": "CCX",
+      "line": 14381,
+      "mean": "1/8",
+      "witness_seed": 7
+    },
+    {
+      "kind": "CCX",
+      "line": 14423,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 14446,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 14460,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 14476,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 14522,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 14528,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 14570,
+      "mean": "1/4",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 14613,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 14619,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 14726,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14737,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14756,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14765,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14781,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 14793,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 14816,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 14830,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 14866,
+      "mean": "1/8",
+      "witness_seed": 7
+    },
+    {
+      "kind": "CCX",
+      "line": 14874,
+      "mean": "1/8",
+      "witness_seed": 7
+    },
+    {
+      "kind": "CCX",
+      "line": 14880,
+      "mean": "1/8",
+      "witness_seed": 7
+    },
+    {
+      "kind": "CCX",
+      "line": 14922,
+      "mean": "1/4",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 14954,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 14962,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 14968,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 15010,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15033,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15047,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15063,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15109,
+      "mean": "1/8",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 15115,
+      "mean": "1/8",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 15157,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15200,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15206,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15313,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15324,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15343,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15352,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15368,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15380,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 15403,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 15417,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 15453,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 15461,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 15467,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 15509,
+      "mean": "1/4",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 15541,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 15549,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 15555,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 15597,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15620,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15634,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15650,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15696,
+      "mean": "1/8",
+      "witness_seed": 9
+    },
+    {
+      "kind": "CCX",
+      "line": 15702,
+      "mean": "1/8",
+      "witness_seed": 9
+    },
+    {
+      "kind": "CCX",
+      "line": 15744,
+      "mean": "1/4",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 15787,
+      "mean": "1/8",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 15793,
+      "mean": "1/8",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 15900,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15911,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15930,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15939,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15955,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15967,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 15990,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16004,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16040,
+      "mean": "1/8",
+      "witness_seed": 13
+    },
+    {
+      "kind": "CCX",
+      "line": 16048,
+      "mean": "1/8",
+      "witness_seed": 13
+    },
+    {
+      "kind": "CCX",
+      "line": 16054,
+      "mean": "1/8",
+      "witness_seed": 13
+    },
+    {
+      "kind": "CCX",
+      "line": 16096,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16128,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16136,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16142,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16184,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 16207,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 16221,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 16237,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 16283,
+      "mean": "1/8",
+      "witness_seed": 12
+    },
+    {
+      "kind": "CCX",
+      "line": 16289,
+      "mean": "1/8",
+      "witness_seed": 12
+    },
+    {
+      "kind": "CCX",
+      "line": 16331,
+      "mean": "1/4",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 16374,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 16380,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 16487,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16498,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16517,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16526,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16542,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16554,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 16577,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 16591,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 16627,
+      "mean": "1/8",
+      "witness_seed": 13
+    },
+    {
+      "kind": "CCX",
+      "line": 16635,
+      "mean": "1/8",
+      "witness_seed": 13
+    },
+    {
+      "kind": "CCX",
+      "line": 16641,
+      "mean": "1/8",
+      "witness_seed": 13
+    },
+    {
+      "kind": "CCX",
+      "line": 16683,
+      "mean": "1/4",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 16715,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 16723,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 16729,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 16771,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16794,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16808,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16824,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16870,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 16876,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 16918,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 16961,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 16967,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 17074,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17085,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17104,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17113,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17129,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17141,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 17164,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 17178,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 17214,
+      "mean": "1/8",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 17222,
+      "mean": "1/8",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 17228,
+      "mean": "1/8",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 17270,
+      "mean": "1/4",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 17302,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 17310,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 17316,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 17358,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17381,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17395,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17411,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17457,
+      "mean": "1/8",
+      "witness_seed": 10
+    },
+    {
+      "kind": "CCX",
+      "line": 17463,
+      "mean": "1/8",
+      "witness_seed": 10
+    },
+    {
+      "kind": "CCX",
+      "line": 17505,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17548,
+      "mean": "1/8",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 17554,
+      "mean": "1/8",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 17661,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17672,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17691,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17700,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17716,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17728,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 17751,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 17765,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 17801,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 17809,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 17815,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 17857,
+      "mean": "1/4",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 17889,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 17897,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 17903,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 17945,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17968,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17982,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 17998,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18044,
+      "mean": "1/8",
+      "witness_seed": 17
+    },
+    {
+      "kind": "CCX",
+      "line": 18050,
+      "mean": "1/8",
+      "witness_seed": 17
+    },
+    {
+      "kind": "CCX",
+      "line": 18092,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18135,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18141,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18248,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18259,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18278,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18287,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18303,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18315,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18338,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18352,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18388,
+      "mean": "1/8",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 18396,
+      "mean": "1/8",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 18402,
+      "mean": "1/8",
+      "witness_seed": 6
+    },
+    {
+      "kind": "CCX",
+      "line": 18444,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18476,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18484,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18490,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18532,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 18555,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 18569,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 18585,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 18631,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 18637,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 18679,
+      "mean": "1/4",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 18722,
+      "mean": "1/8",
+      "witness_seed": 19
+    },
+    {
+      "kind": "CCX",
+      "line": 18728,
+      "mean": "1/8",
+      "witness_seed": 19
+    },
+    {
+      "kind": "CCX",
+      "line": 18835,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18846,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18865,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18874,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18890,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 18902,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 18925,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 18939,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 18975,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 18983,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 18989,
+      "mean": "1/8",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 19031,
+      "mean": "1/4",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 19063,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 19071,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 19077,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 19119,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19142,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19156,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19172,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19218,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19224,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19266,
+      "mean": "1/4",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 19309,
+      "mean": "1/8",
+      "witness_seed": 7
+    },
+    {
+      "kind": "CCX",
+      "line": 19315,
+      "mean": "1/8",
+      "witness_seed": 7
+    },
+    {
+      "kind": "CCX",
+      "line": 19422,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19433,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19452,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19461,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19477,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19489,
+      "mean": "1/2",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 19512,
+      "mean": "1/2",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 19526,
+      "mean": "1/2",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 19562,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 19570,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 19576,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 19618,
+      "mean": "1/4",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 19650,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 19658,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 19664,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 19706,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19729,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19743,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19759,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19805,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19811,
+      "mean": "1/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 19853,
+      "mean": "1/4",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 19896,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 19902,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 20009,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20020,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20039,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20048,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20064,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20076,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20099,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20113,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20149,
+      "mean": "1/8",
+      "witness_seed": 12
+    },
+    {
+      "kind": "CCX",
+      "line": 20157,
+      "mean": "1/8",
+      "witness_seed": 12
+    },
+    {
+      "kind": "CCX",
+      "line": 20163,
+      "mean": "1/8",
+      "witness_seed": 12
+    },
+    {
+      "kind": "CCX",
+      "line": 20205,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20237,
+      "mean": "1/8",
+      "witness_seed": 21
+    },
+    {
+      "kind": "CCX",
+      "line": 20245,
+      "mean": "1/8",
+      "witness_seed": 21
+    },
+    {
+      "kind": "CCX",
+      "line": 20251,
+      "mean": "1/8",
+      "witness_seed": 21
+    },
+    {
+      "kind": "CCX",
+      "line": 20293,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20316,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20330,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20346,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20392,
+      "mean": "1/8",
+      "witness_seed": 8
+    },
+    {
+      "kind": "CCX",
+      "line": 20398,
+      "mean": "1/8",
+      "witness_seed": 8
+    },
+    {
+      "kind": "CCX",
+      "line": 20440,
+      "mean": "1/4",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20483,
+      "mean": "1/8",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20489,
+      "mean": "1/8",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20596,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20607,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20626,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20635,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20651,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20663,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20686,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20700,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 20736,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 20744,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 20750,
+      "mean": "1/8",
+      "witness_seed": 11
+    },
+    {
+      "kind": "CCX",
+      "line": 20792,
+      "mean": "1/4",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 20824,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 20832,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 20838,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 20880,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20903,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20917,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20933,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 20979,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 20985,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 21027,
+      "mean": "1/4",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 21070,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 21076,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 21169,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21184,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21201,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21219,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21231,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21247,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21382,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 21396,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 21410,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 21442,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 21456,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 21479,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 21507,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 21541,
+      "mean": "1/8",
+      "witness_seed": 18
+    },
+    {
+      "kind": "CCX",
+      "line": 21547,
+      "mean": "1/8",
+      "witness_seed": 18
+    },
+    {
+      "kind": "CCX",
+      "line": 21577,
+      "mean": "1/4",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 21608,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 21614,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 21644,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21658,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21681,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21695,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21718,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21742,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21765,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21816,
+      "mean": "1/16",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21822,
+      "mean": "1/16",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21828,
+      "mean": "1/16",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 21867,
+      "mean": "1/8",
+      "witness_seed": 14
+    },
+    {
+      "kind": "CCX",
+      "line": 21898,
+      "mean": "1/16",
+      "witness_seed": 16
+    },
+    {
+      "kind": "CCX",
+      "line": 21904,
+      "mean": "1/16",
+      "witness_seed": 16
+    },
+    {
+      "kind": "CCX",
+      "line": 21910,
+      "mean": "1/16",
+      "witness_seed": 16
+    },
+    {
+      "kind": "CCX",
+      "line": 21949,
+      "mean": "1/4",
+      "witness_seed": 9
+    },
+    {
+      "kind": "CCX",
+      "line": 21972,
+      "mean": "1/4",
+      "witness_seed": 9
+    },
+    {
+      "kind": "CCX",
+      "line": 22003,
+      "mean": "1/4",
+      "witness_seed": 9
+    },
+    {
+      "kind": "CCX",
+      "line": 22044,
+      "mean": "1/16",
+      "witness_seed": 31
+    },
+    {
+      "kind": "CCX",
+      "line": 22050,
+      "mean": "1/16",
+      "witness_seed": 31
+    },
+    {
+      "kind": "CCX",
+      "line": 22089,
+      "mean": "1/8",
+      "witness_seed": 9
+    },
+    {
+      "kind": "CCX",
+      "line": 22129,
+      "mean": "1/16",
+      "witness_seed": 15
+    },
+    {
+      "kind": "CCX",
+      "line": 22135,
+      "mean": "1/16",
+      "witness_seed": 15
+    },
+    {
+      "kind": "CCX",
+      "line": 22203,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22214,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22242,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22261,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22334,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22344,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22354,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22444,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 22458,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 22481,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 22495,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 22518,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 22546,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 22581,
+      "mean": "1/8",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 22602,
+      "mean": "1/4",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 22633,
+      "mean": "1/8",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 22654,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22668,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22682,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22714,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22728,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22751,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22805,
+      "mean": "1/8",
+      "witness_seed": 12
+    },
+    {
+      "kind": "CCX",
+      "line": 22811,
+      "mean": "1/8",
+      "witness_seed": 12
+    },
+    {
+      "kind": "CCX",
+      "line": 22841,
+      "mean": "1/4",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 22872,
+      "mean": "1/8",
+      "witness_seed": 17
+    },
+    {
+      "kind": "CCX",
+      "line": 22878,
+      "mean": "1/8",
+      "witness_seed": 17
+    },
+    {
+      "kind": "CCX",
+      "line": 22929,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22940,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 22958,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 22970,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCZ",
+      "line": 22987,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 23073,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 23087,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 23110,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 23124,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 23152,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 23186,
+      "mean": "1/4",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 23207,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23221,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23244,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23258,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23281,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23335,
+      "mean": "1/8",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 23356,
+      "mean": "1/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23387,
+      "mean": "1/8",
+      "witness_seed": 5
+    },
+    {
+      "kind": "CCX",
+      "line": 23423,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23430,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 23436,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 23439,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 23496,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 23510,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 23524,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 23552,
+      "mean": "1/2",
+      "witness_seed": 3
+    },
+    {
+      "kind": "CCX",
+      "line": 23585,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23599,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23622,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23636,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23689,
+      "mean": "1/4",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 23722,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23725,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23729,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCZ",
+      "line": 23731,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23793,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23829,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23830,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23831,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23832,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23844,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23853,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23867,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23879,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23920,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23929,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23938,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23960,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23978,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23983,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 23988,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24008,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24016,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24037,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24083,
+      "mean": "7/8",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24087,
+      "mean": "3/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24103,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24134,
+      "mean": "3/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24147,
+      "mean": "3/4",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCZ",
+      "line": 24164,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24236,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24237,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24238,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24275,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24279,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24283,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24287,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24291,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24295,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24337,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24346,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24355,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24365,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24376,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24451,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24460,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24469,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24478,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24566,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24568,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24587,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24601,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24626,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24641,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24652,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24661,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24671,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24727,
+      "mean": "1/2",
+      "witness_seed": 4
+    },
+    {
+      "kind": "CCX",
+      "line": 24984,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 24987,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25009,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25023,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25046,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25060,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25074,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25085,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25095,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25153,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25462,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25476,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25527,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25541,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25564,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25578,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25592,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25606,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25618,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 25680,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26034,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26067,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26081,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26095,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26109,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26123,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26137,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26149,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26443,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26476,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26490,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26504,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26518,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26532,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26546,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26558,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26880,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26891,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26897,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26903,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26909,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26915,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26921,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26936,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26962,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 26968,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27008,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27017,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27026,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27080,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27089,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27098,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27107,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27174,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27183,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27192,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27201,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27210,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27290,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27299,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27308,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27317,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27326,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27335,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27423,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27443,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27452,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27461,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27470,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27479,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27488,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27596,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27605,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27614,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27623,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27632,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27641,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27650,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27751,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27760,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27769,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27778,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27787,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27796,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27805,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27814,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27931,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27942,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27951,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27960,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27969,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27978,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27987,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 27996,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28119,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28130,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28139,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28148,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28157,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28166,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28175,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28184,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28307,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28318,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28327,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28336,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28345,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28354,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28363,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28372,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28495,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28506,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28515,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28524,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28533,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28542,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28551,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28560,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28683,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28694,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28703,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28712,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28721,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28730,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28739,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28748,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28871,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28882,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28891,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28900,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28909,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28918,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28927,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 28936,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29059,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29070,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29079,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29088,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29097,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29106,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29115,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29124,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29247,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29258,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29267,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29276,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29285,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29294,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29303,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29312,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29429,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29435,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29441,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29447,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29453,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29459,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29465,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29620,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29636,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29642,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29685,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29701,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29707,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29750,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29765,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29771,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29813,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29827,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29833,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29874,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29887,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29893,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29934,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29948,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29954,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 29996,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30008,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30014,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30038,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30050,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30056,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30080,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30092,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30098,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30122,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30132,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30160,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30177,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30195,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30206,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30220,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30263,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30272,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30281,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30305,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30357,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30366,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30375,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30384,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30416,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30473,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30482,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30491,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30500,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30509,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30549,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30586,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30620,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30629,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30638,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30654,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30663,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30679,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30688,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30702,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30724,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30786,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30822,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30831,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30840,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30849,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30872,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30881,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30897,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30906,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 30920,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 30942,
+      "mean": "1/2",
+      "witness_seed": 8
+    },
+    {
+      "kind": "CCX",
+      "line": 30948,
+      "mean": "1/2",
+      "witness_seed": 8
+    },
+    {
+      "kind": "CCX",
+      "line": 31020,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31060,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31069,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31085,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31094,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31103,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31126,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31135,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31151,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31160,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31174,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31196,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31202,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31233,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 31293,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31337,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31346,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31355,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31378,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31387,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31396,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31419,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31428,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31444,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31453,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31467,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 31489,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 31495,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 31526,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 31532,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 31605,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31653,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31662,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31671,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31680,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31710,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31719,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31728,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31751,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31760,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31776,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31785,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31799,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 31821,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31827,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 31858,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 31864,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 31870,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 31999,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32024,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32033,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32049,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32058,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32067,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32090,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32099,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32115,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32124,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32138,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32160,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32166,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32197,
+      "mean": "1/2",
+      "witness_seed": 2
+    },
+    {
+      "kind": "CCX",
+      "line": 32339,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32362,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32371,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32380,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32389,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32398,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32407,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32416,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32432,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32441,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32455,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32604,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32626,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32635,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32644,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32653,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32662,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32671,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32680,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32689,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32698,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32854,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32863,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32872,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32881,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32890,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32899,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32908,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32917,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32926,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 32935,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33078,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33087,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33096,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33105,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33114,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33123,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33132,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33141,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33150,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33159,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33303,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33336,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33345,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33354,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33363,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33372,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33381,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33390,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33399,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33408,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33417,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33602,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33613,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33622,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33631,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33640,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33649,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33658,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33667,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33676,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33685,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33834,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33843,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33852,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33860,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33868,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33876,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33884,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33892,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 33898,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34024,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34032,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34040,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34048,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34056,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34064,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34072,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34078,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34191,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34199,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34207,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34215,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34223,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34231,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34237,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34337,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34345,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34353,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34361,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34369,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34375,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34462,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34470,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34478,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34486,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34492,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34566,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34574,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34582,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34588,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34649,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34657,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34663,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34703,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34706,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34723,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34724,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34725,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34726,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34727,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34728,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 34739,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34859,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34860,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34864,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34865,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34868,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34869,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34872,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34873,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34885,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34899,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34914,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34936,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34950,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34965,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 34991,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35002,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35014,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35029,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35042,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35053,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35065,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35094,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35105,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35117,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35132,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35145,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35156,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CSWAP",
+      "line": 35168,
+      "mean": "1",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 35348,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 35359,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 35370,
+      "mean": "1/2",
+      "witness_seed": 1
+    },
+    {
+      "kind": "CCX",
+      "line": 35381,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 35392,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 35403,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 35414,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 35425,
+      "mean": "1/2",
+      "witness_seed": 0
+    },
+    {
+      "kind": "CCX",
+      "line": 35436,
+      "mean": "1/2",
+      "witness_seed": 1
+    }
+  ],
+  "sites_with_obstruction": 1003,
+  "vendor_source_pins": {
+    "engine/branch_prover.py": "3d009334f8d4f37e10368ea5d46b21fa67eace7c3076f476a0b83f166cc769c2",
+    "tests/fourier_resource_expectation.py": "5a1b70a4a3153becf0013a42fbecdc1b442a0924cc4d971be2cc96fbfb0c1134"
+  }
+}

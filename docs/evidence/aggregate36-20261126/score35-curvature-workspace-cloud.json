@@ -1,0 +1,26 @@
+{
+  "affine_loans": [],
+  "affine_rank": 31,
+  "assembly_sha256": "27ccb62d03bcba70353d382bb94c5dc636acd00b250c83f976df8d1176842146",
+  "clean_wires": [
+    29,
+    30,
+    31,
+    32,
+    33,
+    36,
+    37,
+    38
+  ],
+  "cut": 5856,
+  "driver_sha256": "8cb63f4e86ca77611a2e51b8080415af8ff59ddd2807cd254ebbb73be276fc29",
+  "legal_inputs": 3133452,
+  "parity_control_pairs": 122295,
+  "parity_prefilter_inputs": 1088,
+  "parity_sample_survivors": 9,
+  "random_measurement_seed": 37109,
+  "raw_control_pairs": 465,
+  "scope": "exact wire values, two outcomes per legal input; standalone scratch identities",
+  "simulator_sha256": "2ee284839765dcbd33fa93d7b0c04456674c90c7fa04571bea5dffe7df3bf2a8",
+  "single_product_loans": []
+}

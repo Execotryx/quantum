@@ -1,0 +1,163 @@
+{
+  "added_mean_charge": "52",
+  "adjacent_pivot_mean_delta": "8",
+  "assembly_sha256": "d2b2322d6499ba2ff77d94581c5336a66f946eda66e65ba73c87436b42d449af",
+  "driver_sha256": "5bac428c2e68b5ef78527d260cad67ff103e5303c44229d8f9422c5bcccc91ad",
+  "emitted_declared_width": 35,
+  "emitted_kmx_sha256": "d0a1a6f9b07c5389f164ed6d0afdebf48cab339dbd1fe043c98561b48d9acd65",
+  "emitted_mean_charge": "66",
+  "grid_cases": 262144,
+  "grid_checkpoints": [
+    {
+      "narrow_executed_charge_sum": 13762560,
+      "original_executed_charge_sum": 2490368,
+      "original_through_line": 12348,
+      "value_phase_mismatches": 0
+    },
+    {
+      "narrow_executed_charge_sum": 3145728,
+      "original_executed_charge_sum": 1048576,
+      "original_through_line": 12435,
+      "value_phase_mismatches": 0
+    }
+  ],
+  "grid_legal_inputs": [
+    1,
+    2,
+    3,
+    17,
+    127,
+    128,
+    255,
+    256,
+    511,
+    512,
+    1023,
+    1024,
+    524287,
+    2097151,
+    3133451,
+    3133452
+  ],
+  "integrated_kmx_sha256": "285e891cd55e21e8ead9d91cabf4e63b722a4ee3cfb5bc0174218755e23f9f67",
+  "integrated_receipt_sha256": "d02ac904a9740a16d174f71fe99072b7b51dc8e566635feba50319213c78c383",
+  "native_to_physical_at_12348": {
+    "q0": "q0",
+    "q1": "q1",
+    "q10": "q10",
+    "q11": "q11",
+    "q12": "q12",
+    "q13": "q13",
+    "q14": "q14",
+    "q15": "q15",
+    "q16": "q16",
+    "q17": "q17",
+    "q18": "q22",
+    "q19": "q18",
+    "q2": "q2",
+    "q20": "q21",
+    "q21": "q27",
+    "q22": null,
+    "q23": "q23",
+    "q24": "q24",
+    "q25": "q25",
+    "q26": "q26",
+    "q27": "q19",
+    "q28": "q28",
+    "q29": "q29",
+    "q3": "q3",
+    "q30": "q34",
+    "q31": "q31",
+    "q32": "q32",
+    "q33": "q33",
+    "q34": "q20",
+    "q35": "q30",
+    "q4": "q4",
+    "q5": "q5",
+    "q6": "q6",
+    "q7": "q7",
+    "q8": "q8",
+    "q9": "q9"
+  },
+  "native_to_physical_at_12435": {
+    "q0": "q0",
+    "q1": "q1",
+    "q10": "q10",
+    "q11": "q11",
+    "q12": "q12",
+    "q13": "q13",
+    "q14": "q14",
+    "q15": "q15",
+    "q16": "q16",
+    "q17": "q17",
+    "q18": "q22",
+    "q19": "q18",
+    "q2": "q2",
+    "q20": "q21",
+    "q21": "q27",
+    "q22": "q20",
+    "q23": "q23",
+    "q24": "q24",
+    "q25": "q25",
+    "q26": "q26",
+    "q27": "q19",
+    "q28": "q28",
+    "q29": "q29",
+    "q3": "q3",
+    "q30": "q34",
+    "q31": "q31",
+    "q32": "q32",
+    "q33": "q33",
+    "q34": null,
+    "q35": "q30",
+    "q4": "q4",
+    "q5": "q5",
+    "q6": "q6",
+    "q7": "q7",
+    "q8": "q8",
+    "q9": "q9"
+  },
+  "official_native_matched_cases": 3072,
+  "original_declared_width": 36,
+  "original_lines_inclusive": [
+    12093,
+    12435
+  ],
+  "original_mean_charge": "14",
+  "pivot_kmx_sha256": "b5cbd147b9e25ef7bed7f7138212164e71920db19ea96a7071b825753cbce190",
+  "pivot_receipt_sha256": "143b27e0d6379163eb2dbf208f5d5f7091f8dc83a902fd2fc9e4e6ebf04a0e89",
+  "random_checkpoints": [
+    {
+      "narrow_executed_charge_sum": 442123,
+      "original_executed_charge_sum": 81822,
+      "original_through_line": 12348,
+      "value_phase_mismatches": 0
+    },
+    {
+      "narrow_executed_charge_sum": 98304,
+      "original_executed_charge_sum": 32768,
+      "original_through_line": 12435,
+      "value_phase_mismatches": 0
+    }
+  ],
+  "random_legal_entry_trajectories": 8192,
+  "scope": "bounded composed 35-wire bridge and adjacent carry slice through line 12435",
+  "symbolic_native_entry_12349": {
+    "guaranteed_zero_at_entry_12349_by_b603": {
+      "0": {
+        "q22": true,
+        "q27": true,
+        "q34": true
+      },
+      "1": {
+        "q22": true,
+        "q27": true,
+        "q34": true
+      }
+    },
+    "value_write_scope": [
+      12310,
+      12348
+    ]
+  }
+}

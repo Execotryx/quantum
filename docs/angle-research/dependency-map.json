@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "changes_in_recommended_order": [
+    "freeze-angle-research-contract",
+    "repair-angle-execution-preflight",
+    "complete-b128-zero-weight-rows",
+    "reuse-angle-router-workspace",
+    "recover-angle-nonlinear-coordinates",
+    "synthesize-angle-endpoint-windows",
+    "screen-angle-bank-local-frames",
+    "qualify-angle-portfolio-frontier"
+  ],
+  "edges": [
+    {
+      "from": "freeze-angle-research-contract",
+      "to": "complete-b128-zero-weight-rows",
+      "kind": "required_interface",
+      "stage": "registered research"
+    },
+    {
+      "from": "freeze-angle-research-contract",
+      "to": "reuse-angle-router-workspace",
+      "kind": "required_interface",
+      "stage": "registered research"
+    },
+    {
+      "from": "freeze-angle-research-contract",
+      "to": "recover-angle-nonlinear-coordinates",
+      "kind": "required_interface",
+      "stage": "registered research"
+    },
+    {
+      "from": "freeze-angle-research-contract",
+      "to": "synthesize-angle-endpoint-windows",
+      "kind": "required_interface",
+      "stage": "registered research"
+    },
+    {
+      "from": "freeze-angle-research-contract",
+      "to": "screen-angle-bank-local-frames",
+      "kind": "required_interface",
+      "stage": "registered research"
+    },
+    {
+      "from": "freeze-angle-research-contract",
+      "to": "qualify-angle-portfolio-frontier",
+      "kind": "required_interface",
+      "stage": "registered research"
+    },
+    {
+      "from": "repair-angle-execution-preflight",
+      "to": "complete-b128-zero-weight-rows",
+      "kind": "stage_prerequisite",
+      "stage": "native work only"
+    },
+    {
+      "from": "repair-angle-execution-preflight",
+      "to": "reuse-angle-router-workspace",
+      "kind": "stage_prerequisite",
+      "stage": "native work only"
+    },
+    {
+      "from": "repair-angle-execution-preflight",
+      "to": "recover-angle-nonlinear-coordinates",
+      "kind": "stage_prerequisite",
+      "stage": "native work only"
+    },
+    {
+      "from": "repair-angle-execution-preflight",
+      "to": "synthesize-angle-endpoint-windows",
+      "kind": "stage_prerequisite",
+      "stage": "native work only"
+    },
+    {
+      "from": "repair-angle-execution-preflight",
+      "to": "screen-angle-bank-local-frames",
+      "kind": "stage_prerequisite",
+      "stage": "native work only"
+    },
+    {
+      "from": "repair-angle-execution-preflight",
+      "to": "qualify-angle-portfolio-frontier",
+      "kind": "stage_prerequisite",
+      "stage": "native work only"
+    },
+    {
+      "from": "complete-b128-zero-weight-rows",
+      "to": "reuse-angle-router-workspace",
+      "kind": "optional_candidate_input",
+      "stage": "only the completed-table lane"
+    },
+    {
+      "from": "complete-b128-zero-weight-rows",
+      "to": "recover-angle-nonlinear-coordinates",
+      "kind": "optional_candidate_input",
+      "stage": "only the completed-table lane"
+    },
+    {
+      "from": "complete-b128-zero-weight-rows",
+      "to": "synthesize-angle-endpoint-windows",
+      "kind": "optional_candidate_input",
+      "stage": "only the completed-table lane"
+    },
+    {
+      "from": "complete-b128-zero-weight-rows",
+      "to": "screen-angle-bank-local-frames",
+      "kind": "optional_candidate_input",
+      "stage": "only the completed-table lane"
+    },
+    {
+      "from": "complete-b128-zero-weight-rows",
+      "to": "qualify-angle-portfolio-frontier",
+      "kind": "optional_candidate_input",
+      "stage": "only the completed-table lane"
+    },
+    {
+      "from": "reuse-angle-router-workspace",
+      "to": "recover-angle-nonlinear-coordinates",
+      "kind": "shared_interface_or_qualified_adapter",
+      "stage": "native frame composition only",
+      "required": "physical map and lease API; not successful seven-cache research"
+    },
+    {
+      "from": "reuse-angle-router-workspace",
+      "to": "synthesize-angle-endpoint-windows",
+      "kind": "shared_interface_or_qualified_adapter",
+      "stage": "native frame composition only",
+      "required": "physical map and lease API; not successful seven-cache research"
+    },
+    {
+      "from": "reuse-angle-router-workspace",
+      "to": "screen-angle-bank-local-frames",
+      "kind": "shared_interface_or_qualified_adapter",
+      "stage": "native frame composition only",
+      "required": "physical map and lease API; not successful seven-cache research"
+    },
+    {
+      "from": "reuse-angle-router-workspace",
+      "to": "qualify-angle-portfolio-frontier",
+      "kind": "shared_interface_or_qualified_adapter",
+      "stage": "native frame composition only",
+      "required": "physical map and lease API; not successful seven-cache research"
+    },
+    {
+      "from": "complete-b128-zero-weight-rows",
+      "to": "qualify-angle-portfolio-frontier",
+      "kind": "selected_candidate_only",
+      "stage": "full-family qualification"
+    },
+    {
+      "from": "reuse-angle-router-workspace",
+      "to": "qualify-angle-portfolio-frontier",
+      "kind": "selected_candidate_only",
+      "stage": "full-family qualification"
+    },
+    {
+      "from": "recover-angle-nonlinear-coordinates",
+      "to": "qualify-angle-portfolio-frontier",
+      "kind": "selected_candidate_only",
+      "stage": "full-family qualification"
+    },
+    {
+      "from": "synthesize-angle-endpoint-windows",
+      "to": "qualify-angle-portfolio-frontier",
+      "kind": "selected_candidate_only",
+      "stage": "full-family qualification"
+    },
+    {
+      "from": "screen-angle-bank-local-frames",
+      "to": "qualify-angle-portfolio-frontier",
+      "kind": "selected_candidate_only",
+      "stage": "full-family qualification"
+    }
+  ],
+  "independent_start": [
+    "repair-angle-execution-preflight portable fixes"
+  ],
+  "release_owner": "qualify-degree35-portfolio",
+  "parent_optimization_owner": "optimize-degree35-components",
+  "note": "Optional candidate edges are not mandatory all-lane completion dependencies."
+}

@@ -1,0 +1,113 @@
+{
+  "conservative_accuracy_cutoff_ha": 0.020000001,
+  "control_angle_charge_per_pass": 3223,
+  "control_lambda_eff": 46.861490637288696,
+  "control_two_body_residual_ha": 0.01999999000000009,
+  "dictionary_rows": 1143,
+  "driver_sha256": "fa16e3e0fc419bd77c68670cbe9e3514f66618f4dcc260490ea58e60f5b1b52a",
+  "dual_identity_max_error": 5.995204332975845e-15,
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "fcidump_sha256": "e5a48af746fd075026dec9e8f5df2d363802a121e8c53af9a0b984bde695e1bd",
+  "fixed_shifts_sha256": "7b7facf63fe35a9d9d3d00787ffdb700c863fa845fe4724d7f7c54778151cd87",
+  "prepare_model_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+  "resource_projections_at_control_lambda": [
+    {
+      "bases": 127,
+      "fixed_charge": 6422,
+      "legal_addresses": 1219,
+      "per_pass_at_target": 2848.359474536326,
+      "projected_cost_at_control_angle_charge": 244220532.91585556,
+      "width": 405
+    },
+    {
+      "bases": 111,
+      "fixed_charge": 5985,
+      "legal_addresses": 1075,
+      "per_pass_at_target": 3066.859474536326,
+      "projected_cost_at_control_angle_charge": 235926751.995415,
+      "width": 405
+    },
+    {
+      "bases": 95,
+      "fixed_charge": 5548,
+      "legal_addresses": 931,
+      "per_pass_at_target": 3285.359474536326,
+      "projected_cost_at_control_angle_charge": 227632971.07497448,
+      "width": 405
+    }
+  ],
+  "results": [
+    {
+      "bases": 119,
+      "excludes_frozen_subset": false,
+      "omissions_per_group": 8,
+      "required_witness_weight": 68.7192609835489,
+      "residual_lower_bound_ha": 0.019067841898181996,
+      "signed_gram_cap": 406835.78361841,
+      "sparse_row_sum_cap": 326764.3387494293,
+      "weight_floor": 4.82655272916868e-06,
+      "weight_quantile": 0.01
+    },
+    {
+      "bases": 111,
+      "excludes_frozen_subset": true,
+      "omissions_per_group": 16,
+      "required_witness_weight": 140.7192609835489,
+      "residual_lower_bound_ha": 0.023303855313365103,
+      "signed_gram_cap": 406835.78361841,
+      "sparse_row_sum_cap": 361013.6735193882,
+      "weight_floor": 4.82655272916868e-06,
+      "weight_quantile": 0.01
+    },
+    {
+      "bases": 95,
+      "excludes_frozen_subset": true,
+      "omissions_per_group": 32,
+      "required_witness_weight": 284.7192609835489,
+      "residual_lower_bound_ha": 0.029208195487909976,
+      "signed_gram_cap": 406835.78361841,
+      "sparse_row_sum_cap": 433099.8919763151,
+      "weight_floor": 4.82655272916868e-06,
+      "weight_quantile": 0.01
+    },
+    {
+      "bases": 119,
+      "excludes_frozen_subset": false,
+      "omissions_per_group": 8,
+      "required_witness_weight": 42.679135298364365,
+      "residual_lower_bound_ha": 0.01894574562171617,
+      "signed_gram_cap": 345941.8154127023,
+      "sparse_row_sum_cap": 207521.88613884934,
+      "weight_floor": 1.8624043368123444e-05,
+      "weight_quantile": 0.1
+    },
+    {
+      "bases": 111,
+      "excludes_frozen_subset": true,
+      "omissions_per_group": 16,
+      "required_witness_weight": 106.37644997094972,
+      "residual_lower_bound_ha": 0.023263673306327365,
+      "signed_gram_cap": 345941.8154127023,
+      "sparse_row_sum_cap": 274223.987586167,
+      "weight_floor": 1.8624043368123444e-05,
+      "weight_quantile": 0.1
+    },
+    {
+      "bases": 95,
+      "excludes_frozen_subset": true,
+      "omissions_per_group": 32,
+      "required_witness_weight": 247.2750625345604,
+      "residual_lower_bound_ha": 0.029463000545452832,
+      "signed_gram_cap": 345941.8154127023,
+      "sparse_row_sum_cap": 357000.14974960434,
+      "weight_floor": 1.8624043368123444e-05,
+      "weight_quantile": 0.1
+    }
+  ],
+  "scope": "working-precision lower bound for frozen subsets with unrestricted coefficients",
+  "unrestricted_span_residual_ha": 0.012380645773750107,
+  "verifier_source_sha256": {
+    "scoreinfra/dfthc_math.py": "ae82898d47a7a86b96378fb906e0f8a9f46003065cf19c7c09952a123b5b5af8",
+    "scoreinfra/reference.py": "a2d5a63191d655729e29f0fde1e85fe4630bf896a91a63bb894d8d7daf71ed39"
+  }
+}

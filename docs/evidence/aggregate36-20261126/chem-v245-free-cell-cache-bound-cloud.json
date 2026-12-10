@@ -1,0 +1,2476 @@
+{
+  "addresses": 1219,
+  "batch_words": 5,
+  "bits_per_word": 7,
+  "driver_sha256": "87bec9595f3a59f20548c9b02a0b8b5514f09df8dcc60461593996eaf0f3d0cb",
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "planted_controls": "pass",
+  "scope": "single affine parity of live word bits, arbitrary exact-free cell fills and pure-low XOR correction",
+  "split_results": {
+    "3": [
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 1,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 40,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 203,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 211,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 102,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 39,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 108,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 119,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 341,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 194,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 102,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 187,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 228,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 217,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          }
+        ],
+        "free_words": 242,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      }
+    ],
+    "4": [
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 1,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 40,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 203,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 211,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 102,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 39,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 108,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 119,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 341,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 194,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 102,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 187,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 228,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 217,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      },
+      {
+        "eligible_supports": [
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 1
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 2
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 3
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 4
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 5
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 6
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 7
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 8
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 9
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 10
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 11
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 12
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 13
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 14
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 15
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 16
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 17
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 18
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 19
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 20
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 21
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 22
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 23
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 24
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 25
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 26
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 27
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 28
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 29
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 30
+          },
+          {
+            "possible_parities_with_corrections": 1,
+            "word_support": 31
+          }
+        ],
+        "free_words": 242,
+        "nonlinear_high_projection_rank_upper_bound": 0
+      }
+    ]
+  },
+  "support_propagation_sha256": "fe0a65eb5655db16cad1fd95d4a3505d705e7a486fe40973fcf10ade2eb05c80"
+}

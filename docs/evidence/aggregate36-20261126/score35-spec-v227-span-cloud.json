@@ -1,0 +1,14 @@
+{
+  "driver_sha256": "14d6c062f44b6435cb438701b5387ae6311f72a044c33b40fdebd3e10fdb617c",
+  "evaluations": 0,
+  "factorization_sha256": "cb4ff0b9874b5939800771691cd546242d4df2ac81f90697ded147ac30461dcf",
+  "merge_receipt_sha256": "4a73be8ce1b2168d2cbefd0b2844c197a97ae37c085d05c1d08f7c4c4c603617",
+  "metrics": null,
+  "optimizer_evaluation_budget": 32,
+  "packed_replayed_error_2": 0.052882368618419176,
+  "relaxed_span_residual": 0.021070975698604263,
+  "scope": "one registered 126-row changed dictionary; native loader price pending",
+  "smallest_singular_value": 0.008903186443575324,
+  "span_rank": 1134,
+  "status": "relaxed_span_exceeds_limit"
+}

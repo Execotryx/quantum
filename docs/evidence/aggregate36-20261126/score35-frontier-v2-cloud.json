@@ -1,0 +1,252 @@
+{
+  "component_observations": {
+    "q36-original": {
+      "artifact_sha256": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1",
+      "cost_field": "local_task_score",
+      "entry": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1",
+      "evidence_class": "reported_external",
+      "exact_cost": "30063893192430387/500000000000",
+      "identity_field": "sha256",
+      "identity_kind": "kmb",
+      "receipt": "docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json",
+      "source_status": "published_bytes",
+      "task": "invsqrt"
+    },
+    "q36-retuned": {
+      "artifact_sha256": "1e3077c34b0888390dbaeff60eda4748d7e47a14359cff04137bda3495743019",
+      "cost_field": "local_task_score",
+      "entry": "1e3077c34b0888390dbaeff60eda4748d7e47a14359cff04137bda3495743019",
+      "evidence_class": "reported_external",
+      "exact_cost": "6012772656482887/100000000000",
+      "identity_field": "sha256",
+      "identity_kind": "kmb",
+      "receipt": "docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json",
+      "source_status": "published_bytes",
+      "task": "invsqrt"
+    },
+    "three-anchor-dqi": {
+      "artifact_sha256": "6f292c66cf0b24c0c462aafbb499e050c5dd45274fa712bdcdcb59eb6679c03e",
+      "cost_field": "dqi_expected_cost",
+      "entry": "6f292c66cf0b24c0c462aafbb499e050c5dd45274fa712bdcdcb59eb6679c03e",
+      "evidence_class": "catalog_estimate",
+      "exact_cost": "15288935874757147/50000",
+      "identity_field": "sha256",
+      "identity_kind": "kmb",
+      "receipt": "docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json",
+      "source_status": "published_bytes",
+      "task": "dqi"
+    },
+    "tony-dqi": {
+      "artifact_sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+      "cost_field": "dqi_expected_cost",
+      "entry": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+      "evidence_class": "catalog_estimate",
+      "exact_cost": "1911215361278949/6250",
+      "identity_field": "sha256",
+      "identity_kind": "kmb",
+      "receipt": "docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json",
+      "source_intake": "docs/evidence/aggregate34-20261126/intake.json",
+      "source_rebuild": "docs/evidence/aggregate34-20261126/tonylica-builds.json",
+      "source_status": "rebuilt_pending_qualification",
+      "task": "dqi"
+    },
+    "v245-chemistry": {
+      "artifact_sha256": "3c53a75c46aa9cf4bb4fc58633b03335884241401f597d1ed6349b145c2a9368",
+      "cost_field": "score",
+      "evidence_class": "official_component",
+      "exact_cost": "2048670316182209/8388608",
+      "identity_field": "submission_sha256",
+      "identity_kind": "verifier_submission",
+      "receipt": "docs/evidence/aggregate36-20261126/chem-v245-full-cloud.json",
+      "source_status": "published_bytes",
+      "task": "dfthcsos"
+    }
+  },
+  "historical_rebuilt_archive": {
+    "archive_sha256": "790f5727d8d3c5aa2efa3d9e910c43ab8f07e991ab47ce048a0a3fa1cd81eb24",
+    "roles": {
+      "confirmation": {
+        "budget": {
+          "clears_35": false,
+          "clears_development_margin": false,
+          "component_ceilings": {
+            "dfthcsos": {
+              "development": "98179495189252640749375503336119305165568917521/777496239418414285910387059733186560000",
+              "release": "98179495189252640749375503336119305165568917521/738621427447493571614867706746527232000"
+            },
+            "dqi": {
+              "development": "1865410408595800174238134563386266798145809432899/11754392401695596266600061802347180000",
+              "release": "98179495189252640749375503336119305165568917521/587719620084779813330003090117359000"
+            },
+            "invsqrt": {
+              "development": "98179495189252640749375503336119305165568917521/2877064529405287530806815298053451284480000",
+              "release": "98179495189252640749375503336119305165568917521/2733211302935023154266474533150778720256000"
+            }
+          },
+          "costs": {
+            "dfthcsos": "2488362850843411/8388608",
+            "dqi": "6107949832200019/16384",
+            "invsqrt": "688592614035283/8589934592"
+          },
+          "development_margin": "1/20",
+          "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+          "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+          "exact_fractional_headroom": "-247648638212096813904744132708159869572898860644617/201071606147589408254721030832372336979085143083008",
+          "exact_required_cost_product_reduction": "247648638212096813904744132708159869572898860644617/448720244359686222159465163540532206551984003727625",
+          "kind": "development_budget",
+          "projected_score": 26.783031917711348
+        },
+        "observed_score": 26.783031917711348
+      },
+      "metric": {
+        "budget": {
+          "clears_35": false,
+          "clears_development_margin": false,
+          "component_ceilings": {
+            "dfthcsos": {
+              "development": "621803469531933391412711521128755599381936477633/4924147284033609047753237056387723520000",
+              "release": "32726498396417546916458501112039768388522972507/246207364201680452387661852819386176000"
+            },
+            "dqi": {
+              "development": "621803469531933391412711521128755599381936477633/3918134601847387452782166459208052500",
+              "release": "32726498396417546916458501112039768388522972507/195906730092369372639108322960402625"
+            },
+            "invsqrt": {
+              "development": "1865410408595800174238134563386266798145809432899/54664222251982442396415217342534773637120000",
+              "release": "98179495189252640749375503336119305165568917521/2733211112599122119820760867126738681856000"
+            }
+          },
+          "costs": {
+            "dfthcsos": "2488362850843411/8388608",
+            "dqi": "6107949406853419/16384",
+            "invsqrt": "5508746256738531/68719476736"
+          },
+          "development_margin": "1/20",
+          "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+          "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+          "exact_fractional_headroom": "-660397446139375271753078029004282995484574216270187/536190949726905088679256082219659565277560381554688",
+          "exact_required_cost_product_reduction": "660397446139375271753078029004282995484574216270187/1196588395866280360432334111223942560762134597824875",
+          "kind": "development_budget",
+          "projected_score": 26.78302387799282
+        },
+        "observed_score": 26.78302387799282
+      }
+    }
+  },
+  "kind": "development_frontier",
+  "parent_commit": "7d60603426691a846b7e7f8e4cf47750390e614e",
+  "projections": {
+    "v245-public-combination": {
+      "budget": {
+        "clears_35": false,
+        "clears_development_margin": false,
+        "component_ceilings": {
+          "dfthcsos": {
+            "development": "455422463036084026913607071139225292516066756078857421875/2218839880778527871480824538087158272316332310528",
+            "release": "119848016588443164977265018720848761188438620020751953125/554709970194631967870206134521789568079083077632"
+          },
+          "dqi": {
+            "development": "145735188171546888612354262764552093605141361945234375/567088527366636355655835294125043988037632",
+            "release": "38351365308301812792724805990671603580300358406640625/141772131841659088913958823531260997009408"
+          },
+          "invsqrt": {
+            "development": "9327052042979000871190672816931333990729047164495/184570932591551626167553487514137175812734976",
+            "release": "2454487379731316018734387583402982629139222938025/46142733147887906541888371878534293953183744"
+          }
+        },
+        "costs": {
+          "dfthcsos": "2048670316182209/8388608",
+          "dqi": "15288935874757147/50000",
+          "invsqrt": "6012772656482887/100000000000"
+        },
+        "development_margin": "1/20",
+        "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+        "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+        "exact_fractional_headroom": "-15623547946228189802878569444143038748709402279577686811/119848016588443164977265018720848761188438620020751953125",
+        "exact_required_cost_product_reduction": "15623547946228189802878569444143038748709402279577686811/135471564534671354780143588164991799937148022300329639936",
+        "kind": "development_budget",
+        "projected_score": 33.59920069601546
+      },
+      "components": {
+        "dfthcsos": "v245-chemistry",
+        "dqi": "three-anchor-dqi",
+        "invsqrt": "q36-retuned"
+      }
+    },
+    "v245-with-rebuilt-dqi": {
+      "budget": {
+        "clears_35": false,
+        "clears_development_margin": false,
+        "component_ceilings": {
+          "dfthcsos": {
+            "development": "759037438393473378189345118565375487526777926798095703125/3698260509500150909734982465849376916152816500736",
+            "release": "199746694314071941628775031201414601980731033367919921875/924565127375037727433745616462344229038204125184"
+          },
+          "dqi": {
+            "development": "242891980285911481020590437940920156008568936575390625/945148485921954793651341015212063713132544",
+            "release": "63918942180503021321208009984452672633833930677734375/236287121480488698412835253803015928283136"
+          },
+          "invsqrt": {
+            "development": "3109017347659666957063557605643777996909682388165/61526811197191205929072387351529950137024512",
+            "release": "818162459910438672911462527800994209713074312675/15381702799297801482268096837882487534256128"
+          }
+        },
+        "costs": {
+          "dfthcsos": "2048670316182209/8388608",
+          "dqi": "1911215361278949/6250",
+          "invsqrt": "30063893192430387/500000000000"
+        },
+        "development_margin": "1/20",
+        "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+        "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+        "exact_fractional_headroom": "-26051093808875617592908918080695243757019651947454330157/199746694314071941628775031201414601980731033367919921875",
+        "exact_required_cost_product_reduction": "26051093808875617592908918080695243757019651947454330157/225797788122947559221683949282109845737750685315374252032",
+        "kind": "development_budget",
+        "projected_score": 33.59861305447237
+      },
+      "components": {
+        "dfthcsos": "v245-chemistry",
+        "dqi": "tony-dqi",
+        "invsqrt": "q36-original"
+      }
+    }
+  },
+  "public_cloud_comparison": {
+    "archive_sha256": "f1f47061167d4a1f03f89387b823ed53c19871f39b40c7a375d4348f3d141c13",
+    "budget": {
+      "clears_35": false,
+      "clears_development_margin": false,
+      "component_ceilings": {
+        "dfthcsos": {
+          "development": "621803469531933391412711521128755599381936477633/3076337823866062988471851680655193600000",
+          "release": "32726498396417546916458501112039768388522972507/153816891193303149423592584032759680000"
+        },
+        "dqi": {
+          "development": "621803469531933391412711521128755599381936477633/2501452353876997106202098667928706250",
+          "release": "65452996792835093832917002224079536777045945014/250145235387699710620209866792870625"
+        },
+        "invsqrt": {
+          "development": "621803469531933391412711521128755599381936477633/12581005821617158891680574984592409231360000",
+          "release": "32726498396417546916458501112039768388522972507/629050291080857944584028749229620461568000"
+        }
+      },
+      "costs": {
+        "dfthcsos": "4180376266855497/16777216",
+        "dqi": "2510309162516123/8192",
+        "invsqrt": "4186913448893745/68719476736"
+      },
+      "development_margin": "1/20",
+      "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+      "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+      "exact_fractional_headroom": "-91750926626589826319411186497717698019342634032187/536190949726905088679256082219659565277560381554688",
+      "exact_required_cost_product_reduction": "91750926626589826319411186497717698019342634032187/627941876353494914998667268717377263296903015586875",
+      "kind": "development_budget",
+      "projected_score": 33.20483975308007
+    },
+    "observed_score": 33.20483975308007
+  },
+  "registration_sha256": "127bb343b9a96dd477b109c77e18b981670d29ef30b3af2732944a7abdd57bae",
+  "research_base": "528d87a9bf431e4d5e8d6dfcf21bd61754fca15b",
+  "runtime_input_count": 25,
+  "runtime_inputs_verified": false
+}

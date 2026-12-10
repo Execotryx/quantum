@@ -1,0 +1,73 @@
+{
+  "control_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "driver_sha256": "c4b86c4826f7be2d530ef2b5c3b4086286db101dc13a2785747621bcf9ae65a1",
+  "identity": {
+    "rounded_movable_lattice": {
+      "decision_sha256": "d97731c8af1a3f13fab89916e40d857e72e9103af48e633d7df7475c4ff35afa",
+      "initial_checkpoint_sha256": "1663715e508960326e314567ecb2e7f6088475a81139ee46a502a1cf1686e00c",
+      "registration_sha256": "a90e589ec08f9ebc18bcbce516d9e55ef7e1a50039b6180235a35c3fb3cc0d28",
+      "row_polls": 128,
+      "terminal_word_archive_sha256": "ca3b852a5b47ff28e65ac5abf4a452159a243ebcd3d31ec99af75ecfc6b3dc37"
+    },
+    "target_guided_grid": {
+      "decision_sha256": "52efafd3f05e71659c23c20f38d290bbfe7a8e81d0bc4b8ed83b24cd3514c56f",
+      "initial_checkpoint_sha256": "d866f144192aed57a95fb7b29154fc556f792db8f1db30a5a0d460274fd05da2",
+      "registration_sha256": "0b14659ef6899ad13c133b453b389e50709f4a05a3c8e658a77f6129f52f0698",
+      "row_polls": 128,
+      "terminal_word_archive_sha256": "de10ef5ba2a3c337e8e8b06cba0c3b3ec04d8dad84aff995c4b50c825ef89847"
+    }
+  },
+  "official_pins": {
+    "scoreinfra/dfthc_math.py": "ae82898d47a7a86b96378fb906e0f8a9f46003065cf19c7c09952a123b5b5af8",
+    "scoreinfra/reference.py": "a2d5a63191d655729e29f0fde1e85fe4630bf896a91a63bb894d8d7daf71ed39"
+  },
+  "prior_witness_receipt_sha256": "3ad6bce6a9b22719ab526e74a88f4e73c625810328b5bfeb1502c61228e9f33c",
+  "results": {
+    "rounded_movable_lattice_final": {
+      "combined_bound": 0.08218924562471278,
+      "maximum_other_group_overlap": 1.6576470052561697e-15,
+      "maximum_within_group_direction_leak": 4.901250165726095e-17,
+      "maximum_witness_block_entry_over_witness_norm": 6.623449745324433e-16,
+      "outside_global_span": 0.07105829828108798,
+      "retained_witness_eigenvectors": 999,
+      "within_span_group_witness_bound": 0.041301214773361065,
+      "witness_norm": 0.04130121477336128,
+      "witness_target_inner": 0.0017057903417553072
+    },
+    "rounded_movable_lattice_initial": {
+      "combined_bound": 0.09182594514803429,
+      "maximum_other_group_overlap": 1.932583301458614e-15,
+      "maximum_within_group_direction_leak": 7.910015947198753e-17,
+      "maximum_witness_block_entry_over_witness_norm": 8.863128253655054e-16,
+      "outside_global_span": 0.0810411895930365,
+      "retained_witness_eigenvectors": 999,
+      "within_span_group_witness_bound": 0.04317788544701229,
+      "witness_norm": 0.043177885447012836,
+      "witness_target_inner": 0.001864329791675339
+    },
+    "target_guided_grid_final": {
+      "combined_bound": 0.08278614885517369,
+      "maximum_other_group_overlap": 6.854326769180238e-15,
+      "maximum_within_group_direction_leak": 4.2882631141525056e-17,
+      "maximum_witness_block_entry_over_witness_norm": 4.386214624860191e-16,
+      "outside_global_span": 0.041949907391746186,
+      "retained_witness_eigenvectors": 999,
+      "within_span_group_witness_bound": 0.07137052411251367,
+      "witness_norm": 0.07137052411251366,
+      "witness_target_inner": 0.005093751712094894
+    },
+    "target_guided_grid_initial": {
+      "combined_bound": 0.08283745732818246,
+      "maximum_other_group_overlap": 7.618504380361525e-15,
+      "maximum_within_group_direction_leak": 3.394329402510484e-17,
+      "maximum_witness_block_entry_over_witness_norm": 4.0913007527149313e-16,
+      "outside_global_span": 0.04224923950313274,
+      "retained_witness_eigenvectors": 999,
+      "within_span_group_witness_bound": 0.07125339358939599,
+      "witness_norm": 0.07125339358939568,
+      "witness_target_inner": 0.0050770460980053556
+    }
+  },
+  "scope": "working-precision unrestricted symmetric group coefficient witness bound for each exact seven-bit dictionary and row grouping. None of the four geometries meets 0.020 Ha. No fit or full official verification.",
+  "word_grid": 7
+}

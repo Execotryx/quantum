@@ -1,0 +1,50 @@
+{
+  "adder_sha256": "2efaf8efbf7a3372efc959ecc927c3823121393a8b7f4cb6758ca79c9188bff0",
+  "driver_sha256": "34a6e03513f15bd89975b6ae1b6625c0fe73ec02bb573576cf47bcf99ee69423",
+  "emitter_sha256": "004981621681110866977e945b7c9766132d07a1f408fd8e89db48b16c6437ce",
+  "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "lanes": [
+    {
+      "executed_toffoli_like_mean": 109.0,
+      "fixtures": 16384,
+      "inverse": false,
+      "kind": "odd_product",
+      "kmb_sha256": "02e65d819e9bb42a06de015de524abb1b1ab2e2e79d42c2c8ddeebc1dbcd63f1",
+      "qubits": 39,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 109
+    },
+    {
+      "executed_toffoli_like_mean": 104.0,
+      "fixtures": 16384,
+      "inverse": true,
+      "kind": "odd_product",
+      "kmb_sha256": "b26d5ecb775aa02387cdf770fcf204d77f734a35f04d6aadf74f6c55d9de0004",
+      "qubits": 39,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 104
+    },
+    {
+      "executed_toffoli_like_mean": 162.0,
+      "fixtures": 16384,
+      "inverse": false,
+      "kind": "unbiased_curvature",
+      "kmb_sha256": "01a71de983cb9f74c1724d73c9b1ac717a52b4544303cd4e61fb5a5c103e3be9",
+      "qubits": 41,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 162
+    },
+    {
+      "executed_toffoli_like_mean": 157.0,
+      "fixtures": 16384,
+      "inverse": true,
+      "kind": "unbiased_curvature",
+      "kmb_sha256": "a5905de0d53623c83b55a16cf709673f19474a9ca410e5cf924c79a98a65fd34",
+      "qubits": 41,
+      "static_fine_rotations": 0,
+      "static_toffoli_like": 157
+    }
+  ],
+  "scope": "in-place curvature arithmetic with supplied checkpoint registers",
+  "seed": 35101
+}

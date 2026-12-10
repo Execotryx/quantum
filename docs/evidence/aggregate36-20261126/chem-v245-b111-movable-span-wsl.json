@@ -1,0 +1,13 @@
+{
+  "continuous": {
+    "numerical_rank": 999,
+    "unrestricted_span_residual_ha": 0.02653239741816256
+  },
+  "continuous_sha256": "1663715e508960326e314567ecb2e7f6088475a81139ee46a502a1cf1686e00c",
+  "control_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "scope": "working-precision unrestricted refit for these projectors",
+  "seven_bit_decoded": {
+    "numerical_rank": 999,
+    "unrestricted_span_residual_ha": 0.0810411895930365
+  }
+}

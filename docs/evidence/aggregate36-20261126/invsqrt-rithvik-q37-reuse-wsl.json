@@ -1,0 +1,13 @@
+{
+  "advanced_unconditional_resets": 361,
+  "classification": "symbolic_width_screen",
+  "input_assembly_sha256": "bb0d661114abbb4d43f8182c494338a7f06e6be098bab71ac283e5ac3224e3af",
+  "interval_peak": 37,
+  "lent_input_segments": 365,
+  "original_width": 37,
+  "output_assembly_sha256": "c43e39f52234ddde2a2924e1391233fee90de51d42d7173cc9d233da24deb8ae",
+  "pruned_identities": 1474,
+  "released_scratch_intervals": 877,
+  "shared_product_replacements": 0,
+  "width": 38
+}

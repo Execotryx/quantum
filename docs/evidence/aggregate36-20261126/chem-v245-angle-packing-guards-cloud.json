@@ -1,0 +1,125 @@
+{
+  "affine_canonical_address_screen": {
+    "B126": {
+      "maximum_full_overlap_edges_for_any_mask": 0,
+      "maximum_matched_common_rows_over_all_masks_and_group_permutations": 840,
+      "minimum_uncoalesced_common_rows": 285,
+      "nonzero_xor_masks_checked": 4095,
+      "one_maximizing_xor_mask": 2040,
+      "optimistic_sibling_overlap_bound": 846,
+      "selection_width": 12
+    },
+    "B127_aligned_row_count": {
+      "maximum_full_overlap_edges_for_any_mask": 4,
+      "maximum_matched_common_rows_over_all_masks_and_group_permutations": 892,
+      "minimum_uncoalesced_common_rows": 233,
+      "nonzero_xor_masks_checked": 4095,
+      "one_maximizing_xor_mask": 1024,
+      "optimistic_sibling_overlap_bound": 892,
+      "selection_width": 12
+    },
+    "B128_padded_row_count": {
+      "maximum_full_overlap_edges_for_any_mask": 7,
+      "maximum_matched_common_rows_over_all_masks_and_group_permutations": 927,
+      "minimum_uncoalesced_common_rows": 198,
+      "nonzero_xor_masks_checked": 4095,
+      "one_maximizing_xor_mask": 1024,
+      "optimistic_sibling_overlap_bound": 927,
+      "selection_width": 12
+    }
+  },
+  "common_word_count_per_child_pair": [
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125
+  ],
+  "cost_model_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+  "driver_sha256": "2c5ae3691483d5eaa0a3ec6a221d55a48ab17d237763e3af567bd8c68f63e872",
+  "frontier_sha256": "0d045198d2e075b48d511241d34d865515ab63bcbf0f2d8705652a2d82609579",
+  "held_companion_chemistry_ceiling_exact": "199746694314071941628775031201414601980731033367919921875/924565127375037727433745616462344229038204125184",
+  "lower_precision_field_screen": [
+    {
+      "legal_rows": 1219,
+      "one_body_mixed_projectors": 76,
+      "table_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+      "two_body_mixed_projectors": 1143
+    },
+    {
+      "legal_rows": 2344,
+      "one_body_mixed_projectors": 76,
+      "table_sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33",
+      "two_body_mixed_projectors": 2268
+    }
+  ],
+  "native_angle_emitted": false,
+  "planted_controls": "pass",
+  "resource_projections_at_frozen_b126_normalization": [
+    {
+      "addr_bits": 12,
+      "allowed_angle_gates_per_pass": 2361,
+      "brot": 7,
+      "fixed_charge": 6498,
+      "shape": [
+        18,
+        126,
+        23
+      ],
+      "task_qubits": 406
+    },
+    {
+      "addr_bits": 12,
+      "allowed_angle_gates_per_pass": 2121,
+      "brot": 7,
+      "fixed_charge": 6924,
+      "shape": [
+        18,
+        128,
+        23
+      ],
+      "task_qubits": 408
+    },
+    {
+      "addr_bits": 11,
+      "allowed_angle_gates_per_pass": 3283,
+      "brot": 7,
+      "fixed_charge": 5115,
+      "shape": [
+        18,
+        64,
+        23
+      ],
+      "task_qubits": 390
+    },
+    {
+      "addr_bits": 12,
+      "allowed_angle_gates_per_pass": 2581,
+      "brot": 6,
+      "fixed_charge": 6198,
+      "shape": [
+        18,
+        126,
+        23
+      ],
+      "task_qubits": 401
+    },
+    {
+      "addr_bits": 11,
+      "allowed_angle_gates_per_pass": 3509,
+      "brot": 6,
+      "fixed_charge": 4815,
+      "shape": [
+        18,
+        64,
+        23
+      ],
+      "task_qubits": 385
+    }
+  ],
+  "scope": "exact canonical coalescence for affine selection maps, exact Givens projector field obstruction"
+}

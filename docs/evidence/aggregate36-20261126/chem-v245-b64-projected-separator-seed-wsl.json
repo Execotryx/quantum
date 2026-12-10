@@ -1,0 +1,113 @@
+{
+  "checkpoint_receipt_sha256": "3a63f69b0467b32df0d8c8635e47600a7745c0cdd5a0f4097d29bc76c2e1489f",
+  "checkpoint_sha256": "03671e240a684275ec5119aee97067b6e5e4947a0af757f959f0a4eef19da6f1",
+  "diagnostic_start_gate_ha": 0.1,
+  "driver_sha256": "cf412d3601d5cb4557ba7d4739b62106a93447c7b4463c62d7a87b5651d49354",
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "initializer_sha256": "8782ebb7c287620f67c159be5864a533e54cd05977279149ecc7efa4d1cb92b0",
+  "least_squares_rcond": 1e-12,
+  "native_emitted": false,
+  "projected_v245_separator": {
+    "block_fits": [
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.2790169051803173,
+        "minimum_projection_norm": 0.9730978599657338
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.3987839575799215,
+        "minimum_projection_norm": 0.9995984363716341
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.4537928523051687,
+        "minimum_projection_norm": 0.9998074438276895
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.2584914730803162,
+        "minimum_projection_norm": 0.9812933829259629
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.36683641565790226,
+        "minimum_projection_norm": 0.9996223946630158
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.3849429393997321,
+        "minimum_projection_norm": 0.9385749718649501
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.26310288044638636,
+        "minimum_projection_norm": 0.9990787959222645
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.3472243951263677,
+        "minimum_projection_norm": 0.9998528808750954
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.2988821051250726,
+        "minimum_projection_norm": 0.9993369383082388
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.41139844949989285,
+        "minimum_projection_norm": 0.9982293386155874
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.2585579249353237,
+        "minimum_projection_norm": 0.9999088746945204
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.22974661076509142,
+        "minimum_projection_norm": 0.9995573295044616
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.3128170381317901,
+        "minimum_projection_norm": 0.9968184118317857
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.35865761643519706,
+        "minimum_projection_norm": 0.9998738910371051
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.25305893266653146,
+        "minimum_projection_norm": 0.9997361877835784
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.3481189332028773,
+        "minimum_projection_norm": 0.9984088583153414
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.17300643542906846,
+        "minimum_projection_norm": 0.3345700992553814
+      },
+      {
+        "dictionary_matrix_rank": 64,
+        "factor_space_residual": 0.34240764735957235,
+        "minimum_projection_norm": 0.9673778549608095
+      }
+    ],
+    "exact_two_body_residual_ha": 2.4454179145520554,
+    "total_factor_space_residual": 1.3853762405908596
+  },
+  "relaxed_checkpoint_residual_ha": 0.01887471804182017,
+  "scope": "exact direct residual of two explicit continuous common-projector starts",
+  "start_gate_passed": false,
+  "whitened_eigenbasis": {
+    "exact_two_body_residual_ha": 1.5486671752891108,
+    "total_factor_space_residual": 2.9010576177923677
+  }
+}

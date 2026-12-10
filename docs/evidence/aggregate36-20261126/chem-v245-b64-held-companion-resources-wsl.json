@@ -1,0 +1,403 @@
+{
+  "candidate_decoded": {
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "Lambda": 289.1759250955052,
+    "error_1": 0.01999999000000056,
+    "error_2": 0.019903430876784065,
+    "gap_in_domain": true,
+    "lambda_eff": 47.42216863569229
+  },
+  "candidate_sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33",
+  "conditional_prices": {
+    "R18-B109-C23-J5": {
+      "clears_held_companion_price_at_parent_angle_charge": false,
+      "conditional_price_with_parent_angle_charge": 240590492.22427398,
+      "fixed_preparation_and_rotation_charge": 6050,
+      "legal_addresses": 2038,
+      "loader_count": 15,
+      "maximum_whole_angle_charge_per_pass": 2585,
+      "minimum_task_width": 406,
+      "selection_width": 11,
+      "shape": [
+        18,
+        109,
+        23
+      ],
+      "words_per_oracle": 5
+    },
+    "R18-B126-C23-J5": {
+      "clears_held_companion_price_at_parent_angle_charge": false,
+      "conditional_price_with_parent_angle_charge": 249216015.6330828,
+      "fixed_preparation_and_rotation_charge": 6498,
+      "legal_addresses": 2344,
+      "loader_count": 15,
+      "maximum_whole_angle_charge_per_pass": 2361,
+      "minimum_task_width": 406,
+      "selection_width": 12,
+      "shape": [
+        18,
+        126,
+        23
+      ],
+      "words_per_oracle": 5
+    },
+    "R18-B63-C23-J5": {
+      "clears_held_companion_price_at_parent_angle_charge": true,
+      "conditional_price_with_parent_angle_charge": 204390447.84103784,
+      "fixed_preparation_and_rotation_charge": 4691,
+      "legal_addresses": 1210,
+      "loader_count": 15,
+      "maximum_whole_angle_charge_per_pass": 3540,
+      "minimum_task_width": 387,
+      "selection_width": 11,
+      "shape": [
+        18,
+        63,
+        23
+      ],
+      "words_per_oracle": 5
+    },
+    "R18-B64-C23-J5": {
+      "clears_held_companion_price_at_parent_angle_charge": true,
+      "conditional_price_with_parent_angle_charge": 213816599.72292304,
+      "fixed_preparation_and_rotation_charge": 5115,
+      "legal_addresses": 1228,
+      "loader_count": 15,
+      "maximum_whole_angle_charge_per_pass": 3283,
+      "minimum_task_width": 390,
+      "selection_width": 11,
+      "shape": [
+        18,
+        64,
+        23
+      ],
+      "words_per_oracle": 5
+    },
+    "R18-B79-C23-J3": {
+      "clears_held_companion_price_at_parent_angle_charge": true,
+      "conditional_price_with_parent_angle_charge": 215786801.1410615,
+      "fixed_preparation_and_rotation_charge": 5162,
+      "legal_addresses": 1498,
+      "loader_count": 25,
+      "maximum_whole_angle_charge_per_pass": 3229,
+      "minimum_task_width": 392,
+      "selection_width": 11,
+      "shape": [
+        18,
+        79,
+        23
+      ],
+      "words_per_oracle": 3
+    },
+    "R18-B79-C23-J5": {
+      "clears_held_companion_price_at_parent_angle_charge": false,
+      "conditional_price_with_parent_angle_charge": 223493472.61038512,
+      "fixed_preparation_and_rotation_charge": 5162,
+      "legal_addresses": 1498,
+      "loader_count": 15,
+      "maximum_whole_angle_charge_per_pass": 3029,
+      "minimum_task_width": 406,
+      "selection_width": 11,
+      "shape": [
+        18,
+        79,
+        23
+      ],
+      "words_per_oracle": 5
+    },
+    "R18-B95-C23-J5": {
+      "clears_held_companion_price_at_parent_angle_charge": false,
+      "conditional_price_with_parent_angle_charge": 232080489.21826175,
+      "fixed_preparation_and_rotation_charge": 5608,
+      "legal_addresses": 1786,
+      "loader_count": 15,
+      "maximum_whole_angle_charge_per_pass": 2806,
+      "minimum_task_width": 406,
+      "selection_width": 11,
+      "shape": [
+        18,
+        95,
+        23
+      ],
+      "words_per_oracle": 5
+    },
+    "R9-B127-C25-J5": {
+      "clears_held_companion_price_at_parent_angle_charge": true,
+      "conditional_price_with_parent_angle_charge": 215821134.79115373,
+      "fixed_preparation_and_rotation_charge": 4819,
+      "legal_addresses": 1219,
+      "loader_count": 15,
+      "maximum_whole_angle_charge_per_pass": 3228,
+      "minimum_task_width": 404,
+      "selection_width": 11,
+      "shape": [
+        9,
+        127,
+        25
+      ],
+      "words_per_oracle": 5
+    },
+    "R9-B127-C45-J5": {
+      "clears_held_companion_price_at_parent_angle_charge": false,
+      "conditional_price_with_parent_angle_charge": 247142528.73165578,
+      "fixed_preparation_and_rotation_charge": 6422,
+      "legal_addresses": 1219,
+      "loader_count": 15,
+      "maximum_whole_angle_charge_per_pass": 2413,
+      "minimum_task_width": 405,
+      "selection_width": 11,
+      "shape": [
+        9,
+        127,
+        45
+      ],
+      "words_per_oracle": 5
+    }
+  },
+  "cost_model_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+  "driver_sha256": "9344e7748729959586015669448e544e8eda20c627eb65edf8f84bd35a7a0880",
+  "fixed_parent_dictionary_pairs": [
+    {
+      "augmented_channel_rank_at_working_precision": 45,
+      "common_rows": 125,
+      "distinct_rows": 127,
+      "exact_cross_gram_zero_pairs": [
+        [
+          59,
+          118
+        ]
+      ],
+      "only_left_rows": [
+        118
+      ],
+      "only_right_rows": [
+        59
+      ]
+    },
+    {
+      "augmented_channel_rank_at_working_precision": 45,
+      "common_rows": 125,
+      "distinct_rows": 127,
+      "exact_cross_gram_zero_pairs": [
+        [
+          64,
+          125
+        ]
+      ],
+      "only_left_rows": [
+        64
+      ],
+      "only_right_rows": [
+        125
+      ]
+    },
+    {
+      "augmented_channel_rank_at_working_precision": 45,
+      "common_rows": 125,
+      "distinct_rows": 127,
+      "exact_cross_gram_zero_pairs": [
+        [
+          65,
+          102
+        ]
+      ],
+      "only_left_rows": [
+        102
+      ],
+      "only_right_rows": [
+        65
+      ]
+    },
+    {
+      "augmented_channel_rank_at_working_precision": 45,
+      "common_rows": 125,
+      "distinct_rows": 127,
+      "exact_cross_gram_zero_pairs": [
+        [
+          48,
+          88
+        ]
+      ],
+      "only_left_rows": [
+        48
+      ],
+      "only_right_rows": [
+        88
+      ]
+    },
+    {
+      "augmented_channel_rank_at_working_precision": 45,
+      "common_rows": 125,
+      "distinct_rows": 127,
+      "exact_cross_gram_zero_pairs": [
+        [
+          42,
+          57
+        ]
+      ],
+      "only_left_rows": [
+        57
+      ],
+      "only_right_rows": [
+        42
+      ]
+    },
+    {
+      "augmented_channel_rank_at_working_precision": 45,
+      "common_rows": 125,
+      "distinct_rows": 127,
+      "exact_cross_gram_zero_pairs": [
+        [
+          75,
+          77
+        ]
+      ],
+      "only_left_rows": [
+        75
+      ],
+      "only_right_rows": [
+        77
+      ]
+    },
+    {
+      "augmented_channel_rank_at_working_precision": 45,
+      "common_rows": 125,
+      "distinct_rows": 127,
+      "exact_cross_gram_zero_pairs": [
+        [
+          0,
+          34
+        ]
+      ],
+      "only_left_rows": [
+        0
+      ],
+      "only_right_rows": [
+        34
+      ]
+    },
+    {
+      "augmented_channel_rank_at_working_precision": 45,
+      "common_rows": 125,
+      "distinct_rows": 127,
+      "exact_cross_gram_zero_pairs": [
+        [
+          34,
+          47
+        ]
+      ],
+      "only_left_rows": [
+        47
+      ],
+      "only_right_rows": [
+        34
+      ]
+    },
+    {
+      "augmented_channel_rank_at_working_precision": 45,
+      "common_rows": 125,
+      "distinct_rows": 127,
+      "exact_cross_gram_zero_pairs": [
+        [
+          48,
+          102
+        ]
+      ],
+      "only_left_rows": [
+        48
+      ],
+      "only_right_rows": [
+        102
+      ]
+    }
+  ],
+  "frontier_sha256": "0d045198d2e075b48d511241d34d865515ab63bcbf0f2d8705652a2d82609579",
+  "held_companion_chemistry_ceiling": 216043941.52435657,
+  "held_companion_chemistry_ceiling_exact": "199746694314071941628775031201414601980731033367919921875/924565127375037727433745616462344229038204125184",
+  "merged_decoded": {
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "Lambda": 289.1759250955052,
+    "error_1": 0.01999999000000035,
+    "error_2": 0.019903430876784062,
+    "gap_in_domain": true,
+    "lambda_eff": 47.42216863569229
+  },
+  "merged_table_shape": [
+    9,
+    127,
+    45
+  ],
+  "native_angle_emitted": false,
+  "published_angle_charge_per_pass": 3223,
+  "published_native_component_sha256": "622e472e6378c60c905024fe55e548c701bdcc5a14d5af6f842d4564c47e4985",
+  "scope": "exact quantized direction re-embedding, exact dyadic zero-pair census and conditional resource arithmetic",
+  "v245_parent_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "widest_B_at_parent_angle_charge_by_batch": {
+    "3": {
+      "clears_held_companion_price_at_parent_angle_charge": true,
+      "conditional_price_with_parent_angle_charge": 215786801.1410615,
+      "fixed_preparation_and_rotation_charge": 5162,
+      "legal_addresses": 1498,
+      "loader_count": 25,
+      "maximum_whole_angle_charge_per_pass": 3229,
+      "minimum_task_width": 392,
+      "selection_width": 11,
+      "shape": [
+        18,
+        79,
+        23
+      ],
+      "words_per_oracle": 3
+    },
+    "4": {
+      "clears_held_companion_price_at_parent_angle_charge": true,
+      "conditional_price_with_parent_angle_charge": 209978865.88174236,
+      "fixed_preparation_and_rotation_charge": 5115,
+      "legal_addresses": 1228,
+      "loader_count": 19,
+      "maximum_whole_angle_charge_per_pass": 3389,
+      "minimum_task_width": 383,
+      "selection_width": 11,
+      "shape": [
+        18,
+        64,
+        23
+      ],
+      "words_per_oracle": 4
+    },
+    "5": {
+      "clears_held_companion_price_at_parent_angle_charge": true,
+      "conditional_price_with_parent_angle_charge": 213816599.72292304,
+      "fixed_preparation_and_rotation_charge": 5115,
+      "legal_addresses": 1228,
+      "loader_count": 15,
+      "maximum_whole_angle_charge_per_pass": 3283,
+      "minimum_task_width": 390,
+      "selection_width": 11,
+      "shape": [
+        18,
+        64,
+        23
+      ],
+      "words_per_oracle": 5
+    },
+    "6": {
+      "clears_held_companion_price_at_parent_angle_charge": true,
+      "conditional_price_with_parent_angle_charge": 208087432.68570778,
+      "fixed_preparation_and_rotation_charge": 4691,
+      "legal_addresses": 1210,
+      "loader_count": 13,
+      "maximum_whole_angle_charge_per_pass": 3435,
+      "minimum_task_width": 394,
+      "selection_width": 11,
+      "shape": [
+        18,
+        63,
+        23
+      ],
+      "words_per_oracle": 6
+    }
+  }
+}

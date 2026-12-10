@@ -1,0 +1,573 @@
+{
+  "basis_condition_cap": 10000,
+  "blocks": [
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": 0.9353681991685433,
+      "trials": [
+        {
+          "condition": 109.33890540372109,
+          "factor_residual": 0.9813138617782188,
+          "status": "priced_factor_seed"
+        },
+        {
+          "condition": 121.24054970822989,
+          "factor_residual": 1.2613836345793885,
+          "status": "priced_factor_seed"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "condition": 61.703395049182355,
+          "factor_residual": 0.9353681991685433,
+          "status": "priced_factor_seed"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "condition": 70.26845952811479,
+          "factor_residual": 0.9458558833415083,
+          "status": "priced_factor_seed"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": 1.0376039090297446,
+      "trials": [
+        {
+          "condition": 51.6640184837522,
+          "factor_residual": 1.1596911800244643,
+          "status": "priced_factor_seed"
+        },
+        {
+          "condition": 92.69571410886763,
+          "factor_residual": 1.0376039090297446,
+          "status": "priced_factor_seed"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "condition": 113.4442171720145,
+          "factor_residual": 1.0485273283019818,
+          "status": "priced_factor_seed"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "condition": 77.97486716473914,
+          "factor_residual": 1.07478260769139,
+          "status": "priced_factor_seed"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": 0.8381482724848819,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "condition": 113.7392517824721,
+          "factor_residual": 0.8381482724848819,
+          "status": "priced_factor_seed"
+        },
+        {
+          "condition": 87.32058572405786,
+          "factor_residual": 0.9023117911284905,
+          "status": "priced_factor_seed"
+        },
+        {
+          "condition": 175.40509842807242,
+          "factor_residual": 0.9141833590607203,
+          "status": "priced_factor_seed"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "condition": 76.66178200788448,
+          "factor_residual": 0.9496871528895701,
+          "status": "priced_factor_seed"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": 1.0457368837919114,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "condition": 73.74099270840335,
+          "factor_residual": 1.0457368837919114,
+          "status": "priced_factor_seed"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": 1.0558887844498202,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "condition": 74.76477288832908,
+          "factor_residual": 1.0558887844498202,
+          "status": "priced_factor_seed"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": null,
+      "trials": [
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        }
+      ]
+    },
+    {
+      "best_factor_residual": 0.4571923939519633,
+      "trials": [
+        {
+          "condition": 6.4353207463992534,
+          "factor_residual": 0.5242619598463295,
+          "status": "priced_factor_seed"
+        },
+        {
+          "condition": 13.470557637933297,
+          "factor_residual": 0.4571923939519633,
+          "status": "priced_factor_seed"
+        },
+        {
+          "condition": 7.87269073190256,
+          "factor_residual": 0.4705552688761787,
+          "status": "priced_factor_seed"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "status": "nonreal_or_singular_pencil"
+        },
+        {
+          "condition": 7.633758705131831,
+          "factor_residual": 0.5415927333503939,
+          "status": "priced_factor_seed"
+        }
+      ]
+    }
+  ],
+  "blocks_with_real_seed": 6,
+  "checkpoint_sha256": "03671e240a684275ec5119aee97067b6e5e4947a0af757f959f0a4eef19da6f1",
+  "continuation_receipt_sha256": "3a63f69b0467b32df0d8c8635e47600a7745c0cdd5a0f4097d29bc76c2e1489f",
+  "driver_sha256": "9885182e2b76a9471d1dc0a8fb992b8abaeb19bb4d80196f04cd15da28605bc5",
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "full_two_body_residual_ha": null,
+  "max_pencils_per_block": 8,
+  "scope": "bounded congruence initializer with continuous shared projectors",
+  "seed": 35882,
+  "total_blocks": 18
+}

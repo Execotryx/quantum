@@ -1,0 +1,15 @@
+{
+  "block_size": 32,
+  "checkpoint_sha256": "d866f144192aed57a95fb7b29154fc556f792db8f1db30a5a0d460274fd05da2",
+  "complete_angle_grid": true,
+  "driver_sha256": "19ba88e164133e78a53a5391cdef153dad89f1f25381f1c530cda3ab04f18d69",
+  "exact_candidates_per_row": 512,
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "precision_bits": 7,
+  "row_polls": 128,
+  "shape": [
+    9,
+    111,
+    45
+  ]
+}

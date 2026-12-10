@@ -1,0 +1,10 @@
+{
+  "accepted_refit_steps_per_level": 12,
+  "driver_sha256": "7ecafdf56b2f5d686f49b1a8a3805d6831e855d27b45bb2205f61464fc9d0029",
+  "max_levels": 3,
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "portfolio_chemistry_cost_ceiling": 216044000,
+  "prepare_model_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+  "seed_sha256": "d3a90202987a0d33f92c1ae658b62d6fc7a5577db8cb5e8b67cf08b820360329",
+  "selection": "minimum exact one-row Gram displacement with identity contraction preserved"
+}

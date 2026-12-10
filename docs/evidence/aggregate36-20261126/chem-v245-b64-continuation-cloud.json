@@ -1,0 +1,198 @@
+{
+  "common_projector_diagnostic": {
+    "exact_two_body_residual_ha": 1.5486671752705614,
+    "factor_space_residuals_by_block": [
+      0.6048120764204239,
+      0.8196737070583853,
+      0.7539910015974682,
+      0.4622766933022516,
+      0.8559590121939241,
+      0.6274604692915876,
+      0.5506620869261827,
+      0.9000392287785104,
+      0.8885073903246038,
+      0.509484221784164,
+      0.9112655646339599,
+      0.47043748962994464,
+      0.508881273097557,
+      0.8333941107500502,
+      0.7449360844122032,
+      0.620411344232542,
+      0.39731721542792564,
+      0.4523890940253508
+    ],
+    "scope": "one explicit fit assembled from two fixed eigenbasis starts per block"
+  },
+  "continuous_checkpoint_sha256": "a16b4ebc585978ba8768936e0b34e25f04d9244cb1d99b1a02758607d7cf0c81",
+  "continuous_gate_ha": 0.019,
+  "continuous_gate_passed": true,
+  "control_residual_ha": 0.019999990000000082,
+  "driver_sha256": "e52799a3f6dd3209ec13d7c7967324b581271fdcadecfa9556b5e3ba70fcc669",
+  "exact_trace": [
+    {
+      "accepted_step": 0,
+      "two_body_residual_ha": 0.04033893362293025
+    },
+    {
+      "accepted_step": 1,
+      "line_step": 0.036423649082493376,
+      "projected_gradient_norm": 0.18949078332009414,
+      "two_body_residual_ha": 0.03119251552042883
+    },
+    {
+      "accepted_step": 2,
+      "line_step": 0.030236808339583653,
+      "projected_gradient_norm": 0.10145110655492696,
+      "two_body_residual_ha": 0.028590736265709266
+    },
+    {
+      "accepted_step": 3,
+      "line_step": 0.040176294130521775,
+      "projected_gradient_norm": 0.06552074731933201,
+      "two_body_residual_ha": 0.027040145694220027
+    },
+    {
+      "accepted_step": 4,
+      "line_step": 0.03198968261576332,
+      "projected_gradient_norm": 0.06076710435185249,
+      "two_body_residual_ha": 0.025925284158205348
+    },
+    {
+      "accepted_step": 5,
+      "line_step": 0.04150419981614337,
+      "projected_gradient_norm": 0.046945176279679604,
+      "two_body_residual_ha": 0.025027513982368122
+    },
+    {
+      "accepted_step": 6,
+      "line_step": 0.032373071424416325,
+      "projected_gradient_norm": 0.047789318673439315,
+      "two_body_residual_ha": 0.02427789540689691
+    },
+    {
+      "accepted_step": 7,
+      "line_step": 0.04185134614470477,
+      "projected_gradient_norm": 0.038356746325883144,
+      "two_body_residual_ha": 0.023635234098428975
+    },
+    {
+      "accepted_step": 8,
+      "line_step": 0.03252348772029693,
+      "projected_gradient_norm": 0.04001618466653404,
+      "two_body_residual_ha": 0.023077878574358744
+    },
+    {
+      "accepted_step": 9,
+      "line_step": 0.042059220919404734,
+      "projected_gradient_norm": 0.03259815832734567,
+      "two_body_residual_ha": 0.022588455589223844
+    },
+    {
+      "accepted_step": 10,
+      "line_step": 0.03264114203749995,
+      "projected_gradient_norm": 0.034446711028528997,
+      "two_body_residual_ha": 0.022155706350506153
+    },
+    {
+      "accepted_step": 11,
+      "line_step": 0.042244097236859436,
+      "projected_gradient_norm": 0.02834054496891488,
+      "two_body_residual_ha": 0.021769433083970523
+    },
+    {
+      "accepted_step": 12,
+      "line_step": 0.032750029075828024,
+      "projected_gradient_norm": 0.030244029991045474,
+      "two_body_residual_ha": 0.021422692199998376
+    },
+    {
+      "accepted_step": 13,
+      "line_step": 0.04241699964958859,
+      "projected_gradient_norm": 0.02508667210017036,
+      "two_body_residual_ha": 0.021108833257010785
+    },
+    {
+      "accepted_step": 14,
+      "line_step": 0.0328506945346021,
+      "projected_gradient_norm": 0.027000049875279906,
+      "two_body_residual_ha": 0.020823304057885926
+    },
+    {
+      "accepted_step": 15,
+      "line_step": 0.042575073098368235,
+      "projected_gradient_norm": 0.022555231759512892,
+      "two_body_residual_ha": 0.020561592523077068
+    },
+    {
+      "accepted_step": 16,
+      "line_step": 0.03294108179292721,
+      "projected_gradient_norm": 0.024457245659767323,
+      "two_body_residual_ha": 0.02032063173455056
+    },
+    {
+      "accepted_step": 17,
+      "line_step": 0.04271511907871914,
+      "projected_gradient_norm": 0.020557394726814573,
+      "two_body_residual_ha": 0.020097297789277935
+    },
+    {
+      "accepted_step": 18,
+      "line_step": 0.03301988530901667,
+      "projected_gradient_norm": 0.022435523611441483,
+      "two_body_residual_ha": 0.019889489582589064
+    },
+    {
+      "accepted_step": 19,
+      "line_step": 0.0428358066726611,
+      "projected_gradient_norm": 0.018957902871368462,
+      "two_body_residual_ha": 0.019695011628340905
+    },
+    {
+      "accepted_step": 20,
+      "line_step": 0.033086960990033276,
+      "projected_gradient_norm": 0.020804057501591262,
+      "two_body_residual_ha": 0.019512404110681576
+    },
+    {
+      "accepted_step": 21,
+      "line_step": 0.04293761522615114,
+      "projected_gradient_norm": 0.017657673643307198,
+      "two_body_residual_ha": 0.01934010168315306
+    },
+    {
+      "accepted_step": 22,
+      "line_step": 0.033143066172698354,
+      "projected_gradient_norm": 0.019466648841448244,
+      "two_body_residual_ha": 0.019177075737200476
+    },
+    {
+      "accepted_step": 23,
+      "line_step": 0.043022238266416934,
+      "projected_gradient_norm": 0.016583672921767306,
+      "two_body_residual_ha": 0.019022193053082264
+    },
+    {
+      "accepted_step": 24,
+      "line_step": 0.03318947467863609,
+      "projected_gradient_norm": 0.018352361417492687,
+      "two_body_residual_ha": 0.018874718041827256
+    }
+  ],
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "initialization_source_sha256": {
+    "v245_b64_fixed_support_descent.py": "80cfb7eacea4c08468340e0386009222fc5c44172ad0e7574c75c0dd7362d816",
+    "v245_b64_separator.py": "e003cf3ed381b485caddae33d30fdae39733eb424717fdd7c7beb0d1e17b8b39",
+    "v245_b64_spatial_alternation.py": "62811f94016b9dedd7fe43e47999c1e3afabc79cebcc1fe16bd57b6674f26088"
+  },
+  "maximum_accepted_steps": 24,
+  "native_emitted": false,
+  "scope": "frozen rank-64 orbital support before shared projector fitting",
+  "shape": [
+    18,
+    64,
+    23
+  ],
+  "six_step_receipt_sha256": "8cfd4cffdd6bf3225d0f19905d0eba150325933fb0080f759443cc152a8c2278",
+  "split_initializer_sha256": "8782ebb7c287620f67c159be5864a533e54cd05977279149ecc7efa4d1cb92b0",
+  "support_receipt_sha256": "567477028d5637c889d2f1e234b8f3fd45453ad153077b8a25c5c2fce4da0d59"
+}

@@ -12,11 +12,88 @@ import time
 from pathlib import Path
 
 from .artifacts import hashes, validate_manifest
+from .component_confirmations import CANDIDATE_PROFILE, candidate_coverage, has_full_hybrid_coverage
 from .environment import capture
 from .errors import BlockedError, ValidationError
 from .io import identity, read_json, sha256, write_json
+from .profiling import recorder
 
 METRIC_V10_SHA256 = "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73"
+BACKEND_PATHS = ("metric_notebook", "verifiers_root", "kickmix_root", "project_root")
+
+
+def review_verification_request(report: dict, path: Path) -> dict:
+    """Recover an inventory from the exact request bound to a completed receipt."""
+    if sha256(path) != report.get("request_hash"):
+        raise ValidationError("verification request changed")
+    request = read_json(path)
+    backend = request["backend"]
+    if (
+        report.get("kind") != "official_metric_execution"
+        or report.get("status") != "passed"
+        or report.get("complete") is not True
+        or report.get("backend_hash") != identity(backend)
+        or report.get("role") != request["seed_policy"]["role"]
+        or any(
+            report.get(key) != request[key] for key in ("tier", "environment", "seed_policy", "contract_hash")
+        )
+        or report.get("artifact_hashes")
+        != {name: item["sha256"] for name, item in request["artifacts"].items()}
+    ):
+        raise ValidationError("verification receipt differs from its request")
+    return backend
+
+
+def read_confirmation_backend(protocol: dict) -> dict:
+    """Read the original inventory bound to a confirmation protocol."""
+    inventory = protocol.get("backend_inventory")
+    if not isinstance(inventory, dict) or not inventory.get("path") or not inventory.get("sha256"):
+        raise ValidationError("confirmation backend inventory requires a path and digest")
+    path = Path(inventory["path"])
+    if not path.is_file() or sha256(path) != inventory["sha256"]:
+        raise ValidationError("confirmation backend inventory changed")
+    backend = read_json(path)
+    if identity(backend) != protocol.get("backend_hash"):
+        raise ValidationError("confirmation backend differs from its protocol")
+    return backend
+
+
+def compare_backend_inventories(left: dict, right: dict) -> dict:
+    """Establish that every difference is confined to a location field."""
+    left_pins = {key: value for key, value in left.items() if key not in BACKEND_PATHS}
+    right_pins = {key: value for key, value in right.items() if key not in BACKEND_PATHS}
+    if left_pins != right_pins:
+        raise ValidationError("verification inventories differ beyond paths")
+    if (
+        left_pins.get("metric_sha256") != METRIC_V10_SHA256
+        or left_pins.get("metric_version") != 10
+        or not left_pins.get("verifiers_files")
+        or not left_pins.get("kickmix_files")
+    ):
+        raise ValidationError("verification inventories lack reviewed backend pins")
+    return {
+        "inventory_sha256": identity(left_pins),
+        "path_changes": {
+            key: {"left": left.get(key), "right": right.get(key)}
+            for key in BACKEND_PATHS
+            if left.get(key) != right.get(key)
+        },
+    }
+
+
+def review_backend_pair(
+    left_report: dict, left_request: Path, right_report: dict, right_request: Path
+) -> dict:
+    """Compare inventories while preserving their individual receipt identities."""
+    left = review_verification_request(left_report, left_request)
+    right = review_verification_request(right_report, right_request)
+    return {
+        "left_backend_hash": left_report["backend_hash"],
+        "right_backend_hash": right_report["backend_hash"],
+        "left_request_sha256": left_report["request_hash"],
+        "right_request_sha256": right_report["request_hash"],
+        **compare_backend_inventories(left, right),
+    }
 
 
 def tree_manifest(root):
@@ -50,7 +127,17 @@ def validate_backend(config):
         raise BlockedError("adapter reviewed only for official metric notebook v10")
 
 
-def verify_candidate(artifacts, contract, tier, seed_policy, backend, output_dir, *, timeout=86400):
+def verify_candidate(
+    artifacts,
+    contract,
+    tier,
+    seed_policy,
+    backend,
+    output_dir,
+    *,
+    timeout=86400,
+    verification_profile=None,
+):
     if tier not in ("smoke", "full") or seed_policy.get("role") not in (
         "development",
         "confirmation",
@@ -62,8 +149,11 @@ def verify_candidate(artifacts, contract, tier, seed_policy, backend, output_dir
         raise ValidationError(
             "local seed policy requires a salt of >=32 characters and distribution description"
         )
-    validate_manifest(artifacts)
-    validate_backend(backend)
+    with recorder().stage("adapter_input_integrity", "hashing", benchmark="all"):
+        validate_manifest(artifacts)
+        validate_backend(backend)
+        if verification_profile not in (None, CANDIDATE_PROFILE):
+            raise ValidationError("unknown verification profile")
     output_dir = Path(output_dir).resolve()
     output_dir.mkdir(parents=True, exist_ok=False)
     environment = capture(Path(backend.get("project_root", Path(__file__).resolve().parents[2])))
@@ -75,6 +165,8 @@ def verify_candidate(artifacts, contract, tier, seed_policy, backend, output_dir
         "seed_policy": seed_policy,
         "backend": backend,
     }
+    if verification_profile == CANDIDATE_PROFILE and tier == "full":
+        request["expected_coverage"] = candidate_coverage(artifacts)
     write_json(output_dir / "request.json", request)
     started = time.monotonic()
     status, diagnostic = "incomplete", None
@@ -103,9 +195,17 @@ def verify_candidate(artifacts, contract, tier, seed_policy, backend, output_dir
     worker_path = output_dir / "worker-result.json"
     worker = read_json(worker_path) if worker_path.is_file() else None
     # Recheck identities after execution to catch byte/source mutation during a run.
-    validate_manifest(artifacts)
-    validate_backend(backend)
+    with recorder().stage("adapter_final_integrity", "hashing", benchmark="all"):
+        validate_manifest(artifacts)
+        validate_backend(backend)
     complete = status == "passed" and worker is not None and worker.get("completed") is True
+    if (
+        complete
+        and "expected_coverage" in request
+        and not has_full_hybrid_coverage({"official_results": worker}, request["expected_coverage"])
+    ):
+        complete, status = False, "failed"
+        diagnostic = "official worker returned incomplete or inconsistent candidate coverage"
     report = {
         "schema_version": 1,
         "kind": "official_metric_execution",

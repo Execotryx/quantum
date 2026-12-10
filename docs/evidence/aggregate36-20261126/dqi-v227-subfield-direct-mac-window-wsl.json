@@ -1,0 +1,83 @@
+{
+  "classification": "local_read_only_v227_direct_subfield_resource_screen",
+  "commit": "528d87a",
+  "date": "2026-12-10",
+  "circuit_sha256": "6f292c66cf0b24c0c462aafbb499e050c5dd45274fa712bdcdcb59eb6679c03e",
+  "native_kmx_sha256": "f9604288b5e93b2d063d6c3b2b360d084bfc6fb4155b1838887dead1125e6e76",
+  "profile_sha256": "4ce52d9fe8023fcf8cf62dbc6dee489d2716627b130e8327f74699e6b3ab666f",
+  "base_screen_driver_sha256": "7ae5f2894cedaedf22441428c32944162c772b76cdeee2417715b239b9d1c88a",
+  "transparent_diagonal": true,
+  "stage": [
+    "quantum_decoder_to_field_1",
+    "field_1_entry",
+    "field_1_to_field_2",
+    "field_2_entry",
+    "field_2_to_root_1330_phase",
+    "root_1330_phase_to_field_3",
+    "field_3_entry",
+    "field_3_to_field_4",
+    "field_4_entry",
+    "decoder_return"
+  ],
+  "configurations": [
+    {
+      "field": "GF(64)",
+      "control_rank_limit": 12,
+      "destination_rank_limit": 6,
+      "assumed_replacement_ccx": 15,
+      "static_savings_ceiling_by_stage": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total_static_savings_ceiling": 0
+    },
+    {
+      "field": "GF(16)",
+      "control_rank_limit": 8,
+      "destination_rank_limit": 4,
+      "assumed_replacement_ccx": 9,
+      "static_savings_ceiling_by_stage": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total_static_savings_ceiling": 0
+    },
+    {
+      "field": "GF(8)",
+      "control_rank_limit": 6,
+      "destination_rank_limit": 3,
+      "assumed_replacement_ccx": 6,
+      "static_savings_ceiling_by_stage": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total_static_savings_ceiling": 0
+    }
+  ],
+  "method": "Executed the existing screen with three independent Accumulations instances at field width/CCX price (6,15), (4,9), (3,6). Enforced the pinned export hash and every native stage instruction count. Each run used identical guard, affine-control and destination constraints. Recorded local WSL stdout.",
+  "scope": "Contiguous direct field multiply-accumulate windows under the original guard. The result excludes profitable direct rank-15 GF(64), rank-9 GF(16), and rank-6 GF(8) replacements within this screen. It does not identify fields or exclude a differently structured decomposition."
+}

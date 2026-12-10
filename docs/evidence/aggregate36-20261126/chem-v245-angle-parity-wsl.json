@@ -1,0 +1,112 @@
+{
+  "scope": "76 complete high blocks; 127 high parity splits; exact binary rank",
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "rows_analyzed": 1216,
+  "found": [
+    {
+      "slot": 0,
+      "base_mixed_output_rank": 30,
+      "minimum_parity_chart_rank_floor": 30,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 1,
+      "base_mixed_output_rank": 30,
+      "minimum_parity_chart_rank_floor": 30,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 2,
+      "base_mixed_output_rank": 24,
+      "minimum_parity_chart_rank_floor": 24,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 3,
+      "base_mixed_output_rank": 23,
+      "minimum_parity_chart_rank_floor": 23,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 4,
+      "base_mixed_output_rank": 24,
+      "minimum_parity_chart_rank_floor": 24,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 5,
+      "base_mixed_output_rank": 30,
+      "minimum_parity_chart_rank_floor": 30,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 6,
+      "base_mixed_output_rank": 24,
+      "minimum_parity_chart_rank_floor": 24,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 7,
+      "base_mixed_output_rank": 30,
+      "minimum_parity_chart_rank_floor": 30,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 8,
+      "base_mixed_output_rank": 24,
+      "minimum_parity_chart_rank_floor": 24,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 9,
+      "base_mixed_output_rank": 23,
+      "minimum_parity_chart_rank_floor": 23,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 10,
+      "base_mixed_output_rank": 23,
+      "minimum_parity_chart_rank_floor": 23,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 11,
+      "base_mixed_output_rank": 30,
+      "minimum_parity_chart_rank_floor": 30,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 12,
+      "base_mixed_output_rank": 24,
+      "minimum_parity_chart_rank_floor": 24,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 13,
+      "base_mixed_output_rank": 23,
+      "minimum_parity_chart_rank_floor": 23,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    },
+    {
+      "slot": 14,
+      "base_mixed_output_rank": 23,
+      "minimum_parity_chart_rank_floor": 23,
+      "advancing_parities": [],
+      "rank_decreasing_elementary_shears": []
+    }
+  ]
+}

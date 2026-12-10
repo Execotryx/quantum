@@ -1,0 +1,96 @@
+{
+  "assembly_sha256": "d2b2322d6499ba2ff77d94581c5336a66f946eda66e65ba73c87436b42d449af",
+  "diagonal_ignored_measurement_window_matches": [
+    12278,
+    12423
+  ],
+  "driver_sha256": "23f338760081e84f2809e46a4fdbe133d0c5a9050e9b342ba3fc22b6bc07e054",
+  "emitted_kmx_sha256": "cc41940d7fa9bbabf7f667ee706f03b878497e7630e4efbb675a55c41b33ae5e",
+  "entry_full_domain_fixed_zero_legal_inputs": 3133452,
+  "entry_registration_sha256": "2449a567a013d26d52f7771d2ea2e7d988d742cab5710d19d793c560275426a0",
+  "entry_relation_sha256": "e356e16fc6143b5673afa0af5b1329d0a84c7c283ac429eaaaccc1a4c5774e8c",
+  "exact_slice_coverage": {
+    "earlier_seeded_native_trajectories": 24576,
+    "exact_value_phase_cases": 1048576,
+    "free_local_inputs": [
+      "q0",
+      "q1",
+      "q4",
+      "q17",
+      "q18",
+      "q19",
+      "q20",
+      "q21",
+      "q24",
+      "q25",
+      "q29",
+      "q31"
+    ],
+    "independent_transcript_bits": [
+      "b1721",
+      "b1722",
+      "b603",
+      "b605",
+      "b1723"
+    ],
+    "input_guard_bits": [
+      "b461",
+      "b291",
+      "b462"
+    ],
+    "retained_input_output_wires": 35,
+    "seeded_native_slice_trajectories": 4096,
+    "seeds": [
+      35127,
+      35131,
+      35167
+    ]
+  },
+  "literal_alpha_renamed_full_suffix_matches": [
+    12278
+  ],
+  "literal_alpha_renamed_measurement_window_matches": [
+    12278
+  ],
+  "mean_change": "1",
+  "new_mean_toffoli_like": "7/2",
+  "next_different_nonaffine_operations": [
+    {
+      "line": 12385,
+      "source": "CCX q2 q17 q34"
+    },
+    {
+      "line": 12392,
+      "source": "CCX q18 q24 q22"
+    },
+    {
+      "line": 12403,
+      "source": "HMR q34 b1724"
+    },
+    {
+      "line": 12412,
+      "source": "CCX q19 q29 q34"
+    },
+    {
+      "line": 12422,
+      "source": "CCX q20 q25 q27"
+    }
+  ],
+  "official_kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "old_mean_toffoli_like": "5/2",
+  "omitted_logical_coordinate": "q22",
+  "original_lines": [
+    12278,
+    12348
+  ],
+  "physical_qubits": 35,
+  "private_written_bits": [
+    "b1721",
+    "b1722",
+    "b1723",
+    "b603",
+    "b604",
+    "b605"
+  ],
+  "scope": "exact local value and phase identity with arbitrary local transcripts, conditional on entry relation"
+}

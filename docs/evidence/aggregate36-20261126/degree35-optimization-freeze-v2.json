@@ -1,0 +1,122 @@
+{
+  "components": {
+    "q36-original": {
+      "cost_field": "local_task_score",
+      "entry": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1",
+      "evidence_class": "reported_external",
+      "identity_field": "sha256",
+      "identity_kind": "kmb",
+      "receipt": "docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json",
+      "source_status": "published_bytes",
+      "task": "invsqrt"
+    },
+    "q36-retuned": {
+      "cost_field": "local_task_score",
+      "entry": "1e3077c34b0888390dbaeff60eda4748d7e47a14359cff04137bda3495743019",
+      "evidence_class": "reported_external",
+      "identity_field": "sha256",
+      "identity_kind": "kmb",
+      "receipt": "docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json",
+      "source_status": "published_bytes",
+      "task": "invsqrt"
+    },
+    "three-anchor-dqi": {
+      "cost_field": "dqi_expected_cost",
+      "entry": "6f292c66cf0b24c0c462aafbb499e050c5dd45274fa712bdcdcb59eb6679c03e",
+      "evidence_class": "catalog_estimate",
+      "identity_field": "sha256",
+      "identity_kind": "kmb",
+      "receipt": "docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json",
+      "source_status": "published_bytes",
+      "task": "dqi"
+    },
+    "tony-dqi": {
+      "cost_field": "dqi_expected_cost",
+      "entry": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+      "evidence_class": "catalog_estimate",
+      "identity_field": "sha256",
+      "identity_kind": "kmb",
+      "receipt": "docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json",
+      "source_intake": "docs/evidence/aggregate34-20261126/intake.json",
+      "source_rebuild": "docs/evidence/aggregate34-20261126/tonylica-builds.json",
+      "source_status": "rebuilt_pending_qualification",
+      "task": "dqi"
+    },
+    "v245-chemistry": {
+      "cost_field": "score",
+      "evidence_class": "official_component",
+      "identity_field": "submission_sha256",
+      "identity_kind": "verifier_submission",
+      "receipt": "docs/evidence/aggregate36-20261126/chem-v245-full-cloud.json",
+      "source_status": "published_bytes",
+      "task": "dfthcsos"
+    }
+  },
+  "controls_registration": "docs/evidence/aggregate34-20261126/public-cloud-registration.json",
+  "format": "degree35-optimization-freeze-v2",
+  "inputs": {
+    "configs/release-zlib.json": "2535045dbd7f31713e4585bb6d49bc31825be679c4b9cc9fea2c5709815ee48a",
+    "contracts/contract.json": "9a2e0016cd6bdb1519cac904574ba2f8dfc0e01969a2d1129ce0f0d836852a8f",
+    "contracts/sources.lock.json": "853fed1590dd7d1b5579ebfcf19e3c6be357b2752655f678a5870ffb2dd8b1d4",
+    "docs/evidence/aggregate34-20261126/intake.json": "56daf29b9af50ed3e5bf9ec71b1b884749a461010364b50e580de4ed4351d9c2",
+    "docs/evidence/aggregate34-20261126/public-cloud-registration.json": "bdcdf90a52d677ca26f143435383cfd4fdd763f66f722a2b5b8faedeadb4967e",
+    "docs/evidence/aggregate34-20261126/public-cloud/comparison.json": "58d9e1990c59e28b7d1b1d00dafab4cc3dd606d90f5650d37b7b2c5e83c81c9d",
+    "docs/evidence/aggregate34-20261126/tonylica-builds.json": "f67c2d071e471ee42bcb001a00404dfbe1913cdd0e0cef24a91ea7d655d0b17e",
+    "docs/evidence/aggregate36-20261126/chem-v245-b111-final-group-witness-wsl.json": "173d7bf25033f7fd60ae3c7b054690708ece542727c9ebde8ec24c4ac3cf967e",
+    "docs/evidence/aggregate36-20261126/chem-v245-full-cloud.json": "622e472e6378c60c905024fe55e548c701bdcc5a14d5af6f842d4564c47e4985",
+    "docs/evidence/aggregate36-20261126/chem-v245-j4-minimum-rank-wsl.json": "0475209f741cc56095a2aa5aea25cac0207dd1a1028d7d6bb0f0903a1216cf0d",
+    "docs/evidence/aggregate36-20261126/chem-v245-j5-endpoint-conjugations-wsl.json": "984e02e4500e8dedfc97defb7bf02e5d456d0ba1fab4ec110f8aaee57748b0a5",
+    "docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json": "2c291550658ca74bb2d7ffce6aaacc28f9adf110bc9951177f681ea515b1b095",
+    "docs/evidence/aggregate36-20261126/degree35-optimization-freeze-v1.json": "f70195a24a85fde47d5a6635533497e4a7db2fdc144b7db9a3582d0425379836",
+    "docs/evidence/aggregate36-20261126/invsqrt-v245-q36-modular-cloud.json": "e7ec74408ab13f5e18aba020150281accda76b08a5ae4e1cee90616f9429ee9e",
+    "docs/evidence/aggregate36-20261126/invsqrt-v245-q36-nonlocal-gates-wsl.json": "22ae814fe4967f7c04302246564f9542e6234f93c329238cb0d1c89c8894c87b",
+    "docs/evidence/d4-open-successor-20261116/aggregate20/certificate.json": "26c98d6a967c0fe41cc2b584b06425d4f8683ba251d2587b2c6ce2cf6ff4d8dd",
+    "docs/evidence/d4-open-successor-20261116/aggregate20/independent-rebuild.json": "3ba7a19d402f1e7ced95af71a7c5160d8408d8cab274c335437c983e87235798",
+    "pyproject.toml": "fdf885f9d07b1d62348acfef0e7d3a66ca94a0845062199b850ffcccbcf1b1f0",
+    "uv.lock": "4f06a31150b1944e0818a5260aedee16c28cbfd233dd0baa4f7d0ce03b657ea8"
+  },
+  "parent_commit": "7d60603426691a846b7e7f8e4cf47750390e614e",
+  "projections": {
+    "v245-public-combination": {
+      "dfthcsos": "v245-chemistry",
+      "dqi": "three-anchor-dqi",
+      "invsqrt": "q36-retuned"
+    },
+    "v245-with-rebuilt-dqi": {
+      "dfthcsos": "v245-chemistry",
+      "dqi": "tony-dqi",
+      "invsqrt": "q36-original"
+    }
+  },
+  "public_comparison": "docs/evidence/aggregate34-20261126/public-cloud/comparison.json",
+  "research_base": "528d87a9bf431e4d5e8d6dfcf21bd61754fca15b",
+  "runtime_inputs": {
+    "runs/aggregate34/intake/tonylica-generators-v2.zip": "2715ee84ce70d59c2e799ee397e11b253e9822e54fbe76fda51a8f274e555496",
+    "runs/aggregate34/tonylica-dqi-ext4-a/dqi.kmb": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+    "runs/aggregate34/tonylica-dqi-ext4-b/dqi.kmb": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+    "runs/aggregate36-public-v227/dqi-lineage-20261207/selected.kmb": "6f292c66cf0b24c0c462aafbb499e050c5dd45274fa712bdcdcb59eb6679c03e",
+    "runs/aggregate36-public-v245/chemistry/angle_k_0.kmb": "49c4e5da3a94f771e4162be133f3d86f78864d890453dbb75673cba31cec1b4c",
+    "runs/aggregate36-public-v245/chemistry/angle_k_1.kmb": "a5b72e806e25a4d412fb01f9e5b16a030adc3c082ad2aebd2c743cec02fdb137",
+    "runs/aggregate36-public-v245/chemistry/angle_k_10.kmb": "4ad6d88632e14af9146c3e895b52f54646a4b89c02567b4a5e1e26dd4ca0e4a2",
+    "runs/aggregate36-public-v245/chemistry/angle_k_11.kmb": "ef41ba87b74f0d36c92337fea2702d90bcdacc5bc660fcbe9d322f612d79ccb6",
+    "runs/aggregate36-public-v245/chemistry/angle_k_12.kmb": "21c479b4f8dbd4cd1fac4c8bc67b1b600207e06eefe6947eef06b76bd1b7445e",
+    "runs/aggregate36-public-v245/chemistry/angle_k_13.kmb": "88502ccdbb2195003a6440a5f906e8293270a0875954212d7469362086060e15",
+    "runs/aggregate36-public-v245/chemistry/angle_k_14.kmb": "0c795ad2435783b5279f2bbc912b6a6b58358a8067d9738f11fed8b6ad8866c4",
+    "runs/aggregate36-public-v245/chemistry/angle_k_2.kmb": "2273bfebe81d52c20016b2a86d12456c8bdd941c540e0b24b769fdbc090eaef6",
+    "runs/aggregate36-public-v245/chemistry/angle_k_3.kmb": "6621eac21cddfff6b4e86e788a9e8feef1c59b2760df5e3a7b14a4f5aa3f10c1",
+    "runs/aggregate36-public-v245/chemistry/angle_k_4.kmb": "15a2330bf1c0cc04a708c3f01c909ff63eb5841fed7e73b83d59163052b155a2",
+    "runs/aggregate36-public-v245/chemistry/angle_k_5.kmb": "a5ad530b119af73a87d468ad9dbc69da3f9cb286055faca326ace794026084f4",
+    "runs/aggregate36-public-v245/chemistry/angle_k_6.kmb": "29bf1b51036385e7d99ed81113912c29630f2aff7c8afeefec4fdf1a93f5ed9a",
+    "runs/aggregate36-public-v245/chemistry/angle_k_7.kmb": "cdcf4aef0c745b9f1d84693d6dbefd30985dbade7616b4cf0c977f3569922e6d",
+    "runs/aggregate36-public-v245/chemistry/angle_k_8.kmb": "7d534d5933291ba6d32cc2972b9f50f45d8b6b590f6ee0498781b9879812a03b",
+    "runs/aggregate36-public-v245/chemistry/angle_k_9.kmb": "9d40a82c915fffaefa8ea27ec80958451f560897d5f9a389d5da268add4ce176",
+    "runs/aggregate36-public-v245/chemistry/submission.npz": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+    "runs/aggregate36-public-v245/invsqrt/19ac00a3612d.kmb": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1",
+    "runs/aggregate36-public-v245/invsqrt/1e3077c34b08.kmb": "1e3077c34b0888390dbaeff60eda4748d7e47a14359cff04137bda3495743019",
+    "runs/aggregate36-public-v245/manifest.csv": "02d35b7046311ffeff48225e5237fc257f79ef21059ea9b1ebf03c5bc30630f7",
+    "vendor/backend.json": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+    "vendor/metric/google-quantum-ai-metric.ipynb": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73"
+  },
+  "source_archive_certificate": "docs/evidence/d4-open-successor-20261116/aggregate20/certificate.json",
+  "source_archive_rebuild": "docs/evidence/d4-open-successor-20261116/aggregate20/independent-rebuild.json"
+}

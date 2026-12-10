@@ -1,0 +1,16 @@
+{
+  "component": "dqi",
+  "component_ceiling": 308411848621.67676,
+  "costs": {
+    "dfthcsos": "230000000",
+    "invsqrt": "56000"
+  },
+  "dqi_width": 900,
+  "exact_component_ceiling": "4268673703880549597798934927657361094155170327/13840822662805197946880000000000000",
+  "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+  "failures": 0,
+  "kind": "development_budget",
+  "mean_gate_ceiling": 319623.944482166,
+  "repetition": 1.1912604648115832,
+  "shots": 102400
+}

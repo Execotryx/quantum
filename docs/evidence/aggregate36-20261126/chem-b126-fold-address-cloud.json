@@ -1,0 +1,865 @@
+{
+  "coalesced_duplicate_rows": 1125,
+  "declared_angle_cap": 128,
+  "driver_sha256": "b3938113b59641cd77cf7b757484a7954136b36d847f4e4a761f49d5302a9b1a",
+  "forward_mean_toffoli_like": 50.0,
+  "legal_points": 2344,
+  "lookup_floors": [
+    {
+      "batch": 5,
+      "one_term_combined_floor": 3510.0,
+      "routing_gates_per_pass": 1500.0,
+      "slots": [
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ]
+      ],
+      "two_term_combined_floor": 3030.0
+    },
+    {
+      "batch": 7,
+      "one_term_combined_floor": 2574.0,
+      "routing_gates_per_pass": 1100.0,
+      "slots": [
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ]
+      ],
+      "two_term_combined_floor": 2222.0
+    },
+    {
+      "batch": 10,
+      "one_term_combined_floor": 1872.0,
+      "routing_gates_per_pass": 800.0,
+      "slots": [
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 65,
+            "one_term_floor": 134,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 102
+          }
+        ]
+      ],
+      "two_term_combined_floor": 1616.0
+    },
+    {
+      "batch": 13,
+      "one_term_combined_floor": 1508.0,
+      "routing_gates_per_pass": 600.0,
+      "slots": [
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 83,
+            "one_term_floor": 152,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 111
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 82,
+            "one_term_floor": 151,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 110
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 82,
+            "one_term_floor": 151,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 110
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 82,
+            "one_term_floor": 151,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 110
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 82,
+            "one_term_floor": 151,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 110
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 83,
+            "one_term_floor": 152,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 111
+          }
+        ]
+      ],
+      "two_term_combined_floor": 1262.0
+    },
+    {
+      "batch": 15,
+      "one_term_combined_floor": 1300.0,
+      "routing_gates_per_pass": 500.0,
+      "slots": [
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 95,
+            "one_term_floor": 164,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 117
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 90,
+            "one_term_floor": 159,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 114
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 90,
+            "one_term_floor": 159,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 114
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 90,
+            "one_term_floor": 159,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 114
+          }
+        ],
+        [
+          {
+            "complete_banks": 143,
+            "low_bits": 3,
+            "mixed_rank": 142,
+            "one_term_floor": 280,
+            "prepared_nonlinear_sides": 138,
+            "two_term_floor": 209
+          },
+          {
+            "complete_banks": 66,
+            "low_bits": 4,
+            "mixed_rank": 90,
+            "one_term_floor": 159,
+            "prepared_nonlinear_sides": 69,
+            "two_term_floor": 114
+          }
+        ]
+      ],
+      "two_term_combined_floor": 1073.0
+    }
+  ],
+  "maximum_native_width": 28,
+  "reachable_folded_rows": 1219,
+  "round_trip_mean_toffoli_like": 100.0,
+  "scope": "native address round trip, plus separately prepared low/high lookup rank floors; no ANGLE words written",
+  "source_sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33",
+  "trajectories": 9376
+}

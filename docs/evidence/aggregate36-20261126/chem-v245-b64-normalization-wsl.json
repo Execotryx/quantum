@@ -1,0 +1,53 @@
+{
+  "input_sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33",
+  "driver_sha256": "4e5a26cdd3c127acc95cbd7f631d74569123c719ac93a9409c8ee35a0e6f560a",
+  "shape": [
+    18,
+    126,
+    23
+  ],
+  "output_sha256": "5c3235cfe7c8d21f70be9b43b45fcefc5b5b0f9d4ae0150e98d3549d2cccedf3",
+  "initial": {
+    "error_1": 0.0199999900000004,
+    "error_2": 0.019903430876784034,
+    "Lambda": 289.1759250955052,
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "lambda_eff": 47.42216863569229,
+    "gap_in_domain": true
+  },
+  "final": {
+    "error_1": 0.01999999000000003,
+    "error_2": 0.01999998,
+    "Lambda": 288.75545132014713,
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "lambda_eff": 47.387444056663654,
+    "gap_in_domain": true
+  },
+  "passes_accuracy": true,
+  "trace": [
+    {
+      "step": 1,
+      "alpha": 3.2529650405890285e-05,
+      "cap": 3.25296507311868e-05,
+      "before": 275.2540199141534,
+      "after": 274.8335972262165
+    },
+    {
+      "step": 2,
+      "alpha": 4.316884196392849e-09,
+      "cap": 4.3168842395616914e-09,
+      "before": 274.8335972262165,
+      "after": 274.83354621291426
+    },
+    {
+      "step": 3,
+      "alpha": 6.272289676712196e-12,
+      "cap": 6.272289739435093e-12,
+      "before": 274.83354621291426,
+      "after": 274.8335461387953
+    }
+  ],
+  "scope": "Decoded fixed-words and native-offset tangent. Exact full-Gram quartic limits each normalization step. No native ANGLE pricing."
+}

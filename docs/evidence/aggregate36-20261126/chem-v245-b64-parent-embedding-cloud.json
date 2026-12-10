@@ -1,0 +1,43 @@
+{
+  "active_channels_per_pair": [
+    23,
+    22
+  ],
+  "checkpoint_sha256": "d3a90202987a0d33f92c1ae658b62d6fc7a5577db8cb5e8b67cf08b820360329",
+  "driver_sha256": "aee6d724cb4814f36b22bdb8a57ccbea440b505fd9c57ccd2701ec1d5c645585",
+  "embedded_metrics": {
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "Lambda": 282.42443715178246,
+    "error_1": 0.01999998999999991,
+    "error_2": 0.019999990000000054,
+    "gap_in_domain": true,
+    "lambda_eff": 46.861490637288696
+  },
+  "embedded_shape": [
+    18,
+    127,
+    23
+  ],
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "parent_metrics": {
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "Lambda": 282.4244371517825,
+    "error_1": 0.01999999000000062,
+    "error_2": 0.019999990000000075,
+    "gap_in_domain": true,
+    "lambda_eff": 46.861490637288696
+  },
+  "parent_shape": [
+    9,
+    127,
+    45
+  ],
+  "scope": "exact quantized seed for projector-count continuation with duplicated dictionaries",
+  "target_shape": [
+    18,
+    64,
+    23
+  ]
+}

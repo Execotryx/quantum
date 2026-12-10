@@ -1,0 +1,31 @@
+{
+  "addresses": 1219,
+  "assembly_sha256": "71e01542a4fd61a39a6de03456ae7215b5296f9e7485a0b37d5751dd5753a599",
+  "candidate_phase_verified": false,
+  "charged_products": 199,
+  "classification": "relaxed_fixed_dictionary_terminal_gate_upper_bound",
+  "declared_width": 128,
+  "emitted_saving": 0,
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "free_words": 242,
+  "independent_products": 117,
+  "indispensable_independent_products": 117,
+  "kmb_sha256": "0c795ad2435783b5279f2bbc912b6a6b58358a8067d9738f11fed8b6ad8866c4",
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "original_endpoint_rows": 2438,
+  "original_endpoint_value_and_clean_scratch": true,
+  "products_with_equal_endpoint_functions": 117,
+  "protected_products": 82,
+  "pure_address_indicators": 93,
+  "relaxed_deletion_lines": [],
+  "scope": "forward relaxed deletion feasibility; frozen product controls and cache",
+  "slot": 14,
+  "source_sha256": {
+    "src/qcompile/chemistry/angle_order.py": "c78a7d6f74ee8d064c469278341e8e9e7cb95caa3140795a102d435ff63a5351",
+    "src/qcompile/chemistry/representation.py": "66031849c8610c475e7a41032525dcb3f8a7a020f167fc099467c41c73e3d76d",
+    "tools/chem_endpoint_products.py": "75d7c2468568ea612f781f8eecee186dc1ac4b6a868a5cca1582ce44ad12cca3",
+    "tools/chem_product_deletion.py": "0a1163b34b49f766542fa8ca2e227686a571479bef02fdc860b2dbe3f1373e53",
+    "tools/chem_v245_terminal_free_cells.py": "44d9bf7cc3cbfe303a67bad5d6b520aaa3222eb17062d91ce41c8852782f7fe6",
+    "tools/chem_zero_angle_words.py": "fe0a65eb5655db16cad1fd95d4a3505d705e7a486fe40973fcf10ade2eb05c80"
+  }
+}

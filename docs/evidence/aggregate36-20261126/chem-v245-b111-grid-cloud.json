@@ -1,0 +1,33 @@
+{
+  "exceeds_two_body_limit": true,
+  "registration_sha256": "0b14659ef6899ad13c133b453b389e50709f4a05a3c8e658a77f6129f52f0698",
+  "scope": "unrestricted decoded projector span at working precision",
+  "trace": [
+    {
+      "accepted": 0,
+      "polled": 0,
+      "residual_ha": 0.04224923950313274
+    },
+    {
+      "accepted": 3,
+      "polled": 32,
+      "residual_ha": 0.042120805552544716
+    },
+    {
+      "accepted": 4,
+      "polled": 64,
+      "residual_ha": 0.04211170748418472
+    },
+    {
+      "accepted": 5,
+      "polled": 96,
+      "residual_ha": 0.042088094089565806
+    },
+    {
+      "accepted": 11,
+      "polled": 128,
+      "residual_ha": 0.041949907391746186
+    }
+  ],
+  "words_sha256": "de10ef5ba2a3c337e8e8b06cba0c3b3ec04d8dad84aff995c4b50c825ef89847"
+}

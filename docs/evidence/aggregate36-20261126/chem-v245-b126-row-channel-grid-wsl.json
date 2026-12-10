@@ -1,0 +1,91 @@
+{
+  "additional_positive_geometry_wins_above_tolerance": 0,
+  "angle_bits": 7,
+  "assumed_128_row_pace_ha2": 3.793467211983569e-06,
+  "candidate_direct_delta_tolerance_ha2": 1e-12,
+  "column_count_per_row": 4,
+  "column_selection": "four columns with most favorable linearized grouped-residual change among both one-tick neighbor directions; check all 128 words for each column",
+  "conditional_fit": "exact conditional 45-vector row solve over the squared Frobenius grouped residual; each candidate compared with its original word under the same row refit. Winner and baseline directly recomputed from full grouped Gram.",
+  "control_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "driver_sha256": "80a549f9da0f694f899764d7f961c06d25a0ee623ec56eeec1a2995dedde54ed",
+  "input_shape": [
+    9,
+    126,
+    45
+  ],
+  "official_pins": {
+    "scoreinfra/dfthc_math.py": "ae82898d47a7a86b96378fb906e0f8a9f46003065cf19c7c09952a123b5b5af8",
+    "scoreinfra/reference.py": "a2d5a63191d655729e29f0fde1e85fe4630bf896a91a63bb894d8d7daf71ed39"
+  },
+  "required_squared_reduction_to_0_020_ha2": 0.00048556380313389684,
+  "row_selection": "rank each group by maximum norm of its projector-space physical-residual gradient pulled back to the unit orbital tangent space; select the top three distinct groups and their maximizing rows",
+  "rows": [
+    {
+      "additional_geometry_gain_ha2": -4.336808689942018e-19,
+      "best_direct_residual_ha": 0.02975840175535017,
+      "chosen_word_change": [
+        0,
+        95,
+        31
+      ],
+      "columns": [
+        0,
+        57,
+        72,
+        39
+      ],
+      "group": 7,
+      "maximum_secular_norm_error": 5.876225612870545e-13,
+      "maximum_stationarity_error": 4.578303020742345e-15,
+      "minimum_shifted_eigenvalue": 0.0003046161400129182,
+      "row": 121,
+      "same_word_weight_only_gain_ha2": 1.3281010691158432e-09
+    },
+    {
+      "additional_geometry_gain_ha2": 0.0,
+      "best_direct_residual_ha": 0.029758405455654523,
+      "chosen_word_change": null,
+      "columns": [
+        5,
+        50,
+        12,
+        20
+      ],
+      "group": 4,
+      "maximum_secular_norm_error": 1.5493511692794143e-12,
+      "maximum_stationarity_error": 4.700064792650846e-15,
+      "minimum_shifted_eigenvalue": 1.9678229817890098e-05,
+      "row": 52,
+      "same_word_weight_only_gain_ha2": 1.107870767997829e-09
+    },
+    {
+      "additional_geometry_gain_ha2": 0.0,
+      "best_direct_residual_ha": 0.029758331226442294,
+      "chosen_word_change": [
+        1,
+        2,
+        2
+      ],
+      "columns": [
+        1,
+        0,
+        5,
+        68
+      ],
+      "group": 8,
+      "maximum_secular_norm_error": 7.474229568593671e-14,
+      "maximum_stationarity_error": 4.327856951646154e-16,
+      "minimum_shifted_eigenvalue": 0.000483602776251884,
+      "row": 60,
+      "same_word_weight_only_gain_ha2": 5.525751246328314e-09
+    }
+  ],
+  "scope": "local read-only diagnostic on three fixed rows. Every column and row used the unchanged B126 starting checkpoint; frontier values are independent trials, not sequential opportunities or shape bounds.",
+  "source_group_and_angle_indices": "zero-based",
+  "start_direct_two_body_ha": 0.029758424070066226,
+  "tested_word_candidates": 1536,
+  "weight_checkpoint_sha256": "53e70597eb5b90619c0799e762bbf763bb22a00ac8ebb08e94a1b756d93c171c",
+  "weight_decision_sha256": "d8a55c26f421350a972ec72508971061483d0980b3a4c9ff2953253d20d1b568",
+  "word_archive_sha256": "d866f144192aed57a95fb7b29154fc556f792db8f1db30a5a0d460274fd05da2",
+  "words_per_column": 128
+}

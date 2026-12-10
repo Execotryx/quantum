@@ -1,0 +1,12 @@
+{
+  "scope": "independent Q37 source builds in E-backed WSL and Google Cloud Shell with all 31 authentic historical inputs",
+  "WSL": "CPython 3.13.15, NumPy 2.3.5",
+  "cloud": "3.13.9 2.3.5",
+  "cloud_collection_sha256": "a1c01926ef902fc0c8ee12e14c76d28d3d0aa6c5d2f578e162dcf828ef2056c5",
+  "matched_sha256": {
+    "restoration.json": "b2a91d85713eb450b96a12192401048085baa56e1203946264dfe59037df121f",
+    "out.kmx": "bb0d661114abbb4d43f8182c494338a7f06e6be098bab71ac283e5ac3224e3af",
+    "invsqrt.kmb": "d2148a7cd7a4d0a004eca1e7b18f9fd1282df4ed3be4a9aa970842f9119fa307"
+  },
+  "cloud_missing_input_log": "No missing-input shim reads"
+}

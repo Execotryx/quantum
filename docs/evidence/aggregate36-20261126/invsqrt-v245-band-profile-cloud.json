@@ -1,0 +1,76 @@
+{
+  "assembly_sha256": "d2b2322d6499ba2ff77d94581c5336a66f946eda66e65ba73c87436b42d449af",
+  "driver_sha256": "175e08b20dbb6a28bfe04005b420075c524ea3766f2a55a187adae37d2e11301",
+  "exact_expectation": {
+    "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+    "assumptions": [
+      "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+      "Conditional costs count instruction execution, independently of quantum control values."
+    ],
+    "independent_condition_depth_not_assumed": true,
+    "maximum_rank_used": 4,
+    "mean": {
+      "T": "9/2",
+      "generic_rotations": "33",
+      "toffoli_like": "5733/4"
+    },
+    "mean_Toffoli_plus_T_quarter": "11475/8",
+    "mean_numeric": {
+      "T": 4.5,
+      "generic_rotations": 33.0,
+      "toffoli_like": 1433.25
+    },
+    "official_verified": false,
+    "rank_cap": 12,
+    "static": {
+      "T": 8,
+      "generic_rotations": 33,
+      "toffoli_like": 1762
+    },
+    "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+    "syntactic_measurements": 1606
+  },
+  "first_last_fine_rotation_instruction": [
+    10577,
+    11619
+  ],
+  "ideal_margin_score_floors_by_fine_rotation_count": {
+    "19": 56123.892181147894,
+    "22": 56855.7214691446,
+    "33": 59562.12316683683
+  },
+  "native_counter_selftests": {
+    "cases": 6,
+    "conditional_HMR_old_destination_checked": true,
+    "correlated_OR_nested_guard_checked": true,
+    "status": "PASS"
+  },
+  "phase_receipt_sha256": "930f0d0f5bc7d5d1d171b79e6ba69385ea25a292bcc95f28ffcd1373001d7085",
+  "single_eighth_turn_band": {
+    "enclosing_interval_phase64": [
+      10420970667147759,
+      2288037141595251153
+    ],
+    "first_input": 65,
+    "legal_inputs": 3133388,
+    "minimum_fine_rotations": 22
+  },
+  "stages": {
+    "phase": {
+      "T": "1",
+      "generic_rotations": "33",
+      "toffoli_like": "64"
+    },
+    "prefix": {
+      "toffoli_like": "1291/2"
+    },
+    "return": {
+      "T": "7/2",
+      "toffoli_like": "2895/4"
+    }
+  },
+  "vendor_source_pins": {
+    "engine/branch_prover.py": "3d009334f8d4f37e10368ea5d46b21fa67eace7c3076f476a0b83f166cc769c2",
+    "tests/fourier_resource_expectation.py": "5a1b70a4a3153becf0013a42fbecdc1b442a0924cc4d971be2cc96fbfb0c1134"
+  }
+}

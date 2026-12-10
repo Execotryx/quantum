@@ -1,0 +1,43 @@
+{
+  "chart_driver_sha256": "07b1c74a7cef626e869351e78ed8a969b623dcf6327711d99633bf6ea77be553",
+  "chart_pairs": [
+    {
+      "chart_pair": [
+        0,
+        1
+      ],
+      "observed_shared_points": 786432,
+      "rank_of_exact_output_differences": 18
+    },
+    {
+      "chart_pair": [
+        0,
+        3
+      ],
+      "observed_shared_points": 196608,
+      "rank_of_exact_output_differences": 16
+    },
+    {
+      "chart_pair": [
+        1,
+        3
+      ],
+      "observed_shared_points": 196608,
+      "rank_of_exact_output_differences": 18
+    }
+  ],
+  "driver_sha256": "daed658b9674cab7c481cfbf93613fc94738230d471905592f0e475431227462",
+  "legal_inputs": 3133452,
+  "native_inclusive_lines": [
+    59073,
+    59476
+  ],
+  "ordinary_rank_one_chart_controlled_affine_gate_max_rank_gain": 2,
+  "required_unrestricted_gates_at_19_total": 14,
+  "required_unrestricted_gates_at_20_total": 12,
+  "scope": "Exact observed common active-branch data words, earlier outcomes fixed to zero, selector bank invariant",
+  "simulator_sha256": "4ab84ece02dd83ae4fa19054e5506f81924b47f5abee55f58d5de51528d8bb1c",
+  "source_sha256": "bb0d661114abbb4d43f8182c494338a7f06e6be098bab71ac283e5ac3224e3af",
+  "sum_pair_rank_floors": 52,
+  "unrestricted_fixed_target_direction_gate_max_rank_gain": 3
+}

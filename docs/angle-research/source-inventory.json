@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "kind": "specification_source_audit_not_runtime_trust_anchor",
+  "prepared_date_client": "2026-12-10",
+  "repository": "https://github.com/Execotryx/quantum.git",
+  "branch": "codex/invsqrt-chemistry",
+  "reviewed_commit": "f44a665641ca8962cac0b7382ee0900d1b82e3ce",
+  "reports": [
+    {
+      "bundle_path": "sources/quantum-bisociation-trisociation-review-2026-12-10.md",
+      "sha256": "603476e56fd5b7fb1c1209bcb72d28586ccaa2e907ddf81fa6fe769d10296305",
+      "bytes": 28962,
+      "kind": "exact local user attachment copy",
+      "origin": "https://chatgpt.com/library?file_id=libfile_1a2b6f2892cc819189fe919667bf7360&account_id=personal"
+    },
+    {
+      "bundle_path": "sources/angle-loader-investigation-f44a665-text-export.md",
+      "sha256": "94a36baeceba5749ea3a24d13867728dffd126b84be3d57554d5897d9a46e505",
+      "bytes": 39227,
+      "kind": "retrieved text export; hash identifies export, not original library object bytes",
+      "origin": "https://chatgpt.com/library?file_id=libfile_6a85415239448191833284c6bbf87bff&account_id=personal"
+    },
+    {
+      "bundle_path": "sources/deep-research-report-v2.md",
+      "sha256": "b8ae2954bfdeee3d583afa3eba43a34c8dfcec3adcd3f35f61a833401d2ce5e4",
+      "bytes": 90735,
+      "kind": "exact local project attachment copy",
+      "origin": "project_source:file_00000000df3082119ebcf20184e63df3"
+    },
+    {
+      "bundle_path": "sources/deep-research-report-corrected.md",
+      "sha256": "bd39391052932a4a1eb8c2add12e1ab2d67ab7afbc5a41983f613a8b34273bcd",
+      "bytes": 72216,
+      "kind": "exact local project attachment copy",
+      "origin": "project_source:file_00000000e9dc81f7a3e1c547c72d7780"
+    }
+  ],
+  "reviewed_repository_files": [
+    {
+      "repository_path": ".github/workflows/test.yml",
+      "sha256": "66299a936d6bd285787837c7151cb9a4629dd81a9d65e9ff7c68f59436688a5c",
+      "bytes": 2094,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/.github/workflows/test.yml"
+    },
+    {
+      "repository_path": "AGENTS.md",
+      "sha256": "21b667d9d012570d39b290757c27c629d828e93c55d0a4e3ebd17e5d89f1f351",
+      "bytes": 37239,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/AGENTS.md"
+    },
+    {
+      "repository_path": "contracts/contract.json",
+      "sha256": "9a2e0016cd6bdb1519cac904574ba2f8dfc0e01969a2d1129ce0f0d836852a8f",
+      "bytes": 49112,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/contracts/contract.json"
+    },
+    {
+      "repository_path": "contracts/sources.lock.json",
+      "sha256": "853fed1590dd7d1b5579ebfcf19e3c6be357b2752655f678a5870ffb2dd8b1d4",
+      "bytes": 5807,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/contracts/sources.lock.json"
+    },
+    {
+      "repository_path": "docs/degree35-compact-angle-cache-10-12-2026-12-26-47.md",
+      "sha256": "8872a2f067c6adea9db43061768eeb91374ebdd46460b73d4b36302b869d484e",
+      "bytes": 7646,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/docs/degree35-compact-angle-cache-10-12-2026-12-26-47.md"
+    },
+    {
+      "repository_path": "docs/degree35-evidence-frontier-v2-10-12-2026-07-44-00.md",
+      "sha256": "2743a376ad0d62276673006714f7a4a9219a743c3f7bf0e88a43ef2f8f788da8",
+      "bytes": 4895,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/docs/degree35-evidence-frontier-v2-10-12-2026-07-44-00.md"
+    },
+    {
+      "repository_path": "docs/evidence/aggregate36-20261126/chem-b128-compact-header-cloud.json",
+      "sha256": "95ef4529c062684ddb40417fa563b41b6bcf5cd18b503d9504d5635d0e12a795",
+      "bytes": 24265,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/docs/evidence/aggregate36-20261126/chem-b128-compact-header-cloud.json"
+    },
+    {
+      "repository_path": "docs/evidence/aggregate36-20261126/chem-b128-six-cache-lifetimes-wsl.json",
+      "sha256": "97591d2885375f96b22b06bffcbe62c84851497b8672b2436a94f544965685f9",
+      "bytes": 21300,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/docs/evidence/aggregate36-20261126/chem-b128-six-cache-lifetimes-wsl.json"
+    },
+    {
+      "repository_path": "docs/evidence/aggregate36-20261126/degree35-b128-cache-replay-sources.tgz",
+      "sha256": "917ed586cee09df505c3e3fd856f571c2c42afd772bd9d295d6671372992e695",
+      "bytes": 21107,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/docs/evidence/aggregate36-20261126/degree35-b128-cache-replay-sources.tgz"
+    },
+    {
+      "repository_path": "docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json",
+      "sha256": "2c291550658ca74bb2d7ffce6aaacc28f9adf110bc9951177f681ea515b1b095",
+      "bytes": 3439,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/docs/evidence/aggregate36-20261126/degree35-catalog-v245-costs.json"
+    },
+    {
+      "repository_path": "docs/evidence/aggregate36-20261126/degree35-optimization-freeze-v2.json",
+      "sha256": "127bb343b9a96dd477b109c77e18b981670d29ef30b3af2732944a7abdd57bae",
+      "bytes": 8733,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/docs/evidence/aggregate36-20261126/degree35-optimization-freeze-v2.json"
+    },
+    {
+      "repository_path": "openspec/changes/optimize-degree35-components/design.md",
+      "sha256": "96c76cb08b3940bd655e774a174c0d63e6c418ca1daafa438d638ee6949624ed",
+      "bytes": 47593,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/openspec/changes/optimize-degree35-components/design.md"
+    },
+    {
+      "repository_path": "openspec/changes/optimize-degree35-components/integration.md",
+      "sha256": "ad8c76641a71f88935cff15418101eb0ca4073251c887c7928aa13b7d6234dd8",
+      "bytes": 2360,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/openspec/changes/optimize-degree35-components/integration.md"
+    },
+    {
+      "repository_path": "openspec/changes/optimize-degree35-components/proposal.md",
+      "sha256": "6d441a252a990dd608990c1e3acf76b8707edbbba1bc9ebd578465697490137e",
+      "bytes": 2821,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/openspec/changes/optimize-degree35-components/proposal.md"
+    },
+    {
+      "repository_path": "openspec/changes/optimize-degree35-components/specs/degree35-component-optimization/spec.md",
+      "sha256": "7c1a2af11f143ed0117f0ade62d1d128c7d6cf359939ac5436c22b63f705a693",
+      "bytes": 7913,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/openspec/changes/optimize-degree35-components/specs/degree35-component-optimization/spec.md"
+    },
+    {
+      "repository_path": "openspec/changes/optimize-degree35-components/tasks.md",
+      "sha256": "256605583e81f0f58bc82db0df6034b0c2c5a44f34aaacd061820c05f931218f",
+      "bytes": 40198,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/openspec/changes/optimize-degree35-components/tasks.md"
+    },
+    {
+      "repository_path": "openspec/changes/qualify-degree35-portfolio/design.md",
+      "sha256": "8845896ae23120a0166c133b91ea52c43173868ca19e8334b9977f27e10c5e18",
+      "bytes": 18830,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/openspec/changes/qualify-degree35-portfolio/design.md"
+    },
+    {
+      "repository_path": "openspec/changes/qualify-degree35-portfolio/proposal.md",
+      "sha256": "cff4dd432cc606dfe2efa16c924782dbefdfa7271ef0dc05797418059f84ef05",
+      "bytes": 944,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/openspec/changes/qualify-degree35-portfolio/proposal.md"
+    },
+    {
+      "repository_path": "openspec/changes/qualify-degree35-portfolio/specs/degree35-portfolio/spec.md",
+      "sha256": "4816503f4a4c76260d8091cca6092672026bbe5b072263ddfc398b00e1f6b5fa",
+      "bytes": 1204,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/openspec/changes/qualify-degree35-portfolio/specs/degree35-portfolio/spec.md"
+    },
+    {
+      "repository_path": "openspec/changes/qualify-degree35-portfolio/tasks.md",
+      "sha256": "1ac6c5c1ee80c1cb5694c081c3fd09bb5f2dcd86e8d8c6e0d8b77490d3d613b0",
+      "bytes": 1107,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/openspec/changes/qualify-degree35-portfolio/tasks.md"
+    },
+    {
+      "repository_path": "openspec/config.yaml",
+      "sha256": "85b53dd24fbe7d19c8b0f0ddccf5e82600c5c372c76b57a2a89dc34dfb0fc5b9",
+      "bytes": 20,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/openspec/config.yaml"
+    },
+    {
+      "repository_path": "pyproject.toml",
+      "sha256": "fdf885f9d07b1d62348acfef0e7d3a66ca94a0845062199b850ffcccbcf1b1f0",
+      "bytes": 870,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/pyproject.toml"
+    },
+    {
+      "repository_path": "src/qcompile/chemistry/loaders.py",
+      "sha256": "fb32a06f75dfad621f072290e52cece5bcbaeacb0ca20af253c5dfd28ead6d6a",
+      "bytes": 7946,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/src/qcompile/chemistry/loaders.py"
+    },
+    {
+      "repository_path": "src/qcompile/portfolio.py",
+      "sha256": "430c8ef6e0e8c30e99f171d818e05848b6c14fa2a7bb3cfa4ad652810bf0d358",
+      "bytes": 5336,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/src/qcompile/portfolio.py"
+    },
+    {
+      "repository_path": "tools/chem_b126_endpoint_workspace.py",
+      "sha256": "6381b06245ae229f88be8f0dcae6e7c18c41af02bcbbff5332d4df577be5f51a",
+      "bytes": 2754,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/tools/chem_b126_endpoint_workspace.py"
+    },
+    {
+      "repository_path": "tools/chem_b126_paired_channels.py",
+      "sha256": "5dfd9fd18df340e3e95fe88a97364f09b4a17fb987e0dc979f4b53b70a96dae9",
+      "bytes": 10867,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/tools/chem_b126_paired_channels.py"
+    },
+    {
+      "repository_path": "tools/chem_b128_endpoint_controls.py",
+      "sha256": "00564cdd32bc696f2c2b28e2ffd0553b7d91cb496ae63e3aa1529130adfbd1ba",
+      "bytes": 7634,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/tools/chem_b128_endpoint_controls.py"
+    },
+    {
+      "repository_path": "tools/chem_b128_pad_address.py",
+      "sha256": "43fa4584ced2dc0f6d63c9ed6bb5cd59f88f97b1a39c553ebf009bb72d66b21b",
+      "bytes": 9243,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/tools/chem_b128_pad_address.py"
+    },
+    {
+      "repository_path": "tools/chem_endpoint_products.py",
+      "sha256": "75d7c2468568ea612f781f8eecee186dc1ac4b6a868a5cca1582ce44ad12cca3",
+      "bytes": 7298,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/tools/chem_endpoint_products.py"
+    },
+    {
+      "repository_path": "tools/degree35_budget.py",
+      "sha256": "90551a863cf3a959d831e14860062cd7f3aa2a65e0993c2c4abf5f2cefcebf1e",
+      "bytes": 16367,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/tools/degree35_budget.py"
+    },
+    {
+      "repository_path": "tools/hybrid_preflight.py",
+      "sha256": "3cfe893023734b2448cbf12026b014e4238e88044c4235bbfd9f55434b2411bd",
+      "bytes": 5089,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/tools/hybrid_preflight.py"
+    },
+    {
+      "repository_path": "tools/invsqrt_q36_affine_quadratic_width.py",
+      "sha256": "edd5e3decec5b917f9519f09e0ad512c75ec03adef776565711301d9804cf8b5",
+      "bytes": 8577,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/tools/invsqrt_q36_affine_quadratic_width.py"
+    },
+    {
+      "repository_path": "uv.lock",
+      "sha256": "4f06a31150b1944e0818a5260aedee16c28cbfd233dd0baa4f7d0ce03b657ea8",
+      "bytes": 57879,
+      "origin": "https://github.com/Execotryx/quantum/blob/f44a665641ca8962cac0b7382ee0900d1b82e3ce/uv.lock"
+    }
+  ],
+  "expected_runtime_assets": [
+    {
+      "repository_path": "vendor/acquisition-checks.json",
+      "expected_sha256": "df3b2940c5d6164bd30fd9f7509d99d4a4e1c1a7fa3568e26b952b271c25417c",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/backend.json",
+      "expected_sha256": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/competition_data.zip",
+      "expected_sha256": "908ed2e587ca4ed500ddac7b6da4b473af3c8779c983d5022de620b357791a30",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/competition_metadata.json",
+      "expected_sha256": "ac71ed24a0d2a13881c56efc62d679a1d1adee708b2323478759273e98bdea5b",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/metric/google-quantum-ai-metric.ipynb",
+      "expected_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/official/kickmix/kickmix.so",
+      "expected_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/official/verifiable_circuit_compilation.pdf",
+      "expected_sha256": "1aa5e545e641338a7a40d9f689e78d2805766848fa650f0d40da839fbab40618",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/official/verifiers/dfthcsos/scoreinfra/circuits.py",
+      "expected_sha256": "fc027b52fdcebe14404f403a089122485d097ed65d03e6d989623d620b1ab68c",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/official/verifiers/dfthcsos/scoreinfra/costs_prepare.py",
+      "expected_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/official/verifiers/dfthcsos/scoreinfra/dfthc_math.py",
+      "expected_sha256": "ae82898d47a7a86b96378fb906e0f8a9f46003065cf19c7c09952a123b5b5af8",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/official/verifiers/dfthcsos/scoreinfra/reference.py",
+      "expected_sha256": "a2d5a63191d655729e29f0fde1e85fe4630bf896a91a63bb894d8d7daf71ed39",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/official/verifiers/dfthcsos/verify.py",
+      "expected_sha256": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/official/verifiers/dqi/verify_submission_dqi.py",
+      "expected_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/official/verifiers/invsqrt/verify_submission_invsqrt.py",
+      "expected_sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/pages/data-description.md",
+      "expected_sha256": "688dea1c756d20131843d0d745d9aea42b9b16a14ffa35b15d5c6a0586e8b2fa",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/pages/domain-context.md",
+      "expected_sha256": "a120d33bea1e56120647b26ec97557dc98eeb67f1b57bf8b69eed63252b910b1",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/pages/evaluation.md",
+      "expected_sha256": "43495e31f97ceda4fc881908e17f97d8049b9ad6931eed7e27a30f252d271b63",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/pages/rules.md",
+      "expected_sha256": "7989f8f3a3de9600f163df4174d1b8ce16ff3c9ec14d7007ad1a6d437c3f81ba",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/pages/timeline.md",
+      "expected_sha256": "b70c2a41defda6e2c2c6928f30dbb67679ba68da751b8435feb9de56f4359203",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "repository_path": "vendor/starter_kit/pyproject.toml",
+      "expected_sha256": "4442ba8a2e538d6414cc5ced3049e7d5a70314013d4eb3ba4d4893f5f4f1b401",
+      "pin_source": "contracts/sources.lock.json or contracts/contract.json",
+      "checkout_availability": "missing"
+    },
+    {
+      "role": "padded_b128_npz",
+      "expected_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+      "pin_source": "docs/evidence/aggregate36-20261126/chem-b128-compact-header-cloud.json",
+      "checkout_availability": "missing in reviewed local asset inventory",
+      "required_for": "actual-table completion and all subsequent candidate-native chemistry checks",
+      "repository_path": null
+    },
+    {
+      "role": "thembones_loader_core",
+      "expected_sha256": "b183352b347455bd121c2e3cd5587f72b82ebfb1c94b0ccce494c5c16465f04f",
+      "pin_source": "ANGLE investigation section 11",
+      "checkout_availability": "external dependency; verify at execution",
+      "required_for": "only implementations actually using this source",
+      "repository_path": null
+    }
+  ],
+  "qualtran_revision_from_starter_kit_metadata": "c58703d00b01c346d3e77d3913cf2d6e9e556be3",
+  "scientific_execution_in_this_package": false
+}

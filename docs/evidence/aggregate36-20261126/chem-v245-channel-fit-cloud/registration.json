@@ -1,0 +1,24 @@
+{
+  "accepted_iterations_per_start": 200,
+  "brot": 7,
+  "checkpoint_interval": 25,
+  "classification": "fixed_dictionary_channel_continuation",
+  "driver_sha256": "24958ee66a7226101c6b2e8affbd21ca093b08f84051dbea092b96673962b198",
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "initializer": "physical channel truncation",
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "objective_sha256": "4c334343199ed7a3a6b1c14abbcb1c3806bf5341190750f86fb6b7ffd8b27cf6",
+  "reference_registration_sha256": "7712149d43e6085c10e7d0946c66c95ba87dcfa8857deda852c6cc2450c6ee3a",
+  "seeds": [
+    36043
+  ],
+  "source_shape": [
+    9,
+    127,
+    45
+  ],
+  "stages": [
+    35
+  ],
+  "wall_seconds_per_start": 300
+}

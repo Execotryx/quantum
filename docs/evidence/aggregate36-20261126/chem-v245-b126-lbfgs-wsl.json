@@ -1,0 +1,64 @@
+{
+  "accepted_decoded_two_body": false,
+  "best_direct_two_body_ha": 0.029758424070066184,
+  "control_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "driver_sha256": "b0cfad71f8d97e9d797114a8537c100ab042e4acf8ce0d53cd31f24b8c95c399",
+  "evaluations": 256,
+  "gram_code_sha256": "4c334343199ed7a3a6b1c14abbcb1c3806bf5341190750f86fb6b7ffd8b27cf6",
+  "maximum_evaluations": 256,
+  "physical_reference_hashes": {
+    "scoreinfra/dfthc_math.py": "ae82898d47a7a86b96378fb906e0f8a9f46003065cf19c7c09952a123b5b5af8",
+    "scoreinfra/reference.py": "a2d5a63191d655729e29f0fde1e85fe4630bf896a91a63bb894d8d7daf71ed39"
+  },
+  "preconditioner": "per-group Cholesky Gram plus diagonal 1e-12; same as tools/chem_fixed_dictionary.py",
+  "progress_gate_ha_per_32_evaluations": 1e-05,
+  "scope": "decoded grouped weights-only B126 two-body development fit; input seven-bit words and tree held fixed; no official full verification or one-body/normalization claim",
+  "start_direct_two_body_ha": 0.1217816053034421,
+  "stopping": "registered 256 evaluation cap",
+  "trace": [
+    {
+      "best_direct_two_body_ha": 0.12178160530344215,
+      "evaluations": 1
+    },
+    {
+      "best_direct_two_body_ha": 0.03926840284850044,
+      "evaluations": 16
+    },
+    {
+      "best_direct_two_body_ha": 0.033749536952769534,
+      "evaluations": 32
+    },
+    {
+      "best_direct_two_body_ha": 0.031492439587705943,
+      "evaluations": 64
+    },
+    {
+      "best_direct_two_body_ha": 0.030781751979012353,
+      "evaluations": 96
+    },
+    {
+      "best_direct_two_body_ha": 0.030366557468713404,
+      "evaluations": 128
+    },
+    {
+      "best_direct_two_body_ha": 0.030120772106740534,
+      "evaluations": 160
+    },
+    {
+      "best_direct_two_body_ha": 0.0299437684565863,
+      "evaluations": 192
+    },
+    {
+      "best_direct_two_body_ha": 0.029832155202688063,
+      "evaluations": 224
+    },
+    {
+      "best_direct_two_body_ha": 0.029758424070066184,
+      "evaluations": 256
+    }
+  ],
+  "unrestricted_span_floor_ha": 0.014176431222138712,
+  "weights_sha256": "53e70597eb5b90619c0799e762bbf763bb22a00ac8ebb08e94a1b756d93c171c",
+  "word_archive_sha256": "d866f144192aed57a95fb7b29154fc556f792db8f1db30a5a0d460274fd05da2",
+  "word_selection_receipt_sha256": "bd38e7b98818480048ba40777dd37a31ee67d9657cb6c5d4a46dbe097b88594d"
+}

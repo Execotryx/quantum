@@ -15,6 +15,7 @@ from .experiments import CandidateStore, validate_budget
 from .invsqrt.fixed import polynomial_model
 from .io import identity, read_json, sha256, write_json
 from .official import verify_candidate
+from .profiling import recorder
 from .reference.invsqrt import scan
 from .release import certify_release, package_release
 
@@ -36,6 +37,12 @@ def parser():
     base_verify = baseline.add_parser("verify")
     base_verify.add_argument("--artifact-dir", type=Path, required=True)
     _verification_options(base_verify)
+    campaign = baseline.add_parser("campaign")
+    campaign.add_argument("--config", required=True, type=Path)
+    campaign.add_argument("--output", required=True, type=Path)
+    freeze = baseline.add_parser("freeze")
+    freeze.add_argument("--campaign", required=True, type=Path)
+    freeze.add_argument("--output", required=True, type=Path)
     test = groups.add_parser("test")
     test.add_argument("--tier", choices=["unit", "extended", "official"], default="unit")
     experiment = groups.add_parser("experiment").add_subparsers(dest="action", required=True)
@@ -76,33 +83,69 @@ def _verification_options(command):
 
 
 def _candidate_run(args, root, contract):
+    from .component_confirmations import (
+        FAIL_FAST,
+        component_hashes,
+        dqi_observed,
+        fail_fast_observed,
+        registered_coverage,
+    )
+
     store = CandidateStore(root / "runs/candidates")
     record = store.get(args.id)
+    coverage = registered_coverage(record)
     contract.require_ready(root)
     seed = read_json(args.seed_policy)
+    settings = read_json(args.backend)
+    benchmark = None
     if args.action == "confirm":
         protocol = read_json(args.protocol)
         if protocol["seed_policy"] != seed or args.tier != "full":
             raise ValidationError("confirmation must use full verification and its registered seed policy")
+        benchmark = protocol["benchmark"]
+        if (benchmark in FAIL_FAST or coverage is not None) and protocol.get("backend_hash") != identity(
+            settings
+        ):
+            raise ValidationError("confirmation backend differs from the registered backend")
         store.register_confirmation(args.id, protocol)
     report = verify_candidate(
         record["artifacts"],
         contract,
         args.tier,
         seed,
-        read_json(args.backend),
+        settings,
         args.output,
         timeout=args.timeout,
+        verification_profile=record["config"].get("verification_profile"),
     )
-    if args.action == "confirm":
-        # A G0 mapping from actual verifier return fields is required. No invented counters.
-        observed = report.get("official_results", {}).get("confirmation_observed")
+    if benchmark is not None:
+        # A G0 mapping from actual verifier return fields is required.
+        results = report.get("official_results") or {}
+        if benchmark in FAIL_FAST or coverage is not None:
+            raw = results.get("raw_verifier_results", {}).get(benchmark, {})
+            observed = (
+                dqi_observed(raw, coverage["dqi"])
+                if benchmark == "dqi" and coverage is not None
+                else fail_fast_observed(benchmark, raw, coverage)
+            )
+            return store.finish_confirmation(
+                args.id,
+                {
+                    **report,
+                    "observed": observed,
+                    "benchmark": benchmark,
+                    "raw_benchmark": raw,
+                    "component_hashes": component_hashes(record["artifact_hashes"], benchmark),
+                },
+                benchmark=benchmark,
+            )
+        observed = results.get("confirmation_observed")
         if observed is None:
             raise ValidationError(
                 "official metric does not export registered sample counters; "
                 "raw evidence retained, confirmation stays incomplete"
             )
-        return store.finish_confirmation(args.id, {**report, "observed": observed})
+        return store.finish_confirmation(args.id, {**report, "observed": observed}, benchmark=benchmark)
     return report
 
 
@@ -168,11 +211,18 @@ def dispatch(args):
             return acquire_metric(root / args.output, source["sha256"], source["version"])
         return pin_backend(args.metric, args.verifiers, args.kickmix, args.output)
     if args.group == "baseline":
-        artifacts = manifest(
-            args.artifact_dir,
-            origin="retained_reference",
-            provenance="unmodified acquired official reference; acceptance pending this run",
-        )
+        if args.action in {"campaign", "freeze"}:
+            from .campaign import freeze_campaign, run_campaign
+
+            if args.action == "campaign":
+                return run_campaign(root, read_json(args.config), args.output)
+            return freeze_campaign(args.campaign, args.output)
+        with recorder().stage("reference_manifest_hashing", "hashing", benchmark="all"):
+            artifacts = manifest(
+                args.artifact_dir,
+                origin="retained_reference",
+                provenance="unmodified acquired official reference; acceptance pending this run",
+            )
         return verify_candidate(
             artifacts,
             contract,
@@ -202,14 +252,22 @@ def dispatch(args):
         contract.require_ready(root)
         if args.action == "build":
             selection = read_json(args.selection)
-            selection["candidate"] = CandidateStore(root / "runs/candidates").get(selection["candidate_id"])
+            store = CandidateStore(root / "runs/candidates")
+            selection["candidate"] = store.get(selection["candidate_id"])
             selection["project_root"] = str(root)
-            return package_release(selection, contract, args.output, source_environment=capture(root))
+            return package_release(
+                selection, contract, args.output, source_environment=capture(root), candidate_store=store
+            )
         if args.tier != "full":
             raise ValidationError("release verification requires the full tier")
         record = read_json(args.release / "release.json")
         if sha256(args.release / "submission.zip") != record["zip_sha256"]:
             raise ValidationError("release ZIP changed")
+        if record.get("parent"):
+            store = CandidateStore(root / "runs/candidates")
+            candidate = store.get(record["candidate_id"])
+            if store.require_release_parent(candidate) != record["parent"]:
+                raise ValidationError("release parent does not match the trusted lineage")
         from .artifacts import extract_archive
 
         # Re-extract the exact frozen ZIP at verification time; do not trust a prior directory.
@@ -227,11 +285,16 @@ def dispatch(args):
             read_json(args.backend),
             args.output,
             timeout=args.timeout,
+            verification_profile=record["candidate"]["config"].get("verification_profile"),
         )
         certificate = certify_release(
             record, report, contract, supporting_evidence=read_json(args.supporting_evidence)
         )
         write_json(args.release / "certificate.json", certificate)
+        if "confirmations" in record["candidate"] or record.get("parent"):
+            CandidateStore(root / "runs/candidates").record_local_certificate(
+                record["candidate_id"], args.release / "certificate.json"
+            )
         return certificate
     raise ValidationError("unknown command")
 

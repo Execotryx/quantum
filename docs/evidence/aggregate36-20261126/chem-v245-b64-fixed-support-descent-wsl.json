@@ -1,0 +1,171 @@
+{
+  "allocated_channel_ranks_per_split": [
+    23,
+    22
+  ],
+  "continuous_checkpoint_sha256": null,
+  "continuous_gate_ha": 0.019,
+  "continuous_gate_passed": false,
+  "control_residual_ha": 0.01999999000000009,
+  "driver_sha256": "80cfb7eacea4c08468340e0386009222fc5c44172ad0e7574c75c0dd7362d816",
+  "exact_trace": [
+    {
+      "accepted_step": 0,
+      "two_body_residual_ha": 0.04033893362291997
+    },
+    {
+      "accepted_step": 1,
+      "line_step": 0.036423649082506,
+      "projected_gradient_norm": 0.18949078331995134,
+      "two_body_residual_ha": 0.031192515520427636
+    },
+    {
+      "accepted_step": 2,
+      "line_step": 0.030236808339586092,
+      "projected_gradient_norm": 0.10145110655496534,
+      "two_body_residual_ha": 0.028590736265705657
+    },
+    {
+      "accepted_step": 3,
+      "line_step": 0.04017629413053421,
+      "projected_gradient_norm": 0.0655207473193512,
+      "two_body_residual_ha": 0.027040145694214687
+    },
+    {
+      "accepted_step": 4,
+      "line_step": 0.03198968261576807,
+      "projected_gradient_norm": 0.0607671043518724,
+      "two_body_residual_ha": 0.02592528415819879
+    },
+    {
+      "accepted_step": 5,
+      "line_step": 0.04150419981615907,
+      "projected_gradient_norm": 0.04694517627968837,
+      "two_body_residual_ha": 0.025027513982360527
+    },
+    {
+      "accepted_step": 6,
+      "line_step": 0.032373071424418615,
+      "projected_gradient_norm": 0.04778931867345067,
+      "two_body_residual_ha": 0.02427789540688865
+    }
+  ],
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "maximum_accepted_steps": 6,
+  "native_emitted": false,
+  "recovered_support_checks": [
+    {
+      "initial_support_reconstruction_residual": 1.19983556973003e-14,
+      "largest_excluded_density_eigenvalue_over_largest": 1.6528886531731773e-18,
+      "smallest_retained_density_eigenvalue_over_largest": 8.226572365087216e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 6.290906211740407e-15,
+      "largest_excluded_density_eigenvalue_over_largest": 3.403037483122324e-18,
+      "smallest_retained_density_eigenvalue_over_largest": 4.433305610881598e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 2.3130223856839046e-13,
+      "largest_excluded_density_eigenvalue_over_largest": 5.982233698773646e-17,
+      "smallest_retained_density_eigenvalue_over_largest": 2.2723324136712855e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 1.1914462489906597e-13,
+      "largest_excluded_density_eigenvalue_over_largest": 7.975421363636938e-17,
+      "smallest_retained_density_eigenvalue_over_largest": 1.5352124328163845e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 3.5395981028649576e-14,
+      "largest_excluded_density_eigenvalue_over_largest": 5.173259225088758e-17,
+      "smallest_retained_density_eigenvalue_over_largest": 4.014962206128959e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 7.765530890663484e-15,
+      "largest_excluded_density_eigenvalue_over_largest": 8.978407525841536e-19,
+      "smallest_retained_density_eigenvalue_over_largest": 7.021508460444105e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 2.4053686015437476e-14,
+      "largest_excluded_density_eigenvalue_over_largest": 2.3147303538293126e-16,
+      "smallest_retained_density_eigenvalue_over_largest": 1.0664716149281461e-05
+    },
+    {
+      "initial_support_reconstruction_residual": 1.6693928774699948e-13,
+      "largest_excluded_density_eigenvalue_over_largest": 2.2531062153316097e-16,
+      "smallest_retained_density_eigenvalue_over_largest": 1.4404327167162113e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 1.4380219783440302e-13,
+      "largest_excluded_density_eigenvalue_over_largest": 5.5966645163107416e-18,
+      "smallest_retained_density_eigenvalue_over_largest": 2.7975289553244873e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 1.5151325437832108e-14,
+      "largest_excluded_density_eigenvalue_over_largest": 9.819687077137958e-18,
+      "smallest_retained_density_eigenvalue_over_largest": 2.8129006972010308e-05
+    },
+    {
+      "initial_support_reconstruction_residual": 1.9714766741929274e-13,
+      "largest_excluded_density_eigenvalue_over_largest": 1.175859924883022e-16,
+      "smallest_retained_density_eigenvalue_over_largest": 6.660185168193215e-07
+    },
+    {
+      "initial_support_reconstruction_residual": 2.8941632578421547e-14,
+      "largest_excluded_density_eigenvalue_over_largest": 1.3841325710160105e-16,
+      "smallest_retained_density_eigenvalue_over_largest": 5.484794620100056e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 1.452054692256218e-14,
+      "largest_excluded_density_eigenvalue_over_largest": 5.7907218591318205e-18,
+      "smallest_retained_density_eigenvalue_over_largest": 1.7256962234171112e-05
+    },
+    {
+      "initial_support_reconstruction_residual": 1.4758678065624281e-13,
+      "largest_excluded_density_eigenvalue_over_largest": 2.7677761298385967e-17,
+      "smallest_retained_density_eigenvalue_over_largest": 1.6321009188784409e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 1.333990466053842e-13,
+      "largest_excluded_density_eigenvalue_over_largest": 1.7879952984252064e-16,
+      "smallest_retained_density_eigenvalue_over_largest": 5.884060004856297e-06
+    },
+    {
+      "initial_support_reconstruction_residual": 2.1599531478983332e-14,
+      "largest_excluded_density_eigenvalue_over_largest": 1.3158024783634984e-16,
+      "smallest_retained_density_eigenvalue_over_largest": 1.857453173393403e-05
+    },
+    {
+      "initial_support_reconstruction_residual": 3.5043450141712463e-15,
+      "largest_excluded_density_eigenvalue_over_largest": 1.483211761283026e-16,
+      "smallest_retained_density_eigenvalue_over_largest": 0.0008245819064689524
+    },
+    {
+      "initial_support_reconstruction_residual": 6.175285779892552e-15,
+      "largest_excluded_density_eigenvalue_over_largest": 1.3058861070266843e-16,
+      "smallest_retained_density_eigenvalue_over_largest": 0.000996840433694045
+    }
+  ],
+  "scope": "exact two-body projected gradient with eighteen fixed orbital subspaces, before shared projector fitting",
+  "split_initializer_sha256": "8782ebb7c287620f67c159be5864a533e54cd05977279149ecc7efa4d1cb92b0",
+  "support_dimensions": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+  ],
+  "support_receipt_sha256": "567477028d5637c889d2f1e234b8f3fd45453ad153077b8a25c5c2fce4da0d59"
+}

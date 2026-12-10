@@ -1,0 +1,131 @@
+{
+  "added_members": [
+    {
+      "T_total": "12862.0",
+      "author": "Kaliden Aiarys",
+      "factorization_sha256": "39e4f582465300051cf2b5e0c1c36a5e4b7390de0484be80902ae53db482486a",
+      "generator_ref": "",
+      "lambda_eff": "46.86284431452014",
+      "licence": "Apache-2.0",
+      "local_report_sha256": "e2ba8fd38d13493408ac22fb0fe2eb14edeeb71b9d4d3426e9696930370295f0",
+      "local_task_score": "244113710.94721",
+      "qubits": "405",
+      "rebuild": "",
+      "sha12": "13f77f614a80",
+      "sha256": "13f77f614a808dc4054b0f40911f7729eb8a5b93b5a7318f29bd438e1d659d90",
+      "source_kind": "unclassified",
+      "source_notebook_url": "https://www.kaggle.com/code/kalidenaiarys/vqcc-apex-chemistry-offset-refit",
+      "source_notebook_version": "1",
+      "task": "chemistry"
+    },
+    {
+      "T_total": "12862.0",
+      "author": "goodpjw2008",
+      "factorization_sha256": "29874860b2c1f10fdc15852c5be38464c5ee863e0f0c884b8b7929bfa7cc95f1",
+      "generator_ref": "",
+      "lambda_eff": "46.86237833613459",
+      "licence": "Apache-2.0",
+      "local_report_sha256": "10bd0e7338caf3dfc879b383ae332258c27470225dd92cba0e557982e7babdb1",
+      "local_task_score": "244111283.61454204",
+      "qubits": "405",
+      "rebuild": "",
+      "sha12": "b30fc5cb58e3",
+      "sha256": "b30fc5cb58e3a0823de22ff2ba47a7a8cc7e7e15a6e0e1c55a95a03e14394d50",
+      "source_kind": "unclassified",
+      "source_notebook_url": "https://www.kaggle.com/code/goodpjw2008/qcc-past-the-one-norm-kink-lb-33-63200",
+      "source_notebook_version": "12",
+      "task": "chemistry"
+    }
+  ],
+  "assembly_summary_sha256": "75c505c675e82e18625e0c0f3126fd5cd3a982967026b22cbc3a7935719cca1f",
+  "best_catalog_chemistry": {
+    "T_total": "12862.0",
+    "author": "goodpjw2008",
+    "factorization_sha256": "29874860b2c1f10fdc15852c5be38464c5ee863e0f0c884b8b7929bfa7cc95f1",
+    "generator_ref": "",
+    "lambda_eff": "46.86237833613459",
+    "licence": "Apache-2.0",
+    "local_report_sha256": "10bd0e7338caf3dfc879b383ae332258c27470225dd92cba0e557982e7babdb1",
+    "local_task_score": "244111283.61454204",
+    "qubits": "405",
+    "rebuild": "",
+    "sha12": "b30fc5cb58e3",
+    "sha256": "b30fc5cb58e3a0823de22ff2ba47a7a8cc7e7e15a6e0e1c55a95a03e14394d50",
+    "source_kind": "unclassified",
+    "source_notebook_url": "https://www.kaggle.com/code/goodpjw2008/qcc-past-the-one-norm-kink-lb-33-63200",
+    "source_notebook_version": "12",
+    "task": "chemistry"
+  },
+  "chemistry_improvement": 109249.30131348693,
+  "chemistry_improvement_fraction": "357988110544033953/800261842258675390625",
+  "driver_sha256": "f7cd20e8183b8fe53b4de044ff9506fc6e8cb518b1f0648b3a315a7a4f50bd85",
+  "manifest_sha256": {
+    "247": "8279e8e0463214b155ac111667773652d323b1c9616ed1fdd77c44fb4085e727",
+    "248": "5be022cad2737f16b4867fe15dc29ea6f97997c058fe9ae0209f57fdd8821c81"
+  },
+  "new_conditioned_dqi_ceiling": {
+    "component": "dqi",
+    "component_ceiling": 270635198460.12805,
+    "costs": {
+      "dfthcsos": "6102782090363551/25000000",
+      "invsqrt": "6012772656482887/100000000000"
+    },
+    "development_component_ceiling": 257103438537.12164,
+    "development_margin": "1/20",
+    "exact_component_ceiling": "651347916241538940093831623482873702111079456634521484375/2406737630388089550254603748514929775600467968",
+    "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+    "exact_development_component_ceiling": "2475122081717847972356560169234920068022101935211181640625/9626950521552358201018414994059719102401871872",
+    "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+    "kind": "development_budget"
+  },
+  "old_conditioned_dqi_ceiling": {
+    "component": "dqi",
+    "component_ceiling": 270514132856.06277,
+    "costs": {
+      "dfthcsos": "2048670316182209/8388608",
+      "invsqrt": "6012772656482887/100000000000"
+    },
+    "development_component_ceiling": 256988426213.2596,
+    "development_margin": "1/20",
+    "exact_component_ceiling": "38351365308301812792724805990671603580300358406640625/141772131841659088913958823531260997009408",
+    "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+    "exact_development_component_ceiling": "145735188171546888612354262764552093605141361945234375/567088527366636355655835294125043988037632",
+    "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+    "kind": "development_budget"
+  },
+  "registration_sha256": "127bb343b9a96dd477b109c77e18b981670d29ef30b3af2732944a7abdd57bae",
+  "rows": {
+    "247": 907,
+    "248": 909
+  },
+  "scope": "external catalog, default-salt chemistry report and pinned comparison costs; no member admission",
+  "updated_projection": {
+    "clears_35": false,
+    "clears_development_margin": false,
+    "component_ceilings": {
+      "dfthcsos": {
+        "development": "151807487678694675637869023713075097505355585359619140625/739651366033719549548414045399269942241039220736",
+        "release": "39949338862814388325755006240282920396146206673583984375/184912841508429887387103511349817485560259805184"
+      },
+      "dqi": {
+        "development": "2475122081717847972356560169234920068022101935211181640625/9626950521552358201018414994059719102401871872",
+        "release": "651347916241538940093831623482873702111079456634521484375/2406737630388089550254603748514929775600467968"
+      },
+      "invsqrt": {
+        "development": "52802604409980756743606616943678294784471507951171875/1044485188044206560930396308663828348531587940352",
+        "release": "13895422213152830722001741300967972311703028408203125/261121297011051640232599077165957087132896985088"
+      }
+    },
+    "costs": {
+      "dfthcsos": "6102782090363551/25000000",
+      "dqi": "1911215361278949/6250",
+      "invsqrt": "6012772656482887/100000000000"
+    },
+    "development_margin": "1/20",
+    "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+    "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+    "exact_fractional_headroom": "-88144908876032636593809948385987591302356986873045351643647/678487412751603062597741274461326773032374433994293212890625",
+    "kind": "development_budget",
+    "projected_score": 33.60363567986936
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "candidate_observations": {
+    "dfthcsos": {
+      "artifact": "947b37c419f7da23f8a24757a9c10c58664e3aa3f2089e0211d97660e234eba7",
+      "cost": 722966705.0111159,
+      "receipt": "e619621af629ed0ba40214835978de919ed6abe7683f2313f855f470561b981a"
+    },
+    "dqi": {
+      "artifact": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+      "cost": 305040239659.0767,
+      "receipt": "eddf228923fdb27a8e54ffa840d7c2a52ec5fa1446cde5bea6fcb77dcea80ea5"
+    },
+    "invsqrt": {
+      "artifact": "d2148a7cd7a4d0a004eca1e7b18f9fd1282df4ed3be4a9aa970842f9119fa307",
+      "cost": 60955.34519389772,
+      "receipt": "c0bd1e0acf0168aec584cf900d967e3362cd68dd84fb7532760fe73997f49e2e"
+    }
+  },
+  "evidence": "complete individual component development observations",
+  "exploratory": [
+    {
+      "exact_product": "15870365253288899964081121544709298899795153053/1180591620717411303424",
+      "projected_score": 23.312451286827812,
+      "receipts": {
+        "dfthcsos": "e619621af629ed0ba40214835978de919ed6abe7683f2313f855f470561b981a",
+        "dqi": "eddf228923fdb27a8e54ffa840d7c2a52ec5fa1446cde5bea6fcb77dcea80ea5",
+        "invsqrt": "c0bd1e0acf0168aec584cf900d967e3362cd68dd84fb7532760fe73997f49e2e"
+      },
+      "remaining_reduction": "479370304087172177705257055397038853349632044064367/680441910234761585959978086229411190328717187147375",
+      "reserve_met": false,
+      "role": "development",
+      "source_eligible": false,
+      "threshold_met": false
+    }
+  ],
+  "protocol_inventory_sha256": "132405912244d6232e4ea7fb3c9e941f8cbfbfe8cc51dd49ab3fccb609166237",
+  "registration_sha256": "b9e1636e5bc7e2c7ce5c676b37503dcce95ea3e81a014d267a68367e9d0622aa",
+  "source_blockers": {
+    "dfthcsos": "no budget-admitted complete candidate",
+    "dqi": "candidate pooled pricing and independent confirmation remain open",
+    "invsqrt": "fresh frozen candidate qualification remains open"
+  },
+  "source_eligible": []
+}

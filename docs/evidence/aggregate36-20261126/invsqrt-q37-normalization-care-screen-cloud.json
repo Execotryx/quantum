@@ -1,0 +1,29 @@
+{
+  "active_basis_inputs": 56,
+  "charts": 11,
+  "driver_sha256": "85e0ce62956971f74f6b465b9514dc29344e405f4f35dfba868fa3764f555e0b",
+  "lower_bound_from_output_span": 9,
+  "retained_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "scope": "delete source products, retain their order and operand recipes, allow arbitrary linear readout",
+  "smallest_retained_recipe": 13,
+  "source_products": 13,
+  "source_sha256": "c99be7e4b38b24207430fcbae0d25b978420415d806ba63562258f8457b6da55",
+  "subsets_checked": 8192,
+  "successful_subsets_by_products": {
+    "13": 1
+  }
+}

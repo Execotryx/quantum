@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "d866f144192aed57a95fb7b29154fc556f792db8f1db30a5a0d460274fd05da2",
+  "basis": "decoded parent 7-bit words",
+  "control_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "driver_sha256": "3e404d005dbe328ab006a879a57084a8774c4040f25133f654ed35d795395fba",
+  "per_group_weight_guided_comparison": {
+    "111": {
+      "decoded_span_floor_ha": 0.1464594368635859,
+      "group_factor_residual_ha": 0.376930669748253
+    },
+    "119": {
+      "decoded_span_floor_ha": 0.09287552933302246,
+      "group_factor_residual_ha": 0.22094060489591985
+    }
+  },
+  "row_layout": "zero-based per-group original row index, sorted in retained original order",
+  "scope": "geometry initializer only; physical residual is the original group-channel operators projected onto the retained group dictionaries with coefficients refitted by ordinary least squares",
+  "selection": "Joint unrestricted target-span loss computed by removing its normalized dual until one row per group per round has been dropped. Direct QR checked at four nested checkpoints.",
+  "source_file": "runs/aggregate36-public-v245/chemistry/submission.npz",
+  "starts": {
+    "111": {
+      "decoded_span_floor_ha": 0.04224923950313274,
+      "group_ls_two_body_residual_ha": 0.9925311413837553,
+      "zero_based_indices_sha256": "e4c35067c0ad4e85942403895bb434e18b7dc9258085a1577830c0b5095a224a"
+    },
+    "119": {
+      "decoded_span_floor_ha": 0.029753974566943103,
+      "group_ls_two_body_residual_ha": 0.5530505661435058,
+      "zero_based_indices_sha256": "99dfaf6517337ad47b38cfb6271e51fb3f88023b9cdac51c14b2e3c29f6dc0dc"
+    },
+    "123": {
+      "decoded_span_floor_ha": 0.02128246571309889,
+      "group_ls_two_body_residual_ha": 0.36573167653281835,
+      "zero_based_indices_sha256": "252571d956697112f4eeddece5c89c42051bea38a35910bad9769a8813d6675c"
+    },
+    "126": {
+      "decoded_span_floor_ha": 0.014176431222138712,
+      "group_ls_two_body_residual_ha": 0.1217816053034422,
+      "zero_based_indices_sha256": "4e3427d11f51ff58630eddc21db4e9e6d8cc42c212cae10ea91244b8ed83aa05"
+    }
+  },
+  "tree": "original ordered v245 Givens tree"
+}
