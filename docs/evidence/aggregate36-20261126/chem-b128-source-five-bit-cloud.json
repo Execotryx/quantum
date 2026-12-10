@@ -1,0 +1,64 @@
+{
+  "compiler_sha256": "b183352b347455bd121c2e3cd5587f72b82ebfb1c94b0ccce494c5c16465f04f",
+  "driver_sha256": "e8fd5009dc16f360ee7c42a7e9d994165dbf43dbb2c415da6b28a33ab9450f39",
+  "low_bits": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "packet_size": 15,
+  "relaxed_mixed_gate_total": 3806,
+  "relaxed_width_cap": 512,
+  "scope": "zero-filled unreachable addresses, fixed ThemBones block decomposition, no circuit emitted",
+  "slots": [
+    {
+      "clean_word_carriers": 0,
+      "high_cache": 57,
+      "low_cache": 26,
+      "mixed_products": 797,
+      "separate_infrastructure": 83,
+      "slot": 0,
+      "width_gate": "caches do not fit: 57 high monomials, 10 slots (lb=5)"
+    },
+    {
+      "clean_word_carriers": 0,
+      "high_cache": 57,
+      "low_cache": 26,
+      "mixed_products": 752,
+      "separate_infrastructure": 83,
+      "slot": 1,
+      "width_gate": "caches do not fit: 57 high monomials, 10 slots (lb=5)"
+    },
+    {
+      "clean_word_carriers": 0,
+      "high_cache": 57,
+      "low_cache": 26,
+      "mixed_products": 755,
+      "separate_infrastructure": 83,
+      "slot": 2,
+      "width_gate": "caches do not fit: 57 high monomials, 10 slots (lb=5)"
+    },
+    {
+      "clean_word_carriers": 0,
+      "high_cache": 57,
+      "low_cache": 26,
+      "mixed_products": 751,
+      "separate_infrastructure": 83,
+      "slot": 3,
+      "width_gate": "caches do not fit: 57 high monomials, 10 slots (lb=5)"
+    },
+    {
+      "clean_word_carriers": 0,
+      "high_cache": 57,
+      "low_cache": 26,
+      "mixed_products": 751,
+      "separate_infrastructure": 83,
+      "slot": 4,
+      "width_gate": "caches do not fit: 57 high monomials, 10 slots (lb=5)"
+    }
+  ],
+  "source_sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33",
+  "virtual_width_cap": 126
+}

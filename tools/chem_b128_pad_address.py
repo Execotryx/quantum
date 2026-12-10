@@ -20,10 +20,16 @@ PADDED_ROWS = 128
 RAW_ROWS = ORBITALS + CHILDREN * PADDED_ROWS
 
 
-def addresses() -> tuple[Words, Words]:
+def compact_parent(parent: Words) -> Words:
+    """Keep the nine body groups in range and move the one-body parent from 15 to 9."""
+    return parent ^ ((parent & 1) * 6)
+
+
+def addresses(compact_header: bool = False) -> tuple[Words, Words]:
     raw = np.arange(RAW_ROWS, dtype=np.int64)
     child, local = np.divmod(raw, PADDED_ROWS)
-    return ((child - (local < ORBITALS)) // 2) % 16, local
+    parent = ((child - (local < ORBITALS)) // 2) % 16
+    return (compact_parent(parent) if compact_header else parent), local
 
 
 def pad(arrays: dict[str, Any]) -> tuple[dict[str, Any], Words]:
@@ -55,7 +61,7 @@ def pad(arrays: dict[str, Any]) -> tuple[dict[str, Any], Words]:
     return {**arrays, "W": new_weights, "U": new_vectors, "angle_words": padded_words}, folded
 
 
-def build(km: Any, *, inverse: bool) -> tuple[Any, dict[str, Any]]:
+def build(km: Any, *, inverse: bool, compact_header: bool = False) -> tuple[Any, dict[str, Any]]:
     builder = km.CircuitBuilder()
     selection = builder.create_quantum_register(12, "selection")
     scratch = builder.create_quantum_register(1, "routing_scratch")
@@ -100,6 +106,8 @@ def build(km: Any, *, inverse: bool) -> tuple[Any, dict[str, Any]]:
         builder.x([bit0, bit1])
 
     if inverse:
+        if compact_header:
+            builder.cx(high[1], high[2:4])
         # Complementing the four-bit word turns subtraction into addition.
         builder.x(high[1:])
         subtract_bit()
@@ -108,10 +116,12 @@ def build(km: Any, *, inverse: bool) -> tuple[Any, dict[str, Any]]:
     else:
         adjust_borrow()
         subtract_bit()
+        if compact_header:
+            builder.cx(high[1], high[2:4])
     return builder.finish_circuit(), {"selection": selection, "remainder": local, "scratch": scratch}
 
 
-def run(asset: Path, output: Path) -> None:
+def run(asset: Path, output: Path, compact_header: bool = False) -> None:
     model_path = OFFICIAL / "dfthcsos/scoreinfra/costs_prepare.py"
     if sha256(asset) != SOURCE or sha256(model_path) != MODEL_SHA256:
         raise ValueError("Unexpected source B126 table or PREPARE model")
@@ -120,12 +130,18 @@ def run(asset: Path, output: Path) -> None:
     with np.load(asset, allow_pickle=False) as data:
         source = {name: data[name] for name in data.files}
     arrays, folded = pad(source)
+    if compact_header:
+        folded = folded.reshape(16, PADDED_ROWS, -1)[compact_parent(np.arange(16, dtype=np.int64))].reshape(folded.shape)
+        parent, local = addresses(compact_header=True)
+        if not np.array_equal(folded[parent * PADDED_ROWS + local], arrays["angle_words"]):
+            raise ValueError("Compacting the header changed the physical word table")
     frozen = verify_current_freeze(ROOT, CURRENT_FREEZE)
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / "registration.json", {"source_sha256": SOURCE, "driver_sha256": sha256(Path(__file__)),
         "fold_support_sha256": sha256(Path(verify.__code__.co_filename)), "metric_sha256": settings["metric_sha256"],
         "model_sha256": MODEL_SHA256, "budget_registration_sha256": frozen["registration_sha256"],
-        "shape": (18, 128, 23), "comparison_shape": (18, 126, 23), "packets": [5, 7, 10, 13, 15]})
+        "shape": (18, 128, 23), "comparison_shape": (18, 126, 23), "packets": [5, 7, 10, 13, 15],
+        "compact_header": compact_header})
     padded = output / "b128-padded.npz"
     deterministic_npz(padded, arrays)
     control = api.evaluate_words(api.load_inputs(asset), source["angle_words"], arrays["tree_edges"], BROT)
@@ -133,9 +149,9 @@ def run(asset: Path, output: Path) -> None:
     if not api.passes_accuracy(metrics) or any(abs(control[k] - metrics[k]) > 1e-10
             for k in ("error_1", "error_2", "E_gap", "lambda_eff")):
         raise ValueError("Padding the two children changed their decoded physics or normalization")
-    forward, wires = build(km, inverse=False)
-    backward, _ = build(km, inverse=True)
-    native = verify(km, forward, backward, wires, addresses())
+    forward, wires = build(km, inverse=False, compact_header=compact_header)
+    backward, _ = build(km, inverse=True, compact_header=compact_header)
+    native = verify(km, forward, backward, wires, addresses(compact_header))
     components = frozen["components"]
     held = allowance(frozen["baseline_costs"], {"invsqrt": Fraction(components["q36-retuned"]["exact_cost"]),
         "dqi": Fraction(components["tony-dqi"]["exact_cost"])})
@@ -152,6 +168,7 @@ def run(asset: Path, output: Path) -> None:
         "padded_factorization_sha256": sha256(padded), "control": control, "padded_metrics": metrics,
         "zero_weight_rows_added": CHILDREN * (PADDED_ROWS - ROWS_PER_CHILD),
         "reachable_folded_rows": int(np.count_nonzero(folded[:, 0] >= 0)), "exact_chemistry_ceiling": str(ceiling),
+        "legal_folded_addresses_form_prefix": bool(np.all(folded[:np.count_nonzero(folded[:, 0] >= 0), 0] >= 0)),
         "routing": native, "lookup_floors": lanes, "scope": "decoded evaluation and native address routing only"})
 
 
@@ -159,4 +176,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("asset", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--compact-header", action="store_true")
     run(**vars(parser.parse_args()))

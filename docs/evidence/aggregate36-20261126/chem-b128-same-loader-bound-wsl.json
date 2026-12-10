@@ -1,0 +1,100 @@
+{
+  "driver_sha256": "8ad98905e36acb246c3ae6de318ea4b45c2708b59f442ecef4df7b13e0df0206",
+  "effective_normalization_floor": "4678617/100000",
+  "exact_held_chemistry_release_ceiling": "39949338862814388325755006240282920396146206673583984375/184912841508429887387103511349817485560259805184",
+  "exact_original_channel_ranks": [
+    45,
+    45,
+    45,
+    45,
+    45,
+    45,
+    45,
+    45,
+    45
+  ],
+  "exact_projector_rank_lower_bound": 1143,
+  "excluded_shape_divisors": [
+    {
+      "B": 1,
+      "R": 1143,
+      "native_projector_indices": [
+        0,
+        1
+      ],
+      "original_cross_gram_exact": "2048142004093153847441480686284083123/170141183460469231731687303715884105728",
+      "reason": "the new shape splits a nonzero Gram entry across groups"
+    },
+    {
+      "B": 3,
+      "R": 381,
+      "native_projector_indices": [
+        0,
+        3
+      ],
+      "original_cross_gram_exact": "803142768377854786579989939617745857310645/89202980794122492566142873090593446023921664",
+      "reason": "the new shape splits a nonzero Gram entry across groups"
+    },
+    {
+      "B": 9,
+      "R": 127,
+      "native_projector_indices": [
+        0,
+        9
+      ],
+      "original_cross_gram_exact": "588795289956730872879261609136423610761783/178405961588244985132285746181186892047843328",
+      "reason": "the new shape splits a nonzero Gram entry across groups"
+    }
+  ],
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "measured_angle_gates_per_pass": 3223,
+  "minimum_rank_admissible_shape_pricing": [
+    {
+      "fixed_prepare_and_givens": 33532,
+      "max_inner_ancilla_term_at_bucket_16_with_budget_relevant_RC": 354,
+      "min_inner_ancilla_term_at_bucket_32": 682,
+      "minimum_task_qubits": 476,
+      "same_inner_qroam_bucket_for_every_potentially_budget_relevant_RC": 16,
+      "score_floor": 890318732.02776,
+      "score_floor_exact": "11128984150347/12500",
+      "shape": [
+        1,
+        1143,
+        405
+      ]
+    },
+    {
+      "fixed_prepare_and_givens": 13280,
+      "max_inner_ancilla_term_at_bucket_16_with_budget_relevant_RC": 322,
+      "min_inner_ancilla_term_at_bucket_32": 620,
+      "minimum_task_qubits": 441,
+      "same_inner_qroam_bucket_for_every_potentially_budget_relevant_RC": 16,
+      "score_floor": 407000659.33422,
+      "score_floor_exact": "20350032966711/50000",
+      "shape": [
+        3,
+        381,
+        135
+      ]
+    },
+    {
+      "fixed_prepare_and_givens": 6422,
+      "max_inner_ancilla_term_at_bucket_16_with_budget_relevant_RC": 291,
+      "min_inner_ancilla_term_at_bucket_32": 558,
+      "minimum_task_qubits": 405,
+      "same_inner_qroam_bucket_for_every_potentially_budget_relevant_RC": 16,
+      "score_floor": 243827996.4018,
+      "score_floor_exact": "1219139982009/5000",
+      "shape": [
+        9,
+        127,
+        45
+      ]
+    }
+  ],
+  "model_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+  "primitive_128th_root": 9,
+  "projector_columns_sampled": 1536,
+  "projector_finite_field_prime": 257,
+  "scope": "Exact original decoded Gram, unchanged angle bytes and row order"
+}

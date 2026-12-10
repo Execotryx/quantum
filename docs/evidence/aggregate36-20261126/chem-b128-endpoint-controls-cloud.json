@@ -1,0 +1,389 @@
+{
+  "angles_per_packet": 15,
+  "driver_sha256": "00564cdd32bc696f2c2b28e2ffd0553b7d91cb496ae63e3aa1529130adfbd1ba",
+  "factorization_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+  "rows_per_endpoint": 2380,
+  "scope": "fixed endpoint truth functions, arbitrary affine second controls, free affine cleanup and fan-out; no composed schedule",
+  "slots": [
+    {
+      "classes": {
+        "folded_address_literals": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 26,
+          "group_rank": 0
+        },
+        "remaining_pair_parities": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 13116,
+          "group_rank": 0
+        },
+        "same_word_pair_parities": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 610,
+          "group_rank": 0
+        },
+        "word_literals": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 210,
+          "group_rank": 0
+        }
+      },
+      "delta_rank_above_free_affine": 95,
+      "live_affine_rank": 109,
+      "new_free_directions_from_stable_words": 0,
+      "new_pure_side_directions": [
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "two_literal_products": {
+        "classes_modulo_target": 24645,
+        "one_or_two_product_rank": 0,
+        "product_truth_functions": 27606
+      }
+    },
+    {
+      "classes": {
+        "folded_address_literals": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 26,
+          "group_rank": 0
+        },
+        "remaining_pair_parities": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 13116,
+          "group_rank": 0
+        },
+        "same_word_pair_parities": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 610,
+          "group_rank": 0
+        },
+        "word_literals": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 210,
+          "group_rank": 0
+        }
+      },
+      "delta_rank_above_free_affine": 90,
+      "live_affine_rank": 109,
+      "new_free_directions_from_stable_words": 5,
+      "new_pure_side_directions": [
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "two_literal_products": {
+        "classes_modulo_target": 24615,
+        "one_or_two_product_rank": 0,
+        "product_truth_functions": 27606
+      }
+    },
+    {
+      "classes": {
+        "folded_address_literals": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 26,
+          "group_rank": 0
+        },
+        "remaining_pair_parities": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 13116,
+          "group_rank": 0
+        },
+        "same_word_pair_parities": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 610,
+          "group_rank": 0
+        },
+        "word_literals": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 210,
+          "group_rank": 0
+        }
+      },
+      "delta_rank_above_free_affine": 90,
+      "live_affine_rank": 109,
+      "new_free_directions_from_stable_words": 5,
+      "new_pure_side_directions": [
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "two_literal_products": {
+        "classes_modulo_target": 24615,
+        "one_or_two_product_rank": 0,
+        "product_truth_functions": 27606
+      }
+    },
+    {
+      "classes": {
+        "folded_address_literals": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 26,
+          "group_rank": 0
+        },
+        "remaining_pair_parities": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 13116,
+          "group_rank": 0
+        },
+        "same_word_pair_parities": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 610,
+          "group_rank": 0
+        },
+        "word_literals": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 210,
+          "group_rank": 0
+        }
+      },
+      "delta_rank_above_free_affine": 90,
+      "live_affine_rank": 109,
+      "new_free_directions_from_stable_words": 5,
+      "new_pure_side_directions": [
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "two_literal_products": {
+        "classes_modulo_target": 24615,
+        "one_or_two_product_rank": 0,
+        "product_truth_functions": 27606
+      }
+    },
+    {
+      "classes": {
+        "folded_address_literals": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 26,
+          "group_rank": 0
+        },
+        "remaining_pair_parities": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 13116,
+          "group_rank": 0
+        },
+        "same_word_pair_parities": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 610,
+          "group_rank": 0
+        },
+        "word_literals": {
+          "cumulative_rank": 0,
+          "first_control_truth_functions": 210,
+          "group_rank": 0
+        }
+      },
+      "delta_rank_above_free_affine": 90,
+      "live_affine_rank": 109,
+      "new_free_directions_from_stable_words": 5,
+      "new_pure_side_directions": [
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "high": 0,
+          "low": 0,
+          "low_bits": [
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "two_literal_products": {
+        "classes_modulo_target": 24615,
+        "one_or_two_product_rank": 0,
+        "product_truth_functions": 27606
+      }
+    }
+  ]
+}

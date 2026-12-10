@@ -1,0 +1,220 @@
+{
+  "driver_sha256": "854bba348c286175fefb82ef92e498b6c8b5faed4f7f0dd953195430af0f6923",
+  "held_release_chemistry_ceiling": 216044156.4627255,
+  "held_release_chemistry_ceiling_exact": "39949338862814388325755006240282920396146206673583984375/184912841508429887387103511349817485560259805184",
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "model_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+  "paired_sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33",
+  "parent_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "scope": "Pinned decoded-equivalent NPZ shape remaps with v245 measured J5 loader reused only for the exact parent merge",
+  "variants": [
+    {
+      "cleared_exclusive_max_before_rounding": null,
+      "differences_from_paired_control": {
+        "E_gap": 0.0,
+        "error_1": 0.0,
+        "error_2": 0.0,
+        "lambda_eff": 0.0
+      },
+      "exact_v245_angle_and_tree_address_abi": false,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 289.1759250955052,
+        "error_1": 0.01999999000000056,
+        "error_2": 0.019903430876783798,
+        "gap_in_domain": true,
+        "lambda_eff": 47.42216863569229
+      },
+      "name": "paired_control",
+      "npz_sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33",
+      "pricing": [
+        {
+          "angle_gates_required_maximum_per_pass": 2777,
+          "batch": 1,
+          "fixed_prepare_and_givens": 6498,
+          "minimum_width": 378,
+          "model_price_reusing_3223_without_address_traffic": 232028704.21011156,
+          "same_measured_native_angle_family": false
+        },
+        {
+          "angle_gates_required_maximum_per_pass": 2561,
+          "batch": 3,
+          "fixed_prepare_and_givens": 6498,
+          "minimum_width": 392,
+          "model_price_reusing_3223_without_address_traffic": 240622359.92159718,
+          "same_measured_native_angle_family": false
+        },
+        {
+          "angle_gates_required_maximum_per_pass": 2361,
+          "batch": 5,
+          "fixed_prepare_and_givens": 6498,
+          "minimum_width": 406,
+          "model_price_reusing_3223_without_address_traffic": 249216015.6330828,
+          "same_measured_native_angle_family": false
+        }
+      ],
+      "shape": [
+        18,
+        126,
+        23
+      ]
+    },
+    {
+      "cleared_exclusive_max_before_rounding": 0,
+      "differences_from_paired_control": {
+        "E_gap": 0.0,
+        "error_1": -2.1163626406917047e-16,
+        "error_2": 0.0,
+        "lambda_eff": 0.0
+      },
+      "exact_v245_angle_and_tree_address_abi": true,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 289.1759250955052,
+        "error_1": 0.01999999000000035,
+        "error_2": 0.019903430876783798,
+        "gap_in_domain": true,
+        "lambda_eff": 47.42216863569229
+      },
+      "name": "same_loader_parent_merge",
+      "npz_sha256": "1d389f4b91fcd2fc66f5c9805e996cbee0a1f16d13b3bc6d1cdf02e86398e083",
+      "pricing": [
+        {
+          "angle_gates_required_maximum_per_pass": 2831,
+          "batch": 1,
+          "fixed_prepare_and_givens": 6422,
+          "minimum_width": 377,
+          "model_price_reusing_3223_without_address_traffic": 230056131.6835413,
+          "same_measured_native_angle_family": false
+        },
+        {
+          "angle_gates_required_maximum_per_pass": 2614,
+          "batch": 3,
+          "fixed_prepare_and_givens": 6422,
+          "minimum_width": 391,
+          "model_price_reusing_3223_without_address_traffic": 238599330.20759854,
+          "same_measured_native_angle_family": false
+        },
+        {
+          "angle_gates_required_maximum_per_pass": 2413,
+          "batch": 5,
+          "fixed_prepare_and_givens": 6422,
+          "minimum_width": 405,
+          "model_price_reusing_3223_without_address_traffic": 247142528.73165578,
+          "same_measured_native_angle_family": true
+        }
+      ],
+      "shape": [
+        9,
+        127,
+        45
+      ]
+    },
+    {
+      "cleared_exclusive_max_before_rounding": 0.0,
+      "differences_from_paired_control": {
+        "E_gap": 0.0,
+        "error_1": -6.557254739192331e-16,
+        "error_2": -1.734723475976807e-17,
+        "lambda_eff": 0.0
+      },
+      "exact_v245_angle_and_tree_address_abi": false,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 289.1759250955052,
+        "error_1": 0.019999989999999905,
+        "error_2": 0.01990343087678378,
+        "gap_in_domain": true,
+        "lambda_eff": 47.42216863569229
+      },
+      "name": "exact_triplet_127",
+      "npz_sha256": "73fcb9a12a027a326b745840edc48bad6c09b536e99bd9879f738c03e05aad3d",
+      "pricing": [
+        {
+          "angle_gates_required_maximum_per_pass": 2815,
+          "batch": 1,
+          "fixed_prepare_and_givens": 6422,
+          "minimum_width": 378,
+          "model_price_reusing_3223_without_address_traffic": 230666360.1495454,
+          "same_measured_native_angle_family": false
+        },
+        {
+          "angle_gates_required_maximum_per_pass": 2599,
+          "batch": 3,
+          "fixed_prepare_and_givens": 6422,
+          "minimum_width": 392,
+          "model_price_reusing_3223_without_address_traffic": 239209558.67360264,
+          "same_measured_native_angle_family": false
+        },
+        {
+          "angle_gates_required_maximum_per_pass": 2399,
+          "batch": 5,
+          "fixed_prepare_and_givens": 6422,
+          "minimum_width": 406,
+          "model_price_reusing_3223_without_address_traffic": 247752757.19765988,
+          "same_measured_native_angle_family": false
+        }
+      ],
+      "shape": [
+        27,
+        127,
+        15
+      ]
+    },
+    {
+      "cleared_exclusive_max_before_rounding": 1.3759782759470668e-18,
+      "differences_from_paired_control": {
+        "E_gap": 0.0,
+        "error_1": -4.2327252813834093e-16,
+        "error_2": -3.469446951953614e-18,
+        "lambda_eff": 0.01639422995074824
+      },
+      "exact_v245_angle_and_tree_address_abi": false,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 289.37454695532665,
+        "error_1": 0.019999990000000138,
+        "error_2": 0.019903430876783795,
+        "gap_in_domain": true,
+        "lambda_eff": 47.438562865643036
+      },
+      "name": "steered_triplet_126",
+      "npz_sha256": "09d8307631d9bb03d01d4dbaed8338b70eb3842491d414408e2601956f8c3d60",
+      "pricing": [
+        {
+          "angle_gates_required_maximum_per_pass": 2814,
+          "batch": 1,
+          "fixed_prepare_and_givens": 6420,
+          "minimum_width": 378,
+          "model_price_reusing_3223_without_address_traffic": 230710239.83549932,
+          "same_measured_native_angle_family": false
+        },
+        {
+          "angle_gates_required_maximum_per_pass": 2598,
+          "batch": 3,
+          "fixed_prepare_and_givens": 6420,
+          "minimum_width": 392,
+          "model_price_reusing_3223_without_address_traffic": 239255063.5331104,
+          "same_measured_native_angle_family": false
+        },
+        {
+          "angle_gates_required_maximum_per_pass": 2398,
+          "batch": 5,
+          "fixed_prepare_and_givens": 6420,
+          "minimum_width": 406,
+          "model_price_reusing_3223_without_address_traffic": 247799887.2307215,
+          "same_measured_native_angle_family": false
+        }
+      ],
+      "shape": [
+        27,
+        126,
+        15
+      ]
+    }
+  ]
+}

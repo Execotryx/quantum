@@ -1,0 +1,30 @@
+{
+  "coefficient_table_sha256": "926e5fab8d4b45c9255bcda0742e12f3f672bc0b5d2e41629f8666fa2e5349de",
+  "driver_sha256": "a84c18263ffe278fd7d90c4ccb1053b6508c911f4e29b1a9e9c52bb0b58a6ee3",
+  "full_rectangle": [
+    19,
+    64
+  ],
+  "high_dual_dimension": 18,
+  "low_dual_dimension_annihilating_affine": 57,
+  "rank_source_sha256": "734c41835bf5e6cde4806437d62216f3a0560f32c40e0e92d09e1349b24abc3d",
+  "scope": "all nonzero high contractions against the quotient by free affine low functions",
+  "slots": [
+    {
+      "57": 262143
+    },
+    {
+      "57": 262143
+    },
+    {
+      "57": 262143
+    },
+    {
+      "57": 262143
+    },
+    {
+      "57": 262143
+    }
+  ],
+  "source_sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33"
+}

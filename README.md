@@ -651,6 +651,13 @@ still needs a width-valid synthesis. The best complete cloud comparison
 remains **33.20483975**.
 [Paired chemistry, padding, and loader bounds](docs/degree35-paired-chemistry-routing-10-12-2026-11-59-19.md)
 
+An affine address change makes the padded loader's **1,228** reachable
+addresses contiguous and keeps the routing charge at **16** gates. The
+five-bit direct compiler needs **3,806** mixed gates even with extra
+workspace. The width-limited six-bit probe emits **2,515** gates in its
+first slot alone. Both miss the **1,303**-gate budget for a full pass.
+[Compact address layout and streamed lookup results](docs/degree35-compact-angle-cache-10-12-2026-12-26-47.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

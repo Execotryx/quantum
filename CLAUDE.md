@@ -422,3 +422,7 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   lacked it. Reprice PREPARE for the padded shape. Restore the original
   selection before every ANGLE return and account for the fold's live flags
   when leasing endpoint workspace.
+- The compact B128 parent recoding permutes the body labels along with the
+  header. Permute the data table in the same basis. Charge rebuilt low-cache
+  ancestors at each creation and repay the corresponding measurement before
+  changing either factor. Apply each pure low correction once per invocation.
