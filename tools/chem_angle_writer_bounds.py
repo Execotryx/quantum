@@ -73,7 +73,8 @@ def _check_recorded_grammar(raw: Mapping, source: TensorInputs, writer_events: t
         raise ValueError("Re-emitted writer or derived lifecycle ledger differs from campaign")
 
 
-def _read_member(raw: Mapping) -> tuple[TensorInputs, tuple[tuple[str, tuple[GateEvent, ...]], ...]]:
+def read_recorded_member(raw: Mapping) -> tuple[TensorInputs, tuple[tuple[str, tuple[GateEvent, ...]], ...]]:
+    """Recount the tape, replay its words, and match the archived compiler schedule."""
     inventory = raw["member"]
     width = int(inventory["width"])
     stages = tuple(
@@ -124,7 +125,7 @@ def _make_proof(
 def _analyze_member(
     raw: dict, *, budget: CampaignBudget | None, lane: str, slot: int
 ) -> tuple[dict, dict[str, TensorCertificate]]:
-    source, stages = _read_member(raw)
+    source, stages = read_recorded_member(raw)
     wrapped = wrapper(stages, raw["member"]["width"])
     masks = active_low_masks(source.words)
     rows = {}
