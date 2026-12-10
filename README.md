@@ -512,6 +512,12 @@ all **64** phase checks in the local panel. The best complete cloud
 comparison remains **33.20483975**.
 [Projector screens, source credits, and receipts](docs/degree35-quantized-projectors-10-12-2026-07-06-00.md)
 
+With the current inverse-square-root and chemistry prices, a score of 35
+requires DQI at or below **270.514B**. Jack Van Dyke’s reported Q899 two-wave
+decoder cost **301.529B** in an external check. The v246 catalog refresh also
+found no documented source within the required budget.
+[Public source refresh and price calculation](docs/degree35-public-source-refresh-10-12-2026-07-13-00.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh
