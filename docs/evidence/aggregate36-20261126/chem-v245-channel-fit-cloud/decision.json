@@ -1,0 +1,12 @@
+{
+  "native_pricing_pending": false,
+  "stages": [
+    {
+      "accuracy_passed": false,
+      "best_error_1": 0.03171637131855083,
+      "best_metric": 0.04206567791446323,
+      "channels": 35,
+      "checkpoint_sha256": "d2d48ea8dacc5a2e28ddc380677b6c1d6c4ebe5190d8f8b2698a74dbf12e5b2d"
+    }
+  ]
+}

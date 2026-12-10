@@ -1,4 +1,4 @@
-"""Run the registered above-36 fixed-dictionary channel continuation."""
+"""Run a registered fixed-dictionary channel continuation."""
 
 import argparse
 import math
@@ -9,11 +9,11 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from banked_chemistry import backend
+from chem_refit import fixed_inputs
 from scipy.linalg import lstsq
 from scipy.optimize import minimize
 
-from banked_chemistry import backend
-from chem_refit import fixed_inputs
 from qcompile.artifacts import deterministic_npz
 from qcompile.chemistry.factorization import direct_residual, factor_rows, shifted_target, svec
 from qcompile.chemistry.fixed_dictionary import FixedDictionaryGram, Floats, truncate_channels
@@ -38,24 +38,36 @@ def run(factorization: Path, reference_registration: Path, output: Path, wall_se
     expected = reference["public_comparison"]["member_sha256"]["dfthcsos/submission.npz"]
     if sha256(factorization) != expected or settings["metric_sha256"] != reference["metric_sha256"]:
         raise ValueError("fixed-dictionary input differs from the registered reference")
+    plan = reference.get("fixed_dictionary_channels", {})
+    source_shape = tuple(plan.get("source_shape", (9, 127, 46)))
+    stages = tuple(plan.get("stages", STAGES))
+    seeds = tuple(plan.get("seeds", SEEDS))
+    if (len(source_shape) != 3 or source_shape[:2] != (9, 127) or type(source_shape[2]) is not int or not stages
+            or any(type(copies) is not int or not 1 <= copies < source_shape[2] for copies in stages)
+            or stages != tuple(sorted(set(stages), reverse=True))
+            or not 1 <= len(seeds) <= 2 or any(type(seed) is not int or seed < 0 for seed in seeds)):
+        raise ValueError("invalid fixed-dictionary continuation settings")
     native_math = import_module("dfthcsos.scoreinfra.dfthc_math")
     inputs = fixed_inputs(api, factorization)
     params = read_factorization(factorization, allow_extra=True)
     with np.load(factorization, allow_pickle=False) as data:
         words = data["angle_words"]
-    if inputs.w.shape != (9, 127, 46) or words.shape != (1219, 75):
+    if inputs.w.shape != source_shape or words.shape != (1219, 75):
         raise ValueError("unexpected fixed-dictionary reference shape")
     edges = params["tree_edges"]
     output.mkdir(parents=True, exist_ok=False)
+    initializer = "physical channel truncation"
+    if len(seeds) == 2:
+        initializer += ", with a deterministic 0.001 RMS weight perturbation for start 2"
     write_json(output / "registration.json", {
         "classification": "fixed_dictionary_channel_continuation",
         "factorization_sha256": expected, "metric_sha256": settings["metric_sha256"],
         "reference_registration_sha256": sha256(reference_registration),
         "driver_sha256": sha256(Path(__file__)),
         "objective_sha256": sha256(Path(__file__).resolve().parents[1] / "src/qcompile/chemistry/fixed_dictionary.py"),
-        "stages": STAGES, "seeds": SEEDS, "accepted_iterations_per_start": ITERATIONS,
+        "source_shape": source_shape, "stages": stages, "seeds": seeds, "accepted_iterations_per_start": ITERATIONS,
         "checkpoint_interval": CHECKPOINT, "wall_seconds_per_start": wall_seconds, "brot": 7,
-        "initializer": "physical channel truncation, with a deterministic 0.001 RMS weight perturbation for start 2",
+        "initializer": initializer,
     })
     control = api.evaluate_words(inputs, words, tree_edges=edges, brot=7)
     if not api.passes_accuracy(control):
@@ -75,13 +87,13 @@ def run(factorization: Path, reference_registration: Path, output: Path, wall_se
     parent_pin = expected
     terminal = []
 
-    for copies in STAGES:
+    for copies in stages:
         stage = output / f"c{copies}"
         stage.mkdir()
         write_json(stage / "parent.json", {"predecessor_sha256": parent_pin})
         initial, offsets = truncate_channels(features, *parent, copies)
         best: tuple[tuple[bool, float, float], Floats, Floats, str] | None = None
-        for index, seed in enumerate(SEEDS):
+        for index, seed in enumerate(seeds):
             lane = stage / f"start-{index + 1}"
             lane.mkdir()
             started, iterations, calls = time.monotonic(), 0, 0

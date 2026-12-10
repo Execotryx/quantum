@@ -1,0 +1,118 @@
+{
+  "channel_budget": 35,
+  "control_two_body_residual": 0.01999999000000009,
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "rank_bounds": {
+    "dual_identity_error": 5.995204332975845e-15,
+    "joint_rank_residual_in_span": 0.0005073133143911952,
+    "joint_squared_norm_bound": 8.52825960126809,
+    "orthogonal_group_bounds": [
+      {
+        "maximum_other_group_overlap": 1.0642528525117712e-15,
+        "rank_residual_bound": 0.0004351117800088177
+      },
+      {
+        "maximum_other_group_overlap": 8.44329382740022e-16,
+        "rank_residual_bound": 0.0005035865394008685
+      },
+      {
+        "maximum_other_group_overlap": 3.5368732054662926e-15,
+        "rank_residual_bound": 0.00046668283666757864
+      },
+      {
+        "maximum_other_group_overlap": 7.491920479041899e-16,
+        "rank_residual_bound": 0.0005471699311068421
+      },
+      {
+        "maximum_other_group_overlap": 7.131881890609648e-16,
+        "rank_residual_bound": 0.0005966691982810655
+      },
+      {
+        "maximum_other_group_overlap": 6.285628445339844e-16,
+        "rank_residual_bound": 0.0005741553437729679
+      },
+      {
+        "maximum_other_group_overlap": 1.4494711515496572e-15,
+        "rank_residual_bound": 0.0005520902429227617
+      },
+      {
+        "maximum_other_group_overlap": 5.146884174327836e-16,
+        "rank_residual_bound": 0.00043359392866085576
+      },
+      {
+        "maximum_other_group_overlap": 4.579016814369656e-16,
+        "rank_residual_bound": 0.00023728797838891606
+      }
+    ],
+    "projector_span_residual": 0.012380645773750107,
+    "residual_floor_at_working_precision": 0.017582344638637212,
+    "shared_rank_residual_in_span": 0.012484328304588052
+  },
+  "resources": [
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 5628,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3255.114383245105,
+        "measured_companions": 2800.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 228782967.7149,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        35
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 5706,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 3216.114383245105,
+        "measured_companions": 2761.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 230260942.8252,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        36
+      ]
+    },
+    {
+      "angle_family_size": 15,
+      "batch": 5,
+      "brot": 7,
+      "fixed_toffolis": 6422,
+      "heuristic_temporary": 287,
+      "legal_addresses": 1219,
+      "max_loader_temporary_under_cap": 82,
+      "minimum_task_qubits": 405,
+      "optimistic_angle_toffolis_per_pass": {
+        "joint": 2858.114383245105,
+        "measured_companions": 2403.266151728171
+      },
+      "projected_cost_at_control_loader_charge": 243827996.4018,
+      "selection_qubits": 11,
+      "shape": [
+        9,
+        127,
+        45
+      ]
+    }
+  ],
+  "source_sha256": "ae2c2988bf8302e17b97f0b09cdeb7643e43d9d29d71362ed2d916269b89acd6",
+  "truncated_initializer_residual": 0.05166528908512399
+}

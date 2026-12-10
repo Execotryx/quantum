@@ -449,3 +449,8 @@
 - A runtime-mask interpolation bound must include every adaptive
   syndrome-linear correction in the union. Price the avoided position
   body against its own measured architecture.
+- In the frozen chemistry channel-rank screen, check the dual frame
+  against every other projector group before reporting its spectral
+  tail. Scope finite-precision bounds to that exact dictionary.
+- A fixed-word channel continuation pins its exact starting factorization,
+  descending channel stages and starts in the reference registration.

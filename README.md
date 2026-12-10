@@ -458,6 +458,14 @@ The exact v227 root-phase interval had zero adjacent affine fusions
 and zero relaxed measured-bank candidates.
 [Mask bound and exact cloud replay](docs/degree35-dqi-runtime-mask-bound-10-12-2026-04-27-36.md)
 
+The proposed 45-gate field multiplier would add **15,357** charged
+gates per shot to banked D4, which already uses 42 gates per product.
+The four exposed field entry intervals in public v227
+execute **850** gates per shot in total. Pricing a larger substitution
+requires proving and counting eligible operations in the inherited
+native stages.
+[Field multiplication research and credits](docs/degree35-dqi-field-substitution-10-12-2026-05-55-00.md)
+
 The public v245 chemistry family passed all **78,016** cloud verifier
 trajectories and lowered cost from **249.04M** to **244.22M** at 405
 qubits. Credits go to **Ertuğrul Özer** for the factorization and
@@ -466,6 +474,12 @@ qubits. Credits go to **Ertuğrul Özer** for the factorization and
 component prices project to **33.59920**. The best complete cloud
 comparison remains **33.20483975**.
 [v245 cloud replay, credits, and budget](docs/degree35-v245-cloud-chemistry-10-12-2026-04-36-45.md)
+
+Freezing v245's angle table and compressing its channel count to 35
+opens a modeled cost floor of **228.783M**. The registered cloud refit
+reached **0.04206568 Ha** two-body residual against the **0.020 Ha**
+accuracy limit. The checkpoint remains in development evidence.
+[v245 channel-compression screen](docs/degree35-v245-channel-compression-10-12-2026-05-59-00.md)
 
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
