@@ -809,6 +809,29 @@ Implementation and native qualification remain separate future work.
 [OpenSpec tasks](openspec/changes/implement-angle-writer-followup/tasks.md) ·
 [Review and Astra evidence](docs/evidence/angle-writer-followup-review-20261211/README.md)
 
+**2026-12-11 02:22:25 +05:00 — ANGLE follow-up engineering comparison.**
+
+| Complete portable family | Original table | Completed table |
+| --- | ---: | ---: |
+| Best previous block writer | 932,292 | 929,330 |
+| Shared high-row dictionary | 25,084 | 24,780 |
+| Paired-child affine control | 12,470 | 12,470 |
+
+Costs are charged gates across both visits. The dictionary reproduced all
+ten frozen tapes and passed both ordered portable families at all 2,380
+addresses. The completed-table dictionary is 97.33% cheaper than the
+previous block writer and costs 1.99× the paired-child control. Its
+held-companion aggregate projects to 23.36. The held certification
+allowance is 2,500.725 gates for a score of 35.
+
+The replay found 170 original and 146 completed basis-cost improvements
+within the old campaign. It found 12 original capacity improvements.
+The best complete control remains paired-child affine. Under the checked
+legal-bank block-local model, the affine family has a 7,438-gate floor
+in both lanes. The global 1,070 relaxation leaves that wider model
+inconclusive. Full certification stopped at the exact cost screen.
+[Follow-up checkpoint](docs/angle-research/writer-followup-checkpoint-11-12-2026-02-22-25.md)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 

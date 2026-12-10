@@ -1,0 +1,102 @@
+{
+  "P1-attribution.json.gz": {
+    "bytes": 398242,
+    "sha256": "5e29d64cfadddfc43761174f17a6f0259074b1d4df144b9b386edf8b63d5f8ac"
+  },
+  "P2-dictionary.json": {
+    "bytes": 12760,
+    "sha256": "751e6692a7f240b14292f67a8e6571a4ffdb8e73f6c48fca80f1bdb52fa7181d"
+  },
+  "P3-certificates.json.gz": {
+    "bytes": 429226,
+    "sha256": "f2d802321450d3784422c31448002ba53763ebd376d31729d65fc277cf81aa5d"
+  },
+  "dictionary/completed/control-slot-0.json": {
+    "bytes": 234,
+    "sha256": "2f598ef6a9e500a4ded7d6d7e43a87dc9511cdc37bf86de073d76c15f2c2720c"
+  },
+  "dictionary/completed/control-slot-1.json": {
+    "bytes": 234,
+    "sha256": "e0730a01a6b4c905fb38bc4a87543ee70f3508ee3826e64a1d7063affdd9f534"
+  },
+  "dictionary/completed/control-slot-2.json": {
+    "bytes": 234,
+    "sha256": "17b78e0330ed1582aefd4d2287f1b5e979bd1e06a8fac890e785552a6cd54bbd"
+  },
+  "dictionary/completed/control-slot-3.json": {
+    "bytes": 234,
+    "sha256": "d953a3d6ae0a9d0ca0265b36ab2175cce3426d23b3ce6d41fa39ba9a256b1d2f"
+  },
+  "dictionary/completed/control-slot-4.json": {
+    "bytes": 234,
+    "sha256": "3526bddf632369eba8c05b05c1f9eb60aff9e3e7438bf124a00a157b517e48f9"
+  },
+  "dictionary/completed/slot-0.json.gz": {
+    "bytes": 243324,
+    "sha256": "4e570b132d33067f7ffdc0a00c612679aa3309fe86cd8acf3572280235cf8baf"
+  },
+  "dictionary/completed/slot-1.json.gz": {
+    "bytes": 239876,
+    "sha256": "43c8a70a34a8990fd6066c8ca49dadc8b336a4caacd44557f3d5f4873ea24877"
+  },
+  "dictionary/completed/slot-2.json.gz": {
+    "bytes": 242563,
+    "sha256": "f0f796b805eef30aa4267e997cfb330cb9830803e37abf2c42d432251bdcf5b4"
+  },
+  "dictionary/completed/slot-3.json.gz": {
+    "bytes": 239407,
+    "sha256": "586bb79f381e322d077601a0fa8c11c0c91a9cada794655fd23b450fd8273845"
+  },
+  "dictionary/completed/slot-4.json.gz": {
+    "bytes": 237796,
+    "sha256": "3760f957fd8c276a35c73409589a14079f19459ec385c40afe195ecfad7c53f6"
+  },
+  "dictionary/original/control-slot-0.json": {
+    "bytes": 234,
+    "sha256": "dda9adc6e8583eae86443c5caa5e08849f090c606fbe5e60e0f0c970205801df"
+  },
+  "dictionary/original/control-slot-1.json": {
+    "bytes": 234,
+    "sha256": "60dc361ff6f464e253392d8b7ab654e4528d9ee967ed043a3520c3cce1839097"
+  },
+  "dictionary/original/control-slot-2.json": {
+    "bytes": 234,
+    "sha256": "3fb2a25b98d1c941e1b4ab908de67ea1e4861a226fcb91c0ec13526f4bd89007"
+  },
+  "dictionary/original/control-slot-3.json": {
+    "bytes": 234,
+    "sha256": "84e421b456468f7971aa7c1cff5da5c4b582d0c96b857600f747fa469e3437fe"
+  },
+  "dictionary/original/control-slot-4.json": {
+    "bytes": 234,
+    "sha256": "cc31580d6bca6510ce6002f0c616adef58e950939b338fbf84e0de98736e2174"
+  },
+  "dictionary/original/slot-0.json.gz": {
+    "bytes": 247325,
+    "sha256": "29d2169c7960e86925e44202db3421f0ed463063c36200cf8ce35d30202778b4"
+  },
+  "dictionary/original/slot-1.json.gz": {
+    "bytes": 256363,
+    "sha256": "2709a39f45ac48fbd39e02d69fc289c6a192275df23f1f27101b7d67f2f2ddb9"
+  },
+  "dictionary/original/slot-2.json.gz": {
+    "bytes": 260108,
+    "sha256": "586377b4e76facb0579096bf928c27b8a8eeb31acdaa8bea41f67cb7f2875c30"
+  },
+  "dictionary/original/slot-3.json.gz": {
+    "bytes": 255107,
+    "sha256": "d8e8f08edceaa7fdf5c9bf69c5b9db6b8a0b0d99ff2bb239d23f828b68945870"
+  },
+  "dictionary/original/slot-4.json.gz": {
+    "bytes": 252659,
+    "sha256": "ca16691c740529cbc93c436c47fcc0e4e0f24f74f5f176751c75bfc9bd2adf7d"
+  },
+  "final.json": {
+    "bytes": 2341,
+    "sha256": "d77392c6d1fe5c378430324f86d94a7da596ed625f4ff1465462684faf377158"
+  },
+  "registration.json": {
+    "bytes": 61639,
+    "sha256": "082521b4fb40e23b1cf18d329fb1591f430e070181ef999790c1e146f504962f"
+  }
+}
