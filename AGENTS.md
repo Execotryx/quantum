@@ -574,3 +574,7 @@
   Keep the centered pure components and charge primitive preparation and
   cleanup. A counted subset may reject a completion above the exact family
   allowance. A passing subset leaves the complete-family gate open.
+- Run the three ANGLE options from the same comparison scaffold on
+  independent branches. Bind the actual source and circuit attribution
+  to every emitted tape. Compare complete forward and return costs
+  within a single lane and keep portable replay separate from phase.
