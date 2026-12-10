@@ -1,0 +1,17 @@
+{
+  "candidate_simulated": false,
+  "capability_probe_serialized_and_reopened": true,
+  "conditional_counter": "Simulator.operation_statistics.num_toffoli_like; executed branches",
+  "configuration_sha256": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+  "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "opcodes": [
+    "HMR",
+    "R",
+    "BIT_INVERT",
+    "PUSH_CONDITION",
+    "Z",
+    "POP_CONDITION"
+  ],
+  "outcome": "abi_supported_for_portable_feasibility",
+  "verifier_circuits_sha256": "fc027b52fdcebe14404f403a089122485d097ed65d03e6d989623d620b1ab68c"
+}

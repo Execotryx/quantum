@@ -1,0 +1,84 @@
+{
+  "contract_sha256": "e90e6b6f75e890b1041e431d76b83d20c1d61a9a5b53858d26b5ac7e180f50f7",
+  "domain": {
+    "entries": 2048,
+    "folded_bits": 11,
+    "interior_work": 21,
+    "legal_folded": 1228,
+    "local_width": 128,
+    "physical": 2380,
+    "raw_child": 7,
+    "zero_extension": true
+  },
+  "elapsed_seconds": 71.11991833000002,
+  "execution_sha256": "9d8d8b95864fa439364a6536ecd3ff6d3d23010e56817b1fa6817e45981594e6",
+  "lane_screens": {},
+  "later_proposals": 0,
+  "limits": {
+    "attempts_per_member": 256,
+    "campaign_wall_seconds": 5400,
+    "computational_threads": 1,
+    "pilot_seconds": 600,
+    "primary_proposals": 12,
+    "recipe_slots": 6,
+    "reserved_finalization_bytes": 65536,
+    "retained_output_bytes": 67108864,
+    "seconds_per_member": 600,
+    "worker_memory_bytes": 1073741824,
+    "workers": 1
+  },
+  "matched_control_combined_charge": 12470,
+  "official_metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "option_id": "endpoint_cache",
+  "outcome": "bounded_pilot_complete",
+  "outcomes": {
+    "budget_admitted": false,
+    "competitive": false,
+    "complete_family": false,
+    "native_verified": false,
+    "phase_proved": false,
+    "portable_correct": false,
+    "portfolio_certified": false,
+    "release_verified": false,
+    "source_qualified": false
+  },
+  "peak_rss_kib": 342748,
+  "pilot_sha256": "6bbea540cbfab6691c548033a2e793ea17c7f8a2aa9c8f58d5f07c4ae500e251",
+  "portable_metric": "exact unconditional CCX/INIT_AND count with portable repayment/value replay",
+  "primary_proposals": 12,
+  "public_boundary": "same member on both visits; preserve raw child/selection and restore scratch",
+  "recipe_order": [
+    "cache-0",
+    "cache-1",
+    "cache-2",
+    "cache-4",
+    "cache-8",
+    "measurement-orientation"
+  ],
+  "recording": {
+    "bytes": 2894734,
+    "files": 68,
+    "final_reserve": 65536,
+    "limit": 67108864,
+    "retained_attempts_by_member": {},
+    "unretained_attempts_by_member": {}
+  },
+  "schema": "angle-writer-comparison-pilot-v1",
+  "scientific_baseline": "14d65c109018e299742e45580e423c5443888683",
+  "source": {
+    "closure_sha256": "03bd58bd8f24662eb53c828bc81a2789b6e872bb62c507bcef514fe1df2a8ea6",
+    "head": "fa951e48f55fcd792f3a43ef8a51a3d9b5d93a00"
+  },
+  "source_catalog_sha256": "c8ac27088fc5396088b5cce4f48e7b4c2e77e5a7d67e4018a88cc96492951e30",
+  "stage_blockers": {
+    "decoded": [],
+    "native": [],
+    "portable": [],
+    "release": [
+      "qualified_source_and_paired_full_verification"
+    ],
+    "source": [
+      "qualified_companions_and_independent_builds"
+    ]
+  }
+}

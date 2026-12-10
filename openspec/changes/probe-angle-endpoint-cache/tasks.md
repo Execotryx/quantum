@@ -5,4 +5,4 @@
 - [x] Check owned cut reads, cleanup, exact gate accounting and the symbolic measurement-phase identity.
 - [x] Inventory the native ABI and implement the bounded optional orientation grammar.
 - [x] Provide separate partial and complete five-member gates with in-lane recipe selection.
-- [ ] Execute the registered pilot and retain the complete checkpoint and attribution receipts.
+- [x] Execute the registered pilot and retain the complete checkpoint and attribution receipts.

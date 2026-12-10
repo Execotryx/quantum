@@ -1,0 +1,448 @@
+{
+  "guarantee_scope": "endpoint_exchange",
+  "lanes": {
+    "completed": {
+      "measurement": {
+        "adaptive_tape_emitted": false,
+        "affine_witness": false,
+        "grammar": "affine_plus_fixed_quadratic",
+        "orientation_proved": false,
+        "outcome": "no_orientation_witness",
+        "quadratic_attempts": 32,
+        "quadratic_forms": 32
+      },
+      "screen": {
+        "budget_admitted": false,
+        "complete_family": false,
+        "exact_allowance": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+        "optimistic_charge": 2618,
+        "outcome": "rejected_constructive_completion",
+        "remaining_room": "-27328550695048052974974068555539678306576655374762702/233029415298307618550116011457479067038719762966125",
+        "unpriced_writer_members": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "visits": [
+          {
+            "direction": "forward",
+            "member": 0,
+            "mixed_products": 1229,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "forward",
+            "member": 1,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "forward",
+            "member": 2,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "forward",
+            "member": 3,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "forward",
+            "member": 4,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "return",
+            "member": 4,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "return",
+            "member": 3,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "return",
+            "member": 2,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "return",
+            "member": 1,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "return",
+            "member": 0,
+            "mixed_products": 1229,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          }
+        ]
+      },
+      "selected_member": {
+        "artifact": "circuits/completed-0-007.tape.json.gz",
+        "attribution": "circuits/completed-0-007.sources.json",
+        "body_charge": 1229,
+        "charge": 1245,
+        "circuit_sha256": "374f08d3e7292821929db64a26cde2662cd507779482852133732777a9e3ccc7",
+        "descriptors": {
+          "cache_charge": 0,
+          "cache_lifetimes": [
+            {
+              "consumers": [
+                54171,
+                54173,
+                64942,
+                64944
+              ],
+              "last_consumer": 64944,
+              "owner": "slot_writer",
+              "predicate": {
+                "terms": [
+                  [
+                    11
+                  ]
+                ],
+                "total_charge": 0,
+                "truth_sha256": "0638e8fd0944d1436841ea7f2369677aa401a9292f31e78cb997be49ddf3b570"
+              },
+              "prepare": [
+                0,
+                1
+              ],
+              "repay": [
+                64946,
+                64947
+              ],
+              "substituted_intervals": [
+                {
+                  "creation": 54172,
+                  "final_factors": [
+                    117,
+                    9
+                  ],
+                  "initial_factors": [
+                    117,
+                    9
+                  ],
+                  "repayment": 64941
+                },
+                {
+                  "creation": 54170,
+                  "final_factors": [
+                    11,
+                    10
+                  ],
+                  "initial_factors": [
+                    11,
+                    10
+                  ],
+                  "repayment": 64943
+                }
+              ],
+              "wire": 127
+            }
+          ],
+          "checked_writer_repayments": 1229,
+          "complete_writer_charge_saved": 2,
+          "dirty_work": 0,
+          "frame_sha256": "ec882fe0747b46e036839eda9b97d0dd26acc80d3da36e5079af67f129926be1",
+          "inverse_entry_zero_proof_sha256": "45f7bfe431ac8aa108d79a2560b6be7258ecdc134f55fe92d1ca01210aaf22a5",
+          "off_domain_guarantee": null,
+          "peak_simultaneous_clean_writer_work": 11,
+          "portable_phase_scope": "known-product erasure on both promised endpoints",
+          "replaced_charged_products": 2,
+          "support_sha256": "91108848e761ad5d8057a8ccf3ee310f052abea847e67b7f27f65878d20d2e27"
+        },
+        "folded_dirty_cases": 0,
+        "guarantee_scope": "endpoint_exchange",
+        "lane": "completed",
+        "maximum_wire_touched": 127,
+        "member_id": "completed-0-007",
+        "member_index": 0,
+        "native_serialized_width": null,
+        "native_verified": false,
+        "phase_proved": false,
+        "physical_addresses_per_endpoint": 2380,
+        "portable_allocated_width": 128,
+        "portable_correct": true,
+        "recipe": "cache-1",
+        "stages": {
+          "decode": {
+            "CX": 528,
+            "charged": 0
+          },
+          "encode": {
+            "CX": 528,
+            "charged": 0
+          },
+          "route": {
+            "CCX": 2,
+            "CX": 5,
+            "DEL_AND": 7,
+            "INIT_AND": 6,
+            "X": 18,
+            "charged": 8
+          },
+          "unroute": {
+            "CCX": 2,
+            "CX": 5,
+            "DEL_AND": 7,
+            "INIT_AND": 6,
+            "X": 26,
+            "charged": 8
+          },
+          "writer": {
+            "CX": 60025,
+            "DEL_AND": 1229,
+            "INIT_AND": 1229,
+            "X": 2464,
+            "charged": 1229
+          }
+        },
+        "work_reserved": 21,
+        "wrapper_charge": 16
+      }
+    },
+    "original": {
+      "measurement": {
+        "adaptive_tape_emitted": false,
+        "affine_witness": false,
+        "grammar": "affine_plus_fixed_quadratic",
+        "orientation_proved": false,
+        "outcome": "no_orientation_witness",
+        "quadratic_attempts": 32,
+        "quadratic_forms": 32
+      },
+      "screen": {
+        "budget_admitted": false,
+        "complete_family": false,
+        "exact_allowance": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+        "optimistic_charge": 2618,
+        "outcome": "rejected_constructive_completion",
+        "remaining_room": "-27328550695048052974974068555539678306576655374762702/233029415298307618550116011457479067038719762966125",
+        "unpriced_writer_members": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "visits": [
+          {
+            "direction": "forward",
+            "member": 0,
+            "mixed_products": 1229,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "forward",
+            "member": 1,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "forward",
+            "member": 2,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "forward",
+            "member": 3,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "forward",
+            "member": 4,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "return",
+            "member": 4,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "return",
+            "member": 3,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "return",
+            "member": 2,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "return",
+            "member": 1,
+            "mixed_products": 0,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          },
+          {
+            "direction": "return",
+            "member": 0,
+            "mixed_products": 1229,
+            "unavoidable_preparation": 0,
+            "wrapper_charge": 16
+          }
+        ]
+      },
+      "selected_member": {
+        "artifact": "circuits/original-0-001.tape.json.gz",
+        "attribution": "circuits/original-0-001.sources.json",
+        "body_charge": 1229,
+        "charge": 1245,
+        "circuit_sha256": "68ecf8f3b80dd8bfb4831e6114acab2bb9cc0d7f7c3cabf73d3c5d3fea33fafb",
+        "descriptors": {
+          "cache_charge": 0,
+          "cache_lifetimes": [
+            {
+              "consumers": [
+                54182,
+                54184,
+                64965,
+                64967
+              ],
+              "last_consumer": 64967,
+              "owner": "slot_writer",
+              "predicate": {
+                "terms": [
+                  [
+                    11
+                  ]
+                ],
+                "total_charge": 0,
+                "truth_sha256": "0638e8fd0944d1436841ea7f2369677aa401a9292f31e78cb997be49ddf3b570"
+              },
+              "prepare": [
+                0,
+                1
+              ],
+              "repay": [
+                64969,
+                64970
+              ],
+              "substituted_intervals": [
+                {
+                  "creation": 54183,
+                  "final_factors": [
+                    117,
+                    9
+                  ],
+                  "initial_factors": [
+                    117,
+                    9
+                  ],
+                  "repayment": 64964
+                },
+                {
+                  "creation": 54181,
+                  "final_factors": [
+                    11,
+                    10
+                  ],
+                  "initial_factors": [
+                    11,
+                    10
+                  ],
+                  "repayment": 64966
+                }
+              ],
+              "wire": 127
+            }
+          ],
+          "checked_writer_repayments": 1229,
+          "complete_writer_charge_saved": 2,
+          "dirty_work": 0,
+          "frame_sha256": "ec882fe0747b46e036839eda9b97d0dd26acc80d3da36e5079af67f129926be1",
+          "inverse_entry_zero_proof_sha256": "5f039910e9fb0dba53f5ee3750c70311036856ad6070fc2f7aac4dd7c5dcf1c9",
+          "off_domain_guarantee": null,
+          "peak_simultaneous_clean_writer_work": 11,
+          "portable_phase_scope": "known-product erasure on both promised endpoints",
+          "replaced_charged_products": 2,
+          "support_sha256": "9261bcab7b1ef33972d8e6688cb6cced503fe7b0a12ff5ff42936eea00d52dbd"
+        },
+        "folded_dirty_cases": 0,
+        "guarantee_scope": "endpoint_exchange",
+        "lane": "original",
+        "maximum_wire_touched": 127,
+        "member_id": "original-0-001",
+        "member_index": 0,
+        "native_serialized_width": null,
+        "native_verified": false,
+        "phase_proved": false,
+        "physical_addresses_per_endpoint": 2380,
+        "portable_allocated_width": 128,
+        "portable_correct": true,
+        "recipe": "cache-1",
+        "stages": {
+          "decode": {
+            "CX": 528,
+            "charged": 0
+          },
+          "encode": {
+            "CX": 528,
+            "charged": 0
+          },
+          "route": {
+            "CCX": 2,
+            "CX": 5,
+            "DEL_AND": 7,
+            "INIT_AND": 6,
+            "X": 18,
+            "charged": 8
+          },
+          "unroute": {
+            "CCX": 2,
+            "CX": 5,
+            "DEL_AND": 7,
+            "INIT_AND": 6,
+            "X": 26,
+            "charged": 8
+          },
+          "writer": {
+            "CX": 60048,
+            "DEL_AND": 1229,
+            "INIT_AND": 1229,
+            "X": 2464,
+            "charged": 1229
+          }
+        },
+        "work_reserved": 21,
+        "wrapper_charge": 16
+      }
+    }
+  },
+  "native_capability": "abi_supported_for_portable_feasibility"
+}
