@@ -1,0 +1,203 @@
+CX q17 q21
+CX q18 q21
+CX q19 q21
+CX q17 q27
+CX q20 q27
+CX q22 q27
+X q27
+CCX q21 q27 q30
+X q27
+CX q22 q27
+CX q20 q27
+CX q17 q27
+CX q19 q21
+CX q18 q21
+CX q17 q21
+CX q17 q19
+CX q18 q21
+X q21
+X q22
+CX q17 q27
+CX q20 q27
+CCX q19 q21 q0
+CCX q0 q22 q1
+CCX q1 q27 q30
+CCX q0 q22 q1
+CCX q19 q21 q0
+CCX q0 q22 q1
+CCX q1 q27 q30
+CCX q0 q22 q1
+CX q20 q27
+CX q17 q27
+X q22
+X q21
+CX q18 q21
+CX q17 q19
+CX q16 q20
+CX q17 q20
+CX q17 q21
+X q21
+CX q16 q22
+CX q19 q22
+X q22
+CX q16 q27
+CX q19 q27
+CX q16 q34
+X q34
+CCX q20 q21 q0
+CCX q0 q22 q1
+CCX q1 q27 q2
+CCX q2 q34 q30
+CCX q1 q27 q2
+CCX q0 q22 q1
+CCX q20 q21 q0
+CCX q0 q22 q1
+CCX q1 q27 q2
+CCX q2 q34 q30
+CCX q1 q27 q2
+CCX q0 q22 q1
+X q34
+CX q16 q34
+CX q19 q27
+CX q16 q27
+X q22
+CX q19 q22
+CX q16 q22
+X q21
+CX q17 q21
+CX q17 q20
+CX q16 q20
+CX q17 q21
+CX q18 q21
+CX q19 q21
+X q21
+CX q17 q22
+CX q20 q22
+CX q16 q27
+CX q17 q27
+CX q19 q27
+CX q20 q27
+X q27
+CX q16 q34
+X q34
+CCX q21 q22 q0
+CCX q0 q27 q1
+CCX q1 q34 q30
+CCX q0 q27 q1
+CCX q21 q22 q0
+CCX q0 q27 q1
+CCX q1 q34 q30
+CCX q0 q27 q1
+X q34
+CX q16 q34
+X q27
+CX q20 q27
+CX q19 q27
+CX q17 q27
+CX q16 q27
+CX q20 q22
+CX q17 q22
+X q21
+CX q19 q21
+CX q18 q21
+CX q17 q21
+CX q17 q19
+CX q16 q21
+CX q17 q21
+CX q18 q21
+CX q20 q21
+X q21
+CX q17 q22
+CX q20 q22
+CX q17 q27
+X q27
+CX q16 q34
+CX q20 q34
+X q34
+CCX q19 q21 q0
+CCX q0 q22 q1
+CCX q1 q27 q2
+CCX q2 q34 q30
+CCX q1 q27 q2
+CCX q0 q22 q1
+CCX q19 q21 q0
+CCX q0 q22 q1
+CCX q1 q27 q2
+CCX q2 q34 q30
+CCX q1 q27 q2
+CCX q0 q22 q1
+X q34
+CX q20 q34
+CX q16 q34
+X q27
+CX q17 q27
+CX q20 q22
+CX q17 q22
+X q21
+CX q20 q21
+CX q18 q21
+CX q17 q21
+CX q16 q21
+CX q17 q19
+CX q16 q17
+CX q16 q21
+CX q18 q21
+CX q19 q21
+CX q19 q22
+CX q20 q22
+X q22
+CX q16 q27
+CX q20 q27
+X q27
+CCX q17 q21 q0
+CCX q0 q22 q1
+CCX q1 q27 q30
+CCX q0 q22 q1
+CCX q17 q21 q0
+CCX q0 q22 q1
+CCX q1 q27 q30
+CCX q0 q22 q1
+X q27
+CX q20 q27
+CX q16 q27
+X q22
+CX q20 q22
+CX q19 q22
+CX q19 q21
+CX q18 q21
+CX q16 q21
+CX q16 q17
+X q17
+CX q16 q20
+CX q18 q20
+CX q18 q22
+CX q19 q22
+X q22
+CX q18 q27
+CX q21 q27
+CX q18 q34
+X q34
+CCX q17 q20 q0
+CCX q0 q22 q1
+CCX q1 q27 q2
+CCX q2 q34 q30
+CCX q1 q27 q2
+CCX q0 q22 q1
+CCX q17 q20 q0
+CCX q0 q22 q1
+CCX q1 q27 q2
+CCX q2 q34 q30
+CCX q1 q27 q2
+CCX q0 q22 q1
+X q34
+CX q18 q34
+CX q21 q27
+CX q18 q27
+X q22
+CX q19 q22
+CX q18 q22
+CX q18 q20
+CX q16 q20
+X q17
+CX q17 q30
+CX q18 q30

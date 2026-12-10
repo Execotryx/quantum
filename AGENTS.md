@@ -421,6 +421,10 @@
   across the full legal domain and retain the original outcome readers.
 - A free-cell cache screen grants address corrections only inside its stated
   projection. Joint group reshaping needs decoded accuracy and its own cost.
+- In a chemistry channel split, split the identity offsets with the physical
+  coefficients. Verify both decoded residuals before pruning the duplicated
+  dictionaries. A continuous orbital subspace alone does not establish a
+  shared projector representation.
 - Receipt preparation checks the published metric hash and binds the exact
   local certificate, ZIP and message. Keep external observations immutable
   and record corrections separately. Reserve DQI confirmation salts for

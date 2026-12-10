@@ -128,6 +128,8 @@ Combine omitted-coordinate phase under the original guard expressions.
 Check projected-state collisions after each reset and preserve outcome reads.
 Keep a chemistry cache projection or relaxed grouped fit separate from a
 decoded, costed loader family.
+Split identity offsets along with channel weights and reproduce both decoded
+errors on duplicated dictionaries before reducing their projector counts.
 A rotation loan must restore the borrowed product before either factor
 is erased. Match the original rotation phase and measurement repayment.
 An idle-wire loan needs exact identities at both endpoints and all their

@@ -571,6 +571,13 @@ encoded keys have conflicting omitted values. The full circuit needs
 a change of encoding before that measurement.
 [Encoded measurement and collision proof](docs/degree35-encoded-measurement-10-12-2026-09-02-47.md)
 
+The B64 chemistry relaxation reached **0.018875 Ha** in WSL and
+Cloud Shell, passing its **0.019 Ha** continuous gate. The shared-projector
+seeds missed the accuracy target. An exact quantized split at **127**
+projectors per child retains both original decoded residuals and gives
+the projector-count continuation a physical starting point.
+[B64 fit and exact split](docs/degree35-b64-continuation-10-12-2026-09-16-17.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh
