@@ -14,6 +14,14 @@ The extended job disables Python bytecode writes so imports cannot add
 untracked bytecode to a pinned vendored source inventory.
 [Subtower measurements](degree35-subtower-27-11-2026-01-03-01.md)
 
+After the formatter and reciprocal fixes, the hosted Ubuntu extended suite
+reported 841 passes and a vendored inventory failure. Nine DQI provenance
+JSON files were present in the workspace but absent from Git because their
+directories are named `build`. Each was added using the exact bytes and
+SHA-256 already declared by the vendored source manifest. The inventory test
+and existing manifest remain intact.
+[Hosted inventory failure](https://github.com/Execotryx/quantum/actions/runs/48522681882/job/149069231668)
+
 The original ANGLE execution records pin source files by content. For a
 byte-exact replay, retrieve the original code from commit
 `352ff10f1b94e53e19619c793728998b95ff71a6` and the archived execution source
