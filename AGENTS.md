@@ -500,3 +500,11 @@
   and the Gram cap and treat the exclusion as working precision.
 - For a changed chemistry basis, compare the unrestricted continuous
   and decoded spans before pricing a loader or refitting its weights.
+- In a paired chemistry prune, preserve each parent row's native
+  identity-offset contraction through its surviving duplicate. Store
+  `H2_I` as the native offsets plus the retained channel sums. Price
+  decoded checkpoints using their own PREPARE and ANGLE layout.
+- Across the paired Q35 return measurements, bind the retained Boolean
+  coordinate to the original cuts. Transport the `b535` diagonal phase
+  before losing the second measured bit and keep the `b536` repayment
+  until the original omitted value is available.

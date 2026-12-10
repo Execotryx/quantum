@@ -1,0 +1,33 @@
+{
+  "scope": "decoded verifier on two exact WSL B126 checkpoints",
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "driver_sha256": "0ff288990c071218d1ef546a8820ce080c91986def859c1028851017dc884c92",
+  "records": [
+    {
+      "checkpoint": "astra-b64-decoded-continuation-1210-b126.npz",
+      "sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33",
+      "metrics": {
+        "error_1": 0.01999999000000056,
+        "error_2": 0.019903430876783798,
+        "Lambda": 289.1759250955052,
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "lambda_eff": 47.42216863569229,
+        "gap_in_domain": true
+      }
+    },
+    {
+      "checkpoint": "astra-b64-decoded-lambda-1210-b126.npz",
+      "sha256": "5c3235cfe7c8d21f70be9b43b45fcefc5b5b0f9d4ae0150e98d3549d2cccedf3",
+      "metrics": {
+        "error_1": 0.019999989999999843,
+        "error_2": 0.019999979999999855,
+        "Lambda": 288.75545132014713,
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "lambda_eff": 47.387444056663654,
+        "gap_in_domain": true
+      }
+    }
+  ]
+}

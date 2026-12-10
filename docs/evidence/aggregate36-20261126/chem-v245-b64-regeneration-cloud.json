@@ -1,0 +1,12 @@
+{
+  "scope": "Cloud Shell regenerated and matched the two WSL numerical receipts and four WSL NPZ checkpoints",
+  "cloud_collection_sha256": "0e7ab18a8a60b8429e73f150c17a104da13b6ecc7458a3de9ac824ebcbc3ab56",
+  "artifacts": {
+    "astra-b64-decoded-continuation-1210.json": "d11065d36486676d3032cbe9dc4695e79c0b321f6b5b1ade529d62f4f63c3dd6",
+    "astra-b64-decoded-lambda-1210-b126.json": "ef6e01798d88d9771b7a66266a4e439a04e0b7fd079ba197df5455c3fc5ca4c4",
+    "astra-b64-decoded-continuation-1210-b124.npz": "23375f780d9d470cd260e25706334bf00295df79c265b877940f885b3b2b44ef",
+    "astra-b64-decoded-continuation-1210-b125.npz": "d4c7ca106618eadd314e0a3eb6718b9bb1912ce75ed74e5c51e819752c8619d9",
+    "astra-b64-decoded-continuation-1210-b126.npz": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33",
+    "astra-b64-decoded-lambda-1210-b126.npz": "5c3235cfe7c8d21f70be9b43b45fcefc5b5b0f9d4ae0150e98d3549d2cccedf3"
+  }
+}

@@ -571,12 +571,30 @@ encoded keys have conflicting omitted values. The full circuit needs
 a change of encoding before that measurement.
 [Encoded measurement and collision proof](docs/degree35-encoded-measurement-10-12-2026-09-02-47.md)
 
+A one-product encoding of the two measured bits keeps the omitted `q35`
+recoverable across both resets on all **3,133,452** legal inputs in the
+fixed earlier measurement branch. Neither tested encoding allows a
+quadratic readout and cleanup. The guarded phase repayment remains open.
+[Two-measurement encoding](docs/degree35-q35-measurement-pair-10-12-2026-09-38-52.md)
+
 The B64 chemistry relaxation reached **0.018875 Ha** in WSL and
 Cloud Shell, passing its **0.019 Ha** continuous gate. The shared-projector
 seeds missed the accuracy target. An exact quantized split at **127**
 projectors per child retains both original decoded residuals and gives
 the projector-count continuation a physical starting point.
 [B64 fit and exact split](docs/degree35-b64-continuation-10-12-2026-09-16-17.md)
+
+After splitting the channel basis, a constrained 126-projector fit passes
+both decoded residual limits at **0.019999990** and **0.019903431 Ha**.
+It preserves the original one-body contraction and gap. Cloud Shell
+reproduced the fit and the normalization update, which lowers effective
+normalization to **47.38744** with both residuals within **0.020 Ha**.
+At that normalization the 126-projector
+layout would need at most **2,365 ANGLE gates per pass** to meet the
+held-companion budget. A 64-projector layout would allow **3,287**,
+compared with **3,223** in the verified v245 loader. The 64-projector
+price is a projection pending a decoded fit and a native loader.
+[Constrained pruning and resource comparison](docs/degree35-b64-constrained-pruning-10-12-2026-09-35-48.md)
 
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
