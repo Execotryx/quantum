@@ -1,11 +1,12 @@
 # Degree-35 public source refresh
 
-Two public leaderboard mirrors displayed above-35 entries from Entangled Team
-and Z³C¹oherence dated 8 December. Their scores were **35.6068** and **35.5123**.
-The official leaderboard API returned `Unauthenticated`, so the figures are
-mirror observations. The source search found older bundles from both teams
-and no published source binding either result to exact component identities.
-[Open Challenge List leaderboard](https://openchallengelist.com/c/kaggle-google-verifiable-quantum-circuit-compilation)
+The authenticated official leaderboard view and CSV agreed on three above-35
+entries on 9 December UTC. Entangled Team scored **35.66331** at 23:50:50,
+Z³C¹oherence scored **35.57662** at 23:32:36, and Cat with 2 Qubits scored
+**35.03188** at 19:36:54. The competition's public notebook search across all
+14 team members found older source bundles and no release tying these three
+scores to exact component identities.
+[Official leaderboard](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard)
 · [Tony Li's public generator](https://www.kaggle.com/datasets/tonylica/quantum-ai-32-85306-task-generators/versions/2)
 
 With the project's Q36 inverse-square-root comparison at **60,127.79** and
