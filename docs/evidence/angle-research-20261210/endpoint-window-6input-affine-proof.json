@@ -1,0 +1,53 @@
+{
+  "diagnostic_code": "unsat_scoped",
+  "driver_sha256": "c8d4e8b6dc5fd250b239452f1f0562fad43e2fcc619c875fd1e9b4002b6c6bfa",
+  "evidence_level": "portable_algebra",
+  "outcome": "rejected",
+  "registration_sha256": "a8f9ce59b1c399d5b9462d8f5fdf2b7088df746dd90365521ae46e831f346787",
+  "scope": "any affine X/CX schedule in the frozen active interface on both endpoint visits",
+  "selected_rows": [
+    [
+      0,
+      0,
+      false,
+      21101494433085539482347937081950474113,
+      42369142365644193448808850046494773120
+    ],
+    [
+      2,
+      1,
+      false,
+      21101494433085539482347937081950474112,
+      21101494433085539482347937081950474113
+    ],
+    [
+      4,
+      2,
+      false,
+      10467670466806212499117480599707717507,
+      10467670466806212499117480599707717506
+    ],
+    [
+      6,
+      3,
+      false,
+      10467670466806212499117480599707717506,
+      10467670466806212499117480599707717507
+    ]
+  ],
+  "support_rows": 4760,
+  "support_sha256": "d3dc5191c401402ba491a8488f35fa362972bd62fe0c89c3498e1e8048a8af18",
+  "verification": {
+    "valid": true
+  },
+  "witness": {
+    "input_parity_zero": true,
+    "output_parity_one_wire": 16,
+    "support_indexes": [
+      0,
+      2,
+      4,
+      6
+    ]
+  }
+}

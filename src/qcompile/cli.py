@@ -83,7 +83,13 @@ def _verification_options(command):
 
 
 def _candidate_run(args, root, contract):
-    from .component_confirmations import FAIL_FAST, component_hashes, dqi_observed, fail_fast_observed, registered_coverage
+    from .component_confirmations import (
+        FAIL_FAST,
+        component_hashes,
+        dqi_observed,
+        fail_fast_observed,
+        registered_coverage,
+    )
 
     store = CandidateStore(root / "runs/candidates")
     record = store.get(args.id)

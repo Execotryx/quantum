@@ -1,0 +1,57 @@
+{
+  "companions": [
+    "q36-retuned",
+    "tony-dqi"
+  ],
+  "development_salt": "8d7eb105f402c512accb3a7dbaf14c0da01302d785b2793ef38116031cf5b160",
+  "execution_inputs": {
+    "commit": "f44a665641ca8962cac0b7382ee0900d1b82e3ce",
+    "decoded": {
+      "vendor/official/verifiers/dfthcsos/scoreinfra/circuits.py": "fc027b52fdcebe14404f403a089122485d097ed65d03e6d989623d620b1ab68c",
+      "vendor/official/verifiers/dfthcsos/scoreinfra/costs_prepare.py": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+      "vendor/official/verifiers/dfthcsos/scoreinfra/dfthc_math.py": "ae82898d47a7a86b96378fb906e0f8a9f46003065cf19c7c09952a123b5b5af8",
+      "vendor/official/verifiers/dfthcsos/scoreinfra/reference.py": "a2d5a63191d655729e29f0fde1e85fe4630bf896a91a63bb894d8d7daf71ed39",
+      "vendor/official/verifiers/dfthcsos/verify.py": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d"
+    },
+    "native": {
+      "vendor/backend.json": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+      "vendor/metric/google-quantum-ai-metric.ipynb": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+      "vendor/official/kickmix/kickmix.so": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e"
+    },
+    "source": {
+      "contracts/contract.json": "9a2e0016cd6bdb1519cac904574ba2f8dfc0e01969a2d1129ce0f0d836852a8f",
+      "contracts/sources.lock.json": "853fed1590dd7d1b5579ebfcf19e3c6be357b2752655f678a5870ffb2dd8b1d4",
+      "src/qcompile/chemistry/loaders.py": "fb32a06f75dfad621f072290e52cece5bcbaeacb0ca20af253c5dfd28ead6d6a",
+      "src/qcompile/chemistry/representation.py": "66031849c8610c475e7a41032525dcb3f8a7a020f167fc099467c41c73e3d76d",
+      "src/qcompile/io.py": "3e57d2157e53bcb123782f31ab1337b33fea3f5a7a467587fc919f4743c279d5",
+      "src/qcompile/official.py": "e1469339e67e657edca4dde283907ce83a60095e99b6e84d31e8f97020b9dd6f",
+      "tools/banked_chemistry.py": "c9d9baad3f23951bb1b1a120a281adb2ccdd465485f107d797911f3ade3e9e48",
+      "tools/chem_angle_frontier.py": "7b6bd5a4fd8d597d061b5b9114149d0deef162088e430ca3b2cb78eca775c3b9",
+      "tools/chem_angle_research.py": "78ca4648bdcb644eff7e7e1bcf012a1b2cd2ed5aed53ecc0385c9b0700808212",
+      "tools/degree35_budget.py": "90551a863cf3a959d831e14860062cd7f3aa2a65e0993c2c4abf5f2cefcebf1e",
+      "uv.lock": "4f06a31150b1944e0818a5260aedee16c28cbfd233dd0baa4f7d0ce03b657ea8"
+    },
+    "source_inventory_sha256": "fb762af6ebd6ce2e713dcd49804a0eaf3da429792ad1c54a6b24394b4deab06d",
+    "table": {
+      "runs/aggregate36-public-v245/chemistry/b128-compact-header-wsl/b128-padded.npz": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca"
+    }
+  },
+  "format": "angle-research-v1",
+  "layout": {
+    "batch": 15,
+    "brot": 7,
+    "low_bits": 7
+  },
+  "limits": {
+    "candidates": 1,
+    "memory_bytes": 6442450944,
+    "output_bytes": 134217728,
+    "threads": 1,
+    "wall_seconds": 1800
+  },
+  "requested_stage": "native_family",
+  "reviewed_baseline": {
+    "commit": "f44a665641ca8962cac0b7382ee0900d1b82e3ce",
+    "optimization_freeze": "127bb343b9a96dd477b109c77e18b981670d29ef30b3af2732944a7abdd57bae"
+  }
+}

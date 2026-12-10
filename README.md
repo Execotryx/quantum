@@ -658,6 +658,13 @@ workspace. The width-limited six-bit probe emits **2,515** gates in its
 first slot alone. Both miss the **1,303**-gate budget for a full pass.
 [Compact address layout and streamed lookup results](docs/degree35-compact-angle-cache-10-12-2026-12-26-47.md)
 
+The B128 ANGLE reference passed **152,320 address-shots** with five
+125-qubit members. Its measured chemistry cost was **722.967M**. Completing
+the nine shared zero-weight rows preserved the official decoded metrics and
+reduced the scoped six-cache loader bound to **1,300 gates per pass**. The
+measured companion costs allow **1,250**, leaving that model 50 gates per
+pass above budget. [ANGLE implementation and evidence](docs/angle-research/angle-openspec-implementation-10-12-2026-14-58-30.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

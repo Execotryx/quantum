@@ -61,16 +61,25 @@ def pad(arrays: dict[str, Any]) -> tuple[dict[str, Any], Words]:
     return {**arrays, "W": new_weights, "U": new_vectors, "angle_words": padded_words}, folded
 
 
-def build(km: Any, *, inverse: bool, compact_header: bool = False) -> tuple[Any, dict[str, Any]]:
-    builder = km.CircuitBuilder()
-    selection = builder.create_quantum_register(12, "selection")
-    scratch = builder.create_quantum_register(1, "routing_scratch")
-    local, high = selection[:7], selection[7:]
-    borrow = scratch[0]
+def emit_route(builder: Any, selection: Any, borrow: Any, *, inverse: bool,
+               compact_header: bool = False, clean_boundary: bool = False,
+               work: Any = None) -> None:
+    """Route once, optionally leasing a clean predicate at both boundaries.
 
-    def adjust_borrow() -> None:
+    Explicit work has four comparator wires followed by two carry wires.
+    Compact bits 0–6 and raw-child bit 7 are preserved at the boundary.
+    """
+    if len(selection) != 12 or (work is not None and len(work) != 6):
+        raise ValueError("The B128 route needs 12 selection and six temporary wires")
+    if work is not None:
+        physical = [*selection, borrow, *work]
+        if any(wire in physical[:i] for i, wire in enumerate(physical)):
+            raise ValueError("The B128 route cannot alias live physical wires")
+    local, high = selection[:7], selection[7:]
+
+    def begin_comparator() -> tuple[Any, Any, Any, Any]:
         # The parent moves down only on an even raw block below the header size.
-        high_nibble, low_nibble, fits_upper, outside = builder.alloc_qubits(4)
+        high_nibble, low_nibble, fits_upper, outside = work[:4] if work is not None else builder.alloc_qubits(4)
         builder.x(local[4:6])
         builder.init_and(local[4], local[5], high_nibble)
         builder.init_and(local[2], local[3], low_nibble)
@@ -80,6 +89,10 @@ def build(km: Any, *, inverse: bool, compact_header: bool = False) -> tuple[Any,
         builder.init_and(local[6], fits_upper, outside)
         builder.x([high[0], outside])
         builder.ccx(high[0], outside, borrow)
+        return high_nibble, low_nibble, fits_upper, outside
+
+    def finish_comparator(factors: tuple[Any, Any, Any, Any]) -> None:
+        high_nibble, low_nibble, fits_upper, outside = factors
         builder.x([high[0], outside])
         builder.del_and(local[6], fits_upper, outside)
         builder.x(fits_upper)
@@ -91,7 +104,7 @@ def build(km: Any, *, inverse: bool, compact_header: bool = False) -> tuple[Any,
 
     def subtract_bit() -> None:
         bit0, bit1, bit2, bit3 = high[1:]
-        carry1, carry2 = builder.alloc_qubits(2)
+        carry1, carry2 = work[4:] if work is not None else builder.alloc_qubits(2)
         builder.x([bit0, bit1])
         builder.init_and(borrow, bit0, carry1)
         builder.init_and(carry1, bit1, carry2)
@@ -105,20 +118,45 @@ def build(km: Any, *, inverse: bool, compact_header: bool = False) -> tuple[Any,
         builder.cx(borrow, bit0)
         builder.x([bit0, bit1])
 
-    if inverse:
+    if inverse and not clean_boundary:
         if compact_header:
             builder.cx(high[1], high[2:4])
         # Complementing the four-bit word turns subtraction into addition.
         builder.x(high[1:])
         subtract_bit()
         builder.x(high[1:])
-        adjust_borrow()
+        finish_comparator(begin_comparator())
+        return
+
+    factors = begin_comparator()
+    if not clean_boundary:
+        finish_comparator(factors)
+    if inverse:
+        if compact_header:
+            builder.cx(high[1], high[2:4])
+        builder.x(high[1:])
+        subtract_bit()
+        builder.x(high[1:])
     else:
-        adjust_borrow()
         subtract_bit()
         if compact_header:
             builder.cx(high[1], high[2:4])
-    return builder.finish_circuit(), {"selection": selection, "remainder": local, "scratch": scratch}
+    if clean_boundary:
+        outside = factors[-1]
+        # Neither parent update writes the complemented factors of this product.
+        # del_and measures the stored bit and repays CZ on these same factors.
+        builder.del_and(high[0], outside, borrow)
+        finish_comparator(factors)
+
+
+def build(km: Any, *, inverse: bool, compact_header: bool = False,
+          clean_boundary: bool = False) -> tuple[Any, dict[str, Any]]:
+    builder = km.CircuitBuilder()
+    selection = builder.create_quantum_register(12, "selection")
+    scratch = builder.create_quantum_register(1, "routing_scratch")
+    emit_route(builder, selection, scratch[0], inverse=inverse, compact_header=compact_header,
+               clean_boundary=clean_boundary)
+    return builder.finish_circuit(), {"selection": selection, "remainder": selection[:7], "scratch": scratch}
 
 
 def run(asset: Path, output: Path, compact_header: bool = False) -> None:

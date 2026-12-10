@@ -8,7 +8,6 @@ from .field import GF4096
 from .quotient import _scaled_xor
 from .subtower import _change_basis
 
-
 _FIELD = GF4096()
 _DILATION = 137
 

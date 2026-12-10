@@ -1,0 +1,30 @@
+{
+  "kind": "angle-spec-source-intake",
+  "reviewed_baseline": "f44a665641ca8962cac0b7382ee0900d1b82e3ce",
+  "execution_head": "f44a665641ca8962cac0b7382ee0900d1b82e3ce",
+  "branch": "codex/invsqrt-chemistry",
+  "tracked_worktree_diff": [
+    ".github/workflows/test.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "openspec/changes/qualify-degree35-portfolio/tasks.md",
+    "src/qcompile/cli.py",
+    "src/qcompile/dqi/degree_padding.py",
+    "src/qcompile/dqi/locator_fraction.py",
+    "src/qcompile/invsqrt/checkpoint_model.py",
+    "tests/test_chem_channel_gram_bound.py",
+    "tests/test_chem_fixed_dictionary_prune.py",
+    "tests/test_dqi_degree_padding.py",
+    "tests/test_dqi_prepared_residue_scan.py",
+    "tests/test_portfolio.py",
+    "tools/chem_b128_pad_address.py",
+    "tools/hybrid_preflight.py",
+    "tools/measure_portfolio_reference.py"
+  ],
+  "attachment_sha256": "977587c16b31eb1b03f04f5d3ea2b442a81ae022472808002c5f6a599e96b955",
+  "attachment_manifest_sha256": "052226ea86e621e3e0c03b7cd5382bfdef4cfbe3f429cfedb65091bb4b5af44b",
+  "checked_manifest_entries": 105,
+  "execution_reference_inventory_sha256": "fbfc993984171afa186e8c4aed2ee22839529a017cd6b0d4d9d6b7be32f7ec95",
+  "optimization_v2_registration_sha256": "127bb343b9a96dd477b109c77e18b981670d29ef30b3af2732944a7abdd57bae"
+}

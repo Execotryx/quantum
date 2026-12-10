@@ -6,7 +6,12 @@ from typing import Any, NamedTuple
 from .field import GF4096
 from .inverse_action import _reciprocal, _scale, _scale_words
 from .quotient import (
-    FieldProduct, _interpolated_product_range, _interpolation_width, _product_range, _series_inplace, _truncate_inplace,
+    FieldProduct,
+    _interpolated_product_range,
+    _interpolation_width,
+    _product_range,
+    _series_inplace,
+    _truncate_inplace,
 )
 from .subtower import _change_basis, inverse_xor
 from .tower import ProjectedFieldProduct, _xor_map, multiply_xor

@@ -1,0 +1,16 @@
+{
+  "algebra_sha256": "b3da8098eeec314c0ed0af78d221927476a5fab90419d7ca80f7ddd7b07ca16e",
+  "angle_gates_per_pass_cap": 1250,
+  "angle_gates_per_pass_floor": 1300,
+  "candidate_lambda_eff": "26070612914649/549755813888",
+  "companion_cost_source_sha256": "98dc7a046c6330bc394c885b7a8d3522002dc4e52d6fcdb9f51b94fda7564159",
+  "complete_chemistry_cost_floor": "14835716914597245291/68719476736",
+  "complete_chemistry_cost_floor_display": 215888094.89326733,
+  "conditional_width": 478,
+  "decoded_sha256": "7c160a38ae6b1e80147442ef0255317ee41f12e6edf5872093cd8322841deb4f",
+  "exact_chemistry_ceiling": "98179495189252640749375503336119305165568917521/459560619014548874414547504214690304000",
+  "fixed_toffolis": 6924,
+  "projected_score_ceiling": 34.87796541668631,
+  "router_sha256": "95ef4529c062684ddb40417fa563b41b6bcf5cd18b503d9504d5635d0e12a795",
+  "scope": "source-priced six-cache lower bound under fixed model with independent development component costs"
+}

@@ -1,0 +1,84 @@
+{
+  "address_shots": 152320,
+  "budget": {
+    "clears_35": false,
+    "clears_development_margin": false,
+    "component_ceilings": {
+      "dfthcsos": {
+        "development": "151807487678694675637869023713075097505355585359619140625/739651366033719549548414045399269942241039220736",
+        "release": "39949338862814388325755006240282920396146206673583984375/184912841508429887387103511349817485560259805184"
+      },
+      "dqi": {
+        "development": "145735188171546888612354262764552093605141361945234375/1678753703404295506267011117139009655013376",
+        "release": "38351365308301812792724805990671603580300358406640625/419688425851073876566752779284752413753344"
+      },
+      "invsqrt": {
+        "development": "3109017347659666957063557605643777996909682388165/182137985819563593616927555011724957467017216",
+        "release": "818162459910438672911462527800994209713074312675/45534496454890898404231888752931239366754304"
+      }
+    },
+    "costs": {
+      "dfthcsos": "6064684285389887/8388608",
+      "dqi": "1911215361278949/6250",
+      "invsqrt": "6012772656482887/100000000000"
+    },
+    "development_margin": "1/20",
+    "exact_cost_product_ceiling": "98179495189252640749375503336119305165568917521/24715754755009282048000",
+    "exact_development_cost_product_ceiling": "1865410408595800174238134563386266798145809432899/494315095100185640960000",
+    "exact_fractional_headroom": "-93736488876777871331399503835197167483173979823293608201/39949338862814388325755006240282920396146206673583984375",
+    "kind": "development_budget",
+    "projected_score": 23.399654948475852
+  },
+  "chemistry_observation": 722966705.0111159,
+  "clean_return": true,
+  "exact_total_t_times_q": "15245332",
+  "factorization_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+  "forward_charge": "12485",
+  "legal_addresses": 2380,
+  "measurement": "banked XOR reference",
+  "members": [
+    [
+      "angle_k_0.kmb",
+      "e4fd4b5421d6cfa6368600ef559685a9d65daad0203f67cfc0207b2c77e63008",
+      125
+    ],
+    [
+      "angle_k_1.kmb",
+      "90da2da2a254097b504f767558a83668423426ef7a0b6ebacdf954495cb2d27f",
+      125
+    ],
+    [
+      "angle_k_2.kmb",
+      "5cc0c8233252ac77babac9246d7640bc10f5b4c19beeac6a01967e1d0aeec17f",
+      125
+    ],
+    [
+      "angle_k_3.kmb",
+      "d2cf3c95f520cdf21ce33f2828c468df1690f9cb6b6dd5bfd4e04ab174ac2bc3",
+      125
+    ],
+    [
+      "angle_k_4.kmb",
+      "66f4861156da39e7b357327d1faa3e86be781d6dd5defbf81094d85505042b5c",
+      125
+    ]
+  ],
+  "official_receipt_sha256": "8e9b2784c7c5b479c5a65f718f0cbd0033bef3dde3e55d89fcdf00d5eaf08901",
+  "paired_visits": true,
+  "parent_observations": [
+    "q36-retuned",
+    "tony-dqi"
+  ],
+  "phase_ok": true,
+  "protocol": "angle-native-family-development-v1",
+  "reference_comparison": "absolute only",
+  "registration_sha256": "ac84cf73b2b4b305bcaf76c3575e4d7661e4fa56c5ceff0d07b3997803b97a2d",
+  "reverse_charge": "12485",
+  "role": "development",
+  "scratch_ok": true,
+  "selection_ok": true,
+  "source_eligible": false,
+  "status": "PASS",
+  "table_sha256": "e13db9e8cf6a279de3bbcce8c4d7bd41e736d02b8d09aabc64c76712d2ac3dbb",
+  "tree_sha256": "497f9ba748f28dbb7d3d9ca645341347963afe9e9c45103b3c26180907963ada"
+}

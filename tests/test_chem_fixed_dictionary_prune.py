@@ -1,10 +1,17 @@
-from itertools import combinations
 import unittest
+from itertools import combinations
 
 import numpy as np
 
-from tools.chem_fixed_dictionary_prune import find_clique, omission_bounds, pair_colors, pair_edges, prune, target_guided_omissions
-from tools.chem_fixed_dictionary_prune import joint_omission_bound
+from tools.chem_fixed_dictionary_prune import (
+    find_clique,
+    joint_omission_bound,
+    omission_bounds,
+    pair_colors,
+    pair_edges,
+    prune,
+    target_guided_omissions,
+)
 
 
 class ChemistryPruneTests(unittest.TestCase):

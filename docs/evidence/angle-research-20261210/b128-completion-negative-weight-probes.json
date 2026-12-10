@@ -1,0 +1,55 @@
+{
+  "control_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+  "evidence_level": "portable_algebra",
+  "mutation_source_sha256": "30f67b12aaf5b6b152b7042945cf4d0920fe157551dd6b49b0f2a86b5a5489f5",
+  "outcome": "completed",
+  "scope": "portable negative probes with in-memory mutations; no candidate or native claim",
+  "trials": [
+    {
+      "actual_addresses": [
+        127,
+        255
+      ],
+      "actual_folded_row": 127,
+      "coordinate": [
+        1,
+        51,
+        0
+      ],
+      "diagnostic": "nonzero_sibling_weight",
+      "mutant_binary64_hex": "0x1.0000000000000p-3",
+      "mutant_weights": {
+        "dtype": "<f8",
+        "sha256": "8acae6e0b2aefda00d88fccb9cf1ca435d591f6c90747677d2faa3f9551b9a6b",
+        "shape": [
+          18,
+          128,
+          23
+        ]
+      }
+    },
+    {
+      "actual_addresses": [
+        127,
+        255
+      ],
+      "actual_folded_row": 127,
+      "coordinate": [
+        1,
+        51,
+        0
+      ],
+      "diagnostic": "nonzero_sibling_weight",
+      "mutant_binary64_hex": "0x0.0000000000001p-1022",
+      "mutant_weights": {
+        "dtype": "<f8",
+        "sha256": "de2019397fb15a2c038bca590534b8f6714cbfdce34c24d78aedd006eeb002be",
+        "shape": [
+          18,
+          128,
+          23
+        ]
+      }
+    }
+  ]
+}

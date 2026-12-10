@@ -7,7 +7,6 @@ from numpy.typing import NDArray
 
 from .fixed import Format
 
-
 ROOT_WIRES = (22, *range(15, 22))
 SCALE_WIRES = (23, 24, 34, 35)
 REMAINDER_WIRES = tuple(range(2, 15))

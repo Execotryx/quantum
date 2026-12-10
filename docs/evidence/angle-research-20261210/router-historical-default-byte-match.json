@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "compact": false,
+      "inverse": false,
+      "sha256": "1846c0817d34430af2c29c24e83b846da527c7be21a5d7f19ec10ccf6c81e423"
+    },
+    {
+      "compact": false,
+      "inverse": true,
+      "sha256": "ce9991172a6d3fae284b76d6e351e5c184eb481dcb630be4ceca80f40a8cde26"
+    },
+    {
+      "compact": true,
+      "inverse": false,
+      "sha256": "b5a7c8d899ed6b1addb6e9b88e00ab28fc1251eea6c4e313505bd43d0c8f6eac"
+    },
+    {
+      "compact": true,
+      "inverse": true,
+      "sha256": "3f758c4a1cde23df5b8645cf6c423db7663fff3d6bcafb59ea06ac7685163893"
+    }
+  ],
+  "historical_router_source_sha256": "43fa4584ced2dc0f6d63c9ed6bb5cd59f88f97b1a39c553ebf009bb72d66b21b",
+  "reviewed_revision": "f44a665641ca8962cac0b7382ee0900d1b82e3ce"
+}

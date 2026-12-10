@@ -1,0 +1,13 @@
+{
+  "backend_inventory_sha256": "132405912244d6232e4ea7fb3c9e941f8cbfbfe8cc51dd49ab3fccb609166237",
+  "circuit_sha256": "d2148a7cd7a4d0a004eca1e7b18f9fd1282df4ed3be4a9aa970842f9119fa307",
+  "component": "invsqrt",
+  "elapsed_seconds": 840.8035165299989,
+  "host_cpu_count": 4,
+  "platform": "Linux-6.18.60+-x86_64-with-glibc2.39",
+  "python": "3.13.9",
+  "registration_sha256": "b9e1636e5bc7e2c7ce5c676b37503dcce95ea3e81a014d267a68367e9d0622aa",
+  "result_sha256": "e8fe2dba1bb4952c9f89c17819a697973fca92f6b1e624033fddae1f6a5fd83c",
+  "role": "development",
+  "scope": "complete component verifier on the registered source control"
+}

@@ -1,13 +1,22 @@
 from copy import deepcopy
 from importlib import import_module
 from math import nextafter
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from qcompile.component_confirmations import BENCHMARKS, HYBRID_COVERAGE, component_hashes
-from qcompile.io import sha256, write_json
-from qcompile.portfolio import ABOVE_34, ABOVE_35, ABOVE_36, AT_LEAST_35, bind_lineage, clears_target, portfolio_target
+from qcompile.io import read_json, sha256, write_json
+from qcompile.portfolio import (
+    ABOVE_34,
+    ABOVE_35,
+    ABOVE_36,
+    AT_LEAST_35,
+    bind_lineage,
+    clears_target,
+    portfolio_target,
+)
 
 
 def test_portfolio_binds_two_builds_and_each_component(tmp_path):
@@ -103,6 +112,103 @@ def test_portfolio_preflight_reports_native_serialization_failure(project_root, 
     with pytest.raises(ValueError, match="native ANGLE serialization"):
         angle_summary(tmp_path, 15, 9, 127, read_circuit, chemistry, circuits, check_serialization=True)
     assert calls == ["angle_k_14.kmb"]
+
+
+def test_preflight_cli_serialization_opt_in(project_root, monkeypatch):
+    monkeypatch.syspath_prepend(str(project_root / "tools"))
+    module = import_module("hybrid_preflight")
+    calls = []
+
+    def record(*paths, check_serialization):
+        calls.append((paths, check_serialization))
+
+    monkeypatch.setattr(module, "preflight", record)
+    names = ["archive.zip", "backend.json", "output"]
+    module.main(names)
+    module.main([*names, "--check-serialization"])
+    paths = tuple(map(Path, names))
+    assert calls == [(paths, False), (paths, True)]
+
+
+def test_comparison_storage_retry_keeps_raw_failure_and_development_salt(project_root, tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(project_root / "tools"))
+    preflight = import_module("hybrid_preflight")
+    comparison = import_module("measure_portfolio_reference")
+    archive = tmp_path / "archive.zip"
+    archive.write_bytes(b"registered archive")
+    loader = tmp_path / "angle_k_0.kmb"
+    loader.write_bytes(b"registered ANGLE family member")
+    members = {f"dfthcsos/{loader.name}": sha256(loader)}
+    backend = tmp_path / "backend.json"
+    write_json(backend, {"metric_sha256": "m"})
+    registration = tmp_path / "registration.json"
+    salt = "d" * 64
+    write_json(registration, {
+        "public_comparison": {"archive_sha256": sha256(archive), "member_sha256": members},
+        "development_salt": salt,
+        "metric_sha256": "m",
+    })
+    contract = SimpleNamespace(hash="c", require_ready=lambda _root: None)
+    monkeypatch.setattr(comparison, "load_contract", lambda _path: contract)
+    monkeypatch.setattr(preflight, "validate_backend", lambda _backend: None)
+    first_scratch = tmp_path / "initial-tmp"
+    repaired_scratch = tmp_path / "repaired-tmp"
+    first_scratch.mkdir()
+    repaired_scratch.mkdir()
+    monkeypatch.setenv("TMPDIR", str(first_scratch))
+
+    def archive_summary(_archive, _archive_hash, _output, _backend, serialization):
+        def serialize(stream, *, format):
+            assert format == "kmb"
+            if Path(preflight.os.environ["TMPDIR"]) == first_scratch:
+                raise OSError("temporary storage fixture")
+            stream.write(b"native temporary file output")
+
+        preflight.serialize_angle(SimpleNamespace(to_file=serialize), loader, serialization)
+        return {"kind": "structural_preflight", "members": members}
+
+    monkeypatch.setattr(preflight, "_archive_summary", archive_summary)
+    first = tmp_path / "first"
+    with pytest.raises(ValueError, match="native ANGLE serialization"):
+        comparison.measure(registration, archive, backend, first)
+    failure = first / preflight.DIAGNOSTICS
+    original_digest = sha256(failure)
+    original = read_json(failure)
+    assert not (first / "preflight.json").exists()
+    assert original["stage"] == "native_angle_serialization"
+    assert "OSError: temporary storage fixture" in original["traceback"]
+    assert original["serialization"]["temp_directory"] == str(first_scratch)
+    assert original["serialization"]["completed"] is False
+    attempt = original["development_attempt"]
+    for changed in ({"development_salt": "other"}, {"source_sha256": {}}, {"members": {}}):
+        with pytest.raises(ValueError, match="unchanged development inputs"):
+            comparison.retry_link(failure, {**attempt, **changed})
+
+    monkeypatch.setenv("TMPDIR", str(repaired_scratch))
+    monkeypatch.setattr(comparison, "manifest", lambda *_args, **_kwargs: {
+        name: {"sha256": digest} for name, digest in members.items()
+    })
+
+    def benchmark(_members, _contract, tier, seed, *_args, **_kwargs):
+        assert tier == "full"
+        assert seed["role"] == "official_local"
+        assert seed["salt"] == salt
+        return {"status": "incomplete"}
+
+    monkeypatch.setattr(comparison, "verify_candidate", benchmark)
+    monkeypatch.setattr(comparison, "candidate_coverage", lambda _members: HYBRID_COVERAGE)
+    monkeypatch.setattr(comparison, "has_full_hybrid_coverage", lambda _report, _coverage: False)
+    retry = tmp_path / "retry"
+    with pytest.raises(ValueError, match="did not complete full verification"):
+        comparison.measure(registration, archive, backend, retry, retry_of=failure)
+    diagnostic = read_json(retry / preflight.DIAGNOSTICS)
+    assert sha256(failure) == original_digest
+    assert diagnostic["retry_of"] == {"path": str(failure), "sha256": original_digest}
+    assert diagnostic["development_attempt"] == attempt
+    assert diagnostic["serialization"]["temp_directory"] == str(repaired_scratch)
+    assert diagnostic["serialization"]["completed"] is True
+    assert read_json(retry / "preflight.json") == {"kind": "structural_preflight", "members": members}
+    assert not (retry / "comparison.json").exists()
 
 
 @pytest.mark.parametrize("minimum_score,version", [(34, ABOVE_34), (35, ABOVE_35), (36, ABOVE_36), (35, AT_LEAST_35)])

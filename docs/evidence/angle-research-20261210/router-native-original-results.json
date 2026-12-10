@@ -1,0 +1,652 @@
+{
+  "full_reference_family": null,
+  "reference_slots": [],
+  "registration_sha256": "5cf028868041695d4b0cd56dd9f5aa15899405a8b0a1d9720426f58862beee9a",
+  "router_modes": [
+    {
+      "clean_midpoint_borrow": false,
+      "forward_mean_toffoli_like": 8.0,
+      "forward_measured_products": [
+        {
+          "creation": 26,
+          "factors": [
+            "q6",
+            "q15"
+          ],
+          "measurement": 32,
+          "outcome": "b0",
+          "repayment": 33,
+          "target": "q16"
+        },
+        {
+          "creation": 23,
+          "factors": [
+            "q13",
+            "q14"
+          ],
+          "measurement": 35,
+          "outcome": "b0",
+          "repayment": 36,
+          "target": "q15"
+        },
+        {
+          "creation": 20,
+          "factors": [
+            "q2",
+            "q3"
+          ],
+          "measurement": 38,
+          "outcome": "b0",
+          "repayment": 39,
+          "target": "q14"
+        },
+        {
+          "creation": 18,
+          "factors": [
+            "q4",
+            "q5"
+          ],
+          "measurement": 40,
+          "outcome": "b0",
+          "repayment": 41,
+          "target": "q13"
+        },
+        {
+          "creation": 49,
+          "factors": [
+            "q17",
+            "q9"
+          ],
+          "measurement": 54,
+          "outcome": "b0",
+          "repayment": 55,
+          "target": "q18"
+        },
+        {
+          "creation": 47,
+          "factors": [
+            "q12",
+            "q8"
+          ],
+          "measurement": 57,
+          "outcome": "b0",
+          "repayment": 58,
+          "target": "q17"
+        }
+      ],
+      "legal_points": 2380,
+      "maximum_native_width": 19,
+      "members": {
+        "control-noncompact-backward.kmb": "ce9991172a6d3fae284b76d6e351e5c184eb481dcb630be4ceca80f40a8cde26",
+        "control-noncompact-forward.kmb": "1846c0817d34430af2c29c24e83b846da527c7be21a5d7f19ec10ccf6c81e423"
+      },
+      "mode": "control-noncompact",
+      "reverse_mean_toffoli_like": 8.0,
+      "reverse_measured_products": [
+        {
+          "creation": 24,
+          "factors": [
+            "q13",
+            "q9"
+          ],
+          "measurement": 29,
+          "outcome": "b0",
+          "repayment": 30,
+          "target": "q14"
+        },
+        {
+          "creation": 22,
+          "factors": [
+            "q12",
+            "q8"
+          ],
+          "measurement": 32,
+          "outcome": "b0",
+          "repayment": 33,
+          "target": "q13"
+        },
+        {
+          "creation": 52,
+          "factors": [
+            "q6",
+            "q17"
+          ],
+          "measurement": 58,
+          "outcome": "b0",
+          "repayment": 59,
+          "target": "q18"
+        },
+        {
+          "creation": 49,
+          "factors": [
+            "q15",
+            "q16"
+          ],
+          "measurement": 61,
+          "outcome": "b0",
+          "repayment": 62,
+          "target": "q17"
+        },
+        {
+          "creation": 46,
+          "factors": [
+            "q2",
+            "q3"
+          ],
+          "measurement": 64,
+          "outcome": "b0",
+          "repayment": 65,
+          "target": "q16"
+        },
+        {
+          "creation": 44,
+          "factors": [
+            "q4",
+            "q5"
+          ],
+          "measurement": 66,
+          "outcome": "b0",
+          "repayment": 67,
+          "target": "q15"
+        }
+      ],
+      "round_trip_mean_toffoli_like": 16.0,
+      "trajectories": 9520
+    },
+    {
+      "clean_midpoint_borrow": false,
+      "forward_mean_toffoli_like": 8.0,
+      "forward_measured_products": [
+        {
+          "creation": 26,
+          "factors": [
+            "q6",
+            "q15"
+          ],
+          "measurement": 32,
+          "outcome": "b0",
+          "repayment": 33,
+          "target": "q16"
+        },
+        {
+          "creation": 23,
+          "factors": [
+            "q13",
+            "q14"
+          ],
+          "measurement": 35,
+          "outcome": "b0",
+          "repayment": 36,
+          "target": "q15"
+        },
+        {
+          "creation": 20,
+          "factors": [
+            "q2",
+            "q3"
+          ],
+          "measurement": 38,
+          "outcome": "b0",
+          "repayment": 39,
+          "target": "q14"
+        },
+        {
+          "creation": 18,
+          "factors": [
+            "q4",
+            "q5"
+          ],
+          "measurement": 40,
+          "outcome": "b0",
+          "repayment": 41,
+          "target": "q13"
+        },
+        {
+          "creation": 49,
+          "factors": [
+            "q17",
+            "q9"
+          ],
+          "measurement": 54,
+          "outcome": "b0",
+          "repayment": 55,
+          "target": "q18"
+        },
+        {
+          "creation": 47,
+          "factors": [
+            "q12",
+            "q8"
+          ],
+          "measurement": 57,
+          "outcome": "b0",
+          "repayment": 58,
+          "target": "q17"
+        }
+      ],
+      "legal_points": 2380,
+      "maximum_native_width": 19,
+      "members": {
+        "control-compact-backward.kmb": "3f758c4a1cde23df5b8645cf6c423db7663fff3d6bcafb59ea06ac7685163893",
+        "control-compact-forward.kmb": "b5a7c8d899ed6b1addb6e9b88e00ab28fc1251eea6c4e313505bd43d0c8f6eac"
+      },
+      "mode": "control-compact",
+      "reverse_mean_toffoli_like": 8.0,
+      "reverse_measured_products": [
+        {
+          "creation": 26,
+          "factors": [
+            "q13",
+            "q9"
+          ],
+          "measurement": 31,
+          "outcome": "b0",
+          "repayment": 32,
+          "target": "q14"
+        },
+        {
+          "creation": 24,
+          "factors": [
+            "q12",
+            "q8"
+          ],
+          "measurement": 34,
+          "outcome": "b0",
+          "repayment": 35,
+          "target": "q13"
+        },
+        {
+          "creation": 54,
+          "factors": [
+            "q6",
+            "q17"
+          ],
+          "measurement": 60,
+          "outcome": "b0",
+          "repayment": 61,
+          "target": "q18"
+        },
+        {
+          "creation": 51,
+          "factors": [
+            "q15",
+            "q16"
+          ],
+          "measurement": 63,
+          "outcome": "b0",
+          "repayment": 64,
+          "target": "q17"
+        },
+        {
+          "creation": 48,
+          "factors": [
+            "q2",
+            "q3"
+          ],
+          "measurement": 66,
+          "outcome": "b0",
+          "repayment": 67,
+          "target": "q16"
+        },
+        {
+          "creation": 46,
+          "factors": [
+            "q4",
+            "q5"
+          ],
+          "measurement": 68,
+          "outcome": "b0",
+          "repayment": 69,
+          "target": "q15"
+        }
+      ],
+      "round_trip_mean_toffoli_like": 16.0,
+      "trajectories": 9520
+    },
+    {
+      "clean_midpoint_borrow": true,
+      "forward_mean_toffoli_like": 8.0,
+      "forward_measured_products": [
+        {
+          "creation": 35,
+          "factors": [
+            "q17",
+            "q9"
+          ],
+          "measurement": 40,
+          "outcome": "b0",
+          "repayment": 41,
+          "target": "q18"
+        },
+        {
+          "creation": 33,
+          "factors": [
+            "q12",
+            "q8"
+          ],
+          "measurement": 43,
+          "outcome": "b0",
+          "repayment": 44,
+          "target": "q17"
+        },
+        {
+          "creation": 29,
+          "factors": [
+            "q7",
+            "q16"
+          ],
+          "measurement": 48,
+          "outcome": "b0",
+          "repayment": 49,
+          "target": "q12"
+        },
+        {
+          "creation": 26,
+          "factors": [
+            "q6",
+            "q15"
+          ],
+          "measurement": 52,
+          "outcome": "b0",
+          "repayment": 53,
+          "target": "q16"
+        },
+        {
+          "creation": 23,
+          "factors": [
+            "q13",
+            "q14"
+          ],
+          "measurement": 55,
+          "outcome": "b0",
+          "repayment": 56,
+          "target": "q15"
+        },
+        {
+          "creation": 20,
+          "factors": [
+            "q2",
+            "q3"
+          ],
+          "measurement": 58,
+          "outcome": "b0",
+          "repayment": 59,
+          "target": "q14"
+        },
+        {
+          "creation": 18,
+          "factors": [
+            "q4",
+            "q5"
+          ],
+          "measurement": 60,
+          "outcome": "b0",
+          "repayment": 61,
+          "target": "q13"
+        }
+      ],
+      "legal_points": 2380,
+      "maximum_native_width": 19,
+      "members": {
+        "clean-noncompact-backward.kmb": "c636929b716b5e5b1cf8916c6ebb6d56007ac06c3794c4401ee5787c9c569c1a",
+        "clean-noncompact-forward.kmb": "ade4315a0f2f6fcf070bc7ed00d01f71953af845a18eb4c0c896c8d8f1279391"
+      },
+      "mode": "clean-noncompact",
+      "reverse_mean_toffoli_like": 8.0,
+      "reverse_measured_products": [
+        {
+          "creation": 39,
+          "factors": [
+            "q17",
+            "q9"
+          ],
+          "measurement": 44,
+          "outcome": "b0",
+          "repayment": 45,
+          "target": "q18"
+        },
+        {
+          "creation": 37,
+          "factors": [
+            "q12",
+            "q8"
+          ],
+          "measurement": 47,
+          "outcome": "b0",
+          "repayment": 48,
+          "target": "q17"
+        },
+        {
+          "creation": 29,
+          "factors": [
+            "q7",
+            "q16"
+          ],
+          "measurement": 56,
+          "outcome": "b0",
+          "repayment": 57,
+          "target": "q12"
+        },
+        {
+          "creation": 26,
+          "factors": [
+            "q6",
+            "q15"
+          ],
+          "measurement": 60,
+          "outcome": "b0",
+          "repayment": 61,
+          "target": "q16"
+        },
+        {
+          "creation": 23,
+          "factors": [
+            "q13",
+            "q14"
+          ],
+          "measurement": 63,
+          "outcome": "b0",
+          "repayment": 64,
+          "target": "q15"
+        },
+        {
+          "creation": 20,
+          "factors": [
+            "q2",
+            "q3"
+          ],
+          "measurement": 66,
+          "outcome": "b0",
+          "repayment": 67,
+          "target": "q14"
+        },
+        {
+          "creation": 18,
+          "factors": [
+            "q4",
+            "q5"
+          ],
+          "measurement": 68,
+          "outcome": "b0",
+          "repayment": 69,
+          "target": "q13"
+        }
+      ],
+      "round_trip_mean_toffoli_like": 16.0,
+      "trajectories": 9520
+    },
+    {
+      "clean_midpoint_borrow": true,
+      "forward_mean_toffoli_like": 8.0,
+      "forward_measured_products": [
+        {
+          "creation": 35,
+          "factors": [
+            "q17",
+            "q9"
+          ],
+          "measurement": 40,
+          "outcome": "b0",
+          "repayment": 41,
+          "target": "q18"
+        },
+        {
+          "creation": 33,
+          "factors": [
+            "q12",
+            "q8"
+          ],
+          "measurement": 43,
+          "outcome": "b0",
+          "repayment": 44,
+          "target": "q17"
+        },
+        {
+          "creation": 29,
+          "factors": [
+            "q7",
+            "q16"
+          ],
+          "measurement": 50,
+          "outcome": "b0",
+          "repayment": 51,
+          "target": "q12"
+        },
+        {
+          "creation": 26,
+          "factors": [
+            "q6",
+            "q15"
+          ],
+          "measurement": 54,
+          "outcome": "b0",
+          "repayment": 55,
+          "target": "q16"
+        },
+        {
+          "creation": 23,
+          "factors": [
+            "q13",
+            "q14"
+          ],
+          "measurement": 57,
+          "outcome": "b0",
+          "repayment": 58,
+          "target": "q15"
+        },
+        {
+          "creation": 20,
+          "factors": [
+            "q2",
+            "q3"
+          ],
+          "measurement": 60,
+          "outcome": "b0",
+          "repayment": 61,
+          "target": "q14"
+        },
+        {
+          "creation": 18,
+          "factors": [
+            "q4",
+            "q5"
+          ],
+          "measurement": 62,
+          "outcome": "b0",
+          "repayment": 63,
+          "target": "q13"
+        }
+      ],
+      "legal_points": 2380,
+      "maximum_native_width": 19,
+      "members": {
+        "clean-compact-backward.kmb": "68a1e552bd46dc397879ae98ba14ea2293488f5124f894689ec23d428a5c7602",
+        "clean-compact-forward.kmb": "9b4f1d62b7c26640a0dd1a5828bbf9a7fdf82577746ddc53523849b6a466e586"
+      },
+      "mode": "clean-compact",
+      "reverse_mean_toffoli_like": 8.0,
+      "reverse_measured_products": [
+        {
+          "creation": 41,
+          "factors": [
+            "q17",
+            "q9"
+          ],
+          "measurement": 46,
+          "outcome": "b0",
+          "repayment": 47,
+          "target": "q18"
+        },
+        {
+          "creation": 39,
+          "factors": [
+            "q12",
+            "q8"
+          ],
+          "measurement": 49,
+          "outcome": "b0",
+          "repayment": 50,
+          "target": "q17"
+        },
+        {
+          "creation": 29,
+          "factors": [
+            "q7",
+            "q16"
+          ],
+          "measurement": 58,
+          "outcome": "b0",
+          "repayment": 59,
+          "target": "q12"
+        },
+        {
+          "creation": 26,
+          "factors": [
+            "q6",
+            "q15"
+          ],
+          "measurement": 62,
+          "outcome": "b0",
+          "repayment": 63,
+          "target": "q16"
+        },
+        {
+          "creation": 23,
+          "factors": [
+            "q13",
+            "q14"
+          ],
+          "measurement": 65,
+          "outcome": "b0",
+          "repayment": 66,
+          "target": "q15"
+        },
+        {
+          "creation": 20,
+          "factors": [
+            "q2",
+            "q3"
+          ],
+          "measurement": 68,
+          "outcome": "b0",
+          "repayment": 69,
+          "target": "q14"
+        },
+        {
+          "creation": 18,
+          "factors": [
+            "q4",
+            "q5"
+          ],
+          "measurement": 70,
+          "outcome": "b0",
+          "repayment": 71,
+          "target": "q13"
+        }
+      ],
+      "round_trip_mean_toffoli_like": 16.0,
+      "trajectories": 9520
+    }
+  ],
+  "scope": "native router, same-program reference slots and opt-in official development family"
+}

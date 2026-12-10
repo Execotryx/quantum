@@ -10,7 +10,11 @@ import pytest
 from qcompile.dqi.decoder import _divide, bm_locator, syndrome
 from qcompile.dqi.field import GF4096
 from qcompile.dqi.scan import (
-    derivative_reciprocal, evaluator, prepared_residue_scan, two_bank_residue_scan, two_bank_syndrome_scan,
+    derivative_reciprocal,
+    evaluator,
+    prepared_residue_scan,
+    two_bank_residue_scan,
+    two_bank_syndrome_scan,
 )
 from qcompile.io import read_json, sha256, write_json
 from qcompile.official import validate_backend

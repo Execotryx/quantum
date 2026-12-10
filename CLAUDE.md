@@ -426,3 +426,14 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   header. Permute the data table in the same basis. Charge rebuilt low-cache
   ancestors at each creation and repay the corresponding measurement before
   changing either factor. Apply each pure low correction once per invocation.
+- ANGLE research registrations separate reviewed sources from exact execution
+  inputs. Test the same serialized member on both legal endpoints. Bind
+  decoded data, native phase and full-family pricing to their own receipts.
+  Transfer a loader bound only when the table and schedule assumptions match.
+- Keep the B128 borrow factors live through the parent update. Repay the
+  original guarded product before leasing the borrow wire, and price bank
+  selectors and inverse frames before compiling their writers.
+- Keep native serialization diagnostics in a sidecar to preserve structural
+  receipt identity. Compare window schedules on both reachable cuts of the
+  same member. Reject unproved guard or phase dependencies and distinguish
+  search exhaustion from an independently checked exclusion.

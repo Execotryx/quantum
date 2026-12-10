@@ -1,12 +1,12 @@
 """Check coherent degree padding against independent polynomial products."""
 
+import subprocess
+import sys
 from collections.abc import Sequence
 from functools import cache
 from importlib import import_module
 from pathlib import Path
 from random import Random
-import subprocess
-import sys
 
 import numpy as np
 import pytest
@@ -18,12 +18,15 @@ from qcompile.dqi.inverse_action import odd_forney_inplace
 from qcompile.dqi.locator_fraction import blocked_suffix_inplace, prefold_raw_suffix, projective_continuant
 from qcompile.dqi.quotient import _product_range
 from qcompile.dqi.scan import (
-    degree_padded_chart_xor, degree_padded_residue_scan, derivative_reciprocal, evaluator, projective_pair_residue_scan,
+    degree_padded_chart_xor,
+    degree_padded_residue_scan,
+    derivative_reciprocal,
+    evaluator,
+    projective_pair_residue_scan,
 )
 from qcompile.dqi.tower import ProjectedFieldProduct
 from qcompile.io import read_json, sha256, write_json
 from qcompile.official import validate_backend
-
 
 FIELD = GF4096()
 CHART = tuple(range(16, -1, -1))
