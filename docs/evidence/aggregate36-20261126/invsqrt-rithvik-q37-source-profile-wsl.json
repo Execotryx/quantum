@@ -1,0 +1,504 @@
+{
+  "mean_equivalents_needed_if_reuse_sample_margin": {
+    "34": 0.38258764916213295,
+    "35": 47.441411178573844,
+    "36": 91.88585562301819,
+    "37": 133.9278976650603
+  },
+  "modelled_cost_for_sample_margin": 60955.33221360723,
+  "registration_sha256": "a8df7c553078abb229bbd0f77a7cca46225fe5e9d86ffa08078ca82d7bf5c909",
+  "sample_arithmetic_total": 1474627693,
+  "sample_tol_margin": 36584657,
+  "stages": {
+    "a/out/invsqrt.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 2,
+        "mean": {
+          "T": "1",
+          "generic_rotations": "33",
+          "toffoli_like": "5545/4"
+        },
+        "mean_Toffoli_plus_T_quarter": "2773/2",
+        "mean_numeric": {
+          "T": 1.0,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1386.25
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 1,
+          "generic_rotations": 33,
+          "toffoli_like": 1427
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1157
+      },
+      "input_sha256": "012de748175796a86a02a34eadc622ce58f591f97d1f26e9cbcb10d712a0ff32",
+      "instructions": 21117,
+      "static_t": 1427,
+      "width": 39
+    },
+    "b/out.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 3,
+        "mean": {
+          "T": "1",
+          "generic_rotations": "33",
+          "toffoli_like": "5841/4"
+        },
+        "mean_Toffoli_plus_T_quarter": "2921/2",
+        "mean_numeric": {
+          "T": 1.0,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1460.25
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 1,
+          "generic_rotations": 33,
+          "toffoli_like": 1554
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1193
+      },
+      "input_sha256": "f3a6fefe31d2dba6c61be3c95740339816157ff059255f7730bb11a8a34cec43",
+      "instructions": 36913,
+      "static_t": 1554,
+      "width": 37
+    },
+    "c/k01.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 4,
+        "mean": {
+          "T": "11/2",
+          "generic_rotations": "33",
+          "toffoli_like": "5767/4"
+        },
+        "mean_Toffoli_plus_T_quarter": "11545/8",
+        "mean_numeric": {
+          "T": 5.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1441.75
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 10,
+          "generic_rotations": 33,
+          "toffoli_like": 1536
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1260
+      },
+      "input_sha256": "b5645a68218739520abe3649079e412c82cd5b73659ce37bf1c7d8aecb14ed77",
+      "instructions": 42832,
+      "static_t": 1536,
+      "width": 37
+    },
+    "c/k05.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 4,
+        "mean": {
+          "T": "11/2",
+          "generic_rotations": "33",
+          "toffoli_like": "5733/4"
+        },
+        "mean_Toffoli_plus_T_quarter": "11477/8",
+        "mean_numeric": {
+          "T": 5.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1433.25
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 10,
+          "generic_rotations": 33,
+          "toffoli_like": 1529
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1265
+      },
+      "input_sha256": "743136ac3fdb7ac984a8a157803885192aced7f6d24f374d379aa6698a68175a",
+      "instructions": 43177,
+      "static_t": 1529,
+      "width": 37
+    },
+    "c/k07.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 4,
+        "mean": {
+          "T": "11/2",
+          "generic_rotations": "33",
+          "toffoli_like": "11407/8"
+        },
+        "mean_Toffoli_plus_T_quarter": "5709/4",
+        "mean_numeric": {
+          "T": 5.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1425.875
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 10,
+          "generic_rotations": 33,
+          "toffoli_like": 1525
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1266
+      },
+      "input_sha256": "6251b62f4a8169449297748cfc4163944068a1776dc9bd3a4f812ba340161023",
+      "instructions": 51350,
+      "static_t": 1525,
+      "width": 37
+    },
+    "c/k09.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 4,
+        "mean": {
+          "T": "11/2",
+          "generic_rotations": "33",
+          "toffoli_like": "1424"
+        },
+        "mean_Toffoli_plus_T_quarter": "11403/8",
+        "mean_numeric": {
+          "T": 5.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1424.0
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 10,
+          "generic_rotations": 33,
+          "toffoli_like": 1522
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1265
+      },
+      "input_sha256": "f4c293a15da49f39dcd641ae41b54fa69a5250ad6d32800577d448b0253799ac",
+      "instructions": 52376,
+      "static_t": 1522,
+      "width": 37
+    },
+    "c/k11.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 4,
+        "mean": {
+          "T": "11/2",
+          "generic_rotations": "33",
+          "toffoli_like": "1417"
+        },
+        "mean_Toffoli_plus_T_quarter": "11347/8",
+        "mean_numeric": {
+          "T": 5.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1417.0
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 10,
+          "generic_rotations": 33,
+          "toffoli_like": 1515
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1265
+      },
+      "input_sha256": "a009e6a9839fd60e82058c3dce66c6a69dfd2675d8320766466c0da23f51c5a8",
+      "instructions": 53044,
+      "static_t": 1515,
+      "width": 37
+    },
+    "c/k12.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 4,
+        "mean": {
+          "T": "11/2",
+          "generic_rotations": "33",
+          "toffoli_like": "1414"
+        },
+        "mean_Toffoli_plus_T_quarter": "11323/8",
+        "mean_numeric": {
+          "T": 5.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1414.0
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 10,
+          "generic_rotations": 33,
+          "toffoli_like": 1512
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1265
+      },
+      "input_sha256": "48e83cd54f3688752d6fe8627574979c6e6175ca9014640dc56e965c8b55ce58",
+      "instructions": 53434,
+      "static_t": 1512,
+      "width": 37
+    },
+    "c/k13.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 4,
+        "mean": {
+          "T": "11/2",
+          "generic_rotations": "33",
+          "toffoli_like": "1413"
+        },
+        "mean_Toffoli_plus_T_quarter": "11315/8",
+        "mean_numeric": {
+          "T": 5.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1413.0
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 10,
+          "generic_rotations": 33,
+          "toffoli_like": 1511
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1265
+      },
+      "input_sha256": "5e3ef35df1977decf653e7425e110abad65b8bcca07eaa7c98c481e1ac760656",
+      "instructions": 53442,
+      "static_t": 1511,
+      "width": 37
+    },
+    "c/k14.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 4,
+        "mean": {
+          "T": "11/2",
+          "generic_rotations": "33",
+          "toffoli_like": "1410"
+        },
+        "mean_Toffoli_plus_T_quarter": "11291/8",
+        "mean_numeric": {
+          "T": 5.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1410.0
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 10,
+          "generic_rotations": 33,
+          "toffoli_like": 1509
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1258
+      },
+      "input_sha256": "0d96285ecdd8d281c4220097db12c42d4431c5a333fc34f817a4f479dfe75821",
+      "instructions": 54808,
+      "static_t": 1509,
+      "width": 37
+    },
+    "c/k15.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 4,
+        "mean": {
+          "T": "17/2",
+          "generic_rotations": "33",
+          "toffoli_like": "1408"
+        },
+        "mean_Toffoli_plus_T_quarter": "11281/8",
+        "mean_numeric": {
+          "T": 8.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1408.0
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 13,
+          "generic_rotations": 33,
+          "toffoli_like": 1507
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1264
+      },
+      "input_sha256": "a6d68e6a5c154759b38a726312eafbd67c4f388df1042a571f736be586bfc807",
+      "instructions": 54934,
+      "static_t": 1507,
+      "width": 37
+    },
+    "c/k16.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 5,
+        "mean": {
+          "T": "17/2",
+          "generic_rotations": "33",
+          "toffoli_like": "5631/4"
+        },
+        "mean_Toffoli_plus_T_quarter": "11279/8",
+        "mean_numeric": {
+          "T": 8.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1407.75
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 13,
+          "generic_rotations": 33,
+          "toffoli_like": 1509
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1266
+      },
+      "input_sha256": "a6191e45eeda7338ef6e24d2335ebfce8c724a618606f89b4c3a2ca21e233161",
+      "instructions": 57117,
+      "static_t": 1509,
+      "width": 37
+    },
+    "c/o03.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 4,
+        "mean": {
+          "T": "11/2",
+          "generic_rotations": "33",
+          "toffoli_like": "5737/4"
+        },
+        "mean_Toffoli_plus_T_quarter": "11485/8",
+        "mean_numeric": {
+          "T": 5.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1434.25
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 10,
+          "generic_rotations": 33,
+          "toffoli_like": 1530
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1265
+      },
+      "input_sha256": "a4c2e5f17120dc10bc177433b77a9aac58b69f8ad6fb74c8d8951e261c9677a1",
+      "instructions": 43150,
+      "static_t": 1530,
+      "width": 37
+    },
+    "c/out.kmx": {
+      "exact_expectation": {
+        "accounting": "exact Boolean guards; GF2-rank enumeration of affine leaves",
+        "assumptions": [
+          "Every active HMR measures a computational-basis wire and has a fair independent outcome.",
+          "Conditional costs count instruction execution, independently of quantum control values."
+        ],
+        "independent_condition_depth_not_assumed": true,
+        "maximum_rank_used": 10,
+        "mean": {
+          "T": "17/2",
+          "generic_rotations": "33",
+          "toffoli_like": "22501/16"
+        },
+        "mean_Toffoli_plus_T_quarter": "22535/16",
+        "mean_numeric": {
+          "T": 8.5,
+          "generic_rotations": 33.0,
+          "toffoli_like": 1406.3125
+        },
+        "official_verified": false,
+        "rank_cap": 12,
+        "static": {
+          "T": 13,
+          "generic_rotations": 33,
+          "toffoli_like": 1553
+        },
+        "status": "EXACT_EXPECTATION_FROM_CLASSICAL_GUARDS",
+        "syntactic_measurements": 1278
+      },
+      "input_sha256": "bb0d661114abbb4d43f8182c494338a7f06e6be098bab71ac283e5ac3224e3af",
+      "instructions": 60767,
+      "static_t": 1553,
+      "width": 37
+    }
+  }
+}

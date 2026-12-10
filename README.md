@@ -498,6 +498,20 @@ Its seven-bit projector span still has a working-precision floor of
 **0.08104 Ha**, so this checkpoint misses the loader build gate.
 [Companion budgets and omission evidence](docs/degree35-companion-resource-gates-10-12-2026-06-42-00.md#v245-chemistry-rows-and-resource-steps)
 
+Two seven-bit B111 searches lowered their unrestricted span floors to
+**0.04195 Ha** and **0.07106 Ha**. Cloud Shell reproduced both word tables
+exactly. With physical group assignments enforced, their working-precision
+floors were **0.08279 Ha** and **0.08219 Ha**, above the **0.020 Ha** limit.
+The best fixed-word B126 refit reached **0.02976 Ha**. A full local verifier
+run of the ThemBones-derived J6 loader family passed all **78,016**
+trajectories and priced at **274.54M**, compared with the v245 J5 control
+at **244.22M**. Rithvik Redrouthu’s Q37 inverse-square-root source replay
+passed **1,048,576** development trajectories and modeled **60,955.33**
+against the **56,000** allocation. The separate `alexon` Q51 circuit failed
+all **64** phase checks in the local panel. The best complete cloud
+comparison remains **33.20483975**.
+[Projector screens, source credits, and receipts](docs/degree35-quantized-projectors-10-12-2026-07-06-00.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

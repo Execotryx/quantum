@@ -1,5 +1,8 @@
 # Project instructions
 
+- Pin the starting angle words and group assignments for decoded projector
+  exchanges. Recheck the full span after each poll block and screen physical
+  group support before fitting channel weights or building ANGLE loaders.
 - The Codex operations plugin under `plugins/quantum-operations` delegates project
   commands; keep its catalog synchronized with the CLI. Its MCP dependency lock
   is separate from the scientific lock. Test its actual stdio protocol and Linux

@@ -1,0 +1,11 @@
+{
+  "driver_sha256": "7fb981769c3ccb7fbcd3e4c56040e50943a9b2ebdbc7e22814be758509713f3b",
+  "evaluations": 256,
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "initializer": "balanced group projection scored by the full two-body Gram residual",
+  "shape": [
+    9,
+    126,
+    45
+  ]
+}

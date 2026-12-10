@@ -1,0 +1,30 @@
+{
+  "backend_verifier_sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+  "expected_kmb_sha256": "d2148a7cd7a4d0a004eca1e7b18f9fd1282df4ed3be4a9aa970842f9119fa307",
+  "sample_driver_sha256": "b0dde4113ab46cf3af3e9716bade2bc96f32b339a9663ce771dd5d30ad24821d",
+  "seeds": [
+    35107,
+    35111
+  ],
+  "shots": 1048576,
+  "stage_paths": [
+    "a/out/invsqrt.kmx",
+    "b/out.kmx",
+    "c/k01.kmx",
+    "c/o03.kmx",
+    "c/k05.kmx",
+    "c/k07.kmx",
+    "c/k09.kmx",
+    "c/k11.kmx",
+    "c/k12.kmx",
+    "c/k13.kmx",
+    "c/k14.kmx",
+    "c/k15.kmx",
+    "c/k16.kmx",
+    "c/out.kmx"
+  ],
+  "width_cost_targets": [
+    56000,
+    55749.13
+  ]
+}
