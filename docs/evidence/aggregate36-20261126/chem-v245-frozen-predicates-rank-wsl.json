@@ -1,0 +1,92 @@
+[
+  {
+    "slot": 0,
+    "products": 245,
+    "product_span_rank_modulo_original_affine": 245,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 1,
+    "products": 240,
+    "product_span_rank_modulo_original_affine": 240,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 2,
+    "products": 205,
+    "product_span_rank_modulo_original_affine": 205,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 3,
+    "products": 200,
+    "product_span_rank_modulo_original_affine": 200,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 4,
+    "products": 205,
+    "product_span_rank_modulo_original_affine": 205,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 5,
+    "products": 240,
+    "product_span_rank_modulo_original_affine": 240,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 6,
+    "products": 205,
+    "product_span_rank_modulo_original_affine": 205,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 7,
+    "products": 239,
+    "product_span_rank_modulo_original_affine": 239,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 8,
+    "products": 205,
+    "product_span_rank_modulo_original_affine": 205,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 9,
+    "products": 199,
+    "product_span_rank_modulo_original_affine": 199,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 10,
+    "products": 199,
+    "product_span_rank_modulo_original_affine": 199,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 11,
+    "products": 238,
+    "product_span_rank_modulo_original_affine": 238,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 12,
+    "products": 205,
+    "product_span_rank_modulo_original_affine": 205,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 13,
+    "products": 199,
+    "product_span_rank_modulo_original_affine": 199,
+    "globally_dependent_products": 0
+  },
+  {
+    "slot": 14,
+    "products": 199,
+    "product_span_rank_modulo_original_affine": 199,
+    "globally_dependent_products": 0
+  }
+]

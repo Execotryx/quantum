@@ -460,3 +460,11 @@
 - An inverse-square-root phase-count bound checks the circular gap at
   every legal input. Bind the available exact phase grid and the measured
   arithmetic cost before pricing a fixed unguarded rotation schedule.
+- In a single phase band narrower than one exact-phase grid interval,
+  count only one available phase per fine-rotation pattern. Price the
+  retained classical guards using exact correlated-outcome probabilities.
+- A sparse chemistry omission bound counts the allowed supports per
+  projector group. Apply the same witness scaling to the required loss
+  and the Gram cap and treat the exclusion as working precision.
+- For a changed chemistry basis, compare the unrestricted continuous
+  and decoded spans before pricing a loader or refitting its weights.

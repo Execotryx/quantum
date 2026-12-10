@@ -46,7 +46,8 @@ def bind(path: Path) -> dict[str, str]:
     return {"path": str(path.resolve()), "sha256": sha256(path)}
 
 
-def polish(target: Floats, vectors: Floats, weights: Floats) -> tuple[Floats, Floats, int, list[float], bool]:
+def polish(target: Floats, vectors: Floats, weights: Floats, *, evaluations_limit: int = EVALUATIONS
+           ) -> tuple[Floats, Floats, int, list[float], bool]:
     split = vectors.size
     initial = np.concatenate((vectors.ravel(), weights.ravel()))
     norm = float(np.vdot(target, target))
@@ -60,7 +61,7 @@ def polish(target: Floats, vectors: Floats, weights: Floats) -> tuple[Floats, Fl
 
     def objective(flat: Floats) -> tuple[float, Floats]:
         nonlocal evaluations
-        if evaluations == EVALUATIONS:
+        if evaluations == evaluations_limit:
             raise EvaluationLimit
         evaluations += 1
         value, gv, gw = joint_residual(target, flat[:split].reshape(vectors.shape),
@@ -80,7 +81,7 @@ def polish(target: Floats, vectors: Floats, weights: Floats) -> tuple[Floats, Fl
 
     try:
         result = minimize(objective, initial, jac=True, method="L-BFGS-B", callback=checkpoint,
-                          options={"maxfun": EVALUATIONS, "maxiter": EVALUATIONS})
+                          options={"maxfun": evaluations_limit, "maxiter": evaluations_limit})
         checkpoint(result.x)
         converged = bool(result.success)
     except EvaluationLimit:

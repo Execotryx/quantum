@@ -1,0 +1,139 @@
+{
+  "classification": "local_read_only_v227_frobenius_resource_screen",
+  "date": "2026-12-10",
+  "commit": "528d87a",
+  "circuit_sha256": "6f292c66cf0b24c0c462aafbb499e050c5dd45274fa712bdcdcb59eb6679c03e",
+  "native_kmx_sha256": "f9604288b5e93b2d063d6c3b2b360d084bfc6fb4155b1838887dead1125e6e76",
+  "profile_sha256": "4ce52d9fe8023fcf8cf62dbc6dee489d2716627b130e8327f74699e6b3ab666f",
+  "width_witness_sha256": "af7ce80a497604834e48731593e88e37d342d193d3875045ee3d3e470149b6a1",
+  "registered_width_backend_sha256": "3d28f8897f156d78bb35ba35d0f79705cc254da82e892647e7a1dacae5629b2a",
+  "replay_driver_path": "quantum-v227-frob-native-window-rank-20261210.py",
+  "replay_driver_sha256": "9c91fdc99933127082ea4a4002dab5b9f6356925bb5d68ca13eba39f9c6c0de3",
+  "mac_screen_driver_sha256": "7ae5f2894cedaedf22441428c32944162c772b76cdeee2417715b239b9d1c88a",
+  "width_driver_sha256": "2b2c73d7e26c29552375222ac3d1a1a2608ad75cac6d39e685450ba9ec48d002",
+  "shots": 1024,
+  "weight": 35,
+  "seed": 35882,
+  "fixed_runtime_mask": true,
+  "active_hmr_outcome": 0,
+  "original_guard_islands": true,
+  "transparent_diagonal": true,
+  "per_window_substitution_ccx": 28,
+  "physical_input_rank_limit": 24,
+  "physical_output_rank_limit": 12,
+  "mutually_orthogonal_control_and_output_spaces": true,
+  "empirical_affine_control_rank_limit": 12,
+  "original_ceiling_ccx": 49687,
+  "affine_single_source_ceiling_ccx": 98,
+  "included_inactive_guard_ceiling_ccx": 14,
+  "required_contingent_approximate_mean_reduction": 12479,
+  "shortfall_at_optimistic_ceiling": 12381,
+  "matched_exit_matrices": 11,
+  "all_quantum_registers_restored": true,
+  "balanced_guard_stack": true,
+  "stages": [
+    {
+      "stage": "prefix",
+      "rank_24_ceiling": 0,
+      "affine_single_source_ceiling": 0,
+      "included_inactive_guard_ceiling": 0,
+      "exit_cut": "decoder/quantum_decoder_to_field_1",
+      "exit_900_by_1024_wire_matrix_sha256": "00e498a3847ecb6defb91161b6b482f2b0e84a374de235ff41d4bcb176317198",
+      "exit_matrix_matched_registered_witness": true
+    },
+    {
+      "stage": "quantum_decoder_to_field_1",
+      "rank_24_ceiling": 18000,
+      "affine_single_source_ceiling": 0,
+      "included_inactive_guard_ceiling": 0,
+      "exit_cut": "d16/field_1_entry",
+      "exit_900_by_1024_wire_matrix_sha256": "13084a5cc428444962047f07483dde02e11362d91cc1403c7a9fe2c6fcb95252",
+      "exit_matrix_matched_registered_witness": true
+    },
+    {
+      "stage": "field_1_entry",
+      "rank_24_ceiling": 14,
+      "affine_single_source_ceiling": 0,
+      "included_inactive_guard_ceiling": 0,
+      "exit_cut": "decoder/field_1_to_field_2",
+      "exit_900_by_1024_wire_matrix_sha256": "aba7f9bb723d4f5d89b079e542bd91ecb8f8929f8973bfb5f13855a08fa3b449",
+      "exit_matrix_matched_registered_witness": true
+    },
+    {
+      "stage": "field_1_to_field_2",
+      "rank_24_ceiling": 224,
+      "affine_single_source_ceiling": 0,
+      "included_inactive_guard_ceiling": 0,
+      "exit_cut": "d16/field_2_entry",
+      "exit_900_by_1024_wire_matrix_sha256": "29abab7ba08d7412bbd4decd9e5ff950f0f88a581181507ac26fa259e9ce2231",
+      "exit_matrix_matched_registered_witness": true
+    },
+    {
+      "stage": "field_2_entry",
+      "rank_24_ceiling": 28,
+      "affine_single_source_ceiling": 0,
+      "included_inactive_guard_ceiling": 0,
+      "exit_cut": "decoder/field_2_to_root_1330_phase",
+      "exit_900_by_1024_wire_matrix_sha256": "7a83cd3a1189163618cd85d3629e8d95a6452cf012284ae4d562000ad151d4f5",
+      "exit_matrix_matched_registered_witness": true
+    },
+    {
+      "stage": "field_2_to_root_1330_phase",
+      "rank_24_ceiling": 6279,
+      "affine_single_source_ceiling": 0,
+      "included_inactive_guard_ceiling": 0,
+      "exit_cut": "decoder/root_1330_phase_to_field_3",
+      "exit_900_by_1024_wire_matrix_sha256": "0eab85f1a69434029f012c24afbdc3ae6f62f5ba6a8091a60e54ef826929fd7b",
+      "exit_matrix_matched_registered_witness": true
+    },
+    {
+      "stage": "root_1330_phase_to_field_3",
+      "rank_24_ceiling": 3986,
+      "affine_single_source_ceiling": 0,
+      "included_inactive_guard_ceiling": 0,
+      "exit_cut": "d16/field_3_entry",
+      "exit_900_by_1024_wire_matrix_sha256": "1088e8bf3ee8f63a06874cf8144b2250113d6fb60de88a57411ef2cfd954153b",
+      "exit_matrix_matched_registered_witness": true
+    },
+    {
+      "stage": "field_3_entry",
+      "rank_24_ceiling": 14,
+      "affine_single_source_ceiling": 0,
+      "included_inactive_guard_ceiling": 0,
+      "exit_cut": "decoder/field_3_to_field_4",
+      "exit_900_by_1024_wire_matrix_sha256": "3b545b38bd8f79082cc207babd83c8b6b58bc7664400fd4922ca208aebbd6085",
+      "exit_matrix_matched_registered_witness": true
+    },
+    {
+      "stage": "field_3_to_field_4",
+      "rank_24_ceiling": 1498,
+      "affine_single_source_ceiling": 0,
+      "included_inactive_guard_ceiling": 0,
+      "exit_cut": "d16/field_4_entry",
+      "exit_900_by_1024_wire_matrix_sha256": "372a8de167b2e271f851003bf7398f1516a70096a2be7a0423048287e9cc3691",
+      "exit_matrix_matched_registered_witness": true
+    },
+    {
+      "stage": "field_4_entry",
+      "rank_24_ceiling": 14,
+      "affine_single_source_ceiling": 0,
+      "included_inactive_guard_ceiling": 0,
+      "exit_cut": "decoder/decoder_return",
+      "exit_900_by_1024_wire_matrix_sha256": "ea871bf8d1a0de56451a8cc7678756e8cac68e28a2c595fe4e7c6907d8c6a284",
+      "exit_matrix_matched_registered_witness": true
+    },
+    {
+      "stage": "decoder_return",
+      "rank_24_ceiling": 19630,
+      "affine_single_source_ceiling": 98,
+      "included_inactive_guard_ceiling": 14,
+      "exit_cut": "output",
+      "exit_900_by_1024_wire_matrix_sha256": "00e498a3847ecb6defb91161b6b482f2b0e84a374de235ff41d4bcb176317198",
+      "exit_matrix_matched_registered_witness": true
+    }
+  ],
+  "method": "For each eligible CCX window, add its two actual control truth vectors across 1024 shots to the suffix basis after subtracting their first-shot values. Intersect the rank-12 boundary with the existing structural window boundary. Dynamic programming maximizes disjoint savings, giving each eligible window length minus 28. Inactive original guards provide no counterexample and retain their static opportunity.",
+  "scope": "A fixed replacement under its original guard requires all original controls to factor affinely through one 12-bit field word. The counterexamples disprove that condition for discarded windows even if two separate physical banks carried the proposed word and Frobenius image. Surviving windows have no proved field identity or emitted saving. The screen does not address cancellations among independent control terms, a new runtime selector, cuts crossed by a different algorithm, or a cheaper primitive. The postselected replay checks value trajectories. The registered independent native replay supplies the existing phase check.",
+  "receipt_source": "Recorded from the completed local WSL replay stdout. All 11 exit digests were equality-checked during execution against the registered witness.",
+  "raw_local_receipt_sha256": "56fa7a877160f3d313faf08077c8cbb82af2e007d08d1dd23e3114c9b96fe297"
+}

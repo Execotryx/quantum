@@ -467,13 +467,13 @@ savings in that scope. Google Cloud reproduced the bound.
 · [Native DQI screen](docs/degree35-native-arithmetic-screens-10-12-2026-06-22-00.md#direct-field-products-in-the-public-v227-dqi-decoder)
 
 **Ertuğrul Özer**'s Q36 inverse-square-root circuit and **Márcio Santos**'s
-retuned version differ at 29 angles with identical arithmetic. At least
-**19** fine rotations are needed on the fixed unguarded schedule. The
-optimistic cost floor with the measured arithmetic is **56,024.86**,
-above the **56,000** development allocation. The symbolic reuse pass
-retained Q36 and reproduced the same executed arithmetic over the
-development sample.
-[Phase bound, cloud receipt and credits](docs/degree35-native-arithmetic-screens-10-12-2026-06-22-00.md#fine-rotation-count-in-the-public-q36-inverse-square-root)
+retuned version differ at 29 angles with identical arithmetic. The
+eighth-turn phase-band proof requires at least **22** unconditional
+fine rotations. **Syed Asad Ali**'s exact guard counter gives an
+optimistic cost floor of **56,855.72** for that schedule, above the
+**56,000** development allocation. The fixed-outcome width replay
+also found affine rank 36 at multiple cuts.
+[Phase bound, cloud receipt and credits](docs/degree35-companion-resource-gates-10-12-2026-06-42-00.md#q36-stage-profile-and-phase-band)
 
 The public v245 chemistry family passed all **78,016** cloud verifier
 trajectories and lowered cost from **249.04M** to **244.22M** at 405
@@ -489,6 +489,14 @@ opens a modeled cost floor of **228.783M**. The registered cloud refit
 reached **0.04206568 Ha** two-body residual against the **0.020 Ha**
 accuracy limit. The checkpoint remains in development evidence.
 [v245 channel-compression screen](docs/degree35-v245-channel-compression-10-12-2026-05-59-00.md)
+
+At 111 rows per group the v245 PREPARE model permits **3,066** ANGLE
+gates per pass at the 230M allocation. The cloud-reproduced frozen
+dictionary bound is **0.02330 Ha**, above the **0.020 Ha** accuracy
+limit. The first movable fit reached **0.06695 Ha** in both environments.
+Its seven-bit projector span still has a working-precision floor of
+**0.08104 Ha**, so this checkpoint misses the loader build gate.
+[Companion budgets and omission evidence](docs/degree35-companion-resource-gates-10-12-2026-06-42-00.md#v245-chemistry-rows-and-resource-steps)
 
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
