@@ -511,3 +511,6 @@
 - At a Q35 return cut, validate any fitted phase polynomial over the
   complete registered domain and keep later classical readers intact.
   An affine ANGLE address fold binds its exact row order and legal range.
+- When joining Q35 slices, carry the physical-to-logical map across
+  unconditional swaps. Prove the clean coordinates at the join and
+  confirm that any removed measurement result has no later reader.

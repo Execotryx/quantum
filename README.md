@@ -607,6 +607,14 @@ the measured projectors. These results narrow the return and loader
 designs that can reach the combined budget.
 [Guard, loader and constrained refit comparisons](docs/degree35-guard-and-angle-layout-10-12-2026-09-53-57.md)
 
+The connected **35-wire** return spans lines **12,093–12,435** and
+preserves phase, mapped outputs and the live measurement bits in the
+official Kickmix checks. Its mean charge is **66** versus **14** originally.
+With the projected B64 chemistry price, the rebuilt Q37 alternative
+needs about **4.24** fewer mean gate equivalents or a further chemistry
+saving.
+[Integrated return and portfolio price comparison](docs/degree35-integrated-return-and-source-budget-10-12-2026-10-15-14.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh
