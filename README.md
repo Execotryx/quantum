@@ -778,6 +778,11 @@ separate.
 [New OpenSpec tasks](openspec/changes/implement-angle-writer-consumption/tasks.md) ·
 [Final review and reproducible inputs](docs/evidence/angle-writer-review-20261210/README.md)
 
+**2026-12-10 22:58:04 +05:00 — certified submission workflow.**
+The ANGLE submission workflow publishes the frozen ZIP after the full metric
+and independent confirmation pass the portfolio audit.
+[Certification handoff and artifact download](docs/angle-research/certified-submission-action-10-12-2026-22-58-04.md)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 

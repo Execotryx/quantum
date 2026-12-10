@@ -443,3 +443,6 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
 - Canonicalize recovery in the common affine frame before pricing or
   leasing a word. Price the same restored factor schedule that is emitted.
   Bind a writer floor to its cache and transition premises before applying it.
+- Publish an ANGLE submission artifact only after the paired portfolio-v5 audit.
+  Bind the intake bundle by SHA-256 and retain the frozen submission ZIP bytes
+  from both verifier roles. Keep signed download URLs in GitHub Actions secrets.
