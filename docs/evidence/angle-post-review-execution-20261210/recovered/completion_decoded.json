@@ -1,0 +1,46 @@
+{
+  "candidate": {
+    "metrics": {
+      "E_SOS": -22144.188248005,
+      "E_gap": 3.914898005001305,
+      "Lambda": 289.17592509550525,
+      "error_1": 0.019999990000000512,
+      "error_2": 0.019903430876783805,
+      "gap_in_domain": true,
+      "lambda_eff": 47.42216863569229
+    },
+    "official_numeric_pass": true,
+    "slack": {
+      "E_gap": 5.0013051478003945e-09,
+      "Lambda": 240.17592509550525,
+      "error_1": 9.999999488197187e-09,
+      "error_2": 9.65691232161954e-05
+    }
+  },
+  "control": {
+    "metrics": {
+      "E_SOS": -22144.188248005,
+      "E_gap": 3.914898005001305,
+      "Lambda": 289.17592509550525,
+      "error_1": 0.019999990000000512,
+      "error_2": 0.019903430876783805,
+      "gap_in_domain": true,
+      "lambda_eff": 47.42216863569229
+    },
+    "official_numeric_pass": true,
+    "slack": {
+      "E_gap": 5.0013051478003945e-09,
+      "Lambda": 240.17592509550525,
+      "error_1": 9.999999488197187e-09,
+      "error_2": 9.65691232161954e-05
+    }
+  },
+  "metric_differences": {
+    "E_SOS": 0.0,
+    "E_gap": 0.0,
+    "Lambda": 0.0,
+    "error_1": 0.0,
+    "error_2": 0.0,
+    "lambda_eff": 0.0
+  }
+}

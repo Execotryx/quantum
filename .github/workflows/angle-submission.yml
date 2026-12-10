@@ -1,0 +1,79 @@
+name: ANGLE certified submission
+
+on:
+  push:
+    branches:
+      - codex/angle-research-foundation
+    paths:
+      - configs/angle-submission.json
+      - .github/workflows/angle-submission.yml
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check for a certification handoff
+        id: handoff
+        shell: bash
+        run: |
+          if [[ -f configs/angle-submission.json ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Waiting for a certified ANGLE portfolio handoff." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.handoff.outputs.ready == 'true'
+        with:
+          python-version: '3.13'
+
+      - name: Install locked audit dependencies
+        if: steps.handoff.outputs.ready == 'true'
+        shell: bash
+        run: |
+          python -m pip install uv==0.13.4
+          uv sync --frozen --no-dev
+
+      - name: Download the certification bundle
+        if: steps.handoff.outputs.ready == 'true'
+        env:
+          ANGLE_CERTIFICATION_BUNDLE_URL: ${{ secrets.ANGLE_CERTIFICATION_BUNDLE_URL }}
+        shell: bash
+        run: |
+          if [[ -z "$ANGLE_CERTIFICATION_BUNDLE_URL" ]]; then
+            echo "::error::Set the ANGLE_CERTIFICATION_BUNDLE_URL secret to the certification bundle's HTTPS download URL."
+            exit 1
+          fi
+          curl --globoff --fail --silent --show-error --location --max-redirs 3 \
+            --proto '=https' --proto-redir '=https' --retry 2 \
+            --connect-timeout 20 --max-time 900 --max-filesize 8589934592 \
+            --output "$RUNNER_TEMP/angle-certification.zip" \
+            --url "$ANGLE_CERTIFICATION_BUNDLE_URL"
+
+      - name: Audit both certification roles and stage the submission
+        if: steps.handoff.outputs.ready == 'true'
+        shell: bash
+        run: |
+          uv run --no-sync python -m tools.angle_submission \
+            "$RUNNER_TEMP/angle-certification.zip" configs/angle-submission.json \
+            "$RUNNER_TEMP/angle-delivery"
+
+      - name: Upload the certified submission and certificate
+        if: steps.handoff.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: angle-certified-submission-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/angle-delivery/submission.zip
+            ${{ runner.temp }}/angle-delivery/certificate.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

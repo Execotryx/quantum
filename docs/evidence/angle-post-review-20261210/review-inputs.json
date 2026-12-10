@@ -1,0 +1,251 @@
+{
+  "schema": "angle-post-review-planning-inputs-v1",
+  "artifact_kind": "planning_provenance_not_scientific_admission",
+  "date": "2026-12-10",
+  "timezone": "Asia/Almaty",
+  "reviewed_repository_commit": "7036b8fb57c495807b6c766a41fb0a8f03201a38",
+  "target_branch": "codex/angle-research-foundation",
+  "files": [
+    {
+      "path": "docs/evidence/angle-post-review-20261210/final-synthesis.md",
+      "source_filename": "quantum-postplan-synthesis-2026-12-10.md",
+      "sha256": "7ee35254256228a130c85c98b4484b83fb5964a2d3d5d5d67673fba4857c5283",
+      "bytes": 44782,
+      "source_sha256": "272b4e3eb096d22cbe045fdbf22de00c7db8d3c01b2a429486397f4d83aa117c",
+      "source_archive_entry": "postplan-synthesis-2026-12-10/quantum-postplan-synthesis-2026-12-10.md",
+      "rendering_transform": "Replaced metadata-header Markdown trailing-space hard breaks with blank lines; scientific body unchanged. Exact original bytes remain in the bound audit archive."
+    },
+    {
+      "path": "docs/evidence/angle-post-review-20261210/research-audit.zip",
+      "source_filename": "quantum-postplan-synthesis-audit-2026-12-10.zip",
+      "sha256": "19a8e6470e68fa260fbeb03e6d7d98ec392ff8932803e1a5ed9a10a5fac29541",
+      "bytes": 758822
+    },
+    {
+      "path": "docs/evidence/angle-post-review-20261210/research-audit.manifest.json",
+      "source_filename": "quantum-postplan-synthesis-audit-2026-12-10.manifest.json",
+      "sha256": "57c05d2f7dc882741b077c90147eb0b1bd1f344b38ad125f34a1557a33fe0930",
+      "bytes": 36617
+    }
+  ],
+  "coverage": {
+    "baseline_claims": 37,
+    "source_identities": 134,
+    "synthesized_claims": 18,
+    "pre_challenge_issues": 20,
+    "priority_questions": 7,
+    "stage4_updates": 9,
+    "task_counts": {
+      "checked": 108,
+      "unchecked": 25
+    }
+  },
+  "basis": {
+    "synthesis": "docs/evidence/angle-post-review-20261210/final-synthesis.md",
+    "archive": "docs/evidence/angle-post-review-20261210/research-audit.zip",
+    "archive_manifest": "docs/evidence/angle-post-review-20261210/research-audit.manifest.json"
+  },
+  "archive_entry_points": {
+    "structured_findings": "quantum-postplan-findings-2026-12-10.json",
+    "fresh_challenge": "postplan-synthesis-2026-12-10/challenge/challenge-report.md",
+    "fresh_adjudication": "postplan-synthesis-2026-12-10/challenge/adjudication.json",
+    "source_index": "postplan-synthesis-2026-12-10/intake/baseline/source_index.json",
+    "capacity": "postplan-synthesis-2026-12-10/challenge/capacity/results.json",
+    "recovery": "postplan-synthesis-2026-12-10/challenge/recovery/results.json",
+    "general_quadratic_compiler": "focused-research-investigator-2026-12-10/compiler/",
+    "selected_shear": "research-investigator-review-2026-12-10/circuit_bounds/",
+    "real_cli_fixture": "research-investigator-review-2026-12-10/evidence_economics/unredirected_cli_envelope.json"
+  },
+  "missing_primary_inputs": [
+    {
+      "role": "original_padded_npz",
+      "original_repository_path": "runs/aggregate36-public-v245/chemistry/b128-compact-header-wsl/b128-padded.npz",
+      "expected_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+      "review_status": "absent_at_registered_review_path",
+      "availability_must_be_rechecked_before_execution": true
+    },
+    {
+      "role": "completion_attempt",
+      "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/receipt.json",
+      "expected_sha256": "3c091916fcf8dbaa4c536b29ce667033490dd30bddb4dce7f5cb5b058fa4e8af",
+      "review_status": "absent_at_registered_review_path",
+      "availability_must_be_rechecked_before_execution": true
+    },
+    {
+      "role": "completion_algebra",
+      "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/algebra.json",
+      "expected_sha256": "b3da8098eeec314c0ed0af78d221927476a5fab90419d7ca80f7ddd7b07ca16e",
+      "review_status": "absent_at_registered_review_path",
+      "availability_must_be_rechecked_before_execution": true
+    },
+    {
+      "role": "completion_decoded",
+      "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/decoded.json",
+      "expected_sha256": "7c160a38ae6b1e80147442ef0255317ee41f12e6edf5872093cd8322841deb4f",
+      "review_status": "absent_at_registered_review_path",
+      "availability_must_be_rechecked_before_execution": true
+    },
+    {
+      "role": "completed_research_npz",
+      "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/candidate-table.npz",
+      "expected_sha256": "8135499808c04fd940b2a5663581d1d6e8f4872d5a93e6d1bc984d953e0a9004",
+      "review_status": "absent_at_registered_review_path",
+      "availability_must_be_rechecked_before_execution": true
+    },
+    {
+      "role": "completed_official_npz",
+      "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/submission.npz",
+      "expected_sha256": "84122b5e71904c3d85dbd8eb7880ed81b7d5f85d681a7b695affee33291d9b8d",
+      "review_status": "absent_at_registered_review_path",
+      "availability_must_be_rechecked_before_execution": true
+    },
+    {
+      "role": "official_circuits",
+      "original_repository_path": "vendor/official/verifiers/dfthcsos/scoreinfra/circuits.py",
+      "expected_sha256": "fc027b52fdcebe14404f403a089122485d097ed65d03e6d989623d620b1ab68c",
+      "review_status": "absent_at_registered_review_path",
+      "availability_must_be_rechecked_before_execution": true
+    },
+    {
+      "role": "native_kickmix",
+      "original_repository_path": "vendor/official/kickmix/kickmix.so",
+      "expected_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+      "review_status": "absent_at_registered_review_path",
+      "availability_must_be_rechecked_before_execution": true
+    },
+    {
+      "role": "backend_config",
+      "original_repository_path": "vendor/backend.json",
+      "expected_sha256": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+      "review_status": "absent_at_registered_review_path",
+      "availability_must_be_rechecked_before_execution": true
+    },
+    {
+      "role": "official_metric",
+      "original_repository_path": "vendor/metric/google-quantum-ai-metric.ipynb",
+      "expected_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+      "review_status": "absent_at_registered_review_path",
+      "availability_must_be_rechecked_before_execution": true
+    },
+    {
+      "role": "completion_audit",
+      "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-audit-01/receipt.json",
+      "expected_sha256": "36c162b3cbaff0bf61fa3212c2d612632ec049a774378f2c1208f31787b2f0a5",
+      "review_status": "hash_listed_original_bytes_not_recovered",
+      "availability_must_be_rechecked_before_execution": true
+    }
+  ],
+  "conditional_cost_cases": {
+    "charged_unit": "Toffoli-like charge; construction probes count CCX in their declared grammar",
+    "traversal": "One visit of all five members; the same members serve the return in reversed order",
+    "selected_encoding_decode": 560,
+    "held_routing": 80,
+    "fixed_nonwriter_subtotal_per_traversal": 640,
+    "projected_rank_sum": 967,
+    "cases": [
+      {
+        "capacity": 6,
+        "mixed_floor_per_member": 162,
+        "repeat_plus_mixed_floor_per_member": 164,
+        "per_traversal": {
+          "all_preparation_free": 1450,
+          "first_low_creations_only": 1745,
+          "first_low_and_high_creations": 1815
+        },
+        "combined": {
+          "all_preparation_free": 2900,
+          "first_low_creations_only": 3490,
+          "first_low_and_high_creations": 3630
+        },
+        "excludes_held_sum": {
+          "all_preparation_free": true,
+          "first_low_creations_only": true,
+          "first_low_and_high_creations": true
+        },
+        "combined_floor_minus_sum_cap_exact": {
+          "all_preparation_free": "93042845809170801406106783786548775211495628531209952/233029415298307618550116011457479067038719762966125",
+          "first_low_creations_only": "230530200835172296350675230546461424764340288681223702/233029415298307618550116011457479067038719762966125",
+          "first_low_and_high_creations": "263154318976935362947691472150508494149761055496481202/233029415298307618550116011457479067038719762966125"
+        }
+      },
+      {
+        "capacity": 7,
+        "mixed_floor_per_member": 139,
+        "repeat_plus_mixed_floor_per_member": 139,
+        "per_traversal": {
+          "all_preparation_free": 1335,
+          "first_low_creations_only": 1620,
+          "first_low_and_high_creations": 1690
+        },
+        "combined": {
+          "all_preparation_free": 2670,
+          "first_low_creations_only": 3240,
+          "first_low_and_high_creations": 3380
+        },
+        "excludes_held_sum": {
+          "all_preparation_free": true,
+          "first_low_creations_only": true,
+          "first_low_and_high_creations": true
+        },
+        "combined_floor_minus_sum_cap_exact": {
+          "all_preparation_free": "39446080290560049139580101151328589792590083049001202/233029415298307618550116011457479067038719762966125",
+          "first_low_creations_only": "172272847010595391713146227682091658004660347939692452/233029415298307618550116011457479067038719762966125",
+          "first_low_and_high_creations": "204896965152358458310162469286138727390081114754949952/233029415298307618550116011457479067038719762966125"
+        }
+      },
+      {
+        "capacity": 8,
+        "mixed_floor_per_member": 121,
+        "repeat_plus_mixed_floor_per_member": 121,
+        "per_traversal": {
+          "all_preparation_free": 1245,
+          "first_low_creations_only": 1530,
+          "first_low_and_high_creations": 1600
+        },
+        "combined": {
+          "all_preparation_free": 2490,
+          "first_low_creations_only": 3060,
+          "first_low_and_high_creations": 3200
+        },
+        "excludes_held_sum": {
+          "all_preparation_free": false,
+          "first_low_creations_only": true,
+          "first_low_and_high_creations": true
+        },
+        "combined_floor_minus_sum_cap_exact": {
+          "all_preparation_free": "-2499214463135322199440780911017642274379474284901298/233029415298307618550116011457479067038719762966125",
+          "first_low_creations_only": "130327552256900020374125345619745425937690790605789952/233029415298307618550116011457479067038719762966125",
+          "first_low_and_high_creations": "162951670398663086971141587223792495323111557421047452/233029415298307618550116011457479067038719762966125"
+        }
+      }
+    ],
+    "premises": [
+      "Inherited actual-table transition ranks, same completion support and same constant global word map; projected sum 967",
+      "Same folded low-six chart; individual natural low caches, pure separated high/low controls and fixed output direction per mixed event",
+      "At most the stated number of live nonlinear low caches throughout counted mixed events",
+      "The supplied 640 frame/router block is disjoint from writer events; no fusion or shared products",
+      "The first-low row additionally charges distinct first creation of each of 57 nonlinear low monomials and necessary repeats in each member",
+      "The full row additionally charges 14 distinct first high creations per member",
+      "Clean member endpoints and same-member visits; static charges transfer to means only for unconditional events or an independently justified branchwise bound"
+    ],
+    "costs_are_achieved_candidates": false,
+    "eight_is_a_universal_capacity_maximum": false
+  },
+  "held_economics": {
+    "directional_sum_cap_exact": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+    "decimal_prefix": "2500.724888357703710041",
+    "largest_equal_integer_allowance": 1250,
+    "optional_reserve_largest_equal_integer_allowance": 1014,
+    "companion_scope": "Measured Q37 and measured DQI development observations",
+    "whole_task_Q": 478,
+    "fixed_non_ANGLE_T": 6924,
+    "tuple_qualified": false,
+    "threshold_headroom_companion_product_ppm_approx": "76.9194"
+  },
+  "qualification": {
+    "new_native_result": false,
+    "new_complete_writer": false,
+    "new_source_qualified_tuple": false,
+    "importing_this_archive_closes_implementation_tasks": false
+  }
+}

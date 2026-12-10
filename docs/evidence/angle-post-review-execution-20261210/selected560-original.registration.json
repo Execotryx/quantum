@@ -1,0 +1,45 @@
+{
+  "audit_sha256": "19a8e6470e68fa260fbeb03e6d7d98ec392ff8932803e1a5ed9a10a5fac29541",
+  "candidate": {
+    "changed_premise": "prefix products with direct address-only XOR fanout replace the separated natural cache-incidence grammar",
+    "encoding": "selected560",
+    "width": 128,
+    "writer": "folded_xor_prefix_trie"
+  },
+  "control": {
+    "encoding": "saved_global_affine",
+    "width": 124,
+    "writer": "folded_xor_prefix_trie"
+  },
+  "directional_allowance": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+  "execution_revision": "e77135d01f2693a06563ead5bd992ba6e4619939",
+  "format": "angle-selected-writer-screen-v1",
+  "held_inputs_sha256": "ab2a316232d460aacc080664a7e1281aa92ff7f4c71baed5413d36374fb66b51",
+  "lane": "original",
+  "limits": {
+    "candidate_schedules": 1,
+    "native_families": 0,
+    "process_tree_bytes": 4294967296,
+    "retained_bytes": 2147483648,
+    "seconds_per_slot": 1200,
+    "slots": 5,
+    "workers": 1
+  },
+  "source_files": {
+    "src/qcompile/chemistry/common_recovery.py": "3d01349669ea31b072b68f41b020eefeb14e03baf461180200fc2ffa88447226",
+    "src/qcompile/chemistry/endpoint_composition.py": "50cea3e9508820cfd086e05d771ec85a488bc01e8e371accb9d7d4bd3f015f4a",
+    "src/qcompile/chemistry/endpoint_frames.py": "b0eb3689f214d966ef74097f7171cc7cbaf53b95729fcea53db8c2eadb8b3495",
+    "src/qcompile/chemistry/endpoint_shear.py": "94e3b5223b43c00dee8a6326c9a096981989a56e651ceac333c9e9ce869738e8",
+    "src/qcompile/chemistry/quadratic_compiler.py": "d22814f8d28b7b6cf56bcb7217a3f7ac3abd0fc35ccb5f1cf6ede8b3e2a31b3e",
+    "src/qcompile/chemistry/representation.py": "66031849c8610c475e7a41032525dcb3f8a7a020f167fc099467c41c73e3d76d",
+    "src/qcompile/io.py": "3e57d2157e53bcb123782f31ab1337b33fea3f5a7a467587fc919f4743c279d5",
+    "src/qcompile/portfolio.py": "0881b5162996dc600e563b34a43bcaa81504fae5cb114b47f578d129e655cf7d",
+    "src/qcompile/reference/scoring.py": "1c95cd1f109772be8069a50e14628411b7da9bc52e1f3011b3c98b66e9fe4383",
+    "tools/chem_angle_router_workspace.py": "ad7154cd40b80b75078181dcea04703e125f8963a1e136a8b98e23f14f6a6830",
+    "tools/chem_angle_selected_screen.py": "d1d2ce69f96e58cc339ca6c1f6ae0d223353a58f8b44393b105e8c82d3574fce",
+    "tools/chem_b128_pad_address.py": "c5a6a0fc8e2fb70f4e3d7bb7b976ae8299b041c10e5a9310601b4e9cb9edcfd5",
+    "uv.lock": "4f06a31150b1944e0818a5260aedee16c28cbfd233dd0baa4f7d0ce03b657ea8"
+  },
+  "table_repository_path": "runs/aggregate36-public-v245/chemistry/b128-compact-header-wsl/b128-padded.npz",
+  "table_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca"
+}

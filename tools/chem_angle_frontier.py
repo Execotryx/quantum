@@ -3,8 +3,10 @@
 import argparse
 import math
 import shutil
-from dataclasses import dataclass
+import sys
+from dataclasses import dataclass, replace
 from fractions import Fraction
+from importlib import import_module
 from itertools import product as combinations
 from math import prod
 from pathlib import Path
@@ -13,16 +15,17 @@ from typing import Any
 import numpy as np
 
 from qcompile.chemistry.loaders import family
+from qcompile.errors import BlockedError
 from qcompile.io import identity, positive_int, read_json, sha256, write_json
-from qcompile.official import compare_backend_inventories
-from qcompile.portfolio import cost_product_ceiling, is_digest
-from tools.banked_chemistry import backend
-from tools.chem_angle_research import check_stage, verify_registration
+from qcompile.official import compare_backend_inventories, validate_backend
+from qcompile.portfolio import bind_lineage, cost_product_ceiling, is_digest
+from tools.chem_angle_research import BACKEND_CONFIG, FORMAT, check_stage, verify_registration
 from tools.degree35_budget import (
     CURRENT_FREEZE,
     DEFAULT_MARGIN,
     ROOT,
     allowance,
+    check_input_paths,
     receipt_cost,
     trusted_registration,
     verify_current_freeze,
@@ -71,6 +74,8 @@ class FrontierEntry:
     receipt_sha256: str
     source_sha256: str | None = None
     builds: tuple[str, str] | None = None
+    qualification: "VerifiedSource | None" = None
+    member_inventory: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
         if self.benchmark not in {"invsqrt", "dfthcsos", "dqi"} or not all(is_digest(item) for item in (
@@ -80,10 +85,98 @@ class FrontierEntry:
         if self.evidence not in allowed or self.role not in {"development", "metric", "confirmation"}:
             raise ValueError("Invalid evidence class or observation role")
         receipt_cost(self.cost)
-        if self.evidence == "source_qualified" and (
-                not is_digest(self.source_sha256) or not self.builds or len(set(self.builds)) != 2
-                or not all(is_digest(digest) for digest in self.builds)):
-            raise ValueError("Source qualification requires two independent matching build receipts")
+        if self.evidence == "source_qualified":
+            proof = self.qualification
+            if (
+                not isinstance(proof, VerifiedSource)
+                or getattr(proof, "binding", None) != _source_binding(self)
+                or self.source_sha256 != proof.source_sha256
+                or self.builds != proof.builds
+            ):
+                raise ValueError("Source qualification requires two independent matching build receipts validated by the lineage gate")
+
+@dataclass(frozen=True, init=False)
+class VerifiedSource:
+    binding: tuple[str, str, str, str, str, Fraction, tuple[tuple[str, str], ...]]
+    source_sha256: str
+    builds: tuple[str, str]
+
+
+def qualified_source(entry: FrontierEntry, root: Path, path: Path, expected_sha256: str) -> FrontierEntry:
+    """Bind the existing portfolio lineage to audited independent build evidence."""
+    record = trusted_registration(path, expected_sha256)
+    if entry.evidence != "official_component" or (
+        record.get("format") != "angle-audited-source-builds-v1"
+        or record.get("outcome") != "completed"
+        or record.get("observation") != {
+            "benchmark": entry.benchmark,
+            "artifact_sha256": entry.artifact_sha256,
+            "receipt_sha256": entry.receipt_sha256,
+            "backend_inventory_sha256": entry.compatibility,
+            "role": entry.role,
+            "exact_cost": str(receipt_cost(entry.cost)),
+        }
+    ):
+        raise ValueError("Source qualification does not bind the measured component")
+    refs = record["build_evidence"]
+    if len(refs) != 2 or len({ref["path"] for ref in refs}) != 2 or len({ref["sha256"] for ref in refs}) != 2:
+        raise ValueError("Source qualification requires two independent matching build receipts")
+    lineage = record["lineage"]
+    check_input_paths(
+        root, {lineage["path"]: lineage["sha256"], **{ref["path"]: ref["sha256"] for ref in refs}}
+    )
+    lineage_path = root / lineage["path"]
+    declarations = trusted_registration(lineage_path, lineage["sha256"])
+    # The previously trusted owner accepts these same complete member and receipt records.
+    for declaration in declarations.values():
+        for name in (declaration["source"], *declaration["builds"]):
+            if not (lineage_path.parent / name).resolve().is_relative_to(root.resolve()):
+                raise ValueError("Source lineage escapes the registered root")
+    members = record["members"]
+    bound = bind_lineage(lineage_path, members, minimum_score=35, inclusive=True)["components"][entry.benchmark]
+    if entry.benchmark in {"dqi", "invsqrt"} and bound["members"][f"{entry.benchmark}.kmb"] != entry.artifact_sha256:
+        raise ValueError("Source build members differ from the measured artifact")
+    if entry.benchmark == "dfthcsos" and dict(entry.member_inventory) != bound["members"]:
+        raise ValueError("Source build members differ from the measured chemistry submission")
+    if bound["build_receipt_sha256"] != [ref["sha256"] for ref in refs]:
+        raise ValueError("Build receipts differ from the reviewed portfolio lineage")
+    invocations = []
+    directories = []
+    for ref in refs:
+        build = trusted_registration(root / ref["path"], ref["sha256"])
+        directory = (root / build["output_directory"]).resolve()
+        invocation = build.get("invocation_sha256")
+        if (
+            build.get("build_mode") != "clean_source"
+            or build.get("outcome") != "completed"
+            or not is_digest(invocation)
+            or not directory.is_relative_to(root.resolve())
+            or not directory.is_dir()
+        ):
+            raise ValueError("A build lacks independent clean source execution evidence")
+        for name, digest in bound["members"].items():
+            artifact = directory / name
+            if not artifact.is_file() or sha256(artifact) != digest:
+                raise ValueError("Independent source build artifact differs from the declared member")
+            if directories and artifact.samefile(directories[0] / name):
+                raise ValueError("Independent source builds share a physical output file")
+        invocations.append(invocation)
+        directories.append(directory)
+    if len(set(directories)) != 2 or len(set(invocations)) != 2:
+        raise ValueError("A copied or renamed receipt is not an independent source build")
+    proof = object.__new__(VerifiedSource)
+    object.__setattr__(proof, "binding", _source_binding(entry))
+    object.__setattr__(proof, "source_sha256", bound["source_sha256"])
+    builds = tuple(bound["build_receipt_sha256"])
+    object.__setattr__(proof, "builds", builds)
+    return replace(entry, evidence="source_qualified", source_sha256=proof.source_sha256, builds=proof.builds,
+                   qualification=proof)
+
+
+def _source_binding(entry: FrontierEntry) -> tuple:
+    return (entry.benchmark, entry.artifact_sha256, entry.receipt_sha256, entry.compatibility,
+            entry.role, receipt_cost(entry.cost), entry.member_inventory)
+
 
 
 def portfolio_row(baselines: dict, entries: tuple[FrontierEntry, ...]) -> dict:
@@ -126,7 +219,7 @@ def family_charge(candidate: FamilyCandidate, official: dict, forward: int | flo
                   reverse: int | float | str | Fraction) -> Fraction:
     forward_cost, reverse_cost = Fraction(forward), Fraction(reverse)
     angle = forward_cost + reverse_cost
-    if (forward_cost < 0 or reverse_cost < 0 or abs(angle - Fraction(official["angles_toffoli"])) > Fraction(1, 10**9)
+    if (forward_cost < 0 or reverse_cost < 0 or float(angle) != official["angles_toffoli"]
             or official["angles_qubits"] != max(width for _, _, width in candidate.members)):
         raise ValueError("The measured directions or serialized widths do not reconcile with the official resource model")
     width = positive_int(official["qubits"], "whole-task width")
@@ -136,24 +229,183 @@ def family_charge(candidate: FamilyCandidate, official: dict, forward: int | flo
     return width * (angle + Fraction(official["heuristic_toffoli"]))
 
 
-def measured_family(directory: Path, expected_sha256: str, compatibility: str) -> FrontierEntry:
+def _family_table(path: Path) -> tuple[Any, Any, tuple[int, int, int], int]:
+    if not path.is_file():
+        raise BlockedError(f"Exact ANGLE factorization is unavailable: {path}")
+    try:
+        with np.load(path, allow_pickle=False) as data:
+            words, edges = data["angle_words"], data["tree_edges"]
+            weights, vectors = data["W"], data["U"]
+            if weights.ndim != 3 or vectors.ndim != 3 or vectors.shape[:2] != weights.shape[:2]:
+                raise ValueError("Invalid W and U dimensions")
+            shape = tuple(int(axis) for axis in weights.shape)
+            orbitals = int(vectors.shape[-1])
+            rows = orbitals + shape[0] * shape[1]
+            if (
+                words.shape != (rows, orbitals - 1)
+                or edges.shape != (orbitals - 1, 2)
+                or words.dtype.kind not in "iu"
+                or edges.dtype.kind not in "iu"
+            ):
+                raise ValueError("Word table or ordered tree dimensions differ from W and U")
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        raise ValueError(f"Invalid ANGLE NPZ {path}: {error}") from error
+    return words, edges, (shape[0], shape[1], shape[2]), orbitals
+
+
+def _native_backend(config_path: Path) -> tuple[dict, Any, Any, Any]:
+    source = read_json(ROOT / "contracts/sources.lock.json")["sources"]
+    expected = next(value["sha256"] for value in source.values() if value.get("path") == BACKEND_CONFIG)
+    if not config_path.is_file() or sys.platform != "linux" or sys.version_info[:2] != (3, 13):
+        raise BlockedError(f"Pinned Linux Python 3.13 ANGLE parser needs {config_path} with SHA256 {expected}")
+    settings = trusted_registration(config_path, expected)
+    validate_backend(settings)
+
+    def import_pinned(name: str, root: Path) -> Any:
+        sys.path.insert(0, str(root))
+        try:
+            module = import_module(name)
+        except (ImportError, OSError) as error:
+            raise BlockedError(f"Pinned ANGLE parser {name} is unavailable at {root}: {error}") from error
+        finally:
+            sys.path.pop(0)
+        origin = getattr(module, "__file__", None)
+        if origin is None or not Path(origin).resolve().is_relative_to(root.resolve()):
+            raise ValueError(f"Loaded ANGLE parser is outside the pinned backend: {name}")
+        return module
+
+    kickmix_root = Path(settings["kickmix_root"])
+    verifiers_root = Path(settings["verifiers_root"])
+    km = import_pinned("kickmix", kickmix_root)
+    circuits = import_pinned("dfthcsos.scoreinfra.circuits", verifiers_root)
+    api = import_pinned("dfthcsos.verify", verifiers_root)
+    return settings, km, circuits, api
+
+
+def _family_artifacts(directory: Path, circuit_api: Any, words: Any, edges: Any, shape: tuple[int, int, int],
+                      orbitals: int, expected: dict[str, str] | None = None) -> tuple[FamilyCandidate, tuple[Any, ...]]:
+    if expected is not None:
+        for name, digest in expected.items():
+            path = directory / name
+            if not path.is_file():
+                raise BlockedError(f"Exact ANGLE member is unavailable: {path} (SHA256 {digest})")
+            if sha256(path) != digest:
+                raise ValueError(f"Native family member changed: {name}")
+    circuits = circuit_api.read_circuit_family(directory, format="kmb")
+    circuit_api._reject_rotations(circuits)
+    layout = circuit_api.register_layout(circuits)
+    names = tuple(f"angle_k_{index}.kmb" for index in range(len(circuits)))
+    if expected is not None and set(expected) != set(names):
+        raise ValueError("Native family inventory differs from the reopened members")
+    members = tuple(
+        (name, expected[name] if expected is not None else sha256(directory / name), int(circuit.num_qubits))
+        for name, circuit in zip(names, circuits, strict=True)
+    )
+    candidate = FamilyCandidate(
+        sha256(directory / "submission.npz"), identity(words.tolist()), identity(edges.tolist()),
+        shape, orbitals, layout.brot, layout.batch_size, members,
+    )
+    if len(layout.selection) != (candidate.legal_addresses - 1).bit_length():
+        raise ValueError("Native selection register does not encode the physical address domain")
+    return candidate, circuits
+
+
+# The archived producer predates embedding its registration alongside the family.
+HISTORICAL_FAMILY_REGISTRATION = ROOT / "docs/evidence/angle-research-20261210/reference-registration-bound.json"
+HISTORICAL_FAMILY_REGISTRATION_SHA = "098c50440e9e7d08923c459a5bac4f90c673443702572a0982799124bbf74574"
+
+
+def _family_registration(directory: Path, record: dict) -> dict:
+    key = record["registration_sha256"]
+    path = directory / "family-registration.json"
+    if not path.is_file() and key == HISTORICAL_FAMILY_REGISTRATION_SHA:
+        path = HISTORICAL_FAMILY_REGISTRATION
+    if not path.is_file():
+        raise BlockedError(f"ANGLE family registration is unavailable: {path} (SHA256 {key})")
+    registration = trusted_registration(path, key)
+    if (
+        registration["format"] != FORMAT
+        or registration["requested_stage"] != "native_family"
+        or not is_digest(registration["development_salt"])
+        or record["factorization_sha256"] not in registration["execution_inputs"]["table"].values()
+    ):
+        raise ValueError("Native family differs from its development registration")
+    return registration
+
+
+def measured_family(directory: Path, expected_sha256: str, compatibility: str, *,
+                    backend_config: Path = ROOT / BACKEND_CONFIG) -> FrontierEntry:
     record = trusted_registration(directory / "family-receipt.json", expected_sha256)
     official = trusted_registration(directory / "official-verification.json", record["official_receipt_sha256"])
-    if (record["role"] != "development" or record["status"] != "PASS" or official["status"] != "PASS"
-            or record.get("backend_inventory_sha256") != compatibility
-            or official["score"] != record["chemistry_observation"]
-            or any(record[key] is not True for key in ("paired_visits", "phase_ok", "scratch_ok",
-                                                       "selection_ok", "clean_return"))
-            or record["legal_addresses"] * 64 != record["address_shots"]
-            or record["address_shots"] != official["verified_shots"]
-            or len(record["members"]) != official["num_circuits"]
-            or sha256(directory / "submission.npz") != record["factorization_sha256"]):
+    if (
+        record.get("protocol") != "angle-native-family-development-v1"
+        or record["role"] != "development"
+        or record["status"] != "PASS"
+        or official["status"] != "PASS"
+        or record.get("backend_inventory_sha256") != compatibility
+        or official["score"] != record["chemistry_observation"]
+        or any(record[key] is not True for key in ("paired_visits", "phase_ok", "scratch_ok", "selection_ok", "clean_return"))
+    ):
         raise ValueError("Incomplete native family observation")
-    for index, (member, digest, width) in enumerate(record["members"]):
-        if member != f"angle_k_{index}.kmb" or not 1 <= width <= 128 or sha256(directory / member) != digest:
-            raise ValueError("Native family member changed or exceeds its width cap")
-    return FrontierEntry("dfthcsos", official["submission_sha256"], official["score"], "official_component",
-                         "development", compatibility, expected_sha256)
+    asset = directory / "submission.npz"
+    words, edges, shape, orbitals = _family_table(asset)
+    registration = _family_registration(directory, record)
+    settings, km, circuit_api, api = _native_backend(backend_config)
+    if compare_backend_inventories(settings, settings)["inventory_sha256"] != compatibility:
+        raise ValueError("Native parser backend differs from the family receipt")
+    rows = record["members"]
+    expected = {}
+    for index, (member, digest, width) in enumerate(rows):
+        if member != f"angle_k_{index}.kmb" or not is_digest(digest) or not 1 <= width <= 128:
+            raise ValueError("Invalid recorded ANGLE member")
+        expected[member] = digest
+    candidate, circuits = _family_artifacts(directory, circuit_api, words, edges, shape, orbitals, expected)
+    layout = registration["layout"]
+    coverage = candidate.legal_addresses * circuit_api.SHOTS_PER_ADDRESS
+    submission = circuit_api.submission_sha256(circuits, asset, edges)
+    if (
+        candidate.members != tuple(tuple(row) for row in rows)
+        or candidate.factorization_sha256 != record["factorization_sha256"]
+        or candidate.table_sha256 != record["table_sha256"]
+        or candidate.tree_sha256 != record["tree_sha256"]
+        or candidate.legal_addresses != record["legal_addresses"]
+        or record["address_shots"] != coverage
+        or official["verified_shots"] != coverage
+        or official["num_circuits"] != len(circuits)
+        or (candidate.brot, candidate.batch) != (layout["brot"], layout["batch"])
+        or (official["brot"], official["batch_size"]) != (candidate.brot, candidate.batch)
+        or official["submission_sha256"] != submission
+    ):
+        raise ValueError("Reopened ANGLE artifacts do not match the official family identity or coverage")
+
+    inputs = api.load_inputs(asset)
+    metrics = api.evaluate_words(inputs, words, edges, candidate.brot)
+    if metrics != official["metrics"] or inputs.num_vectors != candidate.legal_addresses:
+        raise ValueError("Decoded ANGLE data do not reproduce the official family observation")
+    claimed = Fraction(record["forward_charge"]), Fraction(record["reverse_charge"])
+    resources = api.resource_costs(inputs, circuits, candidate.brot, float(sum(claimed)))
+    total = family_charge(candidate, official["resources"], *claimed)
+    if (
+        resources != official["resources"]
+        or official["num_qubits"] != resources["qubits"]
+        or official["toffoli_count"] != resources["toffoli"]
+        or official["lambda_eff"] != metrics["lambda_eff"]
+        or official["score"] != api.score_from_metrics(metrics, resources)
+        or total != Fraction(record["exact_total_t_times_q"])
+        or not api.passes_accuracy(metrics)
+    ):
+        raise ValueError("Complete official ANGLE resource or cost ledger differs")
+    seed = circuit_api.initial_seed(submission, registration["development_salt"])
+    directions = count_directions(km, circuit_api, circuits, words, candidate.brot, candidate.batch, seed)
+    if directions != claimed:
+        raise ValueError("Same-member native replay disagrees with directional charges")
+    member_inventory = (
+        ("dfthcsos/submission.npz", candidate.factorization_sha256),
+        *((f"dfthcsos/{name}", digest) for name, digest, _ in candidate.members),
+    )
+    return FrontierEntry("dfthcsos", submission, official["score"], "official_component",
+                         "development", compatibility, expected_sha256, member_inventory=member_inventory)
+
 
 
 def measured_control(directory: Path, expected_sha256: str, registration: dict, plan_sha256: str) -> FrontierEntry:
@@ -219,15 +471,12 @@ def run_reference(path: Path, expected_sha256: str, asset: Path, output: Path, *
     name = asset.resolve().relative_to(ROOT).as_posix()
     if name not in registration["execution_inputs"]["table"]:
         raise ValueError("Family must use the exact registered factorization")
-    if salt != registration.get("development_salt") or not salt:
+    if registration['requested_stage'] != 'native_family' or salt != registration.get('development_salt') or not salt:
         raise ValueError("A preregistered development salt is required")
     output.mkdir(parents=True, exist_ok=False)
-    settings, km, circuit_api, _, api = backend()
+    settings, km, circuit_api, api = _native_backend(ROOT / BACKEND_CONFIG)
     protocol = compare_backend_inventories(settings, settings)["inventory_sha256"]
-    with np.load(asset, allow_pickle=False) as data:
-        words, edges = data["angle_words"], data["tree_edges"]
-        shape = tuple(data["W"].shape)
-        orbitals = data["U"].shape[-1]
+    words, edges, shape, orbitals = _family_table(asset)
     brot, batch, low_bits = (registration["layout"][key] for key in ("brot", "batch", "low_bits"))
     if existing_family is None:
         source = family(km, circuit_api, words, brot, batch, low_bits)
@@ -238,23 +487,16 @@ def run_reference(path: Path, expected_sha256: str, asset: Path, output: Path, *
                 raise ValueError(f"Unregistered ANGLE member: {relative}")
         source = circuit_api.read_circuit_family(existing_family, format="kmb")
     shutil.copyfile(asset, output / "submission.npz")
-    entries = []
     for index, circuit in enumerate(source):
-        member = output / f"angle_k_{index}.kmb"
         if circuit.num_qubits > 128:
             raise ValueError(f"ANGLE_{index} exceeds the declared width cap")
-        circuit.to_file(member, format="kmb")
-        reopened = circuit_api.read_circuit(member, format="kmb")
-        if reopened.num_qubits != circuit.num_qubits:
-            raise ValueError(f"ANGLE_{index} serialized width changed")
-        entries.append((member.name, sha256(member), reopened.num_qubits))
-    candidate = FamilyCandidate(sha256(asset), identity(words.tolist()), identity(edges.tolist()),
-                                shape, orbitals, brot, batch, tuple(entries))
-    circuits = circuit_api.read_circuit_family(output, format="kmb")
-    layout = circuit_api.register_layout(circuits)
-    if (layout.brot != brot or layout.batch_size != batch
-            or len(layout.selection) != (candidate.legal_addresses - 1).bit_length()):
+        circuit.to_file(output / f"angle_k_{index}.kmb", format="kmb")
+    candidate, circuits = _family_artifacts(output, circuit_api, words, edges, shape, orbitals)
+    if (candidate.brot, candidate.batch) != (brot, batch) or (
+        tuple(width for _, _, width in candidate.members) != tuple(circuit.num_qubits for circuit in source)
+    ):
         raise ValueError("Serialized word and selection registers differ from the preregistered layout")
+
     result = api.verify(output, shots_per_address=64, salt=salt)
     write_json(output / "official-verification.json", result)
     if result["verified_shots"] != candidate.legal_addresses * 64:
@@ -282,18 +524,22 @@ def run_reference(path: Path, expected_sha256: str, asset: Path, output: Path, *
         "chemistry_observation": result["score"], "budget": budget, "source_eligible": False,
         "reference_comparison": "absolute only",
     }
-    write_json(output / "family-receipt.json", report)
+    shutil.copyfile(path, output / 'family-registration.json')
+    write_json(output / 'family-receipt.json', report)
     return report
 
 
 def screen_measured_frontier(family_path: Path, family_sha: str, plan_path: Path, plan_sha: str,
-                             companions: tuple[tuple[Path, str], tuple[Path, str]], output: Path) -> None:
+                             companions: tuple[tuple[Path, str], tuple[Path, str]], output: Path, *,
+                             backend_config: Path = ROOT / BACKEND_CONFIG) -> None:
     plan = trusted_registration(plan_path, plan_sha)
-    official = read_json(ROOT / "vendor/backend.json")
+    if not backend_config.is_file():
+        raise BlockedError(f'Native ANGLE backend is unavailable: {backend_config}')
+    official = read_json(backend_config)
     protocol = compare_backend_inventories(official, official)["inventory_sha256"]
     if protocol != plan["backend_inventory_sha256"]:
         raise ValueError("Companion protocol differs from the native chemistry backend")
-    observations = (measured_family(family_path, family_sha, protocol),
+    observations = (measured_family(family_path, family_sha, protocol, backend_config=backend_config),
                     *(measured_control(path, digest, plan, plan_sha) for path, digest in companions))
     baseline = verify_current_freeze(ROOT, CURRENT_FREEZE)["baseline_costs"]
     fronts = build_frontiers(baseline, observations)
@@ -320,14 +566,19 @@ def main() -> None:
     for role in ("family", "plan", "dqi", "invsqrt"):
         frontier.add_argument(role, type=Path)
         frontier.add_argument(f"{role}_sha256")
-    frontier.add_argument("output", type=Path)
+    frontier.add_argument('output', type=Path)
+    frontier.add_argument('--backend-config', type=Path, default=ROOT / BACKEND_CONFIG)
     args = parser.parse_args()
     if args.action == "measure":
         run_reference(args.registration, args.expected_sha256, args.factorization, args.output, salt=args.salt,
                       existing_family=args.existing_family)
     else:
-        screen_measured_frontier(args.family, args.family_sha256, args.plan, args.plan_sha256,
-                                 ((args.dqi, args.dqi_sha256), (args.invsqrt, args.invsqrt_sha256)), args.output)
+        try:
+            screen_measured_frontier(args.family, args.family_sha256, args.plan, args.plan_sha256,
+                                 ((args.dqi, args.dqi_sha256), (args.invsqrt, args.invsqrt_sha256)), args.output,
+                                     backend_config=args.backend_config)
+        except BlockedError as error:
+            parser.exit(3, f'{error}\n')
 
 
 if __name__ == "__main__":

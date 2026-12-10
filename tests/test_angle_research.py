@@ -1,7 +1,9 @@
 """Exercise the shared ANGLE evidence boundary without native assets."""
 
 import subprocess
+import sys
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
@@ -134,6 +136,7 @@ def test_portable_and_capped_results_cannot_claim_native_family(tmp_path):
     path = tmp_path / "proof.json"
     write_json(path, {"identity": "synthetic"})
     record = {
+        "schema_version": 1,
         "registration_sha256": "a" * 64,
         "evidence_level": "portable_algebra",
         "outcome": "completed",
@@ -149,3 +152,148 @@ def test_portable_and_capped_results_cannot_claim_native_family(tmp_path):
         research.check_receipt(
             tmp_path, {**record, "evidence_level": "native_family_pass"}, "native_family_pass"
         )
+
+
+def receipt_cli(path: Path, level: str, expected_digest: str | None = None):
+    return subprocess.run(
+        (
+            sys.executable,
+            "-m",
+            "tools.chem_angle_research",
+            "check-receipt",
+            str(path),
+            "--expected-sha256",
+            expected_digest or sha256(path),
+            "--require-level",
+            level,
+        ),
+        cwd=research.ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_retained_portable_as_native_cli_fixture(tmp_path):
+    audit = research.ROOT / "docs/evidence/angle-post-review-20261210/research-audit.zip"
+    name = "research-investigator-review-2026-12-10/evidence_economics/unredirected_cli_envelope.json"
+    path = tmp_path / "receipt.json"
+    with ZipFile(audit) as archive:
+        path.write_bytes(archive.read(name))
+    assert sha256(path) == "3acca51ae3112b3b50bf30afd2c7f6059b9b3f85fb4f64ab2937d4e14918f9b6"
+    assert receipt_cli(path, "native_fragment_pass").returncode == 5
+    error = receipt_cli(path, "native_fragment_pass", expected_digest="0" * 64)
+    assert error.returncode == 2 and "trusted digest" in error.stderr
+
+
+def test_historical_native_router_cli_keeps_fragment_scope(tmp_path):
+    folder = Path("docs/evidence/angle-research-20261210")
+    claims = {
+        role: {"path": (folder / f"router-native-original-{name}.json").as_posix(), "sha256": digest}
+        for role, name, digest in (
+            ("native", "results", research.HISTORICAL_ROUTER["native"]),
+            ("phase", "execution", research.HISTORICAL_ROUTER["phase"]),
+            ("members", "registration", research.HISTORICAL_ROUTER["members"]),
+        )
+    }
+    receipt = {
+        "schema_version": 1,
+        "registration_sha256": claims["phase"]["sha256"],
+        "evidence_level": "native_fragment_pass",
+        "outcome": "completed",
+        "evidence_claims": claims,
+        "scope": {
+            "adapter": "router-native-original-v1",
+            "mode": "clean-compact",
+            "legal_addresses": 2380,
+            "table_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+            "backend_sha256": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+        },
+    }
+    path = tmp_path / "historical-envelope.json"
+    write_json(path, receipt)
+    accepted = receipt_cli(path, "native_fragment_pass")
+    assert accepted.returncode == 0, accepted.stderr
+    for level in ("native_family_pass", "source_qualified", "release_verified"):
+        refused = receipt_cli(path, level)
+        assert refused.returncode == 5
+        if level != "native_family_pass":
+            assert "existing portfolio lineage" in refused.stderr
+    for mutation in ({"schema_version": 2}, {"scope": {**receipt["scope"], "legal_addresses": 1}}):
+        write_json(path, {**receipt, **mutation}, replace=True)
+        assert receipt_cli(path, "native_fragment_pass").returncode == 5
+
+
+@pytest.mark.parametrize(
+    ("level", "role", "mutation", "message"),
+    [
+        ("native_slot_pass", "phase", {"outcome": "budget_limited"}, "phase dependency"),
+        ("native_slot_pass", "endpoint_support", {"skipped": True}, "endpoint_support dependency"),
+        ("native_slot_pass", "endpoint_support", {"same_serialized_members": False}, "both visits"),
+        ("native_family_pass", "decoded", {"status": "FAIL"}, "decoded dependency"),
+        ("native_family_pass", "members", {"format": "angle-native-members-v2"}, "members dependency"),
+        ("native_family_pass", "resources", {"outcome": "rejected"}, "resources dependency"),
+        (
+            "native_family_pass",
+            "resources",
+            {"binding": {"registration_sha256": "9" * 64}},
+            "resources dependency",
+        ),
+    ],
+)
+def test_stronger_attachment_mutations_are_rejected_after_rehash(tmp_path, level, role, mutation, message):
+    members = {"angle_k_0.kmb": {"declared_width": 17, "sha256": "9" * 64}}
+    scope = {
+        "kind": research.NATIVE_SCOPES[level],
+        "legal_addresses": 2,
+        "slots": 1,
+        "table_sha256": "2" * 64,
+        "backend_inventory_sha256": "3" * 64,
+        "member_inventory_sha256": identity(members),
+    }
+    regional = {"registration_sha256": "1" * 64}
+    binding = {**regional, **{name: scope[name] for name in research.NATIVE_IDENTITY}}
+    row_values = {
+        "members": {"members": members},
+        "phase": {"phase_ok": True, "verified_trajectories": 128},
+        "native": {
+            "shots_per_address": 64,
+            "address_shots": 128,
+            "phase_ok": True,
+            "scratch_ok": True,
+            "selection_ok": True,
+            "paired_visits": True,
+            "clean_return": True,
+        },
+        "endpoint_support": {
+            "physical_coverage": 2,
+            "same_serialized_members": True,
+            "all_words_verified": True,
+        },
+        "decoded": {},
+        "resources": {},
+    }
+    claims = {}
+    for key in research.RECEIPT_PREREQUISITES[level]:
+        attachment = {
+            "format": f"angle-native-{key}-v1",
+            "evidence_level": level,
+            "outcome": "completed",
+            "scope": scope,
+            "binding": binding,
+            **row_values[key],
+            **(mutation if key == role else {}),
+        }
+        path = tmp_path / f"{key}.json"
+        write_json(path, attachment)
+        claims[key] = {"path": path.name, "sha256": sha256(path)}
+    receipt = {
+        **regional,
+        "schema_version": 1,
+        "evidence_level": level,
+        "outcome": "completed",
+        "scope": scope,
+        "evidence_claims": claims,
+    }
+    with pytest.raises(ValueError, match=message):
+        research.check_receipt(tmp_path, receipt, level)

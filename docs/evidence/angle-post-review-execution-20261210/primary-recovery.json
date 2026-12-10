@@ -1,0 +1,72 @@
+{
+  "backend_config": {
+    "expected_sha256": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+    "observed_sha256": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+    "original_repository_path": "vendor/backend.json",
+    "outcome": "recovered_exact"
+  },
+  "completed_official_npz": {
+    "expected_sha256": "84122b5e71904c3d85dbd8eb7880ed81b7d5f85d681a7b695affee33291d9b8d",
+    "observed_sha256": "84122b5e71904c3d85dbd8eb7880ed81b7d5f85d681a7b695affee33291d9b8d",
+    "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/submission.npz",
+    "outcome": "recovered_exact"
+  },
+  "completed_research_npz": {
+    "expected_sha256": "8135499808c04fd940b2a5663581d1d6e8f4872d5a93e6d1bc984d953e0a9004",
+    "observed_sha256": "8135499808c04fd940b2a5663581d1d6e8f4872d5a93e6d1bc984d953e0a9004",
+    "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/candidate-table.npz",
+    "outcome": "recovered_exact"
+  },
+  "completion_algebra": {
+    "expected_sha256": "b3da8098eeec314c0ed0af78d221927476a5fab90419d7ca80f7ddd7b07ca16e",
+    "observed_sha256": "b3da8098eeec314c0ed0af78d221927476a5fab90419d7ca80f7ddd7b07ca16e",
+    "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/algebra.json",
+    "outcome": "recovered_exact",
+    "retained_copy": "docs/evidence/angle-post-review-execution-20261210/recovered/completion_algebra.json"
+  },
+  "completion_attempt": {
+    "expected_sha256": "3c091916fcf8dbaa4c536b29ce667033490dd30bddb4dce7f5cb5b058fa4e8af",
+    "observed_sha256": "3c091916fcf8dbaa4c536b29ce667033490dd30bddb4dce7f5cb5b058fa4e8af",
+    "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/receipt.json",
+    "outcome": "recovered_exact",
+    "retained_copy": "docs/evidence/angle-post-review-execution-20261210/recovered/completion_attempt.json"
+  },
+  "completion_audit": {
+    "expected_sha256": "36c162b3cbaff0bf61fa3212c2d612632ec049a774378f2c1208f31787b2f0a5",
+    "observed_sha256": "36c162b3cbaff0bf61fa3212c2d612632ec049a774378f2c1208f31787b2f0a5",
+    "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-audit-01/receipt.json",
+    "outcome": "recovered_exact",
+    "retained_copy": "docs/evidence/angle-post-review-execution-20261210/recovered/completion_audit.json"
+  },
+  "completion_decoded": {
+    "expected_sha256": "7c160a38ae6b1e80147442ef0255317ee41f12e6edf5872093cd8322841deb4f",
+    "observed_sha256": "7c160a38ae6b1e80147442ef0255317ee41f12e6edf5872093cd8322841deb4f",
+    "original_repository_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/decoded.json",
+    "outcome": "recovered_exact",
+    "retained_copy": "docs/evidence/angle-post-review-execution-20261210/recovered/completion_decoded.json"
+  },
+  "native_kickmix": {
+    "expected_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+    "observed_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+    "original_repository_path": "vendor/official/kickmix/kickmix.so",
+    "outcome": "recovered_exact"
+  },
+  "official_circuits": {
+    "expected_sha256": "fc027b52fdcebe14404f403a089122485d097ed65d03e6d989623d620b1ab68c",
+    "observed_sha256": "fc027b52fdcebe14404f403a089122485d097ed65d03e6d989623d620b1ab68c",
+    "original_repository_path": "vendor/official/verifiers/dfthcsos/scoreinfra/circuits.py",
+    "outcome": "recovered_exact"
+  },
+  "official_metric": {
+    "expected_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+    "observed_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+    "original_repository_path": "vendor/metric/google-quantum-ai-metric.ipynb",
+    "outcome": "recovered_exact"
+  },
+  "original_padded_npz": {
+    "expected_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+    "observed_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+    "original_repository_path": "runs/aggregate36-public-v245/chemistry/b128-compact-header-wsl/b128-padded.npz",
+    "outcome": "recovered_exact"
+  }
+}

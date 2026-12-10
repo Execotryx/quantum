@@ -1,0 +1,958 @@
+{
+  "compact_both_tables_retained_bytes": 134821041,
+  "compact_both_tables_within_64_mib": false,
+  "compact_execution_source": {
+    "closure_member_count": 321,
+    "dependency_lock_sha256": "4f06a31150b1944e0818a5260aedee16c28cbfd233dd0baa4f7d0ce03b657ea8",
+    "frozen_base_commit": "e77135d01f2693a06563ead5bd992ba6e4619939",
+    "python_version": "3.13.15",
+    "replay_requires_exact_base_and_source_overlay": true,
+    "reviewed_commit": "7036b8fb57c495807b6c766a41fb0a8f03201a38",
+    "source_closure_sha256": "afc11c2bbb9d6a7b3f38dbd636612a73098f53a0da6e73a8fa1bf46cf3ed5a87",
+    "zlib_runtime_version": "1.3.2"
+  },
+  "compact_parent_plan": {
+    "bytes": 44306,
+    "execution_path": "runs/post-review-execution-compact.json",
+    "repository_path": "docs/evidence/angle-post-review-execution-20261210/post-review-execution-compact.json",
+    "sha256": "1064dda24e20498c0c55568e0d6a0a0fc9793a41575f8a82da0a2667ee4b9080"
+  },
+  "compared_exhaustive_searches": 0,
+  "evidence_level": "portable_algebra",
+  "fixed_complete_decompressed_bytes_cap_per_slot": 134217728,
+  "independent_clean_builds": 0,
+  "native_candidate_members_built": 0,
+  "output_limit_accounting": "The fixed slot envelope bounds each decompressed complete record. The registration bounds encoded attempts within each slot. The parent planning figure is compared to the cumulative compressed bytes for each table, including its registration and result.",
+  "parent_advisory_output_comparison_bytes_per_table": 67108864,
+  "preserves_separate_raw_routed_history": true,
+  "readiness": "budget_limited",
+  "schema": "angle-post-review-compact-recovery-comparison-v1",
+  "scope": "Registered folded-domain single-coordinate recovery. No complete optimized writer, native candidate price, or portfolio acceptance is asserted.",
+  "tables": {
+    "completed": {
+      "compact": {
+        "all_duration_ns": 271834561919,
+        "attempt_cap_per_slot": 4096,
+        "attempted": 20480,
+        "complete_gzip_ledger_bytes": 66600539,
+        "dispositions": {
+          "admitted": 3,
+          "duplicate": 205,
+          "no_global_word_recovery": 10,
+          "over_charge": 18876,
+          "zero": 1386
+        },
+        "encoded_attempt_bytes_cap_per_slot": 16777216,
+        "outcome": "budget_limited",
+        "policy": "quotient-interleaved-factored-v3",
+        "registration": {
+          "bytes": 4892,
+          "execution_path": "runs/recovery-completed-folded-compact-registration.json",
+          "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded-compact-registration.json",
+          "sha256": "286fcd2da58d1252969da4dd6571594e7f50621f24a27819a360efe4fa13d01d"
+        },
+        "result": {
+          "bytes": 894776,
+          "execution_path": "runs/recovery-completed-folded-compact/result.json",
+          "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded-compact/result.json",
+          "sha256": "da2136325fd83ce797820ba1fca8bccdc86512c58a0d00b0dc014f8b164ed76f"
+        },
+        "retained_bytes_including_sidecars": 67500207,
+        "slots": [
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 4096,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 9494456,
+              "decompressed_bytes": 33250955,
+              "execution_path": "runs/recovery-completed-folded-compact/slot-0.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded-compact/slot-0.json.gz",
+              "sha256": "8b8d12ccfb631623dd1aaab05893e6fafea62da8d108c59d23bc53dac2777635"
+            },
+            "dispositions": {
+              "admitted": 3,
+              "duplicate": 0,
+              "no_global_word_recovery": 2,
+              "over_charge": 3994,
+              "zero": 97
+            },
+            "distinct_nonzero_classes": 3999,
+            "elapsed_ns": 37122114668,
+            "nonsingleton_basis_positions": 4096,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 5494,
+            "quadratic_rank": 1293,
+            "recorded_attempt_bytes": 6832132,
+            "reduced_basis_dimension": 4379,
+            "retained_winners": [
+              {
+                "direction_recode_cx": 2,
+                "emitted_ccx": 12,
+                "emitted_parity_cx": 1624,
+                "emitted_schedule_sha256": "d2e2102083ebf20ffbe65aab43be17236c0406d1229ba6046f176aa947f0f047",
+                "emitted_x": 0,
+                "expanded_products": 562,
+                "folded_coordinate": 22,
+                "inherited_clean_coordinates": 10,
+                "physical_q": 23,
+                "recoded_support_sha256": "24ebca82acefd3b7a0cd45d71a08d545813959c02320b57136c2609835733afa",
+                "single_witness_projection_injective": true,
+                "verified_endpoint_rows": 4760,
+                "word_index": 11
+              },
+              {
+                "direction_recode_cx": 3,
+                "emitted_ccx": 12,
+                "emitted_parity_cx": 1665,
+                "emitted_schedule_sha256": "730d108a79229495c80dc738bd2322f215f92c914addce86714c0206a9152cd7",
+                "emitted_x": 0,
+                "expanded_products": 573,
+                "folded_coordinate": 27,
+                "inherited_clean_coordinates": 10,
+                "physical_q": 28,
+                "recoded_support_sha256": "7095584da2d0d73280f823daca52d082d53629ead0d9bf7978315da9ae83d937",
+                "single_witness_projection_injective": true,
+                "verified_endpoint_rows": 4760,
+                "word_index": 16
+              },
+              {
+                "direction_recode_cx": 3,
+                "emitted_ccx": 12,
+                "emitted_parity_cx": 1758,
+                "emitted_schedule_sha256": "b1272e19b788743d83277c38af4f9e453a0b6b49e096853cf09eb5c6357735c6",
+                "emitted_x": 0,
+                "expanded_products": 564,
+                "folded_coordinate": 23,
+                "inherited_clean_coordinates": 10,
+                "physical_q": 24,
+                "recoded_support_sha256": "28b517dd0996b90fd291cb4fe23103c31dcabf80cb069c32d0bfbc648a47b399",
+                "single_witness_projection_injective": true,
+                "verified_endpoint_rows": 4760,
+                "word_index": 12
+              }
+            ],
+            "sampled_nullity": 6600,
+            "slot": 0,
+            "stop_reason": "combination_limit",
+            "support_sha256": "8887b900d488f1bd584a3440a34b29d05921ca5d93598b5ebf819cb208bc18f1"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 4096,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 14265573,
+              "decompressed_bytes": 34947006,
+              "execution_path": "runs/recovery-completed-folded-compact/slot-1.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded-compact/slot-1.json.gz",
+              "sha256": "e1aec4539c76e595a929c585e54f72129ed7a30da223e41e2da3ebc5c57da3cd"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 52,
+              "no_global_word_recovery": 2,
+              "over_charge": 3717,
+              "zero": 325
+            },
+            "distinct_nonzero_classes": 3719,
+            "elapsed_ns": 57465132283,
+            "nonsingleton_basis_positions": 4096,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 11055848,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 1,
+            "stop_reason": "combination_limit",
+            "support_sha256": "7bdf3dac9fe3ac76ac167e898d31a3cff8496a36e53b4c1d964481b5a9ac5dee"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 4096,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 14277408,
+              "decompressed_bytes": 34958078,
+              "execution_path": "runs/recovery-completed-folded-compact/slot-2.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded-compact/slot-2.json.gz",
+              "sha256": "2e77d6f865e5106b45ce2ce14ebaeb2650d666a913301fb611a9ef1992f7a878"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 51,
+              "no_global_word_recovery": 2,
+              "over_charge": 3720,
+              "zero": 323
+            },
+            "distinct_nonzero_classes": 3722,
+            "elapsed_ns": 60703019894,
+            "nonsingleton_basis_positions": 4096,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 11062792,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 2,
+            "stop_reason": "combination_limit",
+            "support_sha256": "b49a97474432feeff48f49f708a2c6cb0d531c0b9c3820569725778cd4f9637b"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 4096,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 14297067,
+              "decompressed_bytes": 34980165,
+              "execution_path": "runs/recovery-completed-folded-compact/slot-3.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded-compact/slot-3.json.gz",
+              "sha256": "19a1d72f41b4280b85b2a04b84d7ef4fe7c2a3fb1833bc6e4cbc0cd87821b781"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 47,
+              "no_global_word_recovery": 2,
+              "over_charge": 3730,
+              "zero": 317
+            },
+            "distinct_nonzero_classes": 3732,
+            "elapsed_ns": 58699072884,
+            "nonsingleton_basis_positions": 4096,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 11090668,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 3,
+            "stop_reason": "combination_limit",
+            "support_sha256": "9e8dcf1afdde8ca6476aac13ed1fbbdec42acbfdc43a9ab0334d4ce250d80839"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 4096,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 14266035,
+              "decompressed_bytes": 34948450,
+              "execution_path": "runs/recovery-completed-folded-compact/slot-4.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded-compact/slot-4.json.gz",
+              "sha256": "cecb2558c7d129168f5e50331ed857f9c394d9831968e2094ff9e49cbff91587"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 55,
+              "no_global_word_recovery": 2,
+              "over_charge": 3715,
+              "zero": 324
+            },
+            "distinct_nonzero_classes": 3717,
+            "elapsed_ns": 57845222190,
+            "nonsingleton_basis_positions": 4096,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 11054476,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 4,
+            "stop_reason": "combination_limit",
+            "support_sha256": "50968d8c07d868a8adad22fde3a061ed807041bb3b2fd5b77973a9341ed508e6"
+          }
+        ],
+        "table": {
+          "address_bits": 11,
+          "address_mode": "folded",
+          "factorization_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/candidate-table.npz",
+          "factorization_sha256": "8135499808c04fd940b2a5663581d1d6e8f4872d5a93e6d1bc984d953e0a9004",
+          "legal_addresses": 2380,
+          "route_sha256": "b8f23ebc933c8a446e6e550355ebd6e0055b5c88e423f3600f700a120d16a834",
+          "rows_per_slot": 4760,
+          "table_sha256": "84f55458ceeb84878fc4b84825a3d2ea4ab323817ed4194ea1feac656129825e",
+          "tree_sha256": "497f9ba748f28dbb7d3d9ca645341347963afe9e9c45103b3c26180907963ada",
+          "word_bits": 105
+        },
+        "wall_seconds_cap_per_slot": 1200,
+        "within_64_mib_per_table": false
+      },
+      "initial": {
+        "all_duration_ns": 43344072540,
+        "attempt_cap_per_slot": 4096,
+        "attempted": 415,
+        "complete_gzip_ledger_bytes": 33525417,
+        "dispositions": {
+          "admitted": 0,
+          "duplicate": 5,
+          "no_global_word_recovery": 5,
+          "over_charge": 405,
+          "zero": 0
+        },
+        "encoded_attempt_bytes_cap_per_slot": 16777216,
+        "outcome": "budget_limited",
+        "policy": "quotient-spread-pairs-v2",
+        "registration": {
+          "bytes": 4882,
+          "execution_path": "runs/recovery-completed-folded-registration.json",
+          "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded-registration.json",
+          "sha256": "4b33d71d7b849ea43fc0b7329aff0ca3b34da6711984cfa10afa707525356761"
+        },
+        "result": {
+          "bytes": 8412,
+          "execution_path": "runs/recovery-completed-folded/result.json",
+          "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded/result.json",
+          "sha256": "d634eacc4ddbbe8435f23c0dd6b6a270fed4267cc4b4b51d2ae1f4d569267c9e"
+        },
+        "retained_bytes_including_sidecars": 33538711,
+        "slots": [
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 146,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 5475920,
+              "decompressed_bytes": 51284731,
+              "execution_path": "runs/recovery-completed-folded/slot-0.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded/slot-0.json.gz",
+              "sha256": "4bb71d8ff57257e4b5ee1d7264caea2eb58da1cba3ae02040b968a86fcb775dd"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 0,
+              "no_global_word_recovery": 1,
+              "over_charge": 145,
+              "zero": 0
+            },
+            "distinct_nonzero_classes": 146,
+            "elapsed_ns": 6684919999,
+            "nonsingleton_basis_positions": 0,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 5494,
+            "quadratic_rank": 1293,
+            "recorded_attempt_bytes": 16771277,
+            "reduced_basis_dimension": 4379,
+            "retained_winners": [],
+            "sampled_nullity": 6600,
+            "slot": 0,
+            "stop_reason": "recording_limit",
+            "support_sha256": "8887b900d488f1bd584a3440a34b29d05921ca5d93598b5ebf819cb208bc18f1"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 68,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 7009199,
+              "decompressed_bytes": 48672597,
+              "execution_path": "runs/recovery-completed-folded/slot-1.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded/slot-1.json.gz",
+              "sha256": "87dd7237bec4a36c7a0732809826ad71f001bac1049b2e992d714bfce09f34e6"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 2,
+              "no_global_word_recovery": 1,
+              "over_charge": 65,
+              "zero": 0
+            },
+            "distinct_nonzero_classes": 66,
+            "elapsed_ns": 9595971666,
+            "nonsingleton_basis_positions": 0,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 16665166,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 1,
+            "stop_reason": "recording_limit",
+            "support_sha256": "7bdf3dac9fe3ac76ac167e898d31a3cff8496a36e53b4c1d964481b5a9ac5dee"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 66,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 7016705,
+              "decompressed_bytes": 48749914,
+              "execution_path": "runs/recovery-completed-folded/slot-2.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded/slot-2.json.gz",
+              "sha256": "5264bf5f1bcb6f543a330652b93090a7fe4f816cc8d083256033c4db341f1b1c"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 0,
+              "no_global_word_recovery": 1,
+              "over_charge": 65,
+              "zero": 0
+            },
+            "distinct_nonzero_classes": 66,
+            "elapsed_ns": 9411647029,
+            "nonsingleton_basis_positions": 0,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 16711171,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 2,
+            "stop_reason": "recording_limit",
+            "support_sha256": "b49a97474432feeff48f49f708a2c6cb0d531c0b9c3820569725778cd4f9637b"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 68,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 7014124,
+              "decompressed_bytes": 48677902,
+              "execution_path": "runs/recovery-completed-folded/slot-3.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded/slot-3.json.gz",
+              "sha256": "b8871f252a14c925dacc339acaaf51290ac95bf17baf760473bd1d4a841b6101"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 2,
+              "no_global_word_recovery": 1,
+              "over_charge": 65,
+              "zero": 0
+            },
+            "distinct_nonzero_classes": 66,
+            "elapsed_ns": 8807764368,
+            "nonsingleton_basis_positions": 0,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 16674496,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 3,
+            "stop_reason": "recording_limit",
+            "support_sha256": "9e8dcf1afdde8ca6476aac13ed1fbbdec42acbfdc43a9ab0334d4ce250d80839"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 67,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 7009469,
+              "decompressed_bytes": 48667751,
+              "execution_path": "runs/recovery-completed-folded/slot-4.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-completed-folded/slot-4.json.gz",
+              "sha256": "d4b91b3b997ca6a56f4662f8bc0d23f66e303b5727373f13feadae9fefa0612d"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 1,
+              "no_global_word_recovery": 1,
+              "over_charge": 65,
+              "zero": 0
+            },
+            "distinct_nonzero_classes": 66,
+            "elapsed_ns": 8843769478,
+            "nonsingleton_basis_positions": 0,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 16658999,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 4,
+            "stop_reason": "recording_limit",
+            "support_sha256": "50968d8c07d868a8adad22fde3a061ed807041bb3b2fd5b77973a9341ed508e6"
+          }
+        ],
+        "table": {
+          "address_bits": 11,
+          "address_mode": "folded",
+          "factorization_path": "runs/angle-research-2026-12-10/b128-completion-attempt-01/candidate-table.npz",
+          "factorization_sha256": "8135499808c04fd940b2a5663581d1d6e8f4872d5a93e6d1bc984d953e0a9004",
+          "legal_addresses": 2380,
+          "route_sha256": "b8f23ebc933c8a446e6e550355ebd6e0055b5c88e423f3600f700a120d16a834",
+          "rows_per_slot": 4760,
+          "table_sha256": "84f55458ceeb84878fc4b84825a3d2ea4ab323817ed4194ea1feac656129825e",
+          "tree_sha256": "497f9ba748f28dbb7d3d9ca645341347963afe9e9c45103b3c26180907963ada",
+          "word_bits": 105
+        },
+        "wall_seconds_cap_per_slot": 1200,
+        "within_64_mib_per_table": true
+      }
+    },
+    "original": {
+      "compact": {
+        "all_duration_ns": 271106076507,
+        "attempt_cap_per_slot": 4096,
+        "attempted": 20480,
+        "complete_gzip_ledger_bytes": 66601994,
+        "dispositions": {
+          "admitted": 2,
+          "duplicate": 245,
+          "no_global_word_recovery": 24,
+          "over_charge": 18861,
+          "zero": 1348
+        },
+        "encoded_attempt_bytes_cap_per_slot": 16777216,
+        "outcome": "budget_limited",
+        "policy": "quotient-interleaved-factored-v3",
+        "registration": {
+          "bytes": 4893,
+          "execution_path": "runs/recovery-original-folded-compact-registration.json",
+          "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded-compact-registration.json",
+          "sha256": "484b6516fdbd39bb290e6e557c1b4988494a3331236d13c07d5d6ab39b64774c"
+        },
+        "result": {
+          "bytes": 713947,
+          "execution_path": "runs/recovery-original-folded-compact/result.json",
+          "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded-compact/result.json",
+          "sha256": "7552f36f26b704d844831abad603dcf21f1df3dda6561f587370c18d47507f33"
+        },
+        "retained_bytes_including_sidecars": 67320834,
+        "slots": [
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 4096,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 9495761,
+              "decompressed_bytes": 33249942,
+              "execution_path": "runs/recovery-original-folded-compact/slot-0.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded-compact/slot-0.json.gz",
+              "sha256": "bc7d806daee36adc1cd65646829b38d18cdc34434a625b376ab7d6111857caf5"
+            },
+            "dispositions": {
+              "admitted": 2,
+              "duplicate": 0,
+              "no_global_word_recovery": 2,
+              "over_charge": 3996,
+              "zero": 96
+            },
+            "distinct_nonzero_classes": 4000,
+            "elapsed_ns": 36887227906,
+            "nonsingleton_basis_positions": 4096,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 5494,
+            "quadratic_rank": 1293,
+            "recorded_attempt_bytes": 6830948,
+            "reduced_basis_dimension": 4379,
+            "retained_winners": [
+              {
+                "direction_recode_cx": 7,
+                "emitted_ccx": 12,
+                "emitted_parity_cx": 1674,
+                "emitted_schedule_sha256": "317147d3092074a118a000233f3580c2771b89636a928b7f5c02f81d4bad08e6",
+                "emitted_x": 0,
+                "expanded_products": 552,
+                "folded_coordinate": 26,
+                "inherited_clean_coordinates": 10,
+                "physical_q": 27,
+                "recoded_support_sha256": "c4215aa33138d4228cf9240ffdd23ddc7290ac483d6d476adb6ada57e79ec21e",
+                "single_witness_projection_injective": true,
+                "verified_endpoint_rows": 4760,
+                "word_index": 15
+              },
+              {
+                "direction_recode_cx": 4,
+                "emitted_ccx": 12,
+                "emitted_parity_cx": 1977,
+                "emitted_schedule_sha256": "56af8dfd5a61d9cba0684702e5fcabab7bf9f34bd625fe13b7e75b2ec828f11c",
+                "emitted_x": 0,
+                "expanded_products": 582,
+                "folded_coordinate": 24,
+                "inherited_clean_coordinates": 10,
+                "physical_q": 25,
+                "recoded_support_sha256": "6d372954df768c1f105eee12dd3fc55c41460e030177c519adf94f5e388c37b4",
+                "single_witness_projection_injective": true,
+                "verified_endpoint_rows": 4760,
+                "word_index": 13
+              }
+            ],
+            "sampled_nullity": 6600,
+            "slot": 0,
+            "stop_reason": "combination_limit",
+            "support_sha256": "9d1700f9dd1c790af6d5ae778dac371a4bb9d7d574d9115fc72c477d86fc3cc7"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 4096,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 14277392,
+              "decompressed_bytes": 34955452,
+              "execution_path": "runs/recovery-original-folded-compact/slot-1.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded-compact/slot-1.json.gz",
+              "sha256": "bff5c8f419099e802dc2d883b8ac1d98a403ec602026b34c90498f1f7cd78fb8"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 59,
+              "no_global_word_recovery": 6,
+              "over_charge": 3718,
+              "zero": 313
+            },
+            "distinct_nonzero_classes": 3724,
+            "elapsed_ns": 57429082876,
+            "nonsingleton_basis_positions": 4096,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 11063504,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 1,
+            "stop_reason": "combination_limit",
+            "support_sha256": "fa9bcffbc5f41957765f34d29029d01264cdd0c388b6a81c6f09f034ce1c3d82"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 4096,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 14251571,
+              "decompressed_bytes": 34929330,
+              "execution_path": "runs/recovery-original-folded-compact/slot-2.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded-compact/slot-2.json.gz",
+              "sha256": "d3a958863464aef41a126ed24b95063b748ca96051c4c909079cdd64afc60fc3"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 59,
+              "no_global_word_recovery": 6,
+              "over_charge": 3707,
+              "zero": 324
+            },
+            "distinct_nonzero_classes": 3713,
+            "elapsed_ns": 60564189586,
+            "nonsingleton_basis_positions": 4096,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 11033552,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 2,
+            "stop_reason": "combination_limit",
+            "support_sha256": "b278e141cdb9466d279fd0e81e9232f4efabde664fa8b140ae6b47fbe34f7e41"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 4096,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 14297508,
+              "decompressed_bytes": 34984555,
+              "execution_path": "runs/recovery-original-folded-compact/slot-3.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded-compact/slot-3.json.gz",
+              "sha256": "b0942d0454d990b0e13a5e00a3be69419f15ad082710dcb8a201a6acf8156f5e"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 67,
+              "no_global_word_recovery": 5,
+              "over_charge": 3723,
+              "zero": 301
+            },
+            "distinct_nonzero_classes": 3728,
+            "elapsed_ns": 58184013860,
+            "nonsingleton_basis_positions": 4096,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 11086488,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 3,
+            "stop_reason": "combination_limit",
+            "support_sha256": "927509a5555e5f430761272a9da3191e35ffff31b01520125c3fab8ad92dc66d"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 4096,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 14279762,
+              "decompressed_bytes": 34959628,
+              "execution_path": "runs/recovery-original-folded-compact/slot-4.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded-compact/slot-4.json.gz",
+              "sha256": "04c2a0dbaf34db2147b0397f6318be965e9e1db0baebcd244af2a00c0b9f008b"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 60,
+              "no_global_word_recovery": 5,
+              "over_charge": 3717,
+              "zero": 314
+            },
+            "distinct_nonzero_classes": 3722,
+            "elapsed_ns": 58041562279,
+            "nonsingleton_basis_positions": 4096,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 11062576,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 4,
+            "stop_reason": "combination_limit",
+            "support_sha256": "d6d66215c3566b8c4cb2e7171306db17686831fde3442eb4509656b940df7120"
+          }
+        ],
+        "table": {
+          "address_bits": 11,
+          "address_mode": "folded",
+          "factorization_path": "runs/aggregate36-public-v245/chemistry/b128-compact-header-wsl/b128-padded.npz",
+          "factorization_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+          "legal_addresses": 2380,
+          "route_sha256": "b8f23ebc933c8a446e6e550355ebd6e0055b5c88e423f3600f700a120d16a834",
+          "rows_per_slot": 4760,
+          "table_sha256": "e13db9e8cf6a279de3bbcce8c4d7bd41e736d02b8d09aabc64c76712d2ac3dbb",
+          "tree_sha256": "497f9ba748f28dbb7d3d9ca645341347963afe9e9c45103b3c26180907963ada",
+          "word_bits": 105
+        },
+        "wall_seconds_cap_per_slot": 1200,
+        "within_64_mib_per_table": false
+      },
+      "initial": {
+        "all_duration_ns": 43119324638,
+        "attempt_cap_per_slot": 4096,
+        "attempted": 438,
+        "complete_gzip_ledger_bytes": 33539408,
+        "dispositions": {
+          "admitted": 0,
+          "duplicate": 21,
+          "no_global_word_recovery": 13,
+          "over_charge": 404,
+          "zero": 0
+        },
+        "encoded_attempt_bytes_cap_per_slot": 16777216,
+        "outcome": "budget_limited",
+        "policy": "quotient-spread-pairs-v2",
+        "registration": {
+          "bytes": 4883,
+          "execution_path": "runs/recovery-original-folded-registration.json",
+          "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded-registration.json",
+          "sha256": "838d692f17cd46eba982b9e8cabb4f432b83ea292414de71a2c008e5b7a33415"
+        },
+        "result": {
+          "bytes": 8413,
+          "execution_path": "runs/recovery-original-folded/result.json",
+          "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded/result.json",
+          "sha256": "799c8f84e698a6d04616404b6aa37d69a80cfc24dd8743a3d1e0b80f0afb1d89"
+        },
+        "retained_bytes_including_sidecars": 33552704,
+        "slots": [
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 145,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 5471830,
+              "decompressed_bytes": 51168991,
+              "execution_path": "runs/recovery-original-folded/slot-0.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded/slot-0.json.gz",
+              "sha256": "db17e1a3c2aecf34057977be9d68e8bf114c1f1255fb172ce836ae8c56a94b1b"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 0,
+              "no_global_word_recovery": 1,
+              "over_charge": 144,
+              "zero": 0
+            },
+            "distinct_nonzero_classes": 145,
+            "elapsed_ns": 6632437100,
+            "nonsingleton_basis_positions": 0,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 5494,
+            "quadratic_rank": 1293,
+            "recorded_attempt_bytes": 16689705,
+            "reduced_basis_dimension": 4379,
+            "retained_winners": [],
+            "sampled_nullity": 6600,
+            "slot": 0,
+            "stop_reason": "recording_limit",
+            "support_sha256": "9d1700f9dd1c790af6d5ae778dac371a4bb9d7d574d9115fc72c477d86fc3cc7"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 75,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 7017262,
+              "decompressed_bytes": 48696573,
+              "execution_path": "runs/recovery-original-folded/slot-1.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded/slot-1.json.gz",
+              "sha256": "8d2b42f26b1aab5b639ffa979f260c55ad98305343616021c8d63c988f6f01fd"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 7,
+              "no_global_word_recovery": 3,
+              "over_charge": 65,
+              "zero": 0
+            },
+            "distinct_nonzero_classes": 68,
+            "elapsed_ns": 9487678286,
+            "nonsingleton_basis_positions": 0,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 16684169,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 1,
+            "stop_reason": "recording_limit",
+            "support_sha256": "fa9bcffbc5f41957765f34d29029d01264cdd0c388b6a81c6f09f034ce1c3d82"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 74,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 7012532,
+              "decompressed_bytes": 48687268,
+              "execution_path": "runs/recovery-original-folded/slot-2.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded/slot-2.json.gz",
+              "sha256": "298ee3bf7c8ddc7d96205207e0bc15fe0d2a3896290deac37c8146aaac6abcaf"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 6,
+              "no_global_word_recovery": 3,
+              "over_charge": 65,
+              "zero": 0
+            },
+            "distinct_nonzero_classes": 68,
+            "elapsed_ns": 9350548300,
+            "nonsingleton_basis_positions": 0,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 16675085,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 2,
+            "stop_reason": "recording_limit",
+            "support_sha256": "b278e141cdb9466d279fd0e81e9232f4efabde664fa8b140ae6b47fbe34f7e41"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 71,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 7017724,
+              "decompressed_bytes": 48731033,
+              "execution_path": "runs/recovery-original-folded/slot-3.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded/slot-3.json.gz",
+              "sha256": "d9f9315086692f90aef0804f19b81813ad1f97ff5746ba70c32c79ef481b4efa"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 3,
+              "no_global_word_recovery": 3,
+              "over_charge": 65,
+              "zero": 0
+            },
+            "distinct_nonzero_classes": 68,
+            "elapsed_ns": 8795341279,
+            "nonsingleton_basis_positions": 0,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 16699914,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 3,
+            "stop_reason": "recording_limit",
+            "support_sha256": "927509a5555e5f430761272a9da3191e35ffff31b01520125c3fab8ad92dc66d"
+          },
+          {
+            "affine_nullity": 10,
+            "affine_rank": 107,
+            "attempted": 73,
+            "clean_word_rank": 10,
+            "complete_ledger": {
+              "bytes": 7020060,
+              "decompressed_bytes": 48738845,
+              "execution_path": "runs/recovery-original-folded/slot-4.json.gz",
+              "repository_path": "docs/evidence/angle-post-review-execution-20261210/recovery-original-folded/slot-4.json.gz",
+              "sha256": "d11fe0f1ea6865bc6dac6bd48947b4738ca5f1a29f743cdaba29ba9d7d5dc819"
+            },
+            "dispositions": {
+              "admitted": 0,
+              "duplicate": 5,
+              "no_global_word_recovery": 3,
+              "over_charge": 65,
+              "zero": 0
+            },
+            "distinct_nonzero_classes": 68,
+            "elapsed_ns": 8853319673,
+            "nonsingleton_basis_positions": 0,
+            "outcome": "budget_limited",
+            "quadratic_nullity": 4331,
+            "quadratic_rank": 2456,
+            "recorded_attempt_bytes": 16706933,
+            "reduced_basis_dimension": 3216,
+            "retained_winners": [],
+            "sampled_nullity": 6531,
+            "slot": 4,
+            "stop_reason": "recording_limit",
+            "support_sha256": "d6d66215c3566b8c4cb2e7171306db17686831fde3442eb4509656b940df7120"
+          }
+        ],
+        "table": {
+          "address_bits": 11,
+          "address_mode": "folded",
+          "factorization_path": "runs/aggregate36-public-v245/chemistry/b128-compact-header-wsl/b128-padded.npz",
+          "factorization_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca",
+          "legal_addresses": 2380,
+          "route_sha256": "b8f23ebc933c8a446e6e550355ebd6e0055b5c88e423f3600f700a120d16a834",
+          "rows_per_slot": 4760,
+          "table_sha256": "e13db9e8cf6a279de3bbcce8c4d7bd41e736d02b8d09aabc64c76712d2ac3dbb",
+          "tree_sha256": "497f9ba748f28dbb7d3d9ca645341347963afe9e9c45103b3c26180907963ada",
+          "word_bits": 105
+        },
+        "wall_seconds_cap_per_slot": 1200,
+        "within_64_mib_per_table": true
+      }
+    }
+  },
+  "verified_semantic_replays": {
+    "compact": 2,
+    "initial": 2
+  }
+}

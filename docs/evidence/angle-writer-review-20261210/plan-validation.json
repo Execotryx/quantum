@@ -1,0 +1,48 @@
+{
+  "schema": "angle-writer-implementation-plan-validation-v1",
+  "date": "2026-12-10",
+  "base_commit": "bca8fdbfdfb5223e32d96fbd97b5aaba4f8993cf",
+  "scope": "Documentation/OpenSpec and immutable review-intake validation; no scientific implementation or native campaign.",
+  "openspec_version": "2.3.0",
+  "commands": [
+    {
+      "command": "OPENSPEC_TELEMETRY=0 DO_NOT_TRACK=1 openspec validate implement-angle-writer-consumption --strict --no-interactive",
+      "exit_code": 0,
+      "result": "valid"
+    },
+    {
+      "command": "OPENSPEC_TELEMETRY=0 DO_NOT_TRACK=1 openspec validate implement-angle-post-review-findings --strict --no-interactive",
+      "exit_code": 0,
+      "result": "valid"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "local_checks": {
+    "status": "passed",
+    "new_plan_links_checked": 23,
+    "readable_input_hashes_checked": 5,
+    "audit_payload_hashes_checked": 57,
+    "implementation_tasks_unchecked": 49,
+    "requirements": 15,
+    "scenarios": 24,
+    "audit_zip_crc": "passed",
+    "frozen_report_links": "Preserved exactly; resolve relative audit evidence links within the extracted archive."
+  },
+  "independent_scientific_review": {
+    "status": "approved",
+    "material_issues_remaining": [],
+    "checked": [
+      "block-bilinear coefficient transport and complete delta",
+      "shared high functions and cleanup",
+      "fair 128-wire affine controls and allocation rebalancing",
+      "actual-map and ordered per-member bounds",
+      "independent acceptance states",
+      "finite limits and honest stopping outcomes",
+      "historical rank-967 scope clarification"
+    ]
+  },
+  "validation_environment_note": "The first CLI invocation encountered a strict formatting warning and optional telemetry was blocked by automatic review. The long requirement was split. Successful strict validation used the documented telemetry opt-out, verified in the installed CLI source. No permission bypass or external telemetry was required."
+}

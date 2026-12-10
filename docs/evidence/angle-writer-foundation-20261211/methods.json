@@ -1,0 +1,41 @@
+{
+  "controls": {
+    "allocation": {
+      "fair_affine": [
+        14,
+        7
+      ],
+      "historical": "preserved"
+    },
+    "encodings": [
+      "affine",
+      "selected560",
+      "retained232"
+    ],
+    "lanes": [
+      "original",
+      "completed"
+    ],
+    "maximum_worker_bytes": 1073741824,
+    "member_count": 5,
+    "physical_addresses_per_visit": 2380,
+    "scope": "portable control reproduction",
+    "writers": [
+      "prefix",
+      "paired-child"
+    ]
+  },
+  "native_smoke": {
+    "allocation": [
+      14,
+      7
+    ],
+    "encoding": "affine",
+    "maximum_seconds": 600,
+    "scope": "largest-only native paired-child control",
+    "shots_per_physical_address": 1,
+    "width": 128,
+    "worker_ceiling_bytes": 4294967296,
+    "writer": "paired-child"
+  }
+}

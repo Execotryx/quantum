@@ -2,10 +2,12 @@
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from functools import cached_property
 from itertools import combinations
 from time import monotonic
 
 from .endpoint_frames import FrameBuilder, FrameWires, column_relations, set_indices
+from .quadratic_compiler import BooleanQuadratic, CompiledQuadratic, compile_correction
 
 
 def _xor(mask: int, columns: Sequence[int]) -> int:
@@ -21,6 +23,9 @@ class RelationSpace:
     affine_rank: int
     sampled_nullity: int
     basis: tuple[int, ...]
+    affine_basis: tuple[int, ...] = ()
+    sample_basis: tuple[int, ...] = ()
+    refinement_basis: tuple[int, ...] = ()
 
 
 def quadratic_relations(planes: Sequence[int], rows: int, sample: Sequence[int]) -> RelationSpace:
@@ -35,7 +40,7 @@ def quadratic_relations(planes: Sequence[int], rows: int, sample: Sequence[int])
     ):
         raise ValueError("Invalid Boolean support or discovery panel")
     pairs = tuple(combinations(range(len(planes)), 2))
-    affine_rank, _ = column_relations(iter(((1 << rows) - 1, *planes)))
+    affine_rank, affine = column_relations(((1 << rows) - 1, *planes))
     sampled = tuple(sum((plane >> row & 1) << index for index, row in enumerate(sample)) for plane in planes)
     columns = ((1 << rows) - 1, *planes, *(planes[left] & planes[right] for left, right in pairs))
     reduced = ((1 << len(sample)) - 1, *sampled, *(sampled[left] & sampled[right] for left, right in pairs))
@@ -44,7 +49,7 @@ def quadratic_relations(planes: Sequence[int], rows: int, sample: Sequence[int])
     basis = tuple(_xor(mask, initial) for mask in exact)
     if any(_xor(mask, columns) for mask in basis):
         raise ValueError("Refined relation escaped the complete endpoint support")
-    return RelationSpace(pairs, affine_rank, len(initial), basis)
+    return RelationSpace(pairs, affine_rank, len(initial), basis, tuple(affine), tuple(initial), tuple(exact))
 
 
 @dataclass(frozen=True)
@@ -59,21 +64,19 @@ class WordRecovery:
     products: tuple[tuple[int, int], ...]
 
     def __post_init__(self) -> None:
-        width = self.address_bits + self.word_bits
         if (
-            self.address_bits < 0
+            type(self.address_bits) is not int
+            or type(self.word_bits) is not int
+            or type(self.direction) is not int
+            or self.address_bits < 0
             or self.word_bits < 1
-            or not 0 < self.direction < (1 << width)
+            or not 0 < self.direction < (1 << (self.address_bits + self.word_bits))
             or self.direction & ((1 << self.address_bits) - 1)
-            or self.constant not in (0, 1)
-            or not 0 <= self.linear < 1 << width
-            or any(not 0 <= left < right < width for left, right in self.products)
-            or len(set(self.products)) != len(self.products)
         ):
-            raise ValueError("Invalid word-only recovery polynomial")
-        derivative = self.linear & self.direction
+            raise ValueError("Invalid word-only recovery direction")
+        _ = self.polynomial
         slope = 0
-        constant = derivative.bit_count() & 1
+        constant = (self.linear & self.direction).bit_count() & 1
         for left, right in self.products:
             dl, dr = self.direction >> left & 1, self.direction >> right & 1
             slope ^= (dl << right) ^ (dr << left)
@@ -86,19 +89,41 @@ class WordRecovery:
         return (self.direction & -self.direction).bit_length() - 1
 
     @property
+    def word_target(self) -> int:
+        return self.target - self.address_bits
+
+    @cached_property
+    def polynomial(self) -> BooleanQuadratic:
+        return BooleanQuadratic(self.address_bits + self.word_bits, self.constant, self.linear, self.products)
+
+    @cached_property
+    def compiled(self) -> CompiledQuadratic:
+        pivot = self.target
+        correction = BooleanQuadratic(
+            self.polynomial.width,
+            self.constant,
+            self.linear & ~(1 << pivot),
+            tuple(pair for pair in self.products if pivot not in pair),
+        )
+        return compile_correction(correction, pivot)
+
+    @property
     def charge(self) -> int:
-        return sum(self.target not in pair for pair in self.products)
+        return self.compiled.charge
+
+    @property
+    def rank_key(self) -> tuple[int, int, int, int]:
+        clear_cost = sum(self.compiled.gate_counts) + self.direction.bit_count() - 1
+        return self.charge, clear_cost, self.target, self.direction
 
     def apply(self, address: int, word: int, *, inverse: bool = False) -> int:
+        if not 0 <= address < 1 << self.address_bits or not 0 <= word < 1 << self.word_bits:
+            raise ValueError("Address or word is outside the recovery domain")
         state = address | (word << self.address_bits)
         target = 1 << self.target
         if not inverse and state & target:
             state ^= self.direction ^ target
-        live = state & ~target
-        value = self.constant ^ ((live & self.linear).bit_count() & 1)
-        for left, right in self.products:
-            value ^= (live >> left) & (live >> right) & 1
-        state ^= value << self.target
+        state = self.compiled.apply(state)
         if inverse and state & target:
             state ^= self.direction ^ target
         return state >> self.address_bits
@@ -112,15 +137,9 @@ class WordRecovery:
         if not inverse:
             for other in targets:
                 builder.cx(physical[pivot], physical[other])
-        if self.constant:
-            builder.x(physical[pivot])
-        for bit in set_indices(self.linear & ~(1 << pivot)):
-            builder.cx(physical[bit], physical[pivot])
-        for left, right in self.products:
-            if pivot not in (left, right):
-                builder.ccx(physical[left], physical[right], physical[pivot])
+        self.compiled.emit(builder, physical, inverse=inverse)
         if inverse:
-            for other in targets:
+            for other in reversed(targets):
                 builder.cx(physical[pivot], physical[other])
 
 
@@ -133,29 +152,52 @@ def recovery(
 ) -> WordRecovery | None:
     """Solve for a radical direction with fixed address bits and unit derivative."""
     width = address_bits + word_bits
+    if type(mask) is not int or not 0 <= mask < 1 << (1 + width + len(pairs)):
+        raise ValueError("Recovery relation is outside the declared monomial order")
     linear = (mask >> 1) & ((1 << width) - 1)
     products = tuple(pairs[index] for index in set_indices(mask >> (1 + width)))
-    if not products:
+    return polynomial_recovery(BooleanQuadratic(width, mask & 1, linear, products), address_bits, affine)
+
+
+def polynomial_recovery(
+    polynomial: BooleanQuadratic, address_bits: int, affine: Sequence[int] = ()
+) -> WordRecovery | None:
+    width = polynomial.width
+    if not 0 <= address_bits < width:
+        raise ValueError("Invalid address/word partition")
+    if not polynomial.products:
         return None  # The affine frame already handles these relations.
-    polar = [0] * width
-    for left, right in products:
-        polar[left] ^= 1 << right
-        polar[right] ^= 1 << left
+    polar = polynomial.polar_rows()
     # A direction already detected by any affine identity needs no nonlinear loan.
     for index, relation in enumerate(affine, start=width):
+        if not 0 <= relation < 1 << (width + 1):
+            raise ValueError("Affine equation is outside the declared domain")
         for wire in set_indices(relation >> 1):
             polar[wire] |= 1 << index
     _, radical = column_relations(iter(polar[address_bits:]))
-    witnesses = []
+    directions = {}
     for candidate in radical:
         direction = candidate << address_bits
-        derivative = (linear & direction).bit_count() + sum(
-            (direction >> left) & (direction >> right) & 1 for left, right in products
-        )
-        if derivative & 1:
-            witnesses.append(WordRecovery(address_bits, word_bits, direction, mask & 1, linear, products))
+        if polynomial.evaluate(direction) != polynomial.constant:
+            pivot = direction & -direction
+            previous = directions.get(pivot)
+            if previous is None or (direction.bit_count(), direction) < (previous.bit_count(), previous):
+                directions[pivot] = direction
+    # Directions with the same pivot share one staged polynomial and differ only by CX recoding.
     return min(
-        witnesses, key=lambda item: (item.charge, item.direction.bit_count(), item.target), default=None
+        (
+            WordRecovery(
+                address_bits,
+                width - address_bits,
+                direction,
+                polynomial.constant,
+                polynomial.linear,
+                polynomial.products,
+            )
+            for direction in directions.values()
+        ),
+        key=lambda item: item.rank_key,
+        default=None,
     )
 
 
@@ -185,7 +227,7 @@ def screen_recovery(
         result = recovery(mask, address_bits, word_bits, space.pairs, affine)
         if result is not None and (admit is None or admit(result)):
             found.append(result)
-            found.sort(key=lambda result: (result.charge, result.direction.bit_count(), result.target))
+            found.sort(key=lambda result: result.rank_key)
             del found[4:]
         return True
 
