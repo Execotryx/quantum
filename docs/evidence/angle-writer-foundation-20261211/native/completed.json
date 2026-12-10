@@ -1,0 +1,32 @@
+{
+  "artifact": "completed-angle_k_0.kmb",
+  "backend_config_sha256": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+  "bytes_by_member": [
+    613365,
+    609018,
+    608190,
+    611727,
+    605760
+  ],
+  "candidate_native_verified": false,
+  "expected_portable_repayments": 1245,
+  "factorization_sha256": "8135499808c04fd940b2a5663581d1d6e8f4872d5a93e6d1bc984d953e0a9004",
+  "forward_mean_toffoli_like": 1247.0,
+  "lane": "completed",
+  "map_sha256": "ec882fe0747b46e036839eda9b97d0dd26acc80d3da36e5079af67f129926be1",
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "native_width": 127,
+  "outcome": "passed",
+  "peak_process_rss_kib": 201364,
+  "portable_allocation_width": 128,
+  "portable_charge": 1247,
+  "registration_sha256": "e540b040bd796d04cbdc3e926d8f95b5202ec1cf21b482937e4d580468b7ad42",
+  "repayment_trace_sha256": "043394c026f6cb9d903102e5cf1b929063ff64f0a77280e2a6f99c8e58b6cfa0",
+  "reverse_mean_toffoli_like": 1247.0,
+  "scope": "largest-only native paired-child control",
+  "selected_member": 0,
+  "serialized_repayments": 1245,
+  "sha256": "13ddebf80460f9299f4be967aeead711e86f57cc17c071afb4c880630d520ff5",
+  "trajectories_per_endpoint": 2380,
+  "transition_sha256": "0b47f372c6dcd299969a2a5cfb935cd61ccd641dfa8b13ef84ab3f70f98075f0"
+}

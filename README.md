@@ -783,6 +783,12 @@ The ANGLE submission workflow publishes the frozen ZIP after the full metric
 and independent confirmation pass the portfolio audit.
 [Certification handoff and artifact download](docs/angle-research/certified-submission-action-10-12-2026-22-58-04.md)
 
+**2026-12-11 00:04:25 +05:00 — ANGLE writer foundation controls.**
+The paired-child affine control costs **6,235 charged gates per traversal**
+on both exact B128 tables. Retained232 passes full portable replay and adds
+232 gates to the matched writer. The current bounds and the separate native
+control are recorded in the [writer foundation checkpoint](docs/angle-research/writer-foundation-11-12-2026-00-04-25.md).
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 

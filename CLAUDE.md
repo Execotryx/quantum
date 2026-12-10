@@ -446,3 +446,8 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
 - Publish an ANGLE submission artifact only after the paired portfolio-v5 audit.
   Bind the intake bundle by SHA-256 and retain the frozen submission ZIP bytes
   from both verifier roles. Keep signed download URLs in GitHub Actions secrets.
+- Bind each ANGLE writer to its own encoded transitions and physical leases.
+  Count preparation, repayment and shared products on the complete tape.
+  Keep allocated portable width separate from the native serialized width.
+- Enforce one aggregate recording cap with a reserved closeout. Apply rank
+  floors only under their current map, cache and disjoint-event premises.

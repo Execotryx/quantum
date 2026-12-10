@@ -1,35 +1,40 @@
 # Implementation tasks
 
-All tasks below are prospective and start unchecked. The imported review is evidence for planning and regression fixtures; it does not complete these production tasks. Follow [design.md](design.md), the four capability specifications and the [Codex handoff](../../../docs/angle-research/writer-implementation-plan-10-12-2026.md). Record conditional tasks as not started or blocked when their prerequisites are unmet; do not check them merely because an earlier screen ended.
+The [foundation checkpoint](../../../docs/angle-research/writer-foundation-11-12-2026-00-04-25.md)
+records the completed control work and its evidence. Follow [design.md](design.md),
+the capability specifications and the [Codex handoff](../../../docs/angle-research/writer-implementation-plan-10-12-2026.md)
+for later gates. The 128-wire controls and allocation variants are available.
+The actual capacity-seven/eight and rebalanced research writer comparison in
+2.8 will run with P3 after the foundation merges.
 
 ## 0. P0 — Verify intake and register execution
 
-- [ ] 0.1 Read current instructions, inspect the ANGLE branch/main state and reconcile execution HEAD against reviewed bca8fdb; preserve concurrent work and record the relevant diff.
-- [ ] 0.2 Verify review-inputs.json, all readable source hashes, research-audit.zip and every declared payload hash; extract needed entries into an ignored directory and record imported fixture provenance.
-- [ ] 0.3 Distinguish exact reconstructed angle arrays, original NPZ recovery, native assets and source-qualified inputs; record blockers only for stages requiring missing assets.
-- [ ] 0.4 Freeze a successor execution registration binding complete source/pricing/constant/dependency identities, table/map/control identities, methods, source policies and the design's bounded experiment limits.
-- [ ] 0.5 Record separate functional, responsive, net-improvement, budget, native, source and release outcomes; map continuation/corrective ownership to the parent change without changing its historical checkmarks or receipts.
+- [x] 0.1 Read current instructions, inspect the ANGLE branch/main state and reconcile execution HEAD against reviewed bca8fdb; preserve concurrent work and record the relevant diff.
+- [x] 0.2 Verify review-inputs.json, all readable source hashes, research-audit.zip and every declared payload hash; extract needed entries into an ignored directory and record imported fixture provenance.
+- [x] 0.3 Distinguish exact reconstructed angle arrays, original NPZ recovery, native assets and source-qualified inputs; record blockers only for stages requiring missing assets.
+- [x] 0.4 Freeze a successor execution registration binding complete source/pricing/constant/dependency identities, table/map/control identities, methods, source policies and the design's bounded experiment limits.
+- [x] 0.5 Record separate functional, responsive, net-improvement, budget, native, source and release outcomes; map continuation/corrective ownership to the parent change without changing its historical checkmarks or receipts.
 
 ## 1. P1 — Integrate map-specific composition and controls
 
-- [ ] 1.1 Define a supported common composition interface for map, physical coordinates, active outputs, leases, writer backend, allocation, table/slot and registration; return complete tapes and stage/event ledgers.
-- [ ] 1.2 Port the retained232 FramedRecovery/CommonRecovery adapter using each witness's actual affine reduction and direction; preserve per-slot targets, one extra lease per member and old over_charge dispositions.
-- [ ] 1.3 Regenerate all ten encoded delta tables from their actual maps; add the x XOR yz stale-delta counterexample and rehashed stale-map/table rejection controls.
-- [ ] 1.4 Verify both endpoint families over all 2380 physical addresses per member, both aliases, raw-child preservation, clean inverse-entry leases and complete same-member forward/return family restoration.
-- [ ] 1.5 Port the paired-child writer using the native temporary-AND contract; retain prefix as a control and test clean creation, live-factor repayment, nonzero outputs and repeat invocation, including broken-repayment mutations.
-- [ ] 1.6 Reproduce prefix body 4,914, paired-child body 1,231, routing 80, encoding 560/232, and complete traversal controls 24,650/25,210/24,882/6,235/6,795/6,467 with full X/CX and width records.
-- [ ] 1.7 Report actual wire use and lifetime events; reproduce the unused-low-cache control without claiming a benefit merely because a lease exists or is touched.
-- [ ] 1.8 Implement the actual encoding/writer-selection surface and validate its help, defaults and artifact identities before publishing command examples; preserve existing callers and historical control modes.
+- [x] 1.1 Define a supported common composition interface for map, physical coordinates, active outputs, leases, writer backend, allocation, table/slot and registration; return complete tapes and stage/event ledgers.
+- [x] 1.2 Port the retained232 FramedRecovery/CommonRecovery adapter using each witness's actual affine reduction and direction; preserve per-slot targets, one extra lease per member and old over_charge dispositions.
+- [x] 1.3 Regenerate all ten encoded delta tables from their actual maps; add the x XOR yz stale-delta counterexample and rehashed stale-map/table rejection controls.
+- [x] 1.4 Verify both endpoint families over all 2380 physical addresses per member, both aliases, raw-child preservation, clean inverse-entry leases and complete same-member forward/return family restoration.
+- [x] 1.5 Port the paired-child writer using the native temporary-AND contract; retain prefix as a control and test clean creation, live-factor repayment, nonzero outputs and repeat invocation, including broken-repayment mutations.
+- [x] 1.6 Reproduce prefix body 4,914, paired-child body 1,231, routing 80, encoding 560/232, and complete traversal controls 24,650/25,210/24,882/6,235/6,795/6,467 with full X/CX and width records.
+- [x] 1.7 Report actual wire use and lifetime events; reproduce the unused-low-cache control without claiming a benefit merely because a lease exists or is touched.
+- [x] 1.8 Implement the actual encoding/writer-selection surface and validate its help, defaults and artifact identities before publishing command examples; preserve existing callers and historical control modes.
 
 ## 2. P2 — Correct bound reuse, comparison and campaign controls
 
-- [ ] 2.1 Compute legal-domain projected coefficients/ranks from each actual map-specific transition table; retain row witnesses and prove the results do not depend on unconstrained off-domain values.
-- [ ] 2.2 Replace inherited archived-bound substitution in current consumers with identity-bound computations; retain the old rank 967 relaxation as a historical fixture and selected560 rank 1,024 as a separate current certificate.
-- [ ] 2.3 Generalize bound aggregation to ordered per-member ranks/capacities/overheads and both directions; add unequal-rank and fractional/unequal directional-budget regressions with per-member ceiling before summation.
-- [ ] 2.4 Reproduce selected560 eight-cache preparation-free floors 2,580/2,560 and retained232 floors 1,924/1,904, 2,494/2,474, 2,634/2,614 under their explicitly separate preparation premises; reject lower-bound-as-cost admission.
-- [ ] 2.5 Verify changed-map/chart/grammar/event sharing yields not_applicable or premise_unproved where appropriate; retain applicability when a coded block still spans at most c natural monomials, and never derive 57/14 creations from cleanup alone.
-- [ ] 2.6 Bind the complete source/constant/pricing closure for standalone and composed screens; reject previously omitted dependency mutations after rehashing the outer summary.
-- [ ] 2.7 Enforce the aggregate 64 MiB retained-output cap across slots/lanes, compressed ledgers and closeout metadata with reserved finalization space and atomic last-complete state; test multi-slot exhaustion and truthful recording_limit stops.
+- [x] 2.1 Compute legal-domain projected coefficients/ranks from each actual map-specific transition table; retain row witnesses and prove the results do not depend on unconstrained off-domain values.
+- [x] 2.2 Replace inherited archived-bound substitution in current consumers with identity-bound computations; retain the old rank 967 relaxation as a historical fixture and selected560 rank 1,024 as a separate current certificate.
+- [x] 2.3 Generalize bound aggregation to ordered per-member ranks/capacities/overheads and both directions; add unequal-rank and fractional/unequal directional-budget regressions with per-member ceiling before summation.
+- [x] 2.4 Reproduce selected560 eight-cache preparation-free floors 2,580/2,560 and retained232 floors 1,924/1,904, 2,494/2,474, 2,634/2,614 under their explicitly separate preparation premises; reject lower-bound-as-cost admission.
+- [x] 2.5 Verify changed-map/chart/grammar/event sharing yields not_applicable or premise_unproved where appropriate; retain applicability when a coded block still spans at most c natural monomials, and never derive 57/14 creations from cleanup alone.
+- [x] 2.6 Bind the complete source/constant/pricing closure for standalone and composed screens; reject previously omitted dependency mutations after rehashing the outer summary.
+- [x] 2.7 Enforce the aggregate 64 MiB retained-output cap across slots/lanes, compressed ledgers and closeout metadata with reserved finalization space and atomic last-complete state; test multi-slot exhaustion and truthful recording_limit stops.
 - [ ] 2.8 Implement fair matched-width allocation controls: affine-only may use 128 wires with 11 external plus 10 affine-clean words; compare same-map 7/8 ablations and registered legal rebalancing, or justify every reserved high position.
 
 ## 3. P3 — Implement and test a writer that consumes structure
@@ -54,8 +59,8 @@ All tasks below are prospective and start unchecked. The imported review is evid
 
 ## 5. P5 — Native and existing source/portfolio qualification
 
-- [ ] 5.1 Verify the required Linux Python 3.13/native assets and frozen dependencies; label missing assets as stage blockers while preserving portable results.
-- [ ] 5.2 If assets are available, perform the separately registered bounded paired-child control serialization/phase/repayment smoke test on the largest member per lane; do not treat it as complete candidate qualification.
+- [x] 5.1 Verify the required Linux Python 3.13/native assets and frozen dependencies; label missing assets as stage blockers while preserving portable results.
+- [x] 5.2 If assets are available, perform the separately registered bounded paired-child control serialization/phase/repayment smoke test on the largest member per lane; do not treat it as complete candidate qualification.
 - [ ] 5.3 Before full candidate work, require complete emitted directional cost within the exact held sum allowance, compatible actual width/shape/normalization and a fully specified member family; reprice any changed resource tuple.
 - [ ] 5.4 Serialize/reopen the largest candidate and use the same serialized members at both legal visits; check full native values, phase, scratch, raw child, selection and complete return restoration.
 - [ ] 5.5 Derive actual member inventory and coverage from the complete NPZ/layout, bind all 75 angle columns and decoded chemistry, and reconcile count_directions/family_charge with official resource observations.
@@ -65,9 +70,9 @@ All tasks below are prospective and start unchecked. The imported review is evid
 
 ## 6. P6 — Validate, close checkpoints and rotate branches
 
-- [ ] 6.1 Run relevant focused tests and required Ruff/changed-file Pyright in the frozen environment; retain commands, versions, exits and native prerequisites without substituting mocks for native evidence.
-- [ ] 6.2 Strictly validate the OpenSpec and verify source links, intake identities, task/requirement coverage and truthful numerical expectations after changes.
-- [ ] 6.3 Write dated checkpoint reports and README updates with changed behavior, tests, resource use, exact evidence and remaining task IDs; preserve the distinction between engineering completion and research success.
+- [x] 6.1 Run relevant focused tests and required Ruff/changed-file Pyright in the frozen environment; retain commands, versions, exits and native prerequisites without substituting mocks for native evidence.
+- [x] 6.2 Strictly validate the OpenSpec and verify source links, intake identities, task/requirement coverage and truthful numerical expectations after changes.
+- [x] 6.3 Write dated checkpoint reports and README updates with changed behavior, tests, resource use, exact evidence and remaining task IDs; preserve the distinction between engineering completion and research success.
 - [ ] 6.4 Commit and push the foundation/control checkpoint on codex/angle-research-foundation; create its PR to main, satisfy required checks and review, and merge by the normal permitted workflow without bypassing protections.
 - [ ] 6.5 From updated main create codex/angle-writer-consumption for P3 and record the handoff; use a fresh focused branch after each later merged checkpoint rather than accumulating all research on the foundation branch.
 - [ ] 6.6 Deliver the final commit/PR/branch links and independent outcome fields. Preserve bounded negative results and identify every still-open native, source or portfolio gate.

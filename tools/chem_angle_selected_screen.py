@@ -19,14 +19,19 @@ from qcompile.chemistry.common_recovery import B128_WORDS, RAW_CHILD, RAW_SELECT
 from qcompile.chemistry.endpoint_composition import (
     EightCacheLayout,
     GateTape,
-    WriterBoundPremises,
     bitplanes,
     gate_counts,
     replay,
-    separated_writer_bound,
 )
 from qcompile.chemistry.endpoint_frames import AffineFrame, column_relations
 from qcompile.chemistry.endpoint_shear import SelectedShear
+from qcompile.chemistry.writer_bounds import (
+    FirstCreation,
+    MemberPremises,
+    ProjectedRanks,
+    directional_writer_bound,
+    legal_projected_ranks,
+)
 from qcompile.io import identity, read_json, sha256, write_json
 from tools.chem_angle_router_workspace import PairedSlot, emit_mapped_slot, encoded_delta, paired_slots
 
@@ -36,24 +41,11 @@ AUDIT = INPUT.with_name("research-audit.zip")
 AUDIT_SHA256 = "19a8e6470e68fa260fbeb03e6d7d98ec392ff8932803e1a5ed9a10a5fac29541"
 SHEAR_PROBE = "quantum-results-review-2026-12-10/audit/synthesis/bank_shear_probe.json"
 SHEAR_STREAMS = "research-investigator-review-2026-12-10/circuit_bounds"
-SOURCE_PATHS = (
-    "tools/chem_angle_selected_screen.py",
-    "tools/chem_angle_router_workspace.py",
-    "tools/chem_b128_pad_address.py",
-    "src/qcompile/chemistry/common_recovery.py",
-    "src/qcompile/chemistry/endpoint_composition.py",
-    "src/qcompile/chemistry/endpoint_frames.py",
-    "src/qcompile/chemistry/endpoint_shear.py",
-    "src/qcompile/chemistry/representation.py",
-    "src/qcompile/chemistry/quadratic_compiler.py",
-    "src/qcompile/portfolio.py",
-    "src/qcompile/reference/scoring.py",
-    "src/qcompile/io.py",
-    "uv.lock",
-)
 
 
 def freeze(lane: str, table: Path) -> dict[str, Any]:
+    from tools.chem_angle_writer_execution import LIMITS, source_closure
+
     if lane not in {"original", "completed"}:
         raise ValueError("An exact original or completed B128 lane is required")
     plan = read_json(ROOT / INPUT)
@@ -62,14 +54,14 @@ def freeze(lane: str, table: Path) -> dict[str, Any]:
     if sha256(table) != asset["expected_sha256"] or sha256(ROOT / AUDIT) != AUDIT_SHA256:
         raise ValueError("Table or immutable research input differs from its registered identity")
     return {
-        "format": "angle-selected-writer-screen-v1",
+        "format": "angle-selected-writer-screen-v2",
         "lane": lane,
         "table_repository_path": asset["original_repository_path"],
         "table_sha256": asset["expected_sha256"],
         "audit_sha256": AUDIT_SHA256,
         "held_inputs_sha256": sha256(ROOT / INPUT),
         "directional_allowance": plan["held_economics"]["directional_sum_cap_exact"],
-        "source_files": {item: sha256(ROOT / item) for item in SOURCE_PATHS},
+        "source_files": source_closure(ROOT),
         "execution_revision": subprocess.check_output(
             ("git", "rev-parse", "HEAD"), cwd=ROOT, text=True
         ).strip(),
@@ -84,9 +76,11 @@ def freeze(lane: str, table: Path) -> dict[str, Any]:
             "candidate_schedules": 1,
             "slots": 5,
             "workers": 1,
-            "seconds_per_slot": 1200,
-            "retained_bytes": 2 << 30,
-            "process_tree_bytes": 4 << 30,
+            "seconds_per_slot": LIMITS["seconds_per_member"],
+            "campaign_wall_seconds": LIMITS["campaign_wall_seconds"],
+            "retained_bytes": LIMITS["retained_output_bytes"],
+            "reserved_finalization_bytes": LIMITS["reserved_finalization_bytes"],
+            "process_tree_bytes": LIMITS["worker_memory_bytes"],
             "native_families": 0,
         },
     }
@@ -158,8 +152,13 @@ def transition_ranks(delta: dict[int, int]) -> list[int]:
 
 
 def prove_slot(
-    slot: PairedSlot, frame: AffineFrame, shear: SelectedShear | None, *, ledger_file: Path, output_limit: int
-) -> dict[str, Any]:
+    slot: PairedSlot,
+    frame: AffineFrame,
+    shear: SelectedShear | None,
+    *,
+    table_sha256: str,
+    ledger_file: str,
+) -> tuple[dict[str, Any], ProjectedRanks, bytes]:
     width = 124 if shear is None else 128
     support = len(slot.physical_to_folded)
     active, delta = encoded_delta(slot, frame, shear)
@@ -211,12 +210,16 @@ def prove_slot(
         raise ValueError("The same portable member did not exchange and clean both physical endpoints")
     operations = [[event.operation, *event.wires] for event in events]
     compressed = gzip.compress(json.dumps(operations, separators=(",", ":")).encode(), mtime=0)
-    if len(compressed) > output_limit:
-        raise OverflowError("registered gate-ledger output cap reached")
-    with ledger_file.open("xb") as stream:
-        stream.write(compressed)
+
+    projected = legal_projected_ranks(
+        delta,
+        table_sha256=table_sha256,
+        map_sha256=identity({"frame": asdict(frame), "shear": shear.map_sha256 if shear else None}),
+        output_wires=tuple(B128_WORDS[index] for index in active),
+    )
     ranks = transition_ranks(delta)
-    return {
+    report = {
+        "legal_projected_ranks": projected.record(),
         "width": width,
         "scope": "portable complete same-program Boolean replay; native phase not measured",
         "physical_addresses_per_visit": support,
@@ -225,122 +228,158 @@ def prove_slot(
         "phase_cleanup_evidence": "checked original repayment factor values; native phase not measured",
         "counts": gate_counts(events),
         "stages": stage_ledger,
-        "gate_ledger": ledger_file.name,
-        "gate_ledger_sha256": sha256(ledger_file),
+        "gate_ledger": ledger_file,
+        "gate_ledger_sha256": hashlib.sha256(compressed).hexdigest(),
         "transition_sha256": identity(delta),
         "writer_low6_ranks": ranks,
         "nonlinear_low6_rank_sum": sum(rank for low, rank in enumerate(ranks) if low.bit_count() >= 2),
     }
+    return report, projected, compressed
 
 
 def _conditional_bounds(
     plan: dict[str, Any],
     slots: Sequence[dict[str, Any]],
-    selected: Sequence[tuple[AffineFrame, SelectedShear, str]],
+    certificates: Sequence[ProjectedRanks],
 ) -> list[dict[str, Any]]:
-    with ZipFile(ROOT / AUDIT) as archive:
-        raw_bound = archive.read(f"{SHEAR_STREAMS}/projected_writer_bound_results.json")
-    bound = json.loads(raw_bound)
-    base = WriterBoundPremises(
-        plan["table_sha256"],
-        identity([slot["candidate"]["transition_sha256"] for slot in slots]),
-        identity([shear.map_sha256 for _, shear, _ in selected]),
-        identity(asdict(selected[0][0])),
-        tuple(range(6)),
-        sum(bound["projected_coefficient_rank_floors"]),
-        8,
-        "separated natural address monomials",
-        "fixed output direction",
-        57,
-        14,
-        True,
-        True,
-        "unconditional",
-    )
     allowance = Fraction(plan["directional_allowance"])
-    overhead = bound["frame_plus_router_ccx"]
-    return [
-        {
-            "capacity": capacity,
-            "premises": asdict(identity_model),
-            "archive_source_sha256": hashlib.sha256(raw_bound).hexdigest(),
-            **separated_writer_bound(identity_model, identity_model, allowance, overhead=overhead),
-            "prefix_trie_transfer": separated_writer_bound(
-                replace(identity_model, cache_grammar=plan["candidate"]["writer"]),
-                identity_model,
-                allowance,
-                overhead=overhead,
-            )["outcome"],
-        }
-        for capacity in (6, 7, 8)
-        for identity_model in (replace(base, capacity=capacity),)
-    ]
+    models = []
+    for index, (slot, ranks) in enumerate(zip(slots, certificates, strict=True)):
+        candidate = slot["candidate"]
+        overhead_stages = [stage for stage in candidate["stages"] if stage["start"] != "writer_entry"]
+        models.append(
+            MemberPremises(
+                slot=index,
+                ranks=ranks,
+                capacity=8,
+                overhead=sum(stage["charged"] for stage in overhead_stages),
+                overhead_sha256=identity(
+                    {"ledger": candidate["gate_ledger_sha256"], "stages": overhead_stages}
+                ),
+                low_creation=FirstCreation(57, "Require 57 separate low first creations per member"),
+                high_creation=FirstCreation(
+                    14, "Require 14 additional separate high first creations per member"
+                ),
+            )
+        )
+    results = []
+    for capacity in (6, 7, 8):
+        forward = tuple(replace(member, capacity=capacity) for member in models)
+        reverse = forward[::-1]
+        bound = directional_writer_bound(forward, reverse, allowance)
+        prefix = tuple(replace(member, cache_grammar=plan["candidate"]["writer"]) for member in forward)
+        transfer = directional_writer_bound(
+            prefix, prefix[::-1], allowance, proof_forward=forward, proof_reverse=reverse
+        )
+        results.append({"capacity": capacity, **bound, "prefix_trie_transfer": transfer["outcome"]})
+    return results
 
 
 def screen(plan_path: Path, expected_sha256: str, table: Path, output: Path) -> dict[str, Any]:
+    import resource
+
+    from tools.chem_angle_writer_execution import CampaignOutput
+
     if sha256(plan_path) != expected_sha256:
         raise ValueError("Writer screen registration identity mismatch")
     plan = read_json(plan_path)
     if plan != freeze(plan["lane"], table):
         raise ValueError("Writer screen registration no longer binds actual source and inputs")
+    memory_limit, _ = resource.getrlimit(resource.RLIMIT_AS)
+    if not 0 < memory_limit <= plan["limits"]["process_tree_bytes"]:
+        raise ValueError("Selected screen requires the registered Linux worker address-space cap")
+
+    started = time.monotonic()
     selected = saved_lanes()[plan["lane"]]
     with np.load(table, allow_pickle=False) as data:
         slots = paired_slots(np.asarray(data["angle_words"], dtype=np.int64))
-    output.mkdir(parents=True, exist_ok=False)
+    recording = CampaignOutput(
+        output,
+        limit=plan["limits"]["retained_bytes"],
+        final_reserve=plan["limits"]["reserved_finalization_bytes"],
+    )
     results = []
-    output_limit = plan["limits"]["retained_bytes"]
+    candidate_ranks: list[ProjectedRanks] = []
+
+    def finish(details: dict[str, Any]) -> dict[str, Any]:
+        report = {"registration_sha256": expected_sha256, "promotion_eligible": False, **details}
+        retained = recording.write_json("result.json", report)
+        state = {
+            "registration_sha256": expected_sha256,
+            "outcome": report["outcome"],
+            "complete_slot_count": len(results),
+            "result_sha256": sha256(output / "result.json") if retained else None,
+            "worker_peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        }
+        if "stop_reason" in report:
+            state["stop_reason"] = report["stop_reason"]
+        closed = recording.finish(state)
+        return {**report, **closed}
+
     try:
         for index, (slot, (frame, shear, archive_sha)) in enumerate(zip(slots, selected, strict=True)):
-            started = time.monotonic()
+            member_started = time.monotonic()
             period = {}
             for label, encoding in (("control", None), ("candidate", shear)):
-                file = output / f"slot-{index}-{label}.gates.json.gz"
-                period[label] = prove_slot(slot, frame, encoding, ledger_file=file, output_limit=output_limit)
-                output_limit -= file.stat().st_size
-                if time.monotonic() - started > plan["limits"]["seconds_per_slot"]:
-                    raise TimeoutError("registered wall-time limit for slot reached")
-            results.append(
-                {
-                    "slot": index,
-                    "selected_stream_sha256": archive_sha,
-                    "selected_map_sha256": shear.map_sha256,
-                    **period,
-                }
-            )
+                file = f"slot-{index}-{label}.gates.json.gz"
+                result, ranks, payload = prove_slot(
+                    slot, frame, encoding, table_sha256=plan["table_sha256"], ledger_file=file
+                )
+                now = time.monotonic()
+                if (
+                    now - member_started > plan["limits"]["seconds_per_slot"]
+                    or now - started > plan["limits"]["campaign_wall_seconds"]
+                ):
+                    raise TimeoutError("registered wall-time limit for selected replay reached")
+                if not recording.write_bytes(file, payload, lane=plan["lane"], member=index, attempts=1):
+                    raise OverflowError("registered aggregate output limit reached")
+                period[label] = result
+                if label == "candidate":
+                    candidate_ranks.append(ranks)
+            row = {
+                "slot": index,
+                "selected_stream_sha256": archive_sha,
+                "selected_map_sha256": shear.map_sha256,
+                **period,
+            }
+            if not recording.write_json(f"slot-{index}-proof.json.gz", row, compressed=True):
+                raise OverflowError("registered aggregate output limit reached")
+            results.append(row)
     except (TimeoutError, OverflowError, ValueError) as error:
-        result = {
-            "outcome": "rejected" if isinstance(error, ValueError) else "budget_limited",
-            "reason": str(error),
-            "slots_completed": results,
-            "registration_sha256": expected_sha256,
-            "promotion_eligible": False,
-        }
-        write_json(output / "result.json", result)
-        return result
+        return finish(
+            {
+                "outcome": "rejected" if isinstance(error, ValueError) else "budget_limited",
+                "stop_reason": (
+                    "invalid_member"
+                    if isinstance(error, ValueError)
+                    else "time_limit"
+                    if isinstance(error, TimeoutError)
+                    else "recording_limit"
+                ),
+                "reason": str(error),
+                "slots_completed": results,
+            }
+        )
+
     totals = {
         role: sum(row[role]["counts"]["charged"] for row in results) for role in ("control", "candidate")
     }
-    result = {
-        "registration_sha256": expected_sha256,
-        "table_sha256": plan["table_sha256"],
-        "scope": "complete paired portable emission and exact static accounting of the registered source schedules",
-        "outcome": "rejected"
-        if 2 * totals["candidate"] > Fraction(plan["directional_allowance"])
-        else "completed",
-        "promotion_eligible": False,
-        "native_verified": False,
-        "candidate_fits_held_budget": 2 * totals["candidate"] <= Fraction(plan["directional_allowance"]),
-        "per_traversal": totals,
-        "combined": {role: 2 * cost for role, cost in totals.items()},
-        "candidate_minus_matched_control": totals["candidate"] - totals["control"],
-        "conditional_separated_bounds": _conditional_bounds(plan, results, selected)
-        if plan["lane"] == "completed"
-        else [],
-        "held_combined_allowance": plan["directional_allowance"],
-        "slots": results,
-    }
-    write_json(output / "result.json", result)
-    return result
+    admission = 2 * totals["candidate"] <= Fraction(plan["directional_allowance"])
+    return finish(
+        {
+            "table_sha256": plan["table_sha256"],
+            "scope": "complete paired portable emission and exact static accounting of the registered source schedules",
+            "outcome": "completed" if admission else "rejected",
+            "native_verified": False,
+            "candidate_fits_held_budget": admission,
+            "per_traversal": totals,
+            "combined": {role: 2 * cost for role, cost in totals.items()},
+            "candidate_minus_matched_control": totals["candidate"] - totals["control"],
+            "conditional_separated_bounds": _conditional_bounds(plan, results, candidate_ranks),
+            "held_combined_allowance": plan["directional_allowance"],
+            "slots": results,
+        }
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
