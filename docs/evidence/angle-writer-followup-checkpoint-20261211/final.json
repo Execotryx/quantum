@@ -1,0 +1,78 @@
+{
+  "attempts_started": {
+    "completed/0": 172,
+    "completed/1": 128,
+    "completed/2": 128,
+    "completed/3": 128,
+    "completed/4": 128,
+    "original/0": 172,
+    "original/1": 128,
+    "original/2": 128,
+    "original/3": 128,
+    "original/4": 128
+  },
+  "completed_phases": {
+    "P1-attribution": "5e29d64cfadddfc43761174f17a6f0259074b1d4df144b9b386edf8b63d5f8ac",
+    "P2-dictionary": "751e6692a7f240b14292f67a8e6571a4ffdb8e73f6c48fca80f1bdb52fa7181d",
+    "P3-certificates": "f2d802321450d3784422c31448002ba53763ebd376d31729d65fc277cf81aa5d"
+  },
+  "elapsed_seconds": 175.13919871200005,
+  "execution_sha256": "082521b4fb40e23b1cf18d329fb1591f430e070181ef999790c1e146f504962f",
+  "member_seconds": {
+    "completed/0": 12.016334218999873,
+    "completed/1": 8.9553443719999,
+    "completed/2": 8.913469200999884,
+    "completed/3": 8.924028668999995,
+    "completed/4": 8.753536861000043,
+    "original/0": 15.041728628999977,
+    "original/1": 9.179701248000015,
+    "original/2": 9.261864610000202,
+    "original/3": 9.384232141999973,
+    "original/4": 9.30815701199981
+  },
+  "outcomes": {
+    "budget_admitted": false,
+    "cost_response": true,
+    "engineering_done": true,
+    "native_verified": false,
+    "portable_functional": true,
+    "recovered_coordinate_advantage": false,
+    "release_verified": false,
+    "source_qualified": false,
+    "strongest_control_improvement": false
+  },
+  "peak_process_rss_kib": 541212,
+  "prerequisite_blockers": {
+    "decoded": [],
+    "native": [],
+    "portable": [],
+    "release": [
+      "qualified_source_and_paired_full_verification"
+    ],
+    "source": [
+      "qualified_companions_and_independent_builds"
+    ]
+  },
+  "qualification": "no_competitive_or_budget_eligible_complete_writer",
+  "recording": {
+    "bytes": 3381076,
+    "files": 25,
+    "final_reserve": 65536,
+    "limit": 67108864,
+    "retained_attempts_by_member": {
+      "completed/0": 2,
+      "completed/1": 2,
+      "completed/2": 2,
+      "completed/3": 2,
+      "completed/4": 2,
+      "original/0": 2,
+      "original/1": 2,
+      "original/2": 2,
+      "original/3": 2,
+      "original/4": 2
+    },
+    "unretained_attempts_by_member": {}
+  },
+  "schema": "angle-writer-followup-checkpoint-v1",
+  "source_closure_sha256": "073a65e96488ce27fd044ab6926d499c58accb38d7741adc8287df4869416f77"
+}

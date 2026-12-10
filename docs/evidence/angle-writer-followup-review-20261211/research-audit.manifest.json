@@ -1,0 +1,128 @@
+{
+  "schema": "review-artifact-manifest-v1",
+  "repository_head": "03de09aed31f3dd36a59a452f921d82a1eafb1b1",
+  "date": "2026-12-11",
+  "payload_count": 24,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5205,
+      "sha256": "c621b430c473021bf8ca8b1702c1386c96fa2b9a73cc0ce2d5bb27d54af28122"
+    },
+    {
+      "path": "emission/audit_emission.py",
+      "bytes": 10744,
+      "sha256": "6473cbf8ba1ce756df6d88601bc2df38d4cc69b757b49c64e1c290b4eb52fb80"
+    },
+    {
+      "path": "emission/emission-results.json",
+      "bytes": 8287,
+      "sha256": "e7c6aad54051152bd9f03e346e639c663c557089c5fc6f4f5083aff3581e0183"
+    },
+    {
+      "path": "emission/emission-review.md",
+      "bytes": 12982,
+      "sha256": "41faf623e8bb2645a7029f5086e85bf4c1ee8554bed4af022abb0c0edf44b37f"
+    },
+    {
+      "path": "emission/emission-run.log",
+      "bytes": 7199,
+      "sha256": "69e2886577c24be09635252f8e2056770642908a0cbdcb609decfabe90eb5c3b"
+    },
+    {
+      "path": "emission/onehot-results.json",
+      "bytes": 11172,
+      "sha256": "9744078254ec662ecfff65130c7c0049121ed84e636b0ec1078c98939c2700fc"
+    },
+    {
+      "path": "emission/onehot-run.log",
+      "bytes": 11172,
+      "sha256": "9744078254ec662ecfff65130c7c0049121ed84e636b0ec1078c98939c2700fc"
+    },
+    {
+      "path": "emission/onehot_diagnostic.py",
+      "bytes": 11013,
+      "sha256": "ac6f4f360cb2aee0df15bbc22cb6c44a913e53177fbfdef331c0c080be4e6ad8"
+    },
+    {
+      "path": "evidence/audit_evidence.py",
+      "bytes": 10352,
+      "sha256": "a58823a036b8a687a2ce67240eb43d6c20c383cf1465d11ce5d4b3a4de876c64"
+    },
+    {
+      "path": "evidence/basis-floor-peer-check.json",
+      "bytes": 2310,
+      "sha256": "cef183d66640308bd0754fbeb0a54be5bc9618ff33e333bb5d44142568fbc8ea"
+    },
+    {
+      "path": "evidence/basis-floor-peer-review.md",
+      "bytes": 7297,
+      "sha256": "8e6f44a48bb9fe069b0e9ce35e01161ed33f6d0fe0c4fe9fee521dd6cbf48ee7"
+    },
+    {
+      "path": "evidence/evidence-audit-report.md",
+      "bytes": 10882,
+      "sha256": "c32b29f598780b980ca23b5c1e87f304b422196b7ccc0dc23e95586f8588e2fb"
+    },
+    {
+      "path": "evidence/evidence-audit-results.json",
+      "bytes": 9330,
+      "sha256": "cb538e519653a2ece9d93712e3c1dd2dae16856e671451648d602c639b51b7b9"
+    },
+    {
+      "path": "evidence/peer_review_basis_floor.py",
+      "bytes": 8751,
+      "sha256": "77029be5b6429cdf53fe16d09537be151c30a9957993684f55eb2f4dad0c16d2"
+    },
+    {
+      "path": "investigator/investigator-checks.json",
+      "bytes": 29775,
+      "sha256": "fcd1ad55ee711aac0093bdd3ebd70581ec86044ac9edee434de0b6f18d040cb2"
+    },
+    {
+      "path": "investigator/investigator_checks.py",
+      "bytes": 8821,
+      "sha256": "18ef4ecf09036dee00670f429bd1caae2bd462564c45db4ba303b972e7098c2d"
+    },
+    {
+      "path": "investigator/research-investigator-report.md",
+      "bytes": 17704,
+      "sha256": "636808b9b0b85b0633f11bf6e90d9ff832c94f0374f2f256a5fc0fc6b2de5147"
+    },
+    {
+      "path": "quantum-angle-writer-followup-findings-2026-12-11.json",
+      "bytes": 10651,
+      "sha256": "608f2bb3cd75c30af58e86d163f4f0f564c849bb58289684bad5a7d55d002c4d"
+    },
+    {
+      "path": "quantum-angle-writer-followup-review-2026-12-11.md",
+      "bytes": 32669,
+      "sha256": "dc1a36530728c3e1314e9b7f80eae35eaff4b213de2d1f05d3eb3b8b39e4171c"
+    },
+    {
+      "path": "root/basis-floor-results.json",
+      "bytes": 13870302,
+      "sha256": "4c0666d68e31cc106e1fa87a41b708856c946a0c9731d38cc408a3ac68c6be7d"
+    },
+    {
+      "path": "root/basis-floor.log",
+      "bytes": 620,
+      "sha256": "b814e22b7535f798fe0bbbe62012fb8d32d6778730cf52c88e8826eb3186ea53"
+    },
+    {
+      "path": "root/basis_floor_audit.py",
+      "bytes": 7918,
+      "sha256": "fcad7596cdc889e5c8851e69ba064b90d52205b0ec5ff2bb961ca7db8585c4d7"
+    },
+    {
+      "path": "root/pytest.log",
+      "bytes": 190,
+      "sha256": "c9d77ab80ba8a437f943c6c2949a56049ef37042ed77c502db472d26ab9483c0"
+    },
+    {
+      "path": "root/repository-provenance.json",
+      "bytes": 1842,
+      "sha256": "3c70e3c433477e427719f4c3e464304ec3dab203d0626e9852df7cce48edd3c0"
+    }
+  ]
+}

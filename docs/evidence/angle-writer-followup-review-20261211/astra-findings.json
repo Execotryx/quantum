@@ -1,0 +1,84 @@
+{
+  "pinned_head": "03de09aed31f3dd36a59a452f921d82a1eafb1b1",
+  "verdict": "fixed-basis proof valid within disjoint fixed-cost grammar; even arbitrary within-block CP terms cannot reach held",
+  "native_rerun": false,
+  "independent_transpose_check": true,
+  "frozen_legal_combined": {
+    "original/affine": 7438,
+    "original/retained232": 7886,
+    "original/common_slot0": 7504,
+    "original/selected560": 8478,
+    "completed/affine": 7438,
+    "completed/retained232": 7856,
+    "completed/common_slot0": 7536,
+    "completed/selected560": 8478
+  },
+  "affine_wider_group_combined": {
+    "7": 8350,
+    "8": 7438,
+    "16": 3800,
+    "24": 2890,
+    "32": 1980,
+    "63": 1070
+  },
+  "caveat": "per-member minimization in frozen_legal_combined verified against flatten.json; block sum requires disjoint charged terms",
+  "pilot": "global multi-slice shared rank-one downdates; exact residual; price reversible synthesis",
+  "pilot_executed": true,
+  "pilot_result": {
+    "pair_limit": 32,
+    "v_limit": 16,
+    "seconds_limit": 60,
+    "pairs_examined": 1,
+    "directions_examined": 1,
+    "found": true,
+    "coalesced_before": 1260,
+    "coalesced_after": 1259,
+    "banks": [
+      1,
+      3
+    ],
+    "low_masks": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "old_blocks": {
+      "7-mask": [
+        0,
+        1
+      ],
+      "7-degree": [
+        0,
+        1
+      ],
+      "8-mask": [
+        0,
+        1
+      ],
+      "8-degree": [
+        0,
+        1
+      ]
+    },
+    "output_direction": "0x4eaa5610cd75d9e5",
+    "affected_ranks_before": [
+      63,
+      63
+    ],
+    "affected_ranks_after": [
+      62,
+      62
+    ],
+    "baseline_slice_rank_sum": 1953,
+    "new_constructive_terms": 1952,
+    "addresses_reconstructed": 2048,
+    "seconds": 0.2613746860001811,
+    "archive_sha256": "09eeaf954d530200a724f580fe60a2fafc225fd53271d39c3c5510a730bc9001"
+  },
+  "pilot_member_two_traversals_before_prep": 2550,
+  "stop_go": "Retain witness fixture. Reject fully materializing this exact residual for admission. Require radically lower coalesced constructive mixed count before family work."
+}

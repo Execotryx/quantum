@@ -1,0 +1,301 @@
+{
+  "schema": "angle-writer-followup-investigation-v1",
+  "review_date": "2026-12-11",
+  "timezone": "Asia/Qyzylorda",
+  "repository": "https://github.com/Execotryx/quantum",
+  "branch": "codex/angle-writer-followup",
+  "head": "03de09aed31f3dd36a59a452f921d82a1eafb1b1",
+  "plan_commit": "1e75f7912402e7ac353db15c3aed9d1f13c3afc0",
+  "main_equal_at_inspection": true,
+  "repository_modified": false,
+  "campaign_sha256": "09eeaf954d530200a724f580fe60a2fafc225fd53271d39c3c5510a730bc9001",
+  "methods": {
+    "orchestrator": "cognitive-research:research-investigator",
+    "user_requested": [
+      "bisociation",
+      "trisociation"
+    ],
+    "independently_selected_by_investigator": [
+      "strong-inference",
+      "model-based-reasoning"
+    ],
+    "additional_skills_count": 2
+  },
+  "assessment": "Completed bounded portable engineering checkpoint; no competitive or budget-eligible writer. Reporting and search scope require qualifications; large high-preparation cost is avoidable; a stronger conditional fixed-block model floor excludes the held budget.",
+  "counts": {
+    "checked_tasks": 38,
+    "total_tasks": 49,
+    "open_tasks": [
+      "4.1",
+      "4.2",
+      "4.3",
+      "4.4",
+      "4.5",
+      "5.3",
+      "5.4",
+      "5.5",
+      "5.6",
+      "5.7",
+      "5.8"
+    ],
+    "source_hashes_block": 373,
+    "source_hashes_foundation": 370,
+    "foundation_manifest_entries": 92,
+    "campaign_files": 835,
+    "campaign_bytes": 33895559,
+    "campaign_cap_bytes": 67108864,
+    "attempts": 708,
+    "complete_family_member_tapes": 50,
+    "contrast_tapes": 2,
+    "unique_block_tapes_replayed_for_rank_audit": 32,
+    "rank_weights_peer_checked": 391040,
+    "block_mode_optima_peer_checked": 2176
+  },
+  "held_budget": {
+    "directional": "T_f + T_r",
+    "exact": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+    "decimal": "2500.724888357703710041...",
+    "fixed_non_angle": 6924,
+    "whole_task_width": 478,
+    "scope": "unchanged registered companion tuple, shape, normalization, pricing and charge model"
+  },
+  "recorded_combined_costs": {
+    "paired_child_affine": {
+      "original": 12470,
+      "completed": 12470
+    },
+    "block_affine": {
+      "original": 935888,
+      "completed": 929330
+    },
+    "block_selected560": {
+      "original": 936864,
+      "completed": 930306
+    },
+    "block_retained232": {
+      "original": 932292,
+      "completed": 931546
+    },
+    "block_common_slot0": {
+      "original": 936872,
+      "completed": 930310
+    }
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "status": "independently_verified",
+      "finding": "Retained source, artifact and complete-cost accounting are consistent.",
+      "evidence": [
+        "evidence/evidence-audit-results.json",
+        "emission/emission-results.json"
+      ]
+    },
+    {
+      "id": "F02",
+      "status": "verified_reporting_qualification",
+      "finding": "The generic responsive field understates observed cost sensitivity because it requires a change in unweighted reuse/recreation counts.",
+      "original_basis_improvements": 170,
+      "completed_basis_improvements": 146,
+      "original_capacity_improvements": 12,
+      "completed_capacity_improvements": 0,
+      "maximum_completed_basis_saving_per_member": 158,
+      "maximum_original_basis_saving_per_member": 186,
+      "maximum_original_capacity_saving_per_member": 40,
+      "evidence": [
+        "investigator/investigator-checks.json"
+      ]
+    },
+    {
+      "id": "F03",
+      "status": "verified_scope_limitation",
+      "finding": "All actual-table nonidentity proposals transform only linear low masks1 and2; no nonlinear low-monomial row is transformed.",
+      "per_lane_physical_attempts": 354,
+      "per_lane_logical_variants_after_high_allocation_duplicates": 192,
+      "elementary_choices_per_order_capacity7": 378,
+      "elementary_choices_per_order_capacity8": 434,
+      "sampled_elementary_choices_per_order": 2,
+      "evidence": [
+        "investigator/investigator-checks.json"
+      ]
+    },
+    {
+      "id": "F04",
+      "status": "verified_causal_control",
+      "finding": "Recovered q27 is used in selected original retained232 slot0 but is unnecessary for that price; an equivalent five-high allocation uses no recovered coordinate.",
+      "equal_cost_five_vs_fourteen_high_pairs_per_lane": 162,
+      "evidence": [
+        "investigator/investigator-checks.json"
+      ]
+    },
+    {
+      "id": "F05",
+      "status": "verified_local_improvement",
+      "finding": "Original retained232 has a real same-backend coefficient-structure benefit after wrappers, independently of necessary recovery-workspace value.",
+      "original_combined_saving_vs_block_affine": 3596,
+      "completed_combined_loss_vs_block_affine": 2216,
+      "competitive_against_paired_child": false,
+      "evidence": [
+        "investigator/investigator-checks.json"
+      ]
+    },
+    {
+      "id": "F06",
+      "status": "new_portable_diagnostic_verified",
+      "finding": "High-function basis and preparation choices account for much of the archived 0.93M charged cost.",
+      "paired_child_high_preparer_combined": {
+        "original": 449712,
+        "completed": 449122
+      },
+      "onehot_high_dictionary_combined": {
+        "original": 25084,
+        "completed": 24780
+      },
+      "onehot_high_wires": 4,
+      "onehot_primitive_cases": 4096,
+      "folded_addresses_per_writer": 2048,
+      "modified_writers": 10,
+      "physical_addresses_per_full_family": 2380,
+      "full_families": 2,
+      "native_verified": false,
+      "minimum_for_changed_backend_claimed": false,
+      "evidence": [
+        "emission/emission-results.json",
+        "emission/onehot-results.json"
+      ]
+    },
+    {
+      "id": "F07",
+      "status": "new_conditional_bound_independently_verified",
+      "finding": "Within the current zero extension, arbitrary one-common-basis-per-block selection cannot beat the paired-child affine control, even with preparation and pure terms free.",
+      "best_combined_floors": {
+        "original": 12670,
+        "completed": 12580
+      },
+      "paired_child_combined": 12470,
+      "evidence": [
+        "root/basis-floor-results.json",
+        "evidence/basis-floor-peer-check.json"
+      ]
+    },
+    {
+      "id": "F08",
+      "status": "new_conditional_bound_independently_verified",
+      "finding": "Using complete legal banks only, the same fixed-block factorization model cannot meet the held allowance, independent of off-domain values.",
+      "best_combined_floors": {
+        "original": 11500,
+        "completed": 11410
+      },
+      "excludes_paired_child_control": false,
+      "evidence": [
+        "root/basis-floor-results.json",
+        "evidence/basis-floor-peer-check.json"
+      ]
+    },
+    {
+      "id": "F09",
+      "status": "retained_native_scope_verified",
+      "finding": "Native smoke covers largest paired-child affine member slot0, not block-writer or full-family candidate qualification.",
+      "lanes": 2,
+      "physical_addresses_per_endpoint": 2380,
+      "total_sampled_trajectories": 9520,
+      "charge_per_direction_per_member": 1247,
+      "repayments_per_member": 1245,
+      "portable_width": 128,
+      "native_width": 127,
+      "candidate_native_verified": false,
+      "evidence": [
+        "evidence/evidence-audit-results.json"
+      ]
+    },
+    {
+      "id": "F10",
+      "status": "future_workflow_issue",
+      "finding": "Certified-submission workflow listens only to foundation-branch pushes; align it with branch rotation before future qualification delivery.",
+      "affects_current_scientific_results": false,
+      "source": ".github/workflows/angle-submission.yml"
+    }
+  ],
+  "rank_certificate_scope": {
+    "table_maps": [
+      "affine",
+      "selected560",
+      "retained232",
+      "common_slot0 with affine remaining slots"
+    ],
+    "address_chart": "low6/high5",
+    "block_orders": [
+      "mask",
+      "degree"
+    ],
+    "capacities": [
+      7,
+      8
+    ],
+    "low_basis": "one common invertible linear basis per block",
+    "product_grammar": "each mixed product serves one selected low-basis function and one high function into a fixed XOR output direction",
+    "free_terms": [
+      "all high preparation and cleanup",
+      "all low preparation and cleanup",
+      "basis changes",
+      "pure-low terms",
+      "pure-high terms",
+      "constant terms"
+    ],
+    "added_cost": "actual disjoint frozen route and encoding wrappers, summed per member and both directions",
+    "excluded": [
+      "product-specific low forms",
+      "changes of basis during a block",
+      "shared mixed products across selected low coordinates",
+      "general tensor decompositions",
+      "other block partitions",
+      "other address charts",
+      "cross-block or wrapper fusion",
+      "different conditional/mean-transfer charge models"
+    ],
+    "zero_extension": "all2048addresses, retained off-domainzero policy",
+    "legal_relaxation": "highbanks0..18 only; drops partialbank19 and off-domainrows",
+    "not_a_universal_writer_impossibility": true
+  },
+  "validation": {
+    "current_tests": {
+      "passed": 89,
+      "skipped": 1,
+      "seconds": 7.91,
+      "python": "3.13.5",
+      "pytest": "9.0.2",
+      "numpy": "2.3.5",
+      "skip_reason": "requires exact archived B128 family and pinned native backend",
+      "log": "root/pytest.log"
+    },
+    "new_native_run": false,
+    "original_registered_campaign_rerun": false,
+    "new_full_search": false,
+    "independent_final_integration_review": "approved"
+  },
+  "outcomes": {
+    "engineering_checkpoint_complete": true,
+    "portable_functional": true,
+    "basis_cost_response": {
+      "original": true,
+      "completed": true
+    },
+    "capacity_cost_response": {
+      "original": true,
+      "completed": false
+    },
+    "recovered_coordinate_advantage": false,
+    "competitive_against_paired_child": false,
+    "budget_admitted": false,
+    "candidate_native_verified": false,
+    "source_qualified": false,
+    "release_verified": false
+  },
+  "next_priorities": [
+    "Separate cost response, sharing counts, fair recovery attribution and complete-family net benefit.",
+    "Keep the exact high-row dictionary as a cost-control diagnostic with portable qualification only.",
+    "Formalize the stronger fixed-block certificate under its own applicability rules.",
+    "Test a structural mixed-product change that exits the proven model before a larger basis/recovery search.",
+    "Preserve exact combined budget and native/source/release gates."
+  ]
+}

@@ -455,3 +455,8 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   the coefficients with the inverse-transpose basis change and restore the
   original low basis before cleanup. Check natural support, high-function
   lifetimes and equal-affine workspace before attributing a saving to a lease.
+- Keep measured ANGLE cost response, recovered-coordinate necessity, and
+  matched control improvement separate. For tensor writer bounds, bind
+  legal-projection certificates and full schedule applicability separately.
+  Charge a shared high-row predicate once per live block and repay each
+  temporary AND before changing either factor.

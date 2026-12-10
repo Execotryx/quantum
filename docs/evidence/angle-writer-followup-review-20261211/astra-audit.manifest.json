@@ -1,0 +1,49 @@
+{
+  "schema": "review-artifact-manifest-v1",
+  "repository_head": "03de09aed31f3dd36a59a452f921d82a1eafb1b1",
+  "date": "2026-12-11",
+  "scope": "Independent Astra scientific audit; plan review retained separately. No native run.",
+  "payload_count": 8,
+  "files": [
+    {
+      "path": "astra-review.md",
+      "bytes": 10103,
+      "sha256": "71e5a6ee152f9ee6e727e6c9e1ea275082661b77e94785642a9bd010f3de6d58"
+    },
+    {
+      "path": "astra-findings.json",
+      "bytes": 2157,
+      "sha256": "4b241d02424df4c8ac158515409cc908a1c5be5c7ff097c74b02f23965d67d5c"
+    },
+    {
+      "path": "flatten.py",
+      "bytes": 1401,
+      "sha256": "3ba6b2ab43496adfbb1db2675f41cd7210acca1730a385b163b6ff2b0867d66b"
+    },
+    {
+      "path": "flatten.json",
+      "bytes": 32039,
+      "sha256": "73f7e36336359aa9f5953c8d7eb29b1a3ace0c7b49f41a8bbf6f340224119198"
+    },
+    {
+      "path": "check_flatten.py",
+      "bytes": 1792,
+      "sha256": "0fa8223ad6fd290d85be1bd7407a7c4ab7cf86adc9b1b5f8535f09b277b1f12d"
+    },
+    {
+      "path": "wide.json",
+      "bytes": 1007,
+      "sha256": "b941fceceed2859c27142f7586344d3b7315e8c40688ea8e2aea222b0bb83e5f"
+    },
+    {
+      "path": "witness.py",
+      "bytes": 4127,
+      "sha256": "5d26cee06efd1d1b215dd33408e943a4d93e2239635f4915f72c2a0ab7be424b"
+    },
+    {
+      "path": "witness.json",
+      "bytes": 839,
+      "sha256": "0af91d51a407568a9659c2a9ef8f98885c8d55d826555767de6fe749e1a18b17"
+    }
+  ]
+}

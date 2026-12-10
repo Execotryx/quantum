@@ -1,10 +1,10 @@
 # ANGLE certified submission workflow
 
-`ANGLE certified submission` starts when a push to
-`codex/angle-research-foundation` creates or changes
-`configs/angle-submission.json`. This lets the workflow run on the ANGLE
-branch before any merge. The workflow file also triggers a check on
-installation. With no handoff, the check closes without an artifact.
+`ANGLE certified submission` starts after a push to `main` changes the
+certification handoff or the workflow. With no handoff, the check closes
+without an artifact. Manual runs use `main` and require both the exact
+checked-out commit and the SHA-256 of the config at that commit. The job
+checks those inputs before downloading anything.
 [GitHub Actions trigger documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
 
 The official metric and independent confirmation certify a single, frozen
@@ -49,8 +49,11 @@ preserves the SHA-256 certified by both runs.
    repository secret `ANGLE_CERTIFICATION_BUNDLE_URL`. For a signed URL,
    allow enough time for workflow queuing and download. Keep it out of Git.
    [GitHub Actions secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
-4. Set `configs/angle-submission.json` in the ANGLE branch to the reviewed
-   SHA-256 of that transport ZIP and push it.
+4. Set `configs/angle-submission.json` on the ANGLE branch to the reviewed
+   SHA-256 of that transport ZIP and take it through the normal PR to
+   `main`. To replay the same handoff manually, select `main` and use the
+   merged commit SHA and `sha256sum configs/angle-submission.json` from that
+   commit.
 
    ```json
    {"bundle_sha256": "<64 lowercase hexadecimal characters>"}

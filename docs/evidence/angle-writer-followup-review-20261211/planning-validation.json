@@ -1,0 +1,242 @@
+{
+  "schema": "angle-writer-followup-planning-validation-v1",
+  "date": "2026-12-11",
+  "timezone": "Asia/Qyzylorda",
+  "reviewed_commit": "03de09aed31f3dd36a59a452f921d82a1eafb1b1",
+  "scope": "Documentation and immutable evidence publication only. No implementation tests, candidate campaign or native rerun.",
+  "result": "passed",
+  "openspec": {
+    "cli_version": "2.3.0",
+    "command": "OPENSPEC_TELEMETRY=0 DO_NOT_TRACK=1 openspec validate implement-angle-writer-followup --strict --no-interactive --json",
+    "valid": true,
+    "issues": []
+  },
+  "inputs": {
+    "readable_copies_verified": 7,
+    "archives_verified": 2,
+    "payload_hashes_verified": 32,
+    "internal_manifests_verified": 2,
+    "primary_campaign_hash_verified": true,
+    "unexpected_archive_members": 0
+  },
+  "numerical_contracts": {
+    "matched_original_findings": true,
+    "matched_astra_findings": true,
+    "block_local_family_totals_recomputed_from_archived_ranks": 8,
+    "labeled_member_records": 40,
+    "witness_and_exact_rational_rejection_checked": true,
+    "new_rank_campaign_run": false
+  },
+  "specification_coverage": [
+    {
+      "capability": "angle-writer-followup-delivery",
+      "requirements": 5,
+      "scenarios": 15
+    },
+    {
+      "capability": "angle-writer-global-feasibility",
+      "requirements": 6,
+      "scenarios": 15
+    },
+    {
+      "capability": "angle-writer-high-dictionary",
+      "requirements": 6,
+      "scenarios": 14
+    },
+    {
+      "capability": "angle-writer-response-attribution",
+      "requirements": 5,
+      "scenarios": 12
+    },
+    {
+      "capability": "angle-writer-structural-certificates",
+      "requirements": 7,
+      "scenarios": 21
+    }
+  ],
+  "unchecked_tasks": 39,
+  "task_ids": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5",
+    "6.6"
+  ],
+  "predecessor_tasks_unchanged": true,
+  "relative_links_checked": 30,
+  "broken_links": [],
+  "immutable_source_report_links": "Preserved in original form; resolve against original extracted audit layout, as documented in the intake guide.",
+  "diff_check": {
+    "new_or_edited_prose": "passed git diff --cached --check excluding immutable final-review.md",
+    "immutable_final_review": "passed other whitespace checks with blank-at-eol disabled; four intentional Markdown hard-break lines retained byte-for-byte",
+    "commands": [
+      [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".",
+        ":!docs/evidence/angle-writer-followup-review-20261211/final-review.md"
+      ],
+      [
+        "git",
+        "-c",
+        "core.whitespace=-blank-at-eol",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "docs/evidence/angle-writer-followup-review-20261211/final-review.md"
+      ]
+    ]
+  },
+  "independent_plan_review": {
+    "agent": "requested Astra subagent",
+    "status": "ready after three clarified contracts",
+    "artifact": "astra-plan-review.md"
+  },
+  "implementation_tests_run": false,
+  "native_run": false,
+  "validated_file_closure_excludes_this_receipt": [
+    {
+      "path": "README.md",
+      "sha256": "1c7064a7e0b45abdf3dbf98fa756aa2e9edaddc3797b90dfa96241685434e5f5",
+      "bytes": 84661
+    },
+    {
+      "path": "docs/angle-research/writer-followup-implementation-plan-11-12-2026.md",
+      "sha256": "cd61b6facf387e458af72f7f72eeb377c5da4695326d6c25230c3e816cd83d2a",
+      "bytes": 16170
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/README.md",
+      "sha256": "fc492c22152b1bca3e606bc0bb36ec36b9c34869ed0a6b62a458aaa2f3901d0f",
+      "bytes": 7133
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/astra-audit.manifest.json",
+      "sha256": "761e578fcb63e3b54e952afe0a2a74b636513514a646c6a3ce6954616c14dc01",
+      "bytes": 1456
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/astra-audit.zip",
+      "sha256": "26b63af54e763ab7102f28115c86665a8ee2f30479c31d548872d56f6848e72d",
+      "bytes": 12286
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/astra-findings.json",
+      "sha256": "4b241d02424df4c8ac158515409cc908a1c5be5c7ff097c74b02f23965d67d5c",
+      "bytes": 2157
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/astra-plan-review.md",
+      "sha256": "fec8bed91f4bde4477e38391ccd93b6f6f3adf0338c668d3aba30f477cbd9845",
+      "bytes": 3142
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/astra-review.md",
+      "sha256": "71e5a6ee152f9ee6e727e6c9e1ea275082661b77e94785642a9bd010f3de6d58",
+      "bytes": 10103
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/final-review.md",
+      "sha256": "dc1a36530728c3e1314e9b7f80eae35eaff4b213de2d1f05d3eb3b8b39e4171c",
+      "bytes": 32669
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/findings.json",
+      "sha256": "608f2bb3cd75c30af58e86d163f4f0f564c849bb58289684bad5a7d55d002c4d",
+      "bytes": 10651
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/research-audit.manifest.json",
+      "sha256": "69420f6d16705047ceba0709f00cb9956938374e9ef514dc6038839996d02d93",
+      "bytes": 4166
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/research-audit.zip",
+      "sha256": "6df353e7f324eb8c5c14ec14f0b7f0528b2294bc57f5abe6f0605899a73e3a4f",
+      "bytes": 228131
+    },
+    {
+      "path": "docs/evidence/angle-writer-followup-review-20261211/review-inputs.json",
+      "sha256": "51fc36c0dd9b81a325e2c26f02761138d91ae65280621320a925c983116cc42a",
+      "bytes": 6186
+    },
+    {
+      "path": "openspec/changes/implement-angle-writer-followup/design.md",
+      "sha256": "6d0d6b17085252e4c0f46b926ba334dcd01b39234a77544ce5850277c35c38ee",
+      "bytes": 20329
+    },
+    {
+      "path": "openspec/changes/implement-angle-writer-followup/proposal.md",
+      "sha256": "a221b31eae8a37e80d73a3aafc9b6feef0746b9d9c468b9cc430991677f228cc",
+      "bytes": 4174
+    },
+    {
+      "path": "openspec/changes/implement-angle-writer-followup/specs/angle-writer-followup-delivery/spec.md",
+      "sha256": "de87731d7c6b6fea9d323ba75498744bc310d58a3321080c9a86c893c7069628",
+      "bytes": 7814
+    },
+    {
+      "path": "openspec/changes/implement-angle-writer-followup/specs/angle-writer-global-feasibility/spec.md",
+      "sha256": "87cc89f122e6e1ffd176901a26e15b88960d2503c5612d23397c125ea469ad15",
+      "bytes": 8448
+    },
+    {
+      "path": "openspec/changes/implement-angle-writer-followup/specs/angle-writer-high-dictionary/spec.md",
+      "sha256": "84138dda232ad4784e2421fcde488390ba09d1a2eebb02387504ad9d75dd9b93",
+      "bytes": 8042
+    },
+    {
+      "path": "openspec/changes/implement-angle-writer-followup/specs/angle-writer-response-attribution/spec.md",
+      "sha256": "c44cbbcc3439bd548159bd6552bf7cd63d35fcab5ffa6cef8799a9f873d030c6",
+      "bytes": 7033
+    },
+    {
+      "path": "openspec/changes/implement-angle-writer-followup/specs/angle-writer-structural-certificates/spec.md",
+      "sha256": "5c3c3e5509bf7f40ae2d5ddd2cda3a17e0f5f032d294d40334f617db7e56ef06",
+      "bytes": 11547
+    },
+    {
+      "path": "openspec/changes/implement-angle-writer-followup/tasks.md",
+      "sha256": "ff04d21fb425651d442d8a3ee8048a078ca288850a851bdce17cb149c15a57b9",
+      "bytes": 8246
+    }
+  ]
+}

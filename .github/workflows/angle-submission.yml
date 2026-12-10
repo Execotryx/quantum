@@ -3,16 +3,27 @@ name: ANGLE certified submission
 on:
   push:
     branches:
-      - codex/angle-research-foundation
+      - main
     paths:
       - configs/angle-submission.json
       - .github/workflows/angle-submission.yml
+  workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Exact main commit containing the reviewed handoff
+        required: true
+        type: string
+      config_sha256:
+        description: SHA-256 of configs/angle-submission.json at that commit
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   package:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -23,8 +34,23 @@ jobs:
       - name: Check for a certification handoff
         id: handoff
         shell: bash
+        env:
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          CONFIG_SHA256: ${{ inputs.config_sha256 }}
         run: |
-          if [[ -f configs/angle-submission.json ]]; then
+          config=configs/angle-submission.json
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            if [[ ! "$EXPECTED_COMMIT" =~ ^[0-9a-f]{40}$ || "$EXPECTED_COMMIT" != "$GITHUB_SHA" ]]; then
+              echo "::error::Manual publication requires the exact checked-out main commit."
+              exit 1
+            fi
+            if [[ ! -f "$config" || ! "$CONFIG_SHA256" =~ ^[0-9a-f]{64}$ ]] ||
+               ! printf '%s  %s\n' "$CONFIG_SHA256" "$config" | shasum -a 256 --check --status; then
+              echo "::error::The certification config does not match the reviewed SHA-256."
+              exit 1
+            fi
+          fi
+          if [[ -f "$config" ]]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "Waiting for a certified ANGLE portfolio handoff." >> "$GITHUB_STEP_SUMMARY"
