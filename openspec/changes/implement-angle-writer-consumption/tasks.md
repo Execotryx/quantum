@@ -3,9 +3,7 @@
 The [foundation checkpoint](../../../docs/angle-research/writer-foundation-11-12-2026-00-04-25.md)
 records the completed control work and its evidence. Follow [design.md](design.md),
 the capability specifications and the [Codex handoff](../../../docs/angle-research/writer-implementation-plan-10-12-2026.md)
-for later gates. The 128-wire controls and allocation variants are available.
-The actual capacity-seven/eight and rebalanced research writer comparison in
-2.8 will run with P3 after the foundation merges.
+for later gates. The [block-bilinear checkpoint](../../../docs/angle-research/block-bilinear-writer-11-12-2026-00-23-10.md) completes the matched allocation and portable campaign on the fresh writer-consumption branch from [foundation PR #2](https://github.com/Execotryx/quantum/pull/2). P4 and full candidate qualification remain gated on its measured result.
 
 ## 0. P0 — Verify intake and register execution
 
@@ -35,19 +33,19 @@ The actual capacity-seven/eight and rebalanced research writer comparison in
 - [x] 2.5 Verify changed-map/chart/grammar/event sharing yields not_applicable or premise_unproved where appropriate; retain applicability when a coded block still spans at most c natural monomials, and never derive 57/14 creations from cleanup alone.
 - [x] 2.6 Bind the complete source/constant/pricing closure for standalone and composed screens; reject previously omitted dependency mutations after rehashing the outer summary.
 - [x] 2.7 Enforce the aggregate 64 MiB retained-output cap across slots/lanes, compressed ledgers and closeout metadata with reserved finalization space and atomic last-complete state; test multi-slot exhaustion and truthful recording_limit stops.
-- [ ] 2.8 Implement fair matched-width allocation controls: affine-only may use 128 wires with 11 external plus 10 affine-clean words; compare same-map 7/8 ablations and registered legal rebalancing, or justify every reserved high position.
+- [x] 2.8 Implement fair matched-width allocation controls: affine-only may use 128 wires with 11 external plus 10 affine-clean words; compare same-map 7/8 ablations and registered legal rebalancing, or justify every reserved high position.
 
 ## 3. P3 — Implement and test a writer that consumes structure
 
-- [ ] 3.1 Define the full low-function coefficient decomposition, including constant, linear and pure terms, and bind the chosen synthesis extension separately from legal-domain proof data.
-- [ ] 3.2 Implement a deterministic natural-basis block-bilinear emitter with exact GF(2) coefficient factorization, explicit prepared high/low functions, fixed output directions and complete inverse/repayment work.
-- [ ] 3.3 Add invertible low-basis transforms and matching coefficient transport A'=(P^-1)^T A; undo the low basis before repaying its original preparations and validate complete polynomial/table equality.
-- [ ] 3.4 Share identical high-function truth columns across the live block; record cache contents, lifetime, products served, reuse, eviction and recreation. Reject invalid generic DEL_AND cleanup.
-- [ ] 3.5 Add one complete positive fixture where shared high preparation makes the charged schedule respond to capacity, plus an insensitive control and rank-improves/cost-worsens control; do not infer actual-table benefit from these fixtures.
-- [ ] 3.6 Freeze exact basis candidates, block orders and allocation variants within the registered limits; evaluate identity and elementary row-XOR proposals by complete emitted cost, with deterministic ties and retained coverage.
-- [ ] 3.7 Run matched actual-table screens for both lanes and all members across affine-only, selected560 and retained232; include qualified slot 0 multi-coordinate maps only at that slot and compare each result to the strongest paired-child affine control.
-- [ ] 3.8 Replay every retained complete candidate at both physical endpoint families and in the same-member return sequence; reconcile complete costs, used wires, applicable bounds and width before assigning independent outcome fields.
-- [ ] 3.9 Write the bounded result and preserve the best complete tapes and exact coverage. Report insensitive, uneconomic, weak-control-only, rank-proxy failure, scoped exclusion, capped or blocked outcomes honestly; leave unachieved gates open.
+- [x] 3.1 Define the full low-function coefficient decomposition, including constant, linear and pure terms, and bind the chosen synthesis extension separately from legal-domain proof data.
+- [x] 3.2 Implement a deterministic natural-basis block-bilinear emitter with exact GF(2) coefficient factorization, explicit prepared high/low functions, fixed output directions and complete inverse/repayment work.
+- [x] 3.3 Add invertible low-basis transforms and matching coefficient transport A'=(P^-1)^T A; undo the low basis before repaying its original preparations and validate complete polynomial/table equality.
+- [x] 3.4 Share identical high-function truth columns across the live block; record cache contents, lifetime, products served, reuse, eviction and recreation. Reject invalid generic DEL_AND cleanup.
+- [x] 3.5 Add one complete positive fixture where shared high preparation makes the charged schedule respond to capacity, plus an insensitive control and rank-improves/cost-worsens control; do not infer actual-table benefit from these fixtures.
+- [x] 3.6 Freeze exact basis candidates, block orders and allocation variants within the registered limits; evaluate identity and elementary row-XOR proposals by complete emitted cost, with deterministic ties and retained coverage.
+- [x] 3.7 Run matched actual-table screens for both lanes and all members across affine-only, selected560 and retained232; include qualified slot 0 multi-coordinate maps only at that slot and compare each result to the strongest paired-child affine control.
+- [x] 3.8 Replay every retained complete candidate at both physical endpoint families and in the same-member return sequence; reconcile complete costs, used wires, applicable bounds and width before assigning independent outcome fields.
+- [x] 3.9 Write the bounded result and preserve the best complete tapes and exact coverage. Report insensitive, uneconomic, weak-control-only, rank-proxy failure, scoped exclusion, capped or blocked outcomes honestly; leave unachieved gates open.
 
 ## 4. P4 — Continue recovery only for a useful consumer
 
@@ -73,9 +71,9 @@ The actual capacity-seven/eight and rebalanced research writer comparison in
 - [x] 6.1 Run relevant focused tests and required Ruff/changed-file Pyright in the frozen environment; retain commands, versions, exits and native prerequisites without substituting mocks for native evidence.
 - [x] 6.2 Strictly validate the OpenSpec and verify source links, intake identities, task/requirement coverage and truthful numerical expectations after changes.
 - [x] 6.3 Write dated checkpoint reports and README updates with changed behavior, tests, resource use, exact evidence and remaining task IDs; preserve the distinction between engineering completion and research success.
-- [ ] 6.4 Commit and push the foundation/control checkpoint on codex/angle-research-foundation; create its PR to main, satisfy required checks and review, and merge by the normal permitted workflow without bypassing protections.
-- [ ] 6.5 From updated main create codex/angle-writer-consumption for P3 and record the handoff; use a fresh focused branch after each later merged checkpoint rather than accumulating all research on the foundation branch.
-- [ ] 6.6 Deliver the final commit/PR/branch links and independent outcome fields. Preserve bounded negative results and identify every still-open native, source or portfolio gate.
+- [x] 6.4 Commit and push the foundation/control checkpoint on codex/angle-research-foundation; create its PR to main, satisfy required checks and review, and merge by the normal permitted workflow without bypassing protections.
+- [x] 6.5 From updated main create codex/angle-writer-consumption for P3 and record the handoff; use a fresh focused branch after each later merged checkpoint rather than accumulating all research on the foundation branch.
+- [x] 6.6 Deliver the final commit/PR/branch links and independent outcome fields. Preserve bounded negative results and identify every still-open native, source or portfolio gate.
 
 ## Requirement ownership
 

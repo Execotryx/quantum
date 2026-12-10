@@ -1,0 +1,47 @@
+{
+  "block_bilinear": {
+    "allocation_high_low": [
+      [
+        14,
+        7
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "block_orders": [
+      "mask",
+      "degree"
+    ],
+    "common_slot0_remaining_slots": "affine",
+    "map_encodings": [
+      "affine",
+      "selected560",
+      "retained232",
+      "common_slot0"
+    ],
+    "members": 5,
+    "paired_child_control_per_traversal": 6235,
+    "proposal_rule": "identity, first valid row XOR in compiler order, then its swapped-wire counterpart",
+    "proposals_per_order_and_allocation": 3,
+    "retention_rule": "each attempt, best complete family per map, paired-child affine control, strongest matched mechanism contrasts",
+    "schedule_families": [
+      "natural",
+      "single elementary row XOR"
+    ],
+    "scope": "bounded actual-table block-bilinear writer comparison",
+    "synthesis_extension": "zero outside legal addresses",
+    "tie_break": "complete charge, total gates, registered allocation, block order and proposal order",
+    "width": 128,
+    "worker_count": 1
+  }
+}

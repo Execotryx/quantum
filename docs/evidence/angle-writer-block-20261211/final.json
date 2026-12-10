@@ -1,0 +1,352 @@
+{
+  "budget_admitted": false,
+  "campaign_seconds": 399.0849677,
+  "engineering_done": true,
+  "evaluated_attempts_started": {
+    "completed/0": 90,
+    "completed/1": 66,
+    "completed/2": 66,
+    "completed/3": 66,
+    "completed/4": 66,
+    "original/0": 90,
+    "original/1": 66,
+    "original/2": 66,
+    "original/3": 66,
+    "original/4": 66
+  },
+  "functional": true,
+  "held_allowance": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+  "lanes": {
+    "completed": {
+      "budget_admitted": false,
+      "disposition": "correct_but_insensitive",
+      "families": {
+        "affine": {
+          "addresses_per_visit_per_member": 2380,
+          "bound_outcome": "conditional_lower_bound",
+          "budget_fits": false,
+          "combined": 929330,
+          "forward": 464665,
+          "reverse": 464665,
+          "same_member_family_restoration": true,
+          "source_map_by_slot": [
+            "affine",
+            "affine",
+            "affine",
+            "affine",
+            "affine"
+          ],
+          "tape_ids": [
+            "00ea040247c630eb6459f110365b8544517e2078c7c1ddd656685c3b61a3b88a",
+            "479bea78b23547a100bebb9fbd3a391bf8dcb24db144068117f3b88e1d403167",
+            "82a110901c1a64049e5178f9d4f11235db91ea907b7946e8a8b7eede30b8d428",
+            "a14d86fc35fa9237c639cdd6265189f6f7f5e109e0d25fdaf11de09e9eebb5fc",
+            "9f1144102e317f0036c96c6c7c4f83ae985710cea9cf073d1be37a51d01b3e9d"
+          ],
+          "versus_block_affine": 0,
+          "versus_paired_child_affine": 916860,
+          "versus_strongest_affine": 916860,
+          "width": 128
+        },
+        "common_slot0": {
+          "addresses_per_visit_per_member": 2380,
+          "bound_outcome": "conditional_lower_bound",
+          "budget_fits": false,
+          "combined": 930310,
+          "forward": 465155,
+          "reverse": 465155,
+          "same_member_family_restoration": true,
+          "source_map_by_slot": [
+            "common_slot0",
+            "affine",
+            "affine",
+            "affine",
+            "affine"
+          ],
+          "tape_ids": [
+            "45ad063ff65e53f884ff927b46988b57526a5df6c70a18b5e69dd7a200178c9c",
+            "479bea78b23547a100bebb9fbd3a391bf8dcb24db144068117f3b88e1d403167",
+            "82a110901c1a64049e5178f9d4f11235db91ea907b7946e8a8b7eede30b8d428",
+            "a14d86fc35fa9237c639cdd6265189f6f7f5e109e0d25fdaf11de09e9eebb5fc",
+            "9f1144102e317f0036c96c6c7c4f83ae985710cea9cf073d1be37a51d01b3e9d"
+          ],
+          "versus_block_affine": 980,
+          "versus_paired_child_affine": 917840,
+          "versus_strongest_affine": 917840,
+          "width": 128
+        },
+        "paired-child-affine": {
+          "addresses_per_visit_per_member": 2380,
+          "bound_outcome": "not_applicable",
+          "budget_fits": false,
+          "combined": 12470,
+          "forward": 6235,
+          "reverse": 6235,
+          "same_member_family_restoration": true,
+          "source_map_by_slot": [
+            "affine",
+            "affine",
+            "affine",
+            "affine",
+            "affine"
+          ],
+          "tape_ids": [
+            "0ad7d161caee09a2e620c47ed295124b8afead64f9a9b64439051563a8fc4e20",
+            "2c66f928f5a9fab503d219a82ffaeedb0c1715dd8e957f2979d9ccc2c5dd9c14",
+            "bcdd6ca8ef9920acf568a0086d4e4fff768ce912c9a5bd001a53b1408fd560df",
+            "23e45f5151dd69a3f02a4d96190c4362a9ed9771a1770029a6c751f681d2339b",
+            "ca0335e47f49949aa9f5e8520957d73eacfbd9dc6215fb00e8704dada624c055"
+          ],
+          "versus_block_affine": -916860,
+          "versus_paired_child_affine": 0,
+          "versus_strongest_affine": 0,
+          "width": 128
+        },
+        "retained232": {
+          "addresses_per_visit_per_member": 2380,
+          "bound_outcome": "conditional_lower_bound",
+          "budget_fits": false,
+          "combined": 931546,
+          "forward": 465773,
+          "reverse": 465773,
+          "same_member_family_restoration": true,
+          "source_map_by_slot": [
+            "retained232",
+            "retained232",
+            "retained232",
+            "retained232",
+            "retained232"
+          ],
+          "tape_ids": [
+            "c7ed24bdc26c03e4537b312044f2b1ff389575db431f50bb0f929ea5d54bd172",
+            "234ab8ef03b0f1aa4d2cb8b6e092f8d3e6c150ab05762509248d3847d165807f",
+            "bb0ba9d13e9a893016b4b8c7f38e4f5a043354666009fed6d4598cab464b2c26",
+            "480079fcd5f0624d3f68c3346992ef28123d8ec9b0530219de868219882076da",
+            "eb45ffb4f1facc7700f88a2d986e0d8655eb1281932ca85bc0059d8cf29f57f9"
+          ],
+          "versus_block_affine": 2216,
+          "versus_paired_child_affine": 919076,
+          "versus_strongest_affine": 919076,
+          "width": 128
+        },
+        "selected560": {
+          "addresses_per_visit_per_member": 2380,
+          "bound_outcome": "conditional_lower_bound",
+          "budget_fits": false,
+          "combined": 930306,
+          "forward": 465153,
+          "reverse": 465153,
+          "same_member_family_restoration": true,
+          "source_map_by_slot": [
+            "selected560",
+            "selected560",
+            "selected560",
+            "selected560",
+            "selected560"
+          ],
+          "tape_ids": [
+            "e523648bb6e8f089b209de4d0794bfbcc75e3fcfc5c8d8b738f415c054ce2aa9",
+            "74ce38659ed056a10a75117f047f7a863d38b5b292665971a823675a46d6c97e",
+            "50d6854186772e818cbaeb4bf38f2034878fbec84c75a6951a49989b4aaf6d2a",
+            "e079aad788783a2397dfc72bd01b54d94c78d6b5f5a2d5cfe9bf2e5c1bfcb4cc",
+            "660167d520007b0a2a11b04f881056f2af0bffed46425ea317e056c58d3c6e9b"
+          ],
+          "versus_block_affine": 976,
+          "versus_paired_child_affine": 917836,
+          "versus_strongest_affine": 917836,
+          "width": 128
+        }
+      },
+      "functional": true,
+      "net_improvement": false,
+      "p4_consumer_use_gate": false,
+      "responsive": false
+    },
+    "original": {
+      "budget_admitted": false,
+      "disposition": "responsive_but_uneconomic",
+      "families": {
+        "affine": {
+          "addresses_per_visit_per_member": 2380,
+          "bound_outcome": "conditional_lower_bound",
+          "budget_fits": false,
+          "combined": 935888,
+          "forward": 467944,
+          "reverse": 467944,
+          "same_member_family_restoration": true,
+          "source_map_by_slot": [
+            "affine",
+            "affine",
+            "affine",
+            "affine",
+            "affine"
+          ],
+          "tape_ids": [
+            "73592d933f0b3cee9cefe225a38c5cf89b4768c95c8b5d815b266e1ad8e3c4fd",
+            "1172a485342b4e47ab4623d6c83df0fa4453bcd25afdd4df08a99f60b7664256",
+            "d734b466392703c9de12f9d941831a2712ff56d618abaf77f0457b676216b13e",
+            "fbfe64ff3fcb638ba4e4b536e718e5c68ec7b92ab6f427f04c5d23d0af64f61d",
+            "4c79a845d847c4c6b96172dd5974c06babf186d7d46440c0058c90806c3c7d21"
+          ],
+          "versus_block_affine": 0,
+          "versus_paired_child_affine": 923418,
+          "versus_strongest_affine": 923418,
+          "width": 128
+        },
+        "common_slot0": {
+          "addresses_per_visit_per_member": 2380,
+          "bound_outcome": "conditional_lower_bound",
+          "budget_fits": false,
+          "combined": 936872,
+          "forward": 468436,
+          "reverse": 468436,
+          "same_member_family_restoration": true,
+          "source_map_by_slot": [
+            "common_slot0",
+            "affine",
+            "affine",
+            "affine",
+            "affine"
+          ],
+          "tape_ids": [
+            "a79c3e7b662c16402ce643c5ae8a7273d66516e2111216f59e6c91445656691a",
+            "1172a485342b4e47ab4623d6c83df0fa4453bcd25afdd4df08a99f60b7664256",
+            "d734b466392703c9de12f9d941831a2712ff56d618abaf77f0457b676216b13e",
+            "fbfe64ff3fcb638ba4e4b536e718e5c68ec7b92ab6f427f04c5d23d0af64f61d",
+            "4c79a845d847c4c6b96172dd5974c06babf186d7d46440c0058c90806c3c7d21"
+          ],
+          "versus_block_affine": 984,
+          "versus_paired_child_affine": 924402,
+          "versus_strongest_affine": 924402,
+          "width": 128
+        },
+        "paired-child-affine": {
+          "addresses_per_visit_per_member": 2380,
+          "bound_outcome": "not_applicable",
+          "budget_fits": false,
+          "combined": 12470,
+          "forward": 6235,
+          "reverse": 6235,
+          "same_member_family_restoration": true,
+          "source_map_by_slot": [
+            "affine",
+            "affine",
+            "affine",
+            "affine",
+            "affine"
+          ],
+          "tape_ids": [
+            "2ddb996a078ab6e277c723159677f80b73344dc5dcfff575cf55b2585a02fb77",
+            "4fb889ab5f84cc2ecf65d2882771d4e218edd011ec1a08b7cd62b74ddd0f8685",
+            "74cfd46a94bfccfe6b0069361c26f94b84004c35c462cea73732759cd7d75830",
+            "613f1b9b33d42181e866148952bc763a7747c7562b41a392cf6617dcb92e3173",
+            "8f00ca6e5587c517facff99268335689317864d89203ebeae36041036e18d68c"
+          ],
+          "versus_block_affine": -923418,
+          "versus_paired_child_affine": 0,
+          "versus_strongest_affine": 0,
+          "width": 128
+        },
+        "retained232": {
+          "addresses_per_visit_per_member": 2380,
+          "bound_outcome": "conditional_lower_bound",
+          "budget_fits": false,
+          "combined": 932292,
+          "forward": 466146,
+          "reverse": 466146,
+          "same_member_family_restoration": true,
+          "source_map_by_slot": [
+            "retained232",
+            "retained232",
+            "retained232",
+            "retained232",
+            "retained232"
+          ],
+          "tape_ids": [
+            "55ce680f08efe998a972f629fc9cc7a831bfa69f5648259b094c483cebed5695",
+            "f0d8b31a14db83d0296995671c89bf349ad143df140934dc909d33ce4d146bf8",
+            "6f4f707cdc7f71dbbb155d9bb93416a6d4acefd799b00b8e59e6de40d5560408",
+            "24fbc1af454504d2987279d5fc93ea616b0dff02aa6b7d9ddb4ef8ade9103603",
+            "9b9dbc7365026502728ece9b33b6a59490bb43936a5efea50006c992280f20c7"
+          ],
+          "versus_block_affine": -3596,
+          "versus_paired_child_affine": 919822,
+          "versus_strongest_affine": 919822,
+          "width": 128
+        },
+        "selected560": {
+          "addresses_per_visit_per_member": 2380,
+          "bound_outcome": "conditional_lower_bound",
+          "budget_fits": false,
+          "combined": 936864,
+          "forward": 468432,
+          "reverse": 468432,
+          "same_member_family_restoration": true,
+          "source_map_by_slot": [
+            "selected560",
+            "selected560",
+            "selected560",
+            "selected560",
+            "selected560"
+          ],
+          "tape_ids": [
+            "ea42301815ceceae20949a3679ffd62d9a27aeb37979ac20cc57362ed46f5c63",
+            "54f2c5456ac0547b3ed5e11c5719b3c2945767ee13b314a51d4a5c82cbdd3b85",
+            "9aaf62851e90e6ae4ff5f86096ac36d51e4dab7ee7824907071080fb5b18c929",
+            "f4260975b04c73ea2e515d8d33e0e4a4cbd03f5371997464e5f2931b3779af70",
+            "bc90a5d219e95154dce7beea8e01c68564fcefb21c5435b81e1a96349e1bb9d1"
+          ],
+          "versus_block_affine": 976,
+          "versus_paired_child_affine": 924394,
+          "versus_strongest_affine": 924394,
+          "width": 128
+        }
+      },
+      "functional": true,
+      "net_improvement": false,
+      "p4_consumer_use_gate": false,
+      "responsive": true
+    }
+  },
+  "member_compute_seconds": {
+    "completed/0": 40.891679673000226,
+    "completed/1": 31.075205955000342,
+    "completed/2": 30.883312822000335,
+    "completed/3": 30.69163664299947,
+    "completed/4": 30.980850455999416,
+    "original/0": 41.23378162200004,
+    "original/1": 31.00866215899987,
+    "original/2": 31.261685703000012,
+    "original/3": 31.06719811600027,
+    "original/4": 31.412394194000115
+  },
+  "native_verified": false,
+  "net_improvement": false,
+  "outcome": "completed",
+  "p4_consumer_use_gate": false,
+  "peak_worker_rss_kib": 382076,
+  "recording": {
+    "bytes": 33895559,
+    "files": 835,
+    "final_reserve": 65536,
+    "limit": 67108864,
+    "retained_attempts_by_member": {
+      "completed/0": 90,
+      "completed/1": 66,
+      "completed/2": 66,
+      "completed/3": 66,
+      "completed/4": 66,
+      "original/0": 90,
+      "original/1": 66,
+      "original/2": 66,
+      "original/3": 66,
+      "original/4": 66
+    },
+    "unretained_attempts_by_member": {}
+  },
+  "registration_sha256": "3ff15cdba17929536f1a29104b5831e2511947ee8cd59ad6221a8d4cfa5aa0cb",
+  "release_verified": false,
+  "responsive": true,
+  "source_qualified": false,
+  "worker_address_space_cap": 1073741824
+}
