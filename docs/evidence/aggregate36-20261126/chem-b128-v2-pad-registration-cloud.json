@@ -1,0 +1,25 @@
+{
+  "budget_registration_sha256": "127bb343b9a96dd477b109c77e18b981670d29ef30b3af2732944a7abdd57bae",
+  "comparison_shape": [
+    18,
+    126,
+    23
+  ],
+  "driver_sha256": "43cb6899d7ffde10f50642787e621165242a203a149a5556fe06566016df0e08",
+  "fold_support_sha256": "f51300edda29a4a9448aa1e9707e0cd8d4ffb9aea840c016bb412f86f0a46ea8",
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "model_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+  "packets": [
+    5,
+    7,
+    10,
+    13,
+    15
+  ],
+  "shape": [
+    18,
+    128,
+    23
+  ],
+  "source_sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33"
+}

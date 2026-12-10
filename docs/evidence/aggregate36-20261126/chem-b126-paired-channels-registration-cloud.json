@@ -1,0 +1,21 @@
+{
+  "channel_counts": [
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16
+  ],
+  "driver_sha256": "5dfd9fd18df340e3e95fe88a97364f09b4a17fb987e0dc979f4b53b70a96dae9",
+  "exact_chemistry_ceiling": "39949338862814388325755006240282920396146206673583984375/184912841508429887387103511349817485560259805184",
+  "frontier_sha256": "127bb343b9a96dd477b109c77e18b981670d29ef30b3af2732944a7abdd57bae",
+  "gauge": "aligned to original channel axes",
+  "held_angle_pass": 3223,
+  "metric_sha256": "df418aff0d6eff16ec341da20150255abb49b252256d6abfb253ef8d2643ac73",
+  "prepare_model_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+  "scope": "each sibling union, exact offset and exclusive directions protected, remaining physical singular modes",
+  "source_sha256": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33"
+}

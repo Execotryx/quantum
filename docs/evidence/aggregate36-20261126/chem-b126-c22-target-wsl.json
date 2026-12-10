@@ -1,0 +1,91 @@
+{
+  "scope": "One unrestricted orientation drop per protected 42-dimensional physical complement, retaining the padded null. The working-precision lower bound drops nonnegative cross overlaps. The second stage permits PSD rank 41 on each complement including amplitudes and mixing. Locked three directions and one-body/gap stay fixed. Output gauge is the existing arbitrary split and is not normalization-optimized.",
+  "source_hash": "65263b558c5b0ad0c3e3596296ef6b2610711880bcd79b6fabadb1c5287acb33",
+  "source_code_sha256": "cdf1cf620acae21b6530cfc6bf710d725137a907fed1ef3181894d3c8db7ec85",
+  "split_driver_sha256": "5dfd9fd18df340e3e95fe88a97364f09b4a17fb987e0dc979f4b53b70a96dae9",
+  "control": {
+    "error_1": 0.0199999900000004,
+    "error_2": 0.019903430876784034,
+    "Lambda": 289.1759250955052,
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "lambda_eff": 47.42216863569229,
+    "gap_in_domain": true
+  },
+  "raw_svd": 0.021429640313844263,
+  "independent_lower": 0.02141965126093844,
+  "quartics": [
+    {
+      "per_pair_squared_quartic_lower": 7.024747603216835e-06,
+      "single_candidate_squared_value": 7.024747603216666e-06
+    },
+    {
+      "per_pair_squared_quartic_lower": 4.657593574253717e-06,
+      "single_candidate_squared_value": 4.657593574253683e-06
+    },
+    {
+      "per_pair_squared_quartic_lower": 1.0351488676170001e-05,
+      "single_candidate_squared_value": 1.0351488676169439e-05
+    },
+    {
+      "per_pair_squared_quartic_lower": 1.1144155200178225e-05,
+      "single_candidate_squared_value": 1.1144155200178301e-05
+    },
+    {
+      "per_pair_squared_quartic_lower": 9.165525721814853e-06,
+      "single_candidate_squared_value": 9.165525721814509e-06
+    },
+    {
+      "per_pair_squared_quartic_lower": 4.980729330399791e-06,
+      "single_candidate_squared_value": 4.980729330399549e-06
+    },
+    {
+      "per_pair_squared_quartic_lower": 2.9574904902013424e-06,
+      "single_candidate_squared_value": 2.9574904902011374e-06
+    },
+    {
+      "per_pair_squared_quartic_lower": 5.466331946369974e-06,
+      "single_candidate_squared_value": 5.466331946369816e-06
+    },
+    {
+      "per_pair_squared_quartic_lower": 6.906836930697112e-06,
+      "single_candidate_squared_value": 6.906836930697094e-06
+    }
+  ],
+  "pure_trace": [
+    0.021429640313844263,
+    0.021428082369875485,
+    0.021428068322865805,
+    0.021428068312368962,
+    0.021428068312363824
+  ],
+  "psd_trace": [
+    0.021428068312363824,
+    0.021362049179852183,
+    0.021351031718778158,
+    0.02134824324058306,
+    0.021347104471223267,
+    0.021346531793867578,
+    0.021346211891160663,
+    0.021346022064638474,
+    0.021345904577688143
+  ],
+  "first_pass": null,
+  "terminal": {
+    "checkpoint": "astra-b126-paired-c22-target-1210-terminal.npz",
+    "sha256": "a372a97548cb0c90397e4667bfa04341de844fdc2a745b1b2ca49fbc681f6b87",
+    "maps": "astra-b126-paired-c22-target-1210-terminal-maps.npz",
+    "maps_sha256": "dc11878fc3f52e738d4265639c930b91b600f3fb2cd190fd2bc11202a2ddba83",
+    "metrics": {
+      "error_1": 0.01999998999999762,
+      "error_2": 0.021345904577688753,
+      "Lambda": 301.7429093509379,
+      "E_SOS": -22144.188248005,
+      "E_gap": 3.914898005001305,
+      "lambda_eff": 48.44851908255803,
+      "gap_in_domain": true
+    },
+    "passes": false
+  },
+  "seconds": 39.39070261799999
+}

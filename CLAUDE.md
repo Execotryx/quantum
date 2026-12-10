@@ -417,3 +417,8 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   together inside each factor group. Check the one-body assignment, retain
   the compiler's supported address split, and measure whether an ordering
   that lowers Hamming distance preserves the useful loader ranks.
+- In a padded sibling pair, put each exclusive projector at the same
+  loader address in both groups. Its weight is zero in the sibling that
+  lacked it. Reprice PREPARE for the padded shape. Restore the original
+  selection before every ANGLE return and account for the fold's live flags
+  when leasing endpoint workspace.

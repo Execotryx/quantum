@@ -642,6 +642,15 @@ excludes the tested streamed phase merge after allowing six rotations to
 be retuned together.
 [Address-order and phase-retuning replays](docs/degree35-address-order-and-phase-retuning-10-12-2026-11-19-55.md)
 
+Padding the paired chemistry groups from 126 to 128 projectors preserves
+both decoded residuals and the effective normalization. The padded address
+fold uses **16** charged gates per round trip, down from **100**. At the
+held companion prices and 15 words per loader, it leaves **1,223** gates
+per pass for writing the words and cleaning up. The full ANGLE family
+still needs a width-valid synthesis. The best complete cloud comparison
+remains **33.20483975**.
+[Paired chemistry, padding, and loader bounds](docs/degree35-paired-chemistry-routing-10-12-2026-11-59-19.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

@@ -1,0 +1,642 @@
+{
+  "baseline": {
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "Lambda": 289.1759250955052,
+    "error_1": 0.01999999000000056,
+    "error_2": 0.019903430876783798,
+    "gap_in_domain": true,
+    "lambda_eff": 47.42216863569229
+  },
+  "lanes": [
+    {
+      "checkpoint_sha256": "79af6737b4f62aca2e7e67b050f3ed9867bbe06997994f9604fdb2c8b81a83c8",
+      "conditional_price_at_3223": 249216015.63308275,
+      "fixed_toffoli": 6498,
+      "maximum_angle_per_pass": 2361,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 289.17592509550514,
+        "error_1": 0.0199999900000002,
+        "error_2": 0.01990343087678389,
+        "gap_in_domain": true,
+        "lambda_eff": 47.42216863569228
+      },
+      "minimum_task_qubits": 406,
+      "passes_decoded_accuracy": true,
+      "shape": [
+        18,
+        126,
+        23
+      ]
+    },
+    {
+      "checkpoint_sha256": null,
+      "conditional_price_at_3223": 251793638.00689012,
+      "fixed_toffoli": 6339,
+      "maximum_angle_per_pass": 2315,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 302.48585374514545,
+        "error_1": 0.01999998999999923,
+        "error_2": 0.021429640313844426,
+        "gap_in_domain": true,
+        "lambda_eff": 48.508515792038104
+      },
+      "minimum_task_qubits": 406,
+      "passes_decoded_accuracy": false,
+      "shape": [
+        18,
+        126,
+        22
+      ]
+    },
+    {
+      "checkpoint_sha256": null,
+      "conditional_price_at_3223": 251243298.72670963,
+      "fixed_toffoli": 6181,
+      "maximum_angle_per_pass": 2338,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 308.7085273907487,
+        "error_1": 0.019999990000001133,
+        "error_2": 0.026261114376503712,
+        "gap_in_domain": true,
+        "lambda_eff": 49.00814595175278
+      },
+      "minimum_task_qubits": 406,
+      "passes_decoded_accuracy": false,
+      "shape": [
+        18,
+        126,
+        21
+      ]
+    },
+    {
+      "checkpoint_sha256": null,
+      "conditional_price_at_3223": 250473633.9858784,
+      "fixed_toffoli": 6022,
+      "maximum_angle_per_pass": 2366,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 314.65748529378925,
+        "error_1": 0.019999989999999974,
+        "error_2": 0.03234792669320882,
+        "gap_in_domain": true,
+        "lambda_eff": 49.48108220806415
+      },
+      "minimum_task_qubits": 406,
+      "passes_decoded_accuracy": false,
+      "shape": [
+        18,
+        126,
+        20
+      ]
+    },
+    {
+      "checkpoint_sha256": null,
+      "conditional_price_at_3223": 248867884.8938079,
+      "fixed_toffoli": 5864,
+      "maximum_angle_per_pass": 2411,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 318.63632370239867,
+        "error_1": 0.01999999000000099,
+        "error_2": 0.040129738530514346,
+        "gap_in_domain": true,
+        "lambda_eff": 49.79488919133547
+      },
+      "minimum_task_qubits": 406,
+      "passes_decoded_accuracy": false,
+      "shape": [
+        18,
+        126,
+        19
+      ]
+    },
+    {
+      "checkpoint_sha256": null,
+      "conditional_price_at_3223": 245815557.62392247,
+      "fixed_toffoli": 5704,
+      "maximum_angle_per_pass": 2487,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 319.1066788772515,
+        "error_1": 0.019999989999998934,
+        "error_2": 0.050237640627371134,
+        "gap_in_domain": true,
+        "lambda_eff": 49.83185501914137
+      },
+      "minimum_task_qubits": 406,
+      "passes_decoded_accuracy": false,
+      "shape": [
+        18,
+        126,
+        18
+      ]
+    },
+    {
+      "checkpoint_sha256": null,
+      "conditional_price_at_3223": 243970012.63734335,
+      "fixed_toffoli": 5546,
+      "maximum_angle_per_pass": 2536,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 322.64872306232803,
+        "error_1": 0.019999989999999288,
+        "error_2": 0.06582734167559673,
+        "gap_in_domain": true,
+        "lambda_eff": 50.10935299997686
+      },
+      "minimum_task_qubits": 406,
+      "passes_decoded_accuracy": false,
+      "shape": [
+        18,
+        126,
+        17
+      ]
+    },
+    {
+      "checkpoint_sha256": null,
+      "conditional_price_at_3223": 240962506.12676078,
+      "fixed_toffoli": 5387,
+      "maximum_angle_per_pass": 2611,
+      "metrics": {
+        "E_SOS": -22144.188248005,
+        "E_gap": 3.914898005001305,
+        "Lambda": 323.25447019035306,
+        "error_1": 0.019999989999999513,
+        "error_2": 0.08591280230503259,
+        "gap_in_domain": true,
+        "lambda_eff": 50.15665593440586
+      },
+      "minimum_task_qubits": 406,
+      "passes_decoded_accuracy": false,
+      "shape": [
+        18,
+        126,
+        16
+      ]
+    }
+  ],
+  "registration_sha256": "e1b5121eaafb30a65b9694fd537bacefaf681b0bb539f73407bf01fb25cf0b67",
+  "sibling_diagnostics": [
+    {
+      "exclusive_rows": [
+        117,
+        126
+      ],
+      "lanes": [
+        {
+          "channels": 23,
+          "offset_error": 1.1102230246251565e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0
+        },
+        {
+          "channels": 22,
+          "offset_error": 1.9984014443252818e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0021855971470952596
+        },
+        {
+          "channels": 21,
+          "offset_error": 1.4432899320127035e-15,
+          "unconstrained_pair_gram_rank_distance": 0.005524787602097804
+        },
+        {
+          "channels": 20,
+          "offset_error": 2.220446049250313e-15,
+          "unconstrained_pair_gram_rank_distance": 0.008256651816367798
+        },
+        {
+          "channels": 19,
+          "offset_error": 1.5543122344752192e-15,
+          "unconstrained_pair_gram_rank_distance": 0.010926497509350616
+        },
+        {
+          "channels": 18,
+          "offset_error": 2.4424906541753444e-15,
+          "unconstrained_pair_gram_rank_distance": 0.013557799095987314
+        },
+        {
+          "channels": 17,
+          "offset_error": 1.9984014443252818e-15,
+          "unconstrained_pair_gram_rank_distance": 0.01935068087006322
+        },
+        {
+          "channels": 16,
+          "offset_error": 3.3306690738754696e-15,
+          "unconstrained_pair_gram_rank_distance": 0.02587425789408641
+        }
+      ],
+      "physical_rank": 45,
+      "protected_rank": 3
+    },
+    {
+      "exclusive_rows": [
+        64,
+        126
+      ],
+      "lanes": [
+        {
+          "channels": 23,
+          "offset_error": 1.7763568394002505e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0
+        },
+        {
+          "channels": 22,
+          "offset_error": 8.881784197001252e-16,
+          "unconstrained_pair_gram_rank_distance": 0.0020767807677276166
+        },
+        {
+          "channels": 21,
+          "offset_error": 7.771561172376096e-16,
+          "unconstrained_pair_gram_rank_distance": 0.004067638909559094
+        },
+        {
+          "channels": 20,
+          "offset_error": 1.5543122344752192e-15,
+          "unconstrained_pair_gram_rank_distance": 0.006128286968752311
+        },
+        {
+          "channels": 19,
+          "offset_error": 1.1102230246251565e-15,
+          "unconstrained_pair_gram_rank_distance": 0.008341407060828284
+        },
+        {
+          "channels": 18,
+          "offset_error": 2.220446049250313e-15,
+          "unconstrained_pair_gram_rank_distance": 0.01056377603910844
+        },
+        {
+          "channels": 17,
+          "offset_error": 1.6653345369377348e-15,
+          "unconstrained_pair_gram_rank_distance": 0.012782225602202097
+        },
+        {
+          "channels": 16,
+          "offset_error": 2.4424906541753444e-15,
+          "unconstrained_pair_gram_rank_distance": 0.01556248555440514
+        }
+      ],
+      "physical_rank": 45,
+      "protected_rank": 3
+    },
+    {
+      "exclusive_rows": [
+        101,
+        126
+      ],
+      "lanes": [
+        {
+          "channels": 23,
+          "offset_error": 1.7763568394002505e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0
+        },
+        {
+          "channels": 22,
+          "offset_error": 2.6645352591003757e-15,
+          "unconstrained_pair_gram_rank_distance": 0.00294046760981425
+        },
+        {
+          "channels": 21,
+          "offset_error": 2.4424906541753444e-15,
+          "unconstrained_pair_gram_rank_distance": 0.005557869492624119
+        },
+        {
+          "channels": 20,
+          "offset_error": 8.881784197001252e-16,
+          "unconstrained_pair_gram_rank_distance": 0.007696869035144065
+        },
+        {
+          "channels": 19,
+          "offset_error": 1.3322676295501878e-15,
+          "unconstrained_pair_gram_rank_distance": 0.010717007593661267
+        },
+        {
+          "channels": 18,
+          "offset_error": 1.7763568394002505e-15,
+          "unconstrained_pair_gram_rank_distance": 0.014211920252770656
+        },
+        {
+          "channels": 17,
+          "offset_error": 8.881784197001252e-16,
+          "unconstrained_pair_gram_rank_distance": 0.018304450298654826
+        },
+        {
+          "channels": 16,
+          "offset_error": 2.220446049250313e-15,
+          "unconstrained_pair_gram_rank_distance": 0.023027318414506354
+        }
+      ],
+      "physical_rank": 45,
+      "protected_rank": 3
+    },
+    {
+      "exclusive_rows": [
+        48,
+        126
+      ],
+      "lanes": [
+        {
+          "channels": 23,
+          "offset_error": 1.1102230246251565e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0
+        },
+        {
+          "channels": 22,
+          "offset_error": 1.5543122344752192e-15,
+          "unconstrained_pair_gram_rank_distance": 0.003328594741393846
+        },
+        {
+          "channels": 21,
+          "offset_error": 2.6645352591003757e-15,
+          "unconstrained_pair_gram_rank_distance": 0.006424485172652994
+        },
+        {
+          "channels": 20,
+          "offset_error": 3.1086244689504383e-15,
+          "unconstrained_pair_gram_rank_distance": 0.009001322625615708
+        },
+        {
+          "channels": 19,
+          "offset_error": 1.6653345369377348e-15,
+          "unconstrained_pair_gram_rank_distance": 0.01154207256861533
+        },
+        {
+          "channels": 18,
+          "offset_error": 1.9984014443252818e-15,
+          "unconstrained_pair_gram_rank_distance": 0.015700896516641583
+        },
+        {
+          "channels": 17,
+          "offset_error": 1.3322676295501878e-15,
+          "unconstrained_pair_gram_rank_distance": 0.02076651050725061
+        },
+        {
+          "channels": 16,
+          "offset_error": 1.9984014443252818e-15,
+          "unconstrained_pair_gram_rank_distance": 0.026933961841803893
+        }
+      ],
+      "physical_rank": 45,
+      "protected_rank": 3
+    },
+    {
+      "exclusive_rows": [
+        56,
+        126
+      ],
+      "lanes": [
+        {
+          "channels": 23,
+          "offset_error": 1.3322676295501878e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0
+        },
+        {
+          "channels": 22,
+          "offset_error": 1.1102230246251565e-15,
+          "unconstrained_pair_gram_rank_distance": 0.002905176782140135
+        },
+        {
+          "channels": 21,
+          "offset_error": 6.661338147750939e-16,
+          "unconstrained_pair_gram_rank_distance": 0.0057374614735022115
+        },
+        {
+          "channels": 20,
+          "offset_error": 1.1102230246251565e-15,
+          "unconstrained_pair_gram_rank_distance": 0.008218679564446087
+        },
+        {
+          "channels": 19,
+          "offset_error": 8.881784197001252e-16,
+          "unconstrained_pair_gram_rank_distance": 0.010585226478457641
+        },
+        {
+          "channels": 18,
+          "offset_error": 1.7763568394002505e-15,
+          "unconstrained_pair_gram_rank_distance": 0.013213814983449472
+        },
+        {
+          "channels": 17,
+          "offset_error": 2.886579864025407e-15,
+          "unconstrained_pair_gram_rank_distance": 0.017347326547389273
+        },
+        {
+          "channels": 16,
+          "offset_error": 1.7763568394002505e-15,
+          "unconstrained_pair_gram_rank_distance": 0.02283966407706138
+        }
+      ],
+      "physical_rank": 45,
+      "protected_rank": 3
+    },
+    {
+      "exclusive_rows": [
+        75,
+        126
+      ],
+      "lanes": [
+        {
+          "channels": 23,
+          "offset_error": 1.3322676295501878e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0
+        },
+        {
+          "channels": 22,
+          "offset_error": 7.771561172376096e-16,
+          "unconstrained_pair_gram_rank_distance": 0.0021052605968002736
+        },
+        {
+          "channels": 21,
+          "offset_error": 2.4424906541753444e-15,
+          "unconstrained_pair_gram_rank_distance": 0.00510027211156058
+        },
+        {
+          "channels": 20,
+          "offset_error": 2.220446049250313e-15,
+          "unconstrained_pair_gram_rank_distance": 0.007749807714341741
+        },
+        {
+          "channels": 19,
+          "offset_error": 6.661338147750939e-16,
+          "unconstrained_pair_gram_rank_distance": 0.010247811887674525
+        },
+        {
+          "channels": 18,
+          "offset_error": 1.5543122344752192e-15,
+          "unconstrained_pair_gram_rank_distance": 0.013031535142227034
+        },
+        {
+          "channels": 17,
+          "offset_error": 1.5543122344752192e-15,
+          "unconstrained_pair_gram_rank_distance": 0.017108559565205895
+        },
+        {
+          "channels": 16,
+          "offset_error": 1.887379141862766e-15,
+          "unconstrained_pair_gram_rank_distance": 0.02230189427630501
+        }
+      ],
+      "physical_rank": 45,
+      "protected_rank": 3
+    },
+    {
+      "exclusive_rows": [
+        0,
+        126
+      ],
+      "lanes": [
+        {
+          "channels": 23,
+          "offset_error": 1.7763568394002505e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0
+        },
+        {
+          "channels": 22,
+          "offset_error": 1.5543122344752192e-15,
+          "unconstrained_pair_gram_rank_distance": 0.001706184788463941
+        },
+        {
+          "channels": 21,
+          "offset_error": 9.992007221626409e-16,
+          "unconstrained_pair_gram_rank_distance": 0.003869050387124927
+        },
+        {
+          "channels": 20,
+          "offset_error": 1.7763568394002505e-15,
+          "unconstrained_pair_gram_rank_distance": 0.006526280827847162
+        },
+        {
+          "channels": 19,
+          "offset_error": 8.881784197001252e-16,
+          "unconstrained_pair_gram_rank_distance": 0.009237490753725977
+        },
+        {
+          "channels": 18,
+          "offset_error": 1.1102230246251565e-15,
+          "unconstrained_pair_gram_rank_distance": 0.012206715095399025
+        },
+        {
+          "channels": 17,
+          "offset_error": 1.887379141862766e-15,
+          "unconstrained_pair_gram_rank_distance": 0.015576087845747617
+        },
+        {
+          "channels": 16,
+          "offset_error": 1.6653345369377348e-15,
+          "unconstrained_pair_gram_rank_distance": 0.02146494128482699
+        }
+      ],
+      "physical_rank": 45,
+      "protected_rank": 3
+    },
+    {
+      "exclusive_rows": [
+        46,
+        126
+      ],
+      "lanes": [
+        {
+          "channels": 23,
+          "offset_error": 1.3322676295501878e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0
+        },
+        {
+          "channels": 22,
+          "offset_error": 1.7763568394002505e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0020040696100081675
+        },
+        {
+          "channels": 21,
+          "offset_error": 2.220446049250313e-15,
+          "unconstrained_pair_gram_rank_distance": 0.005362217117857638
+        },
+        {
+          "channels": 20,
+          "offset_error": 1.9984014443252818e-15,
+          "unconstrained_pair_gram_rank_distance": 0.008200877010999625
+        },
+        {
+          "channels": 19,
+          "offset_error": 1.3322676295501878e-15,
+          "unconstrained_pair_gram_rank_distance": 0.010910848236611764
+        },
+        {
+          "channels": 18,
+          "offset_error": 2.220446049250313e-15,
+          "unconstrained_pair_gram_rank_distance": 0.01410819179346705
+        },
+        {
+          "channels": 17,
+          "offset_error": 2.6645352591003757e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0200869394187772
+        },
+        {
+          "channels": 16,
+          "offset_error": 1.7763568394002505e-15,
+          "unconstrained_pair_gram_rank_distance": 0.02818553359774403
+        }
+      ],
+      "physical_rank": 45,
+      "protected_rank": 3
+    },
+    {
+      "exclusive_rows": [
+        48,
+        126
+      ],
+      "lanes": [
+        {
+          "channels": 23,
+          "offset_error": 2.886579864025407e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0
+        },
+        {
+          "channels": 22,
+          "offset_error": 1.4432899320127035e-15,
+          "unconstrained_pair_gram_rank_distance": 0.002618978244025007
+        },
+        {
+          "channels": 21,
+          "offset_error": 1.1102230246251565e-15,
+          "unconstrained_pair_gram_rank_distance": 0.005323465089548606
+        },
+        {
+          "channels": 20,
+          "offset_error": 3.774758283725532e-15,
+          "unconstrained_pair_gram_rank_distance": 0.0073478610267494774
+        },
+        {
+          "channels": 19,
+          "offset_error": 1.3322676295501878e-15,
+          "unconstrained_pair_gram_rank_distance": 0.009549407834352886
+        },
+        {
+          "channels": 18,
+          "offset_error": 1.5543122344752192e-15,
+          "unconstrained_pair_gram_rank_distance": 0.011879738624128316
+        },
+        {
+          "channels": 17,
+          "offset_error": 3.774758283725532e-15,
+          "unconstrained_pair_gram_rank_distance": 0.014399480892865406
+        },
+        {
+          "channels": 16,
+          "offset_error": 4.440892098500626e-15,
+          "unconstrained_pair_gram_rank_distance": 0.017235947255774705
+        }
+      ],
+      "physical_rank": 45,
+      "protected_rank": 3
+    }
+  ]
+}
