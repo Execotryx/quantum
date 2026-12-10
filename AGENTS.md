@@ -1,5 +1,8 @@
 # Project instructions
 
+- For a fixed inverse-square-root rotation schedule, a modular deletion
+  witness must cancel every retained predicate and allow verifier rounding.
+  The resulting bound is scoped to the pinned value trace.
 - Pin the starting angle words and group assignments for decoded projector
   exchanges. Recheck the full span after each poll block and screen physical
   group support before fitting channel weights or building ANGLE loaders.

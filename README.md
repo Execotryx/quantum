@@ -518,6 +518,13 @@ decoder cost **301.529B** in an external check. The v246 catalog refresh also
 found no documented source within the required budget.
 [Public source refresh and price calculation](docs/degree35-public-source-refresh-10-12-2026-07-13-00.md)
 
+The Q36 replay excluded deleting any of its **33** existing fine rotations
+with the current value schedule. Cloud Shell reproduced the exact witnesses.
+For the v245 ANGLE family, the separated four-word lookup requires at least
+**3,059** gates per pass against its **2,954** allowance. The tested paired
+four-word compiler emitted **4,472** per pass before native phase verification.
+[Rotation and ANGLE resource bounds](docs/degree35-phase-and-angle-resource-bounds-10-12-2026-07-33-00.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

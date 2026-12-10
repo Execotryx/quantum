@@ -1,5 +1,9 @@
 # Project guidance
 
+An inverse-square-root modular phase certificate cancels every retained
+predicate and includes the verifier's rounding uncertainty. Price the result
+at the pinned arithmetic charge and scope it to that value trace.
+
 Bind decoded projector searches to their starting words and physical group
 assignments. Recompute the full span between exchange blocks and check the
 grouped residual before pricing emitted resources.

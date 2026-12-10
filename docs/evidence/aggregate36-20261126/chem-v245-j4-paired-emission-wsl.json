@@ -1,0 +1,545 @@
+{
+  "scope": "single source recipe, fixed low four address bits, fixed exact original words in contiguous J4, source emission verified exhaustively by compiler evaluator",
+  "factorization_hash": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "compiler_hash": "b183352b347455bd121c2e3cd5587f72b82ebfb1c94b0ccce494c5c16465f04f",
+  "seed": 534,
+  "effort": 2,
+  "fixed_gate_charge": 6422,
+  "angle_budget": 2954,
+  "total": 4472,
+  "modeled_cost": 286589318.7227661,
+  "slots": [
+    {
+      "k": 0,
+      "lb": 4,
+      "infra": 80,
+      "products": 156,
+      "toffoli": 236,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 39",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30558,
+      "kmx_sha256": "ba34b95a2309cf3370b3ccedcc415b26d9e4662996a20992ff68e92826fc4ed3",
+      "emitted_ccx": 236
+    },
+    {
+      "k": 1,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30629,
+      "kmx_sha256": "34309cce409acc46a59b5188506f818f778f31c37d1e7ad943d51ff0f596ab1a",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 2,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=75 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30747,
+      "kmx_sha256": "8155e649436a0433d1eb73bcea942bdf5b733357cf3a9a62dc50f8d0d1b3dea5",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 3,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30854,
+      "kmx_sha256": "8350fc669a229779f2f39bfbc2b307ca31f01d0fa9d2a26042a8a85cfa672d84",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 4,
+      "lb": 4,
+      "infra": 80,
+      "products": 156,
+      "toffoli": 236,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 39",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30776,
+      "kmx_sha256": "3cf14b41c984bf1a82653f2ebed73e828b462152260c2edab93ce73c834b24c9",
+      "emitted_ccx": 236
+    },
+    {
+      "k": 5,
+      "lb": 4,
+      "infra": 80,
+      "products": 156,
+      "toffoli": 236,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 39",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30608,
+      "kmx_sha256": "2aa4e0a7646bb14dcf6c6202a98dab79e0285608e51a8646eeb6cd2c572533a8",
+      "emitted_ccx": 236
+    },
+    {
+      "k": 6,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30589,
+      "kmx_sha256": "fc91f2f6b5e029d43b5c94c5f77c44706527553b3ff758aeea175476057ac99a",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 7,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30925,
+      "kmx_sha256": "488adee26a34fb21be68d073af51792a1e166c5b91f12db07249d4b1e9bfc4fa",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 8,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30835,
+      "kmx_sha256": "6541a7603d038ebe0686ee3f3af30612a33f6a80eebaa14bea6573f1a04f02bd",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 9,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30826,
+      "kmx_sha256": "094d7f2a8b5d67f0550d0a5a2af25499470dd1f34064208e9a1c419443890001",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 10,
+      "lb": 4,
+      "infra": 80,
+      "products": 156,
+      "toffoli": 236,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 39",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30461,
+      "kmx_sha256": "4da16987e67aa2011ceceea52dfc863962cdba8d524927376b9401266f9818d2",
+      "emitted_ccx": 236
+    },
+    {
+      "k": 11,
+      "lb": 4,
+      "infra": 80,
+      "products": 156,
+      "toffoli": 236,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 39",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30837,
+      "kmx_sha256": "248b3aba75d2442117503251cfef4e71d1d29d4f1c4d72ace0f222d8607bf6c2",
+      "emitted_ccx": 236
+    },
+    {
+      "k": 12,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30825,
+      "kmx_sha256": "638dbe5308463288ecabfb070f954fb8fd93d3696c510c48eb1093f1065a3ccd",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 13,
+      "lb": 4,
+      "infra": 80,
+      "products": 156,
+      "toffoli": 236,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 39",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30419,
+      "kmx_sha256": "f5a00cf4d7ea16670cfd2bc41e94464f6643a0ee5368f2d48b353554dab0fb7a",
+      "emitted_ccx": 236
+    },
+    {
+      "k": 14,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30980,
+      "kmx_sha256": "64ad80b99cd5eff214774ddab9277b20f8777b78b9728ab10f7453e45c5800c3",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 15,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [12, 16, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30933,
+      "kmx_sha256": "047bd6bc1606b663b226a0305d79f9a567e85a130133f1de4112b9402fdd59c0",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 16,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30933,
+      "kmx_sha256": "b80e80d4bd6a031d4442364eaaa59e82aa833e816bf08588b0f4f1dda2946b15",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 17,
+      "lb": 4,
+      "infra": 80,
+      "products": 155,
+      "toffoli": 235,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 71] codim [17, 12, 12, 1] pairs 159 singles 0 -> 159",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 38",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30709,
+      "kmx_sha256": "73f098152246740504ae6b23806efcae8b21f5165cede1964f90069bb91edb0a",
+      "emitted_ccx": 235
+    },
+    {
+      "k": 18,
+      "lb": 4,
+      "infra": 80,
+      "products": 156,
+      "toffoli": 236,
+      "log": [
+        "blocks [4, 4, 4, 3] cells [96, 96, 96, 72] rowspace [76, 76, 75, 72] codim [16, 12, 12, 0] pairs 160 singles 0 -> 160",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=15 kills=(0,0) dimW=76 amb=90 bonus=13 -> 39",
+        "generic b=6 a=14 kills=(1,0) dimW=76 amb=84 bonus=12 -> 39",
+        "engine: groups"
+      ],
+      "phases": 1,
+      "carriers": 0,
+      "clean_wires": 0,
+      "levels": [
+        0,
+        0,
+        24
+      ],
+      "qubits": 119,
+      "outputs": 24,
+      "ops": 30829,
+      "kmx_sha256": "ccfb95d747f42d7043419025af73c7398db73c922b5e0e72bff7b4a5531193ef",
+      "emitted_ccx": 236
+    }
+  ]
+}

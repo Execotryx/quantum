@@ -1,0 +1,437 @@
+{
+  "factorization_hash": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "scope": "fixed contiguous J4 and fixed 4-low/7-high partition; separated pure-side cache and mixed rank-one products",
+  "legal_rect": [
+    76,
+    16
+  ],
+  "side_rank_receipt_hash": "9045262c945d3f1b405e94404d1cc485683288f1cff1f3bc76f298dbf6c13c1f",
+  "original_bound": 2926,
+  "original_slack": 28,
+  "allowance": 2954,
+  "extra_lower_bound": 38,
+  "new_bound": 2964,
+  "slots": [
+    {
+      "slot": 0,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 1,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 2,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 3,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 4,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 5,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 6,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 7,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 8,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 9,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 10,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 11,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 12,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 13,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 14,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 15,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 16,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 17,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 651,
+          "charts_total": 651
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    },
+    {
+      "slot": 18,
+      "high_unfolding_rank": 75,
+      "min_nonzero_matrix_rank_lower_bound": 3,
+      "quotient_attempts": [
+        {
+          "low_difference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "projected_rank": 75,
+          "min_quotient_rank": 75,
+          "charts_tested": 2667,
+          "charts_total": 2667
+        }
+      ],
+      "rank_one_features_lower_bound": 82
+    }
+  ],
+  "rank_one_features_lower_bound": 1558,
+  "binary_quotient_full_lower_bound": 3059
+}
