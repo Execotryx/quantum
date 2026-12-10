@@ -842,6 +842,23 @@ replay. The exact count rejected the reviewed completion before full
 native and portfolio verification.
 [Global witness and certification screen](docs/angle-research/writer-global-feasibility-11-12-2026-02-43-18.md)
 
+**2026-12-11 03:40:38 +05:00 — ANGLE endpoint-cache pilot.**
+The best slot-0 recipe saved **2 charged gates per visit** in each lane
+and verified both legal visits at all 2,380 physical addresses. Its two
+writer bodies plus all ten fixed wrappers cost **2,618** before later
+bodies, above the **2,500.725** family allowance. The measurement branch
+passed the native ABI round-trip check and its bounded orientation
+grammar found no witness in either lane.
+[Endpoint-cache comparison and evidence](docs/angle-research/endpoint-cache-checkpoint-11-12-2026-03-40-38.md)
+[Selection for main](docs/angle-research/endpoint-cache-selection-11-12-2026-04-42-42.md)
+
+**Circuit and author acknowledgments.** The static cache relies on the
+temporary logical AND of Craig Gidney and its lineage in Cody Jones's
+Toffoli work. The measurement comparison uses the unlookup of Dominic W.
+Berry, Craig Gidney, Mario Motta, Jarrod R. McClean and Ryan Babbush, and
+the QROM lifetime analysis of Danial Motlagh and Matthew Pocrnic.
+[Circuit-source catalog](docs/angle-research/circuit-sources.json)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 

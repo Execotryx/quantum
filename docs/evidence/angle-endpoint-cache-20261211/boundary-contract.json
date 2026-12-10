@@ -1,0 +1,9 @@
+{
+  "contract_sha256": "9a2e0016cd6bdb1519cac904574ba2f8dfc0e01969a2d1129ce0f0d836852a8f",
+  "cross_member_external_scratch": "contract_incompatible",
+  "guarantee_scope": "endpoint_exchange",
+  "interior_work_limit": 21,
+  "public_scratch_clean_per_member": true,
+  "raw_child": 7,
+  "same_member_forward_and_return": true
+}
