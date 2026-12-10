@@ -37,14 +37,14 @@ All tasks below start unchecked. Read [design.md](design.md), the five capabilit
 
 ## 4. P4 — Global witness and early feasibility rejection
 
-- [ ] 4.1 Add an exact global low/high/output tensor and residual representation with explicit pure terms, physical output order, extension identity and full-table reconstruction.
-- [ ] 4.2 Implement distinct independent-slice, equality-coalesced-slice and canonical-triple completion identities; preserve stronger controls and test repeated off-domain slice coalescing.
-- [ ] 4.3 Implement deterministic common row/column-space dyad construction, nonunique-solver invariance and direct rank-drop checks; port the bounded Astra witness policy.
-- [ ] 4.4 Reproduce banks 1/3, masks [1,2,4,5,6,8,9], direction 0x4eaa5610cd75d9e5 and 63→62 rank drops; verify crossing all four old partitions and all 2,048 reconstructed words.
-- [ ] 4.5 Reproduce the specified recipe's 1,260→1,259 mixed-term count and reject its 2,550 slot-only optimistic charge before full residual/family emission; do not extend that rejection to a different completion.
-- [ ] 4.6 Implement and price only the small shared primitive on proven physical workspace, checking nonzero outputs, repeat use, live repayment and full preparation/cleanup charge.
-- [ ] 4.7 Add a complete-family constructive-count gate with exact directional/member accounting, partial-family rejection-only semantics and distinct inconclusive-bound/heuristic-stop dispositions.
-- [ ] 4.8 Write the negative economic closeout and the concrete prerequisites for a separately registered global continuation; leave wider recovery, rejected-residual emission and full candidate-native work unstarted.
+- [x] 4.1 Add an exact global low/high/output tensor and residual representation with explicit pure terms, physical output order, extension identity and full-table reconstruction.
+- [x] 4.2 Implement distinct independent-slice, equality-coalesced-slice and canonical-triple completion identities; preserve stronger controls and test repeated off-domain slice coalescing.
+- [x] 4.3 Implement deterministic common row/column-space dyad construction, nonunique-solver invariance and direct rank-drop checks; port the bounded Astra witness policy.
+- [x] 4.4 Reproduce banks 1/3, masks [1,2,4,5,6,8,9], direction 0x4eaa5610cd75d9e5 and 63→62 rank drops; verify crossing all four old partitions and all 2,048 reconstructed words.
+- [x] 4.5 Reproduce the specified recipe's 1,260→1,259 mixed-term count and reject its 2,550 slot-only optimistic charge before full residual/family emission; do not extend that rejection to a different completion.
+- [x] 4.6 Implement and price only the small shared primitive on proven physical workspace, checking nonzero outputs, repeat use, live repayment and full preparation/cleanup charge.
+- [x] 4.7 Add a complete-family constructive-count gate with exact directional/member accounting, partial-family rejection-only semantics and distinct inconclusive-bound/heuristic-stop dispositions.
+- [x] 4.8 Write the negative economic closeout and the concrete prerequisites for a separately registered global continuation; leave wider recovery, rejected-residual emission and full candidate-native work unstarted.
 
 ## 5. P5 — Preserve qualification and fix delivery handoff
 
@@ -58,9 +58,9 @@ All tasks below start unchecked. Read [design.md](design.md), the five capabilit
 - [x] 6.1 Run focused tests plus required Ruff and changed-file Pyright in the frozen Linux Python 3.13 environment; retain commands, versions, outcomes and explicit skips/blockers.
 - [x] 6.2 Strictly validate this OpenSpec and verify links, intake hashes, numerical contracts, requirement coverage and distinct historical/new schema semantics.
 - [x] 6.3 Write timestamped README/checkpoint reports with the measured outcomes, limits, exact artifacts and remaining task IDs; keep all budget/native/source/release qualifications explicit.
-- [ ] 6.4 Commit and push P0–P3 as a focused checkpoint on codex/angle-writer-followup; open its PR to main, satisfy checks/review and merge normally without force-pushing or bypassing protections.
-- [ ] 6.5 Create codex/angle-writer-global-feasibility from updated main for P4; use a further fresh focused branch after its reviewed checkpoint rather than accumulating unrelated work here.
-- [ ] 6.6 Deliver exact commit/PR/branch links and outcome fields, preserving valid negative checkpoints and all unachieved parent qualification gates.
+- [x] 6.4 Commit and push P0–P3 as a focused checkpoint on codex/angle-writer-followup; open its PR to main, satisfy checks/review and merge normally without force-pushing or bypassing protections.
+- [x] 6.5 Create codex/angle-writer-global-feasibility from updated main for P4; use a further fresh focused branch after its reviewed checkpoint rather than accumulating unrelated work here.
+- [x] 6.6 Deliver exact commit/PR/branch links and outcome fields, preserving valid negative checkpoints and all unachieved parent qualification gates.
 
 ## Requirement ownership
 

@@ -832,6 +832,16 @@ in both lanes. The global 1,070 relaxation leaves that wider model
 inconclusive. Full certification stopped at the exact cost screen.
 [Follow-up checkpoint](docs/angle-research/writer-followup-checkpoint-11-12-2026-02-22-25.md)
 
+**2026-12-11 02:43:18 +05:00 — global ANGLE witness.**
+The bounded probe reproduced the cross-block witness and all 2,048
+words. The equality-coalesced completion dropped from **1,260 to 1,259**
+mixed products. Slot 0's two visits still require at least **2,550**
+charged gates against the entire **2,500.725** family allowance, before
+factor preparation. The isolated **8-gate** primitive passed portable
+replay. The exact count rejected the reviewed completion before full
+native and portfolio verification.
+[Global witness and certification screen](docs/angle-research/writer-global-feasibility-11-12-2026-02-43-18.md)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 

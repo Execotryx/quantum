@@ -1,0 +1,55 @@
+{
+  "count_gate": {
+    "budget_admitted": false,
+    "complete_family": false,
+    "exact_allowance": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+    "optimistic_charge": 2550,
+    "outcome": "rejected_constructive_completion",
+    "remaining_room": "-11482550454763134913566179776431101747943711493066202/233029415298307618550116011457479067038719762966125",
+    "visits": [
+      {
+        "direction": "forward",
+        "member": 0,
+        "mixed_products": 1259,
+        "unavoidable_preparation": 0,
+        "wrapper_charge": 16
+      },
+      {
+        "direction": "return",
+        "member": 0,
+        "mixed_products": 1259,
+        "unavoidable_preparation": 0,
+        "wrapper_charge": 16
+      }
+    ]
+  },
+  "elapsed_seconds": 33.867747109999996,
+  "execution_sha256": "92cf0628dd33bb22a4a1a39e9bfeae2d9c567305d60ea13b19df4c90d1006457",
+  "full_certification": "blocked_by_constructive_count",
+  "outcome": "witness_verified_completion_rejected",
+  "outcomes": {
+    "budget_admitted": false,
+    "cost_response": false,
+    "engineering_done": true,
+    "native_verified": false,
+    "portable_functional": true,
+    "recovered_coordinate_advantage": false,
+    "release_verified": false,
+    "source_qualified": false,
+    "strongest_control_improvement": false
+  },
+  "peak_process_rss_kib": 247376,
+  "primitive_sha256": "70c521697e92dd3a65c8e58c71dbe6031198e6ae0bced6187333b1a8bae09bb4",
+  "probe_attempts": 8,
+  "recording": {
+    "bytes": 325228,
+    "files": 24,
+    "final_reserve": 65536,
+    "limit": 67108864,
+    "retained_attempts_by_member": {},
+    "unretained_attempts_by_member": {}
+  },
+  "schema": "angle-writer-global-feasibility-v1",
+  "source_closure_sha256": "14466a2c54d5fd124c806d04682fcec776d87d8ad477ef876e5c7ede2d714bf5",
+  "witness_sha256": "6524b8fd66a6cb9f5913e0e6c2e7caf0c2b1a60073376b6c6fa226812f7f7fc6"
+}
