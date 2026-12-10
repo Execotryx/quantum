@@ -1,0 +1,52 @@
+{
+  "analysis_driver_sha256": "b5accf4ce1bb15ffe396fac9967443b259a2ae3fe88f09e6e680d0623dbd0b4e",
+  "angle_order_sha256": "c78a7d6f74ee8d064c469278341e8e9e7cb95caa3140795a102d435ff63a5351",
+  "compiler_sha256": "b183352b347455bd121c2e3cd5587f72b82ebfb1c94b0ccce494c5c16465f04f",
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "free_cell_helpers_sha256": "fe0a65eb5655db16cad1fd95d4a3505d705e7a486fe40973fcf10ade2eb05c80",
+  "official_angle_math_sha256": "ae82898d47a7a86b96378fb906e0f8a9f46003065cf19c7c09952a123b5b5af8",
+  "proposals_per_seed": 1600,
+  "published_low_bits_by_slot": [
+    3,
+    3,
+    4,
+    4,
+    4,
+    3,
+    4,
+    3,
+    4,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4
+  ],
+  "published_toffolis_by_slot": [
+    245,
+    240,
+    205,
+    200,
+    205,
+    240,
+    205,
+    239,
+    205,
+    199,
+    199,
+    238,
+    205,
+    199,
+    199
+  ],
+  "seeds": [
+    36191,
+    36197
+  ],
+  "source_effort": 2,
+  "source_engine": "auto",
+  "source_low_bits": 4,
+  "source_price_candidate_cap": 2,
+  "source_seed": 534
+}

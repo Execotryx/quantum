@@ -548,6 +548,15 @@ minimum needed at ideal phase margin. The Q36 member published by
 **goodpjw2008**, and **Aaron Flouro**, including Flouro's return-phase fold.
 [Research and native Q36 audit](docs/degree35-q36-creative-review-10-12-2026-08-12-00.md)
 
+The v245 packet-order screen retained the same prepared vectors. The two
+priced alternatives raised the affected loader count from the published
+**485** gates to **535** and **536**, and slot 14 offered zero deletions in
+its frozen product dictionary. The independent Q36 alignment matched the
+ThemBones correction sign on all **3,133,452** inputs at both measured
+cuts. Its adjacent correction bit still disagrees. The full cloud score
+comparison remains **33.20483975**.
+[v245 loader and Q36 boundary comparisons](docs/degree35-v245-packet-order-and-q36-alignment-10-12-2026-08-25-20.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

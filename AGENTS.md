@@ -408,6 +408,11 @@
   For the isolated environment, pass `--pythonpath vendor/linux-env/bin/python`
   to Pyright instead of relying on automatic environment discovery.
 - Preserve dated Markdown change logs under `docs/`; use OpenSpec for plans.
+- Price a v245 packet reorder at every changed XOR transition. A free-cell
+  terminal deletion must preserve protected observers and use the exact slot's
+  product dictionary. Keep decoded proxies separate from emission.
+- A Q36 source-model alias is valid only on its pinned native cut and outcome
+  set. Match the entire correction word, guard state and return before splicing.
 - Receipt preparation checks the published metric hash and binds the exact
   local certificate, ZIP and message. Keep external observations immutable
   and record corrections separately. Reserve DQI confirmation salts for

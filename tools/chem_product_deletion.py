@@ -5,11 +5,10 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-
 from chem_endpoint_products import word_masks
-from chem_zero_angle_words import BATCH, BROT, CONTROL, LOW_BITS, zero_rotation_mask
-from qcompile.io import sha256, write_json
+from chem_zero_angle_words import BATCH, BROT, CONTROL, LOW_BITS, Words, zero_rotation_mask
 
+from qcompile.io import sha256, write_json
 
 ASSEMBLY = "e2a384b6d45239be17d363a7050a49f1a5a4ae241705eaa4b69f6f09059dfde6"
 SLOT = 14
@@ -45,16 +44,13 @@ def indispensable(columns: list[int], wanted: list[int], active: int) -> int:
     return required & ~flexible
 
 
-def run(assembly: Path, factorization: Path, output: Path) -> None:
-    if (sha256(assembly), sha256(factorization)) != (ASSEMBLY, CONTROL):
-        raise ValueError("Unexpected terminal loader or factorization")
-    with np.load(factorization, allow_pickle=False) as source:
-        words, edges = source["angle_words"], source["tree_edges"]
+def screen_terminal(assembly: str, words: Words, edges: Words) -> dict[str, int | str | list[int]]:
+    """Replay both endpoints and screen deletion in the fixed terminal dictionary."""
     start = SLOT * BATCH
     before, after = words[:, start - BATCH:start], words[:, start:start + BATCH]
     free = zero_rotation_mask(words, edges)[:, start:start + BATCH]
     addresses = np.arange(len(words), dtype=np.int64)
-    codes = assembly.read_text(encoding="ascii").splitlines()
+    codes = assembly.splitlines()
     members: dict[str, list[str]] = defaultdict(list)
     registers = {}
     for line in codes:
@@ -121,16 +117,28 @@ def run(assembly: Path, factorization: Path, output: Path) -> None:
         active = int.from_bytes(np.packbits(~free[:, word], bitorder="little").tobytes(), "little")
         must_keep |= indispensable(columns + pure, wanted[word * BROT:(word + 1) * BROT], active)
 
-    output.mkdir(parents=True, exist_ok=False)
-    write_json(output / "screen.json", {"scope": "forward relaxed deletion feasibility; frozen product controls and cache",
-        "assembly_sha256": ASSEMBLY, "factorization_sha256": CONTROL, "driver_sha256": sha256(Path(__file__)),
+    return {"scope": "forward relaxed deletion feasibility; frozen product controls and cache",
         "slot": SLOT, "addresses": len(words), "free_words": int(np.count_nonzero(free)),
         "charged_products": len(products), "protected_products": observed.bit_count(),
         "independent_products": len(eligible), "pure_address_indicators": len(pure),
         "products_with_equal_endpoint_functions": sum((fn & one_pass) == (fn >> len(words))
                                                        for _, _, fn in eligible),
         "indispensable_independent_products": sum((must_keep >> i) & 1 for i in range(len(eligible))),
-        "relaxed_deletion_lines": [line for i, (_, line, _) in enumerate(eligible) if not (must_keep >> i) & 1]})
+        "relaxed_deletion_lines": [line for i, (_, line, _) in enumerate(eligible) if not (must_keep >> i) & 1]}
+
+
+def run(assembly: Path, factorization: Path, output: Path) -> None:
+    if (sha256(assembly), sha256(factorization)) != (ASSEMBLY, CONTROL):
+        raise ValueError("Unexpected terminal loader or factorization")
+    with np.load(factorization, allow_pickle=False) as source:
+        result = screen_terminal(assembly.read_text(encoding="ascii"), source["angle_words"], source["tree_edges"])
+    output.mkdir(parents=True, exist_ok=False)
+    write_json(output / "screen.json", {
+        **result,
+        "assembly_sha256": ASSEMBLY,
+        "factorization_sha256": CONTROL,
+        "driver_sha256": sha256(Path(__file__)),
+    })
 
 
 if __name__ == "__main__":

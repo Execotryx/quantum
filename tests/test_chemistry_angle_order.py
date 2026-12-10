@@ -4,6 +4,7 @@ import numpy as np
 
 from qcompile.chemistry.angle_order import search_angle_order
 from qcompile.chemistry.representation import reconstruct
+from tools.chem_v245_packet_order import changed_slots
 
 
 def test_commuting_givens_move_lowers_mixed_rank():
@@ -20,3 +21,12 @@ def test_commuting_givens_move_lowers_mixed_rank():
         original = reconstruct(row, 2, edges, 5, 0, radians_per_unit=np.pi)
         reordered = reconstruct(row[list(order)], 2, edges[list(order)], 5, 0, radians_per_unit=np.pi)
         np.testing.assert_array_equal(original, reordered)
+
+
+def test_packet_changes_use_both_neighboring_xor_transitions() -> None:
+    original = np.zeros((2, 15), dtype=np.int64)
+    edited = original.copy()
+    edited[0, 5] = 3
+    assert changed_slots(original, edited) == [1, 2]
+    edited[0, 10] = 3
+    assert changed_slots(original, edited) == [1]

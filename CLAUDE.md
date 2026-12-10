@@ -118,6 +118,10 @@ Truncate signed-digit row magnitudes before applying their sign. Retain
 the fixed midpoint correction and the guard residue through the adjoint.
 Bind incumbent carry substitutions to their complete sign frames and
 measurement repairs. Recheck the full serialized width after the splice.
+Check the full native correction word and guard state before splicing a Q36
+source-model alias. Record the measurement outcomes used to prove each alias.
+Price every changed XOR delta after a Givens packet reorder. Use the exact
+terminal dictionary and preserve protected observers when screening free cells.
 A rotation loan must restore the borrowed product before either factor
 is erased. Match the original rotation phase and measurement repayment.
 An idle-wire loan needs exact identities at both endpoints and all their
