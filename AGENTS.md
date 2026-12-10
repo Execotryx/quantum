@@ -413,6 +413,11 @@
   product dictionary. Keep decoded proxies separate from emission.
 - A Q36 source-model alias is valid only on its pinned native cut and outcome
   set. Match the entire correction word, guard state and return before splicing.
+- A Q36 omitted-coordinate bridge transports its direction through every
+  affine update and repays guarded phase with restored dirty scratch. Price
+  decoding and re-encoding before claiming a complete width reduction.
+- A free-cell cache screen grants address corrections only inside its stated
+  projection. Joint group reshaping needs decoded accuracy and its own cost.
 - Receipt preparation checks the published metric hash and binds the exact
   local certificate, ZIP and message. Keep external observations immutable
   and record corrections separately. Reserve DQI confirmation salts for

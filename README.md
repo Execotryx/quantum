@@ -557,6 +557,13 @@ cuts. Its adjacent correction bit still disagrees. The full cloud score
 comparison remains **33.20483975**.
 [v245 loader and Q36 boundary comparisons](docs/degree35-v245-packet-order-and-q36-alignment-10-12-2026-08-25-20.md)
 
+Independent phase-only rewrites in the guarded Q36 return can remove at
+most **64.875** mean gates under a free-repair ceiling. A **35-wire**
+bridge crosses two native CCXs via a cubic decoder and adds **2.5**
+mean gates for guarded phase repayment. It supplies a tested local
+interface. The full circuit cost and portfolio score remain unchanged.
+[Return, width and cache evidence](docs/degree35-return-guards-and-width-barriers-10-12-2026-08-42-10.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh
