@@ -1,0 +1,373 @@
+{
+  "budget_admitted": false,
+  "contrasts": {
+    "responsive": {
+      "additional_recovery_products": [],
+      "baseline": {
+        "choice": {
+          "allocation": {
+            "high": [
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              12,
+              13,
+              14
+            ],
+            "low": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "name": "high-14-low-7",
+            "unused": [
+              27
+            ],
+            "width": 128
+          },
+          "order": "degree",
+          "proposal": 0,
+          "row_xor": null
+        },
+        "complete_charge": 91746,
+        "emitted_terms": {
+          "bilinear": 1260,
+          "constant": 0,
+          "pure_high": 20,
+          "pure_low": 0
+        },
+        "gates": 197794,
+        "high_preparation": 90044,
+        "high_recreations": 15,
+        "high_reuses": 25,
+        "identity": "47b0e77944d3f7b48ebb3aa4e56026414d4bfce9627f055477a239e518d4a493",
+        "maximum_high_live": 4,
+        "rank_sum": 1280,
+        "recovery_products": [],
+        "stage_counts": {
+          "decode": {
+            "CCX": 12,
+            "CX": 2327,
+            "charged": 12
+          },
+          "encode": {
+            "CCX": 12,
+            "CX": 2327,
+            "charged": 12
+          },
+          "route": {
+            "CCX": 2,
+            "CX": 5,
+            "DEL_AND": 7,
+            "INIT_AND": 6,
+            "X": 18,
+            "charged": 8
+          },
+          "unroute": {
+            "CCX": 2,
+            "CX": 5,
+            "DEL_AND": 7,
+            "INIT_AND": 6,
+            "X": 26,
+            "charged": 8
+          },
+          "writer": {
+            "CCX": 91706,
+            "CX": 100048,
+            "X": 1278,
+            "charged": 91706
+          }
+        },
+        "used_high_wires": [
+          117,
+          118,
+          119,
+          120
+        ],
+        "used_low_wires": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "used_recovery_wires": []
+      },
+      "candidate": {
+        "choice": {
+          "allocation": {
+            "high": [
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              12,
+              13,
+              14
+            ],
+            "low": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "name": "high-14-low-7",
+            "unused": [
+              27
+            ],
+            "width": 128
+          },
+          "order": "degree",
+          "proposal": 1,
+          "row_xor": [
+            0,
+            0,
+            1
+          ]
+        },
+        "complete_charge": 91626,
+        "emitted_terms": {
+          "bilinear": 1260,
+          "constant": 0,
+          "pure_high": 20,
+          "pure_low": 0
+        },
+        "gates": 197682,
+        "high_preparation": 89924,
+        "high_recreations": 14,
+        "high_reuses": 25,
+        "identity": "32559a4c15703975c335fd8e7983fa6785b46b47f38faf6d8ead24b48c47fd16",
+        "maximum_high_live": 4,
+        "rank_sum": 1280,
+        "recovery_products": [],
+        "stage_counts": {
+          "decode": {
+            "CCX": 12,
+            "CX": 2327,
+            "charged": 12
+          },
+          "encode": {
+            "CCX": 12,
+            "CX": 2327,
+            "charged": 12
+          },
+          "route": {
+            "CCX": 2,
+            "CX": 5,
+            "DEL_AND": 7,
+            "INIT_AND": 6,
+            "X": 18,
+            "charged": 8
+          },
+          "unroute": {
+            "CCX": 2,
+            "CX": 5,
+            "DEL_AND": 7,
+            "INIT_AND": 6,
+            "X": 26,
+            "charged": 8
+          },
+          "writer": {
+            "CCX": 91586,
+            "CX": 100054,
+            "X": 1280,
+            "charged": 91586
+          }
+        },
+        "used_high_wires": [
+          117,
+          118,
+          119,
+          120
+        ],
+        "used_low_wires": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "used_recovery_wires": []
+      },
+      "complete_charge_saved": 120,
+      "encoding": "retained232",
+      "high_charge_saved": 120,
+      "mechanism": "basis",
+      "path": "original/contrasts/responsive",
+      "slot": 0
+    }
+  },
+  "disposition": "responsive_but_uneconomic",
+  "fair_block_affine": 935888,
+  "families": {
+    "affine": {
+      "addresses_per_visit_per_member": 2380,
+      "bound_outcome": "conditional_lower_bound",
+      "budget_fits": false,
+      "combined": 935888,
+      "forward": 467944,
+      "reverse": 467944,
+      "same_member_family_restoration": true,
+      "source_map_by_slot": [
+        "affine",
+        "affine",
+        "affine",
+        "affine",
+        "affine"
+      ],
+      "tape_ids": [
+        "73592d933f0b3cee9cefe225a38c5cf89b4768c95c8b5d815b266e1ad8e3c4fd",
+        "1172a485342b4e47ab4623d6c83df0fa4453bcd25afdd4df08a99f60b7664256",
+        "d734b466392703c9de12f9d941831a2712ff56d618abaf77f0457b676216b13e",
+        "fbfe64ff3fcb638ba4e4b536e718e5c68ec7b92ab6f427f04c5d23d0af64f61d",
+        "4c79a845d847c4c6b96172dd5974c06babf186d7d46440c0058c90806c3c7d21"
+      ],
+      "versus_block_affine": 0,
+      "versus_paired_child_affine": 923418,
+      "versus_strongest_affine": 923418,
+      "width": 128
+    },
+    "common_slot0": {
+      "addresses_per_visit_per_member": 2380,
+      "bound_outcome": "conditional_lower_bound",
+      "budget_fits": false,
+      "combined": 936872,
+      "forward": 468436,
+      "reverse": 468436,
+      "same_member_family_restoration": true,
+      "source_map_by_slot": [
+        "common_slot0",
+        "affine",
+        "affine",
+        "affine",
+        "affine"
+      ],
+      "tape_ids": [
+        "a79c3e7b662c16402ce643c5ae8a7273d66516e2111216f59e6c91445656691a",
+        "1172a485342b4e47ab4623d6c83df0fa4453bcd25afdd4df08a99f60b7664256",
+        "d734b466392703c9de12f9d941831a2712ff56d618abaf77f0457b676216b13e",
+        "fbfe64ff3fcb638ba4e4b536e718e5c68ec7b92ab6f427f04c5d23d0af64f61d",
+        "4c79a845d847c4c6b96172dd5974c06babf186d7d46440c0058c90806c3c7d21"
+      ],
+      "versus_block_affine": 984,
+      "versus_paired_child_affine": 924402,
+      "versus_strongest_affine": 924402,
+      "width": 128
+    },
+    "paired-child-affine": {
+      "addresses_per_visit_per_member": 2380,
+      "bound_outcome": "not_applicable",
+      "budget_fits": false,
+      "combined": 12470,
+      "forward": 6235,
+      "reverse": 6235,
+      "same_member_family_restoration": true,
+      "source_map_by_slot": [
+        "affine",
+        "affine",
+        "affine",
+        "affine",
+        "affine"
+      ],
+      "tape_ids": [
+        "2ddb996a078ab6e277c723159677f80b73344dc5dcfff575cf55b2585a02fb77",
+        "4fb889ab5f84cc2ecf65d2882771d4e218edd011ec1a08b7cd62b74ddd0f8685",
+        "74cfd46a94bfccfe6b0069361c26f94b84004c35c462cea73732759cd7d75830",
+        "613f1b9b33d42181e866148952bc763a7747c7562b41a392cf6617dcb92e3173",
+        "8f00ca6e5587c517facff99268335689317864d89203ebeae36041036e18d68c"
+      ],
+      "versus_block_affine": -923418,
+      "versus_paired_child_affine": 0,
+      "versus_strongest_affine": 0,
+      "width": 128
+    },
+    "retained232": {
+      "addresses_per_visit_per_member": 2380,
+      "bound_outcome": "conditional_lower_bound",
+      "budget_fits": false,
+      "combined": 932292,
+      "forward": 466146,
+      "reverse": 466146,
+      "same_member_family_restoration": true,
+      "source_map_by_slot": [
+        "retained232",
+        "retained232",
+        "retained232",
+        "retained232",
+        "retained232"
+      ],
+      "tape_ids": [
+        "55ce680f08efe998a972f629fc9cc7a831bfa69f5648259b094c483cebed5695",
+        "f0d8b31a14db83d0296995671c89bf349ad143df140934dc909d33ce4d146bf8",
+        "6f4f707cdc7f71dbbb155d9bb93416a6d4acefd799b00b8e59e6de40d5560408",
+        "24fbc1af454504d2987279d5fc93ea616b0dff02aa6b7d9ddb4ef8ade9103603",
+        "9b9dbc7365026502728ece9b33b6a59490bb43936a5efea50006c992280f20c7"
+      ],
+      "versus_block_affine": -3596,
+      "versus_paired_child_affine": 919822,
+      "versus_strongest_affine": 919822,
+      "width": 128
+    },
+    "selected560": {
+      "addresses_per_visit_per_member": 2380,
+      "bound_outcome": "conditional_lower_bound",
+      "budget_fits": false,
+      "combined": 936864,
+      "forward": 468432,
+      "reverse": 468432,
+      "same_member_family_restoration": true,
+      "source_map_by_slot": [
+        "selected560",
+        "selected560",
+        "selected560",
+        "selected560",
+        "selected560"
+      ],
+      "tape_ids": [
+        "ea42301815ceceae20949a3679ffd62d9a27aeb37979ac20cc57362ed46f5c63",
+        "54f2c5456ac0547b3ed5e11c5719b3c2945767ee13b314a51d4a5c82cbdd3b85",
+        "9aaf62851e90e6ae4ff5f86096ac36d51e4dab7ee7824907071080fb5b18c929",
+        "f4260975b04c73ea2e515d8d33e0e4a4cbd03f5371997464e5f2931b3779af70",
+        "bc90a5d219e95154dce7beea8e01c68564fcefb21c5435b81e1a96349e1bb9d1"
+      ],
+      "versus_block_affine": 976,
+      "versus_paired_child_affine": 924394,
+      "versus_strongest_affine": 924394,
+      "width": 128
+    }
+  },
+  "functional": true,
+  "net_improvement": false,
+  "p4_consumer_use_gate": false,
+  "paired_child_affine": 12470,
+  "rank_proxy_failures": 0,
+  "responsive": true,
+  "table_kind": "exact_npz",
+  "table_sha256": "c16732801d52d70fa5c22ae27030932af9a891a8de5f597928aab55bfa4ffdca"
+}

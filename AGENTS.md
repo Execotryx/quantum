@@ -561,3 +561,7 @@
   Keep allocated portable width separate from the native serialized width.
 - Enforce one aggregate recording cap with a reserved closeout. Apply rank
   floors only under their current map, cache and disjoint-event premises.
+- Price block-bilinear ANGLE proposals from the full emitted tape. Transport
+  the coefficients with the inverse-transpose basis change and restore the
+  original low basis before cleanup. Check natural support, high-function
+  lifetimes and equal-affine workspace before attributing a saving to a lease.

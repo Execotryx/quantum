@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "753064d5f4528d35f3c64aa01eb219166ef8a59b89ced13a566ccaa9e977def8",
+  "fixture_location": "/mnt/e/sources/python/quantum/runs/angle-writer-consumption-20261210/review",
+  "manifest_sha256": "cc9aa1c13e1ec33333b075dc697b304564019470c182d9363c1a97565a72f626",
+  "review_inputs_sha256": "c7a35254f79e9a1bb4d59836529506cb8c728e532d05272438e91c5a9eb2014e",
+  "reviewed_commit": "bca8fdbfdfb5223e32d96fbd97b5aaba4f8993cf",
+  "schema": "angle-writer-intake-v1",
+  "scope": "verified_review_artifacts_only",
+  "selected_fixtures": {
+    "emission/all-writer-deltas.json": "6caf19ff4c60ed5549bf4c9bb3b9739b06329d3897c0ea13c3b40cc5ba240efd",
+    "emission/audit_writer.py": "568d4d02f84136b25057f4d053c00c36882a665a2bd370bf81c3e985ae2f7197",
+    "emission/writer-emission-results.json": "134b9cec5536941dc90cce4ca3553de38f0cdabe491c7cd0fe24702bfaea829d",
+    "evidence/cheapest-witnesses.json": "6a84da8d40573e9ccfa2fd885d92c5bf3dbed615ffa7093c18b76c23aa94376a",
+    "focused-232/composition/composition-232-results.json": "bb85060ee8b89be91790686ccc583f8de09bd611eac73a6bb503722f8c1ba867",
+    "focused-232/composition/encoded-232-deltas.json": "3e7beaa76a19e5a2180437a13bb6e060f92e5b2f4efca07cbc9098f73a9d3360",
+    "focused-232/composition/probe-execution-provenance.json": "595c92e91e1b7ba27e8621fe84b15682f697fd8b6df2746abaddefd2ef4f45f1",
+    "focused-232/composition/probe_232.py": "846f3eaf8a337a02cabb62f53e8a4820f765d9f0452274dfa131ec84710a8025",
+    "focused-232/composition/probe_232_executed.py": "f4354944a8a461bbb8fb6137329547ce41b9d6aef6e3eaacfbbe709f75d19be7",
+    "investigator/check_writer_rank_and_search.py": "8aa6ff134b8033766e10488600c7e5e86d0291a57c9492af4d3600d0867c97ee",
+    "investigator/rank-and-search-results.json": "3d4fe3d3493fccf30956fe3e82e45858c05ef60b753cc095b712a0fc817648f0",
+    "root/budget-replay.json": "9774f97a5b1eb1ab6722573f85fdd5e084703c3875b5ac2cf814f723ce2158ae",
+    "root/check_projected_ranks.py": "8155294a6758fead67655c4d2d8e17ed5cc534e8c2cd84cd32094d5d7366cea1",
+    "root/projected-rank-check.json": "98af240b8996a344a4f993099af3e1219474746dc8a66020ebc6d2576b771d2b"
+  },
+  "verified_payloads": 57,
+  "verified_readable_copies": 5
+}

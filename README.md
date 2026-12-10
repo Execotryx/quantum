@@ -789,6 +789,13 @@ on both exact B128 tables. Retained232 passes full portable replay and adds
 232 gates to the matched writer. The current bounds and the separate native
 control are recorded in the [writer foundation checkpoint](docs/angle-research/writer-foundation-11-12-2026-00-04-25.md).
 
+**2026-12-11 00:23:10 +05:00 — block-bilinear writer comparison.**
+Both tables passed portable replay after 708 registered proposals.
+The cheapest block family cost **929,330** charged gates across both
+directions. The paired-child control costs **12,470**. The measured
+recovery benefit gate remains open.
+[Block-bilinear comparison and evidence](docs/angle-research/block-bilinear-writer-11-12-2026-00-23-10.md)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
