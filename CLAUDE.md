@@ -124,6 +124,8 @@ Price every changed XOR delta after a Givens packet reorder. Use the exact
 terminal dictionary and preserve protected observers when screening free cells.
 Carry the omitted-coordinate direction and guarded phase through each Q36
 bridge. Verify restored dirty wires and recheck the first subsequent HMR.
+Combine omitted-coordinate phase under the original guard expressions.
+Check projected-state collisions after each reset and preserve outcome reads.
 Keep a chemistry cache projection or relaxed grouped fit separate from a
 decoded, costed loader family.
 A rotation loan must restore the borrowed product before either factor

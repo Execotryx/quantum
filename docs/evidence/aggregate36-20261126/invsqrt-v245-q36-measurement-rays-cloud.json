@@ -1,0 +1,89 @@
+{
+  "affine_direction_constraints": [
+    {
+      "constraint_rank": 2,
+      "entry_directions": [
+        {
+          "direction": "0x80c0000",
+          "quadratic_products": 1,
+          "relation": "0x8486121c242c243400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080400000"
+        }
+      ],
+      "line": 12016
+    },
+    {
+      "constraint_rank": 4,
+      "entry_directions": [
+        {
+          "direction": "0x48140000",
+          "quadratic_products": 1,
+          "relation": "0x8486121c242c243400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080400000"
+        }
+      ],
+      "line": 12031
+    },
+    {
+      "constraint_rank": 5,
+      "entry_directions": [
+        {
+          "direction": "0x8000c0000",
+          "quadratic_products": 1,
+          "relation": "0x8486121c242c243400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080400000"
+        }
+      ],
+      "line": 12093
+    },
+    {
+      "constraint_rank": 6,
+      "entry_directions": [
+        {
+          "direction": "0x8000c0000",
+          "quadratic_products": 1,
+          "relation": "0x8486121c242c243400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080400000"
+        }
+      ],
+      "line": 12117
+    },
+    {
+      "constraint_rank": 7,
+      "entry_directions": [],
+      "line": 12125
+    }
+  ],
+  "assembly_sha256": "d2b2322d6499ba2ff77d94581c5336a66f946eda66e65ba73c87436b42d449af",
+  "collision_checks": {
+    "after_12093": {
+      "ambiguous_keys": 0
+    },
+    "after_12117": {
+      "ambiguous_keys": 2189,
+      "witness": {
+        "encoded_key": "0x14692e0",
+        "input_a": 1587250,
+        "input_b": 2119235,
+        "q35_a": 0,
+        "q35_b": 1
+      }
+    },
+    "also_forget_u20_before_12125": {
+      "ambiguous_keys": 3620,
+      "witness": {
+        "encoded_key": "0x1250210",
+        "input_a": 1528886,
+        "input_b": 2029580,
+        "q35_a": 1,
+        "q35_b": 0
+      }
+    }
+  },
+  "driver_sha256": "f3811e2061992acb80cc5974ab20d1f7592740b0fac6fb561c08948b67c264e2",
+  "entry_full_domain_quadratic_nullity": 3,
+  "entry_line": 12016,
+  "entry_sample_quadratic_rank": 664,
+  "fixed_direction_for_collisions": "0x800700000",
+  "fixed_measurement_outcomes": 0,
+  "legal_inputs": 3133452,
+  "quadratic_width_driver_sha256": "edd5e3decec5b917f9519f09e0ad512c75ec03adef776565711301d9804cf8b5",
+  "scope": "one fixed entry frame with quadratic recovery and unchanged active value and measurement operands",
+  "simulator_sha256": "4ab84ece02dd83ae4fa19054e5506f81924b47f5abee55f58d5de51528d8bb1c"
+}

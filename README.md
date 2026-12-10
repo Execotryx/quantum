@@ -564,6 +564,13 @@ mean gates for guarded phase repayment. It supplies a tested local
 interface. The full circuit cost and portfolio score remain unchanged.
 [Return, width and cache evidence](docs/degree35-return-guards-and-width-barriers-10-12-2026-08-42-10.md)
 
+The longer **35-wire** bridge now includes the `q30` measurement and
+adds **0.75** mean gates for phase repair, down from **2.5** for the
+shorter bridge. After the following `q19` measurement, **2,189**
+encoded keys have conflicting omitted values. The full circuit needs
+a change of encoding before that measurement.
+[Encoded measurement and collision proof](docs/degree35-encoded-measurement-10-12-2026-09-02-47.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

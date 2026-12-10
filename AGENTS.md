@@ -416,6 +416,9 @@
 - A Q36 omitted-coordinate bridge transports its direction through every
   affine update and repays guarded phase with restored dirty scratch. Price
   decoding and re-encoding before claiming a complete width reduction.
+- Combine Q36 omitted-coordinate phases only under their original guard
+  expressions. At a measurement, check injectivity of the projected words
+  across the full legal domain and retain the original outcome readers.
 - A free-cell cache screen grants address corrections only inside its stated
   projection. Joint group reshaping needs decoded accuracy and its own cost.
 - Receipt preparation checks the published metric hash and binds the exact

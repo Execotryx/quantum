@@ -1,0 +1,60 @@
+{
+  "allocated_channel_ranks_per_split": [
+    23,
+    22
+  ],
+  "best_step": 5,
+  "bounded_latent_sweeps": 6,
+  "bounded_support_steps": 2,
+  "continuous_gate_ha": 0.019,
+  "continuous_gate_passed": false,
+  "control_residual_ha": 0.01999999000000009,
+  "driver_sha256": "62811f94016b9dedd7fe43e47999c1e3afabc79cebcc1fe16bd57b6674f26088",
+  "exact_two_body_trace": [
+    {
+      "step": 0,
+      "summed_factor_projection_loss_squared": 0.0030929907227339615,
+      "two_body_residual_ha": 0.042228058539168
+    },
+    {
+      "step": 1,
+      "summed_factor_projection_loss_squared": 0.0022864726400960668,
+      "two_body_residual_ha": 0.04079099803194192
+    },
+    {
+      "step": 2,
+      "summed_factor_projection_loss_squared": 0.002180194568447805,
+      "two_body_residual_ha": 0.04053745211393822
+    },
+    {
+      "step": 3,
+      "summed_factor_projection_loss_squared": 0.002147103420935782,
+      "two_body_residual_ha": 0.04040097637532183
+    },
+    {
+      "step": 4,
+      "summed_factor_projection_loss_squared": 0.002130547093049631,
+      "two_body_residual_ha": 0.040349502650399764
+    },
+    {
+      "step": 5,
+      "summed_factor_projection_loss_squared": 0.002120665263870369,
+      "two_body_residual_ha": 0.04033893362291997
+    },
+    {
+      "step": 6,
+      "summed_factor_projection_loss_squared": 0.0021142105244464264,
+      "two_body_residual_ha": 0.040343050274232024
+    }
+  ],
+  "initializer_sha256": "8782ebb7c287620f67c159be5864a533e54cd05977279149ecc7efa4d1cb92b0",
+  "input_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "native_candidate_emitted": false,
+  "scope": "arbitrary continuous channel matrices in a common rank-64 orbital support before shared projector fitting",
+  "separator_source_sha256": "e003cf3ed381b485caddae33d30fdae39733eb424717fdd7c7beb0d1e17b8b39",
+  "shape": [
+    18,
+    64,
+    23
+  ]
+}
