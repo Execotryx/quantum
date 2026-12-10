@@ -523,3 +523,7 @@
   angle interval before screening local controls. Price predicate creation
   and cleanup separately. For local projector closure, check the per-channel
   matrix rank and the dimension of the combined orbital support.
+- Chemistry address reordering carries `U`, `W` and the decoded words
+  together inside each factor group. Check the one-body assignment, retain
+  the compiler's supported address split, and measure whether an ordering
+  that lowers Hamming distance preserves the useful loader ranks.

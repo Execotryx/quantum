@@ -1,0 +1,639 @@
+{
+  "cases": [
+    {
+      "groups": [
+        {
+          "classes": 76,
+          "end_exclusive": 76,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 0
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 203,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 76
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 330,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 203
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 457,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 330
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 584,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 457
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 711,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 584
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 838,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 711
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 965,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 838
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1092,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 965
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1219,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 1092
+        }
+      ],
+      "movable_rows": 0,
+      "preserve_residue_width": 1,
+      "protected_max_level": 0,
+      "protected_plane_counts_by_slot": [
+        5,
+        5,
+        11,
+        12,
+        11,
+        5,
+        11,
+        5,
+        11,
+        12,
+        12,
+        5,
+        11,
+        12,
+        12
+      ],
+      "protected_rank": 70
+    },
+    {
+      "groups": [
+        {
+          "classes": 76,
+          "end_exclusive": 76,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 0
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 203,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 76
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 330,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 203
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 457,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 330
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 584,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 457
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 711,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 584
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 838,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 711
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 965,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 838
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1092,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 965
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1219,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 1092
+        }
+      ],
+      "movable_rows": 0,
+      "preserve_residue_width": 16,
+      "protected_max_level": 0,
+      "protected_plane_counts_by_slot": [
+        5,
+        5,
+        11,
+        12,
+        11,
+        5,
+        11,
+        5,
+        11,
+        12,
+        12,
+        5,
+        11,
+        12,
+        12
+      ],
+      "protected_rank": 70
+    },
+    {
+      "groups": [
+        {
+          "classes": 76,
+          "end_exclusive": 76,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 0
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 203,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 76
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 330,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 203
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 457,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 330
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 584,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 457
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 711,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 584
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 838,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 711
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 965,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 838
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1092,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 965
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1219,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 1092
+        }
+      ],
+      "movable_rows": 0,
+      "preserve_residue_width": 1,
+      "protected_max_level": 1,
+      "protected_plane_counts_by_slot": [
+        5,
+        5,
+        11,
+        12,
+        11,
+        5,
+        11,
+        5,
+        11,
+        12,
+        12,
+        5,
+        11,
+        12,
+        12
+      ],
+      "protected_rank": 70
+    },
+    {
+      "groups": [
+        {
+          "classes": 76,
+          "end_exclusive": 76,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 0
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 203,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 76
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 330,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 203
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 457,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 330
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 584,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 457
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 711,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 584
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 838,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 711
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 965,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 838
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1092,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 965
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1219,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 1092
+        }
+      ],
+      "movable_rows": 0,
+      "preserve_residue_width": 16,
+      "protected_max_level": 1,
+      "protected_plane_counts_by_slot": [
+        5,
+        5,
+        11,
+        12,
+        11,
+        5,
+        11,
+        5,
+        11,
+        12,
+        12,
+        5,
+        11,
+        12,
+        12
+      ],
+      "protected_rank": 70
+    },
+    {
+      "groups": [
+        {
+          "classes": 76,
+          "end_exclusive": 76,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 0
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 203,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 76
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 330,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 203
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 457,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 330
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 584,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 457
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 711,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 584
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 838,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 711
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 965,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 838
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1092,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 965
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1219,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 1092
+        }
+      ],
+      "movable_rows": 0,
+      "preserve_residue_width": 1,
+      "protected_max_level": 2,
+      "protected_plane_counts_by_slot": [
+        5,
+        5,
+        11,
+        12,
+        11,
+        5,
+        11,
+        5,
+        11,
+        12,
+        12,
+        5,
+        11,
+        12,
+        12
+      ],
+      "protected_rank": 70
+    },
+    {
+      "groups": [
+        {
+          "classes": 76,
+          "end_exclusive": 76,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 0
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 203,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 76
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 330,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 203
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 457,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 330
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 584,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 457
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 711,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 584
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 838,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 711
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 965,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 838
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1092,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 965
+        },
+        {
+          "classes": 127,
+          "end_exclusive": 1219,
+          "maximum_class": 1,
+          "movable_rows": 0,
+          "pairs": 0,
+          "start": 1092
+        }
+      ],
+      "movable_rows": 0,
+      "preserve_residue_width": 16,
+      "protected_max_level": 2,
+      "protected_plane_counts_by_slot": [
+        5,
+        5,
+        11,
+        12,
+        11,
+        5,
+        11,
+        5,
+        11,
+        12,
+        12,
+        5,
+        11,
+        12,
+        12
+      ],
+      "protected_rank": 70
+    }
+  ],
+  "compiler_sha256": "b183352b347455bd121c2e3cd5587f72b82ebfb1c94b0ccce494c5c16465f04f",
+  "driver_sha256": "47157cacf7a5c6ab64e6ece3540580646d0153224c1e4e556e97daef19d09270",
+  "factorization_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "scope": "within-group permutations preserving the value of every selected output form at every address",
+  "source_split": 4
+}

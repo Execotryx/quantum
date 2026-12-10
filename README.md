@@ -633,6 +633,15 @@ two-body error. The latest public chemistry comparison improves v245 by
 **0.0447%**, with its source regeneration still open.
 [Phase merge, chemistry representation, and public comparison](docs/degree35-phase-merge-and-orbital-closure-10-12-2026-11-04-53.md)
 
+Eight chemistry address orders preserved decoded accuracy. The selected
+order reduced within-bank Hamming distance and increased the cost of the
+five matched loader slots from **1,252 to 1,325** charged gates. Every
+within-group reorder that keeps all indexed cheap output forms pointwise
+fixed reduces to the original order. A **9,408-input** Q37 witness also
+excludes the tested streamed phase merge after allowing six rotations to
+be retuned together.
+[Address-order and phase-retuning replays](docs/degree35-address-order-and-phase-retuning-10-12-2026-11-19-55.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh
