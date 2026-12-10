@@ -2,6 +2,8 @@
 
 Implement the specialized selected encoding and explicit eight-position ownership, then evaluate concrete changed writers under applicable complete-cost accounting.
 
+> Numerical scope clarification — 2026-12-10: the 1,245/1,530/1,600 scenario below preserves the historical rank-967 relaxation. It does not prescribe the current exact-table price or bound. The actual selected560 completed-table rank is 1,024, giving a preparation-free 1,280 per traversal / 2,560 combined under its stated premises. The cheaper 232 maps have separate overhead and bounds. Current requirements are in [the writer-consumption change](../../../implement-angle-writer-consumption/specs/angle-writer-consumption/spec.md); historical receipts and task states remain unchanged.
+
 ## ADDED Requirements
 
 ### Requirement: Specialized selected-shear port
@@ -33,7 +35,7 @@ Every transferred lower bound SHALL bind the actual table/transitions, chart, ma
 
 #### Scenario: Eight-cache preparation cases
 
-- **WHEN** the fixed selected composition is evaluated under all-preparation-free, low-first-only and low-plus-high-first assumptions
+- **WHEN** the historical fixed selected composition is evaluated using its inherited rank-967 relaxation under all-preparation-free, low-first-only and low-plus-high-first assumptions
 - **THEN** it reports 1245, 1530 and 1600 per traversal respectively, labels all as conditional lower bounds, and never treats 2490 combined as an achieved feasible candidate
 
 #### Scenario: Changed architecture or fused events

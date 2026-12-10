@@ -767,6 +767,17 @@ cost exceeded the measured tuple's gate budget.
 [Implementation and matched results](docs/angle-research/post-review-implementation-10-12-2026-19-31-00.md) ·
 [OpenSpec tasks and remaining gates](openspec/changes/implement-angle-post-review-findings/tasks.md)
 
+**2026-12-10 21:17:51 +05:00 — writer review and implementation plan.**
+The focused review verified a **232-gate encode/decode subtotal** in complete
+portable compositions, but both tested writers still leave the recovered
+workspace unused. The new plan integrates those maps and a cheaper lookup
+control, then tests a coefficient-sharing writer with fair workspace
+allocations and complete cost accounting. Native and portfolio gates remain
+separate.
+[Codex implementation plan](docs/angle-research/writer-implementation-plan-10-12-2026.md) ·
+[New OpenSpec tasks](openspec/changes/implement-angle-writer-consumption/tasks.md) ·
+[Final review and reproducible inputs](docs/evidence/angle-writer-review-20261210/README.md)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 

@@ -1,0 +1,67 @@
+{
+  "schema": "angle-writer-review-planning-inputs-v1",
+  "date": "2026-12-10",
+  "reviewed_commit": "bca8fdbfdfb5223e32d96fbd97b5aaba4f8993cf",
+  "implementation_commit": "ddac86856c92cf0560e6c03219800a93636920be",
+  "evidence_scope": "Planning inputs and portable research results; no new native verification or candidate admission.",
+  "readable_copies": [
+    {
+      "path": "final-review.md",
+      "source_relative_path": "quantum-writer-state-review-2026-12-10.md",
+      "bytes": 38643,
+      "sha256": "b9a9527d31543db1a4e2abc9707d1d4c654beb07b18763f154f5325b5501ec83",
+      "transformation": "none; exact source bytes"
+    },
+    {
+      "path": "findings.json",
+      "source_relative_path": "quantum-writer-state-findings-2026-12-10.json",
+      "bytes": 39429,
+      "sha256": "776eb056d29d75b9da4e23e681480dabd0df19da600b3d5fcc5acda39ebe9144",
+      "transformation": "none; exact source bytes"
+    },
+    {
+      "path": "focused-232-review.md",
+      "source_relative_path": "focused-232/investigator/research-investigator-232-report.md",
+      "bytes": 18560,
+      "sha256": "00bdfeb381d901aec427feeeff43892165be1248c2e03632773df59bae252b3b",
+      "transformation": "none; exact source bytes"
+    },
+    {
+      "path": "physical-composition-review.md",
+      "source_relative_path": "focused-232/composition/composition-232-report.md",
+      "bytes": 8435,
+      "sha256": "742e28053120857dbec573909b4c432fc75d5028fd9a1ab6d6d5d9481e88dc39",
+      "transformation": "none; exact source bytes"
+    },
+    {
+      "path": "research-audit.manifest.json",
+      "source_relative_path": "MANIFEST.json",
+      "bytes": 10714,
+      "sha256": "cc9aa1c13e1ec33333b075dc697b304564019470c182d9363c1a97565a72f626",
+      "transformation": "none; exact source bytes"
+    }
+  ],
+  "archive": {
+    "path": "research-audit.zip",
+    "bytes": 2433185,
+    "sha256": "753064d5f4528d35f3c64aa01eb219166ef8a59b89ced13a566ccaa9e977def8",
+    "prefix": "writer-state-review-20261210/",
+    "manifest": "research-audit.manifest.json",
+    "payload_files": 57
+  },
+  "held_combined_allowance_exact": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+  "held_combined_allowance_decimal": "2500.724888357703710041233731853928431894",
+  "portable_232_per_application": [
+    12,
+    26,
+    26,
+    26,
+    26
+  ],
+  "portable_encode_decode_per_traversal": 232,
+  "new_competitive_native_candidate": false,
+  "original_npz_containers_recovered": false,
+  "angle_arrays_reconstructed_exactly": true,
+  "source_reports_relative_links": "Resolve archived relative evidence links inside the verified extracted audit. The readable copies preserve original bytes and links.",
+  "primary_inputs_remain_in_pinned_repository": true
+}

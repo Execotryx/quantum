@@ -1,0 +1,951 @@
+{
+  "schema": "quantum-writer-state-review-v2",
+  "date": "2026-12-10",
+  "timezone": "Asia/Almaty",
+  "repository": "https://github.com/Execotryx/quantum.git",
+  "branch": "codex/angle-research-foundation",
+  "reviewed_commit": "bca8fdbfdfb5223e32d96fbd97b5aaba4f8993cf",
+  "implementation_commit": "ddac86856c92cf0560e6c03219800a93636920be",
+  "repository_modified": false,
+  "new_native_execution": false,
+  "methods": [
+    "research-investigator",
+    "strong-inference",
+    "model-based-reasoning",
+    "external-verification",
+    "bisociation",
+    "trisociation"
+  ],
+  "summary": "Recovery and evidence machinery improved, but no competitive writer is established. The current lookup consumers ignore the extra recovered coordinate. The focused challenge physically composed the 232 encoding subtotal and independently recomputed its bounds: the preparation-free exclusion reopens, while the separately assumed full-creation model remains excluded.",
+  "checks": {
+    "archived_writer_stages": 20,
+    "legal_rank_cases": 20,
+    "all_saved_attempts": 41813,
+    "compact_attempts": 40960,
+    "cheapest_individual_symbolic_witnesses": 10,
+    "portable_lookup_addresses_per_case": 2048,
+    "root_rank_method": "direct subset sums with integer GF(2) elimination",
+    "investigator_rank_method": "Mobius coefficients with row/column elimination and off-domain mutation",
+    "reconstructed_angle_word_arrays": 2,
+    "array_shape": [
+      2380,
+      75
+    ],
+    "new_physical_recovery_maps": 10,
+    "new_complete_member_tapes": 20,
+    "new_member_endpoint_cases": 95200,
+    "new_complete_family_variants": 4,
+    "physical_addresses_per_endpoint": 2380,
+    "bounded_affine_chart_test_states_per_map": 364,
+    "fresh_map_rank_cases": 10,
+    "final_live_branch_tip_confirmed": true
+  },
+  "budget": {
+    "cap_exact": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+    "cap_decimal": "2500.724888357703710041233731853928431894",
+    "whole_task_cost_cap": "213637746.8543370814812677890043606308711",
+    "whole_task_Q": 478,
+    "cases": [
+      {
+        "label": "native_banked",
+        "per_traversal": 12485,
+        "combined": 24970,
+        "times_allowance": "9.985104765522008505008478301141295436348",
+        "required_angle_reduction_percent": "89.98508254562393388049165505865467187868",
+        "modeled_chemistry_cost": "722966705.0111159705338650383055210113525"
+      },
+      {
+        "label": "portable_trie",
+        "per_traversal": 24650,
+        "combined": 49300,
+        "times_allowance": "19.71428373809511490976844133945798418150",
+        "required_angle_reduction_percent": "94.92753572341236569971352184208128107121",
+        "modeled_chemistry_cost": "1274474196.480371992453001439571380615234"
+      },
+      {
+        "label": "selected560_trie",
+        "per_traversal": 25210,
+        "combined": 50420,
+        "times_allowance": "20.16215387575569358520334304940104589110",
+        "required_angle_reduction_percent": "95.04021243879868363736367764408185554960",
+        "modeled_chemistry_cost": "1299862128.6811762154102325439453125"
+      },
+      {
+        "label": "paired_child_diagnostic",
+        "per_traversal": 6235,
+        "combined": 12470,
+        "times_allowance": "4.986554121988764359529664574098195998849",
+        "required_angle_reduction_percent": "79.94607146465353881282090030590273911874",
+        "modeled_chemistry_cost": "439619247.4128545536004821769893169403076"
+      },
+      {
+        "label": "selected560_paired_child_diagnostic",
+        "per_traversal": 6795,
+        "combined": 13590,
+        "times_allowance": "5.434424259649343034964566284041257708449",
+        "required_angle_reduction_percent": "81.59878669346796387018959726376800270866",
+        "modeled_chemistry_cost": "465007179.6136587765577132813632488250732"
+      },
+      {
+        "label": "composed232_trie",
+        "per_traversal": 24882,
+        "combined": 49764,
+        "times_allowance": "19.89982993798306893244861490500582403262",
+        "required_angle_reduction_percent": "94.97483142762297301253670578760966073488",
+        "modeled_chemistry_cost": "1284992054.106419456249568611383438110352"
+      },
+      {
+        "label": "composed232_paired_child_diagnostic",
+        "per_traversal": 6467,
+        "combined": 12934,
+        "times_allowance": "5.172100321876718382209838139646035849969",
+        "required_angle_reduction_percent": "80.66549490986776163567934334425600408309",
+        "modeled_chemistry_cost": "450137105.0389020173970493488013744354248"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "WS-01",
+      "status": "retained_native_evidence_reconciled",
+      "claim": "Both banked reference lanes remain at 12,485 charged gates per direction; decoded metrics and 722,966,705.0111159 chemistry cost unchanged.",
+      "per_traversal": 12485,
+      "combined": 24970,
+      "native_address_shots_per_lane": 152320,
+      "new_competitive_candidate": false
+    },
+    {
+      "id": "WS-02",
+      "status": "emitted_tapes_reproduced_and_scoped_argument",
+      "claim": "The selected prefix writer uses external wires q117 through q126 and none of its eight low caches or recovered wire q51. Its charged writer-body count is invariant under injective fixed-address word recodings with the retained interface.",
+      "writer_charge_per_member": 4914,
+      "folded_nonzero_rows": 1228,
+      "scope_excludes": [
+        "changed_address_chart",
+        "different_writer_grammar",
+        "fused_recovery_and_writing"
+      ]
+    },
+    {
+      "id": "WS-03",
+      "status": "new_portable_diagnostic",
+      "claim": "Paired-child temporary-AND sharing lowers the folded lookup to 1,231 charged products per member.",
+      "writer_per_member": 1231,
+      "complete_affine_traversal": 6235,
+      "complete_affine_combined": 12470,
+      "complete_selected_traversal": 6795,
+      "complete_selected_combined": 13590,
+      "native_verified": false,
+      "within_budget": false
+    },
+    {
+      "id": "WS-04",
+      "status": "new_independently_checked_conditional_bound",
+      "claim": "Exact legal projected rank sums remain 1,033 for the original table and 1,024 for the completed table after removal of the selected coordinate.",
+      "rank_sums_per_slot": {
+        "original": [
+          1033,
+          1033,
+          1033,
+          1033,
+          1033
+        ],
+        "completed": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ]
+      },
+      "completed_capacity8_combined_preparation_free_floor": 2560,
+      "completed_excess_approx": 59.27511164229629,
+      "premises": [
+        "fixed_current_selected560_recoding",
+        "fixed_table_and_low6_high5_chart",
+        "natural_low_cache_incidence",
+        "fixed_output_directions",
+        "capacity8",
+        "compatible_unconditional_or_branchwise_cost_transfer",
+        "disjoint640frame_and_router_overhead"
+      ],
+      "universal_impossibility": false,
+      "bound_cases": [
+        {
+          "lane": "original",
+          "capacity": 6,
+          "mixed_lower_bound_by_member": [
+            173,
+            173,
+            173,
+            173,
+            173
+          ],
+          "per_traversal_preparation_free_floor": 1505,
+          "combined_preparation_free_floor": 3010,
+          "combined_excess_exact": "118676081491984639446619545046871472585754802457483702/233029415298307618550116011457479067038719762966125",
+          "excludes_held_budget": true
+        },
+        {
+          "lane": "original",
+          "capacity": 7,
+          "mixed_lower_bound_by_member": [
+            148,
+            148,
+            148,
+            148,
+            148
+          ],
+          "per_traversal_preparation_free_floor": 1380,
+          "combined_preparation_free_floor": 2760,
+          "combined_excess_exact": "60418727667407734809090542182501705826074861715952452/233029415298307618550116011457479067038719762966125",
+          "excludes_held_budget": true
+        },
+        {
+          "lane": "original",
+          "capacity": 8,
+          "mixed_lower_bound_by_member": [
+            130,
+            130,
+            130,
+            130,
+            130
+          ],
+          "per_traversal_preparation_free_floor": 1290,
+          "combined_preparation_free_floor": 2580,
+          "combined_excess_exact": "18473432913712363470069660120155473759105304382049952/233029415298307618550116011457479067038719762966125",
+          "excludes_held_budget": true
+        },
+        {
+          "lane": "completed",
+          "capacity": 6,
+          "mixed_lower_bound_by_member": [
+            171,
+            171,
+            171,
+            171,
+            171
+          ],
+          "per_traversal_preparation_free_floor": 1495,
+          "combined_preparation_free_floor": 2990,
+          "combined_excess_exact": "114015493186018487075617224817721891244980407198161202/233029415298307618550116011457479067038719762966125",
+          "excludes_held_budget": true
+        },
+        {
+          "lane": "completed",
+          "capacity": 7,
+          "mixed_lower_bound_by_member": [
+            147,
+            147,
+            147,
+            147,
+            147
+          ],
+          "per_traversal_preparation_free_floor": 1375,
+          "combined_preparation_free_floor": 2750,
+          "combined_excess_exact": "58088433514424658623589382067926915155687664086291202/233029415298307618550116011457479067038719762966125",
+          "excludes_held_budget": true
+        },
+        {
+          "lane": "completed",
+          "capacity": 8,
+          "mixed_lower_bound_by_member": [
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "per_traversal_preparation_free_floor": 1280,
+          "combined_preparation_free_floor": 2560,
+          "combined_excess_exact": "13812844607746211099067339891005892418330909122727452/233029415298307618550116011457479067038719762966125",
+          "excludes_held_budget": true
+        }
+      ]
+    },
+    {
+      "id": "WS-05",
+      "status": "retained_ledger_reproduced",
+      "claim": "Each compact slot attempts 2,048 singleton masks and 2,048 adjacent ordered-basis pairs; no nonadjacent pairs or masks of weight three or higher are reached.",
+      "slots": 10,
+      "attempts_per_slot": 4096,
+      "singleton_masks_per_slot": 2048,
+      "adjacent_pair_masks_per_slot": 2048,
+      "nonadjacent_pair_masks": 0,
+      "higher_weight_masks": 0,
+      "admitted": {
+        "original_slot0": 2,
+        "completed_slot0": 3,
+        "all_other_slots": 0
+      },
+      "all_admitted_masks_singleton": true,
+      "search_exhausted": false
+    },
+    {
+      "id": "WS-06",
+      "status": "new_portable_physical_composition_reproduced",
+      "claim": "The retained per-member correction costs [12, 26, 26, 26, 26] now compose physically on both exact angle-word tables with a measured 232-CCX encode/decode subtotal per traversal. The historical 12-CCX policy rejects the four 26-CCX entries.",
+      "costs_per_lane": [
+        12,
+        26,
+        26,
+        26,
+        26
+      ],
+      "encode_decode_subtotal_per_traversal": 232,
+      "encode_decode_subtotal_forward_plus_return": 464,
+      "saving_vs_selected560_per_traversal": 328,
+      "prefix_complete_per_traversal": 24882,
+      "prefix_complete_combined": 49764,
+      "paired_child_complete_per_traversal": 6467,
+      "paired_child_complete_combined": 12934,
+      "complete_portable_family_built": true,
+      "complete_native_family_built": false,
+      "new_clean_coordinates_per_member": 1,
+      "total_clean_word_coordinates_per_member": 11,
+      "physical_allocation": 128,
+      "allocation_proven_minimal": false,
+      "extra_cost_vs_corresponding_affine_control_per_traversal": 232,
+      "requires": [
+        "native_serialization_and_phase_verification",
+        "complete_factorization_and_portfolio_qualification",
+        "writer_that_benefits_from_recovery_for_economic_improvement"
+      ],
+      "not_claimed": [
+        "global_optimum_of_recovery_costs",
+        "original_npz_container_recovery",
+        "native_candidate_admission"
+      ]
+    },
+    {
+      "id": "WS-07",
+      "status": "retained_common_map_evidence_reconciled",
+      "claim": "The common slot-0 maps recover two or three additional coordinates, but the writer-body charge remains 4,914.",
+      "original_complete_slot": 4978,
+      "completed_complete_slot": 5002,
+      "scope": "Slot 0 only; not all five members."
+    },
+    {
+      "id": "WS-08",
+      "status": "exact_emitted_delta_observation",
+      "claim": "Completion lowers coefficient rank but increases the number of distinct nonzero deltas from 1,219 to 1,228 in each slot.",
+      "original_distinct": 1219,
+      "completed_distinct": 1228,
+      "rows": 1228,
+      "universal_table_dominance": false
+    },
+    {
+      "id": "WS-09",
+      "status": "source_and_receipt_audit",
+      "claim": "The standalone selected registration omits transitive constant providers; the cumulative 64 MiB recording cap is not enforced.",
+      "selected_registered_files": 13,
+      "compact_execution_source_files": 321,
+      "aggregate_limit_bytes": 67108864,
+      "original_retained_bytes": 67320834,
+      "completed_retained_bytes": 67500207,
+      "mutation_exploit_tested": false
+    },
+    {
+      "id": "WS-10",
+      "status": "accounting_and_task_scope_reconciled",
+      "claim": "Whole-task width remains 478 because 288 temporary PREPARE wires dominate. Completion of the implementation plan does not qualify a new candidate or portfolio.",
+      "whole_task_width": 478,
+      "checked_tasks": 57,
+      "open_tasks": 10,
+      "native_candidate_admitted": false,
+      "source_qualified_portfolio": false
+    },
+    {
+      "id": "WS-11",
+      "status": "fresh_map_specific_conditional_bounds",
+      "claim": "For the physically composed 232 maps, fresh legal ranks remain 1,033 original and 1,024 completed per member. With disjoint overhead 312, the eight-cache preparation-free completed floor is 1,904 combined. Separately requiring 57 low plus 14 high first creations per member raises it to 2,614. Cleanup alone does not establish those creation counts.",
+      "rank_sums_by_lane": {
+        "original": [
+          1033,
+          1033,
+          1033,
+          1033,
+          1033
+        ],
+        "completed": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ]
+      },
+      "overhead_per_traversal": 312,
+      "eight_cache_combined_floors": {
+        "original": {
+          "preparation free": 1924,
+          "57 low first creations per member": 2494,
+          "57 low plus 14 high first creations per member": 2634
+        },
+        "completed": {
+          "preparation free": 1904,
+          "57 low first creations per member": 2474,
+          "57 low plus 14 high first creations per member": 2614
+        }
+      },
+      "all_bound_cases": {
+        "original": [
+          {
+            "capacity": 6,
+            "case": "preparation free",
+            "mixed_floor_by_member": [
+              173,
+              173,
+              173,
+              173,
+              173
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              173,
+              173,
+              173,
+              173,
+              173
+            ],
+            "per_traversal_floor": 1177,
+            "combined_floor": 2354,
+            "combined_margin_below_cap": "34191214943705158322256558469234795391645362048294298/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": false,
+            "creation_premises": "No first-creation charge imposed.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 6,
+            "case": "57 low first creations per member",
+            "mixed_floor_by_member": [
+              173,
+              173,
+              173,
+              173,
+              173
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              173,
+              173,
+              173,
+              173,
+              173
+            ],
+            "per_traversal_floor": 1462,
+            "combined_floor": 2924,
+            "combined_margin_below_cap": "-98635551776330184251309568061528272820424902842396952/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": true,
+            "creation_premises": "Separately assumes 57 required and charged distinct low first creations per member, the retained lifetime grammar, and disjoint event classes.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 6,
+            "case": "57 low plus 14 high first creations per member",
+            "mixed_floor_by_member": [
+              173,
+              173,
+              173,
+              173,
+              173
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              173,
+              173,
+              173,
+              173,
+              173
+            ],
+            "per_traversal_floor": 1532,
+            "combined_floor": 3064,
+            "combined_margin_below_cap": "-131259669918093250848325809665575342205845669657654452/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": true,
+            "creation_premises": "Also separately assumes 14 required and charged distinct high first creations per member. Clean member boundaries alone do not establish these counts.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 7,
+            "case": "preparation free",
+            "mixed_floor_by_member": [
+              148,
+              148,
+              148,
+              148,
+              148
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              148,
+              148,
+              148,
+              148,
+              148
+            ],
+            "per_traversal_floor": 1052,
+            "combined_floor": 2104,
+            "combined_margin_below_cap": "92448568768282062959785561333604562151325302789825548/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": false,
+            "creation_premises": "No first-creation charge imposed.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 7,
+            "case": "57 low first creations per member",
+            "mixed_floor_by_member": [
+              148,
+              148,
+              148,
+              148,
+              148
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              148,
+              148,
+              148,
+              148,
+              148
+            ],
+            "per_traversal_floor": 1337,
+            "combined_floor": 2674,
+            "combined_margin_below_cap": "-40378197951753279613780565197158506060744962100865702/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": true,
+            "creation_premises": "Separately assumes 57 required and charged distinct low first creations per member, the retained lifetime grammar, and disjoint event classes.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 7,
+            "case": "57 low plus 14 high first creations per member",
+            "mixed_floor_by_member": [
+              148,
+              148,
+              148,
+              148,
+              148
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              148,
+              148,
+              148,
+              148,
+              148
+            ],
+            "per_traversal_floor": 1407,
+            "combined_floor": 2814,
+            "combined_margin_below_cap": "-73002316093516346210796806801205575446165728916123202/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": true,
+            "creation_premises": "Also separately assumes 14 required and charged distinct high first creations per member. Clean member boundaries alone do not establish these counts.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 8,
+            "case": "preparation free",
+            "mixed_floor_by_member": [
+              130,
+              130,
+              130,
+              130,
+              130
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              130,
+              130,
+              130,
+              130,
+              130
+            ],
+            "per_traversal_floor": 962,
+            "combined_floor": 1924,
+            "combined_margin_below_cap": "134393863521977434298806443395950794218294860123728048/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": false,
+            "creation_premises": "No first-creation charge imposed.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 8,
+            "case": "57 low first creations per member",
+            "mixed_floor_by_member": [
+              130,
+              130,
+              130,
+              130,
+              130
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              130,
+              130,
+              130,
+              130,
+              130
+            ],
+            "per_traversal_floor": 1247,
+            "combined_floor": 2494,
+            "combined_margin_below_cap": "1567096801942091725240316865187726006224595233036798/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": false,
+            "creation_premises": "Separately assumes 57 required and charged distinct low first creations per member, the retained lifetime grammar, and disjoint event classes.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 8,
+            "case": "57 low plus 14 high first creations per member",
+            "mixed_floor_by_member": [
+              130,
+              130,
+              130,
+              130,
+              130
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              130,
+              130,
+              130,
+              130,
+              130
+            ],
+            "per_traversal_floor": 1317,
+            "combined_floor": 2634,
+            "combined_margin_below_cap": "-31057021339820974871775924738859343379196171582220702/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": true,
+            "creation_premises": "Also separately assumes 14 required and charged distinct high first creations per member. Clean member boundaries alone do not establish these counts.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          }
+        ],
+        "completed": [
+          {
+            "capacity": 6,
+            "case": "preparation free",
+            "mixed_floor_by_member": [
+              171,
+              171,
+              171,
+              171,
+              171
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              171,
+              171,
+              171,
+              171,
+              171
+            ],
+            "per_traversal_floor": 1167,
+            "combined_floor": 2334,
+            "combined_margin_below_cap": "38851803249671310693258878698384376732419757307616798/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": false,
+            "creation_premises": "No first-creation charge imposed.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 6,
+            "case": "57 low first creations per member",
+            "mixed_floor_by_member": [
+              171,
+              171,
+              171,
+              171,
+              171
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              171,
+              171,
+              171,
+              171,
+              171
+            ],
+            "per_traversal_floor": 1452,
+            "combined_floor": 2904,
+            "combined_margin_below_cap": "-93974963470364031880307247832378691479650507583074452/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": true,
+            "creation_premises": "Separately assumes 57 required and charged distinct low first creations per member, the retained lifetime grammar, and disjoint event classes.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 6,
+            "case": "57 low plus 14 high first creations per member",
+            "mixed_floor_by_member": [
+              171,
+              171,
+              171,
+              171,
+              171
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              171,
+              171,
+              171,
+              171,
+              171
+            ],
+            "per_traversal_floor": 1522,
+            "combined_floor": 3044,
+            "combined_margin_below_cap": "-126599081612127098477323489436425760865071274398331952/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": true,
+            "creation_premises": "Also separately assumes 14 required and charged distinct high first creations per member. Clean member boundaries alone do not establish these counts.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 7,
+            "case": "preparation free",
+            "mixed_floor_by_member": [
+              147,
+              147,
+              147,
+              147,
+              147
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              147,
+              147,
+              147,
+              147,
+              147
+            ],
+            "per_traversal_floor": 1047,
+            "combined_floor": 2094,
+            "combined_margin_below_cap": "94778862921265139145286721448179352821712500419486798/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": false,
+            "creation_premises": "No first-creation charge imposed.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 7,
+            "case": "57 low first creations per member",
+            "mixed_floor_by_member": [
+              147,
+              147,
+              147,
+              147,
+              147
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              147,
+              147,
+              147,
+              147,
+              147
+            ],
+            "per_traversal_floor": 1332,
+            "combined_floor": 2664,
+            "combined_margin_below_cap": "-38047903798770203428279405082583715390357764471204452/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": true,
+            "creation_premises": "Separately assumes 57 required and charged distinct low first creations per member, the retained lifetime grammar, and disjoint event classes.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 7,
+            "case": "57 low plus 14 high first creations per member",
+            "mixed_floor_by_member": [
+              147,
+              147,
+              147,
+              147,
+              147
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              147,
+              147,
+              147,
+              147,
+              147
+            ],
+            "per_traversal_floor": 1402,
+            "combined_floor": 2804,
+            "combined_margin_below_cap": "-70672021940533270025295646686630784775778531286461952/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": true,
+            "creation_premises": "Also separately assumes 14 required and charged distinct high first creations per member. Clean member boundaries alone do not establish these counts.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 8,
+            "case": "preparation free",
+            "mixed_floor_by_member": [
+              128,
+              128,
+              128,
+              128,
+              128
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              128,
+              128,
+              128,
+              128,
+              128
+            ],
+            "per_traversal_floor": 952,
+            "combined_floor": 1904,
+            "combined_margin_below_cap": "139054451827943586669808763625100375559069255383050548/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": false,
+            "creation_premises": "No first-creation charge imposed.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 8,
+            "case": "57 low first creations per member",
+            "mixed_floor_by_member": [
+              128,
+              128,
+              128,
+              128,
+              128
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              128,
+              128,
+              128,
+              128,
+              128
+            ],
+            "per_traversal_floor": 1237,
+            "combined_floor": 2474,
+            "combined_margin_below_cap": "6227685107908244096242637094337307346998990492359298/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": false,
+            "creation_premises": "Separately assumes 57 required and charged distinct low first creations per member, the retained lifetime grammar, and disjoint event classes.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          },
+          {
+            "capacity": 8,
+            "case": "57 low plus 14 high first creations per member",
+            "mixed_floor_by_member": [
+              128,
+              128,
+              128,
+              128,
+              128
+            ],
+            "repeat_plus_mixed_floor_by_member": [
+              128,
+              128,
+              128,
+              128,
+              128
+            ],
+            "per_traversal_floor": 1307,
+            "combined_floor": 2614,
+            "combined_margin_below_cap": "-26396433033854822500773604509709762038421776322898202/233029415298307618550116011457479067038719762966125",
+            "excludes_held_budget": true,
+            "creation_premises": "Also separately assumes 14 required and charged distinct high first creations per member. Clean member boundaries alone do not establish these counts.",
+            "other_premises": "These actual maps and legal chart; separated natural low caches; fixed output direction per counted mixed event; compatible unconditional cost; no fused encoding/writer charges; disjoint 232 encoding plus 80 routing."
+          }
+        ]
+      },
+      "preparation_free_exclusion_transfers_from_selected560": false,
+      "bound_is_achieved_cost": false,
+      "cleanup_implies_creation_counts": false
+    },
+    {
+      "id": "WS-12",
+      "status": "executed_exact_counterexample",
+      "claim": "A valid reversible recovery and its inverse can fail when wrapped around an unchanged old writer delta. The actual new compositions avoid this by regenerating all ten encoded transition tables.",
+      "counterexample": {
+        "word_bit_order_low_to_high": [
+          "x",
+          "y",
+          "z"
+        ],
+        "relation": "x XOR (y AND z) = 0",
+        "endpoints": [
+          0,
+          7
+        ],
+        "encoding_charge": 1,
+        "encoded_endpoints": [
+          0,
+          6
+        ],
+        "old_delta": 7,
+        "required_new_delta": 6,
+        "wrong_result_if_old_delta_reused": 6,
+        "correct_result": 7,
+        "same_correct_member_swaps_both_endpoints": true,
+        "implication": "A valid low-cost encoding and its inverse do not license reuse of an old writer table. The real probe regenerated all ten encoded deltas."
+      }
+    }
+  ],
+  "next_discriminating_test": "Use a writer whose charged schedule responds to cache capacity or coefficient structure. Compare complete frame, writer and routing costs for affine-only, selected560, the 232 encoding, and common-map interfaces. Verify that additional leases change emitted charge before expanding recovery search.",
+  "report": "quantum-writer-state-review-2026-12-10.md",
+  "audit_inputs_remain_in_pinned_repository": true,
+  "method_selection": {
+    "investigator_selected": [
+      "strong-inference",
+      "model-based-reasoning"
+    ],
+    "explicitly_requested_additions": [
+      "bisociation",
+      "trisociation"
+    ],
+    "root_verification": "external-verification"
+  },
+  "focused_challenge": {
+    "pre_challenge_draft": "focused-232/report-before-focused-challenge.md",
+    "investigator_report": "focused-232/investigator/research-investigator-232-report.md",
+    "composition_report": "focused-232/composition/composition-232-report.md",
+    "hypotheses_and_adjudication": {
+      "H1_missing_charge": "Refuted for the held CCX/INIT_AND metric: fresh direct and composed wrappers both reproduce 232 with no extra clean scratch.",
+      "H2_incompatible_endpoints": "Refuted at portable Boolean level by the independent hash-matched complete endpoint and family composition probe. Native phase qualification remains absent.",
+      "H3_real_saving_insensitive_consumer": "Supported: prefix 24882 and paired-child 6467 per traversal remain above their affine-only controls by 232.",
+      "H4_old_lower_bound_survives": "Refuted for preparation-free transfer. Fresh completed rank 1024 and new overhead 312 give 1904 combined at eight caches; an independently imposed full-creation model still gives 2614."
+    },
+    "reconstructed_array_identities": {
+      "original": {
+        "sha256": "213db9c34e806cbb690705545974befbb054fcdbd43faa1849be591227c46f45",
+        "shape": [
+          2380,
+          75
+        ],
+        "dtype": "<i8"
+      },
+      "completed": {
+        "sha256": "2121788e65014977d80aaf16d13280446d550a120d8af59657eda2f97b6e1e48",
+        "shape": [
+          2380,
+          75
+        ],
+        "dtype": "<i8"
+      }
+    },
+    "wrapper_gate_counts": {
+      "original": {
+        "selected560": {
+          "CX": 42076,
+          "CCX": 560,
+          "charged": 560,
+          "X": 416
+        },
+        "direct_232": {
+          "CX": 40022,
+          "CCX": 232,
+          "charged": 232,
+          "X": 6
+        },
+        "composed_232": {
+          "CX": 40426,
+          "CCX": 232,
+          "charged": 232,
+          "X": 6
+        }
+      },
+      "completed": {
+        "selected560": {
+          "CX": 41992,
+          "CCX": 560,
+          "charged": 560,
+          "X": 432
+        },
+        "direct_232": {
+          "CX": 40034,
+          "CCX": 232,
+          "charged": 232,
+          "X": 4
+        },
+        "composed_232": {
+          "CX": 40176,
+          "CCX": 232,
+          "charged": 232,
+          "X": 4
+        }
+      }
+    },
+    "method_conclusions": {
+      "bisociation": "Injective word maps preserve nonzero endpoint support, while the tested prefix schedules depend only on that support. New encoded values and clean leases therefore leave their charged topology unchanged. A consumer that changes the graph, chart or shared expressions requires a new comparison.",
+      "trisociation": "Endpoint algebra, physical lease lifetime and full-family cost all contribute necessary guarantees. The complete member must regenerate its own encoded delta, repay leases before inverse recovery and include both map applications and both traversal directions."
+    }
+  }
+}
