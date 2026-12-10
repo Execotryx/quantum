@@ -468,3 +468,7 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   independent branches. Bind the actual source and circuit attribution
   to every emitted tape. Compare complete forward and return costs
   within a single lane and keep portable replay separate from phase.
+- An ANGLE endpoint cache must match both endpoint values and every
+  modified read. Use only its proved interior workspace and repay it
+  before the public boundary. Verify coherent orientation and each
+  outcome's phase separately for a measured endpoint.
