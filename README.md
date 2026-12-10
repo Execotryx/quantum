@@ -615,6 +615,15 @@ needs about **4.24** fewer mean gate equivalents or a further chemistry
 saving.
 [Integrated return and portfolio price comparison](docs/degree35-integrated-return-and-source-budget-10-12-2026-10-15-14.md)
 
+The Q37 source rebuild now matches the published KMX and KMB exactly in
+E-backed WSL and Cloud Shell using **31 hash-matched historical inputs**.
+The forward router still needs more than **nine** chart-controlled products
+in the tested model, even with access to the unchanged live inputs. The
+new B64 projector initializer lowers the two-body residual from **1.549**
+to **0.469 Ha** and still exceeds the **0.1 Ha** fitting gate. The best
+complete cloud comparison remains **33.20483975**.
+[Source rebuild, router screen, and chemistry comparison](docs/degree35-q37-routing-and-chemistry-shapes-10-12-2026-10-48-18.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

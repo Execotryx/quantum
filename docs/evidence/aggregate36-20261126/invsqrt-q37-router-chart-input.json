@@ -1,0 +1,375 @@
+{
+  "data_wires": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    20,
+    34,
+    35
+  ],
+  "driver_sha256": "2e702c33fafcf71a7906b06ff26b0661a230960f544b71d6dbde4a22911027c6",
+  "entry_selector_wires": [
+    19,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "legal_inputs": 3133452,
+  "local_support_limit": 7,
+  "localized_greedy_schedule": [
+    {
+      "control_form": "0x3",
+      "eligible_flag_rows": [
+        4,
+        8
+      ],
+      "output_direction": "0x3",
+      "sum_of_chart_ranks_decrease": 2
+    },
+    {
+      "control_form": "0x500",
+      "eligible_flag_rows": [
+        3,
+        8
+      ],
+      "output_direction": "0x500",
+      "sum_of_chart_ranks_decrease": 2
+    },
+    {
+      "control_form": "0x900",
+      "eligible_flag_rows": [
+        3,
+        8
+      ],
+      "output_direction": "0x900",
+      "sum_of_chart_ranks_decrease": 2
+    },
+    {
+      "control_form": "0x5",
+      "eligible_flag_rows": [
+        8
+      ],
+      "output_direction": "0x5",
+      "sum_of_chart_ranks_decrease": 1
+    },
+    {
+      "control_form": "0x6",
+      "eligible_flag_rows": [
+        4
+      ],
+      "output_direction": "0x6",
+      "sum_of_chart_ranks_decrease": 1
+    },
+    {
+      "control_form": "0x18",
+      "eligible_flag_rows": [
+        3
+      ],
+      "output_direction": "0x18",
+      "sum_of_chart_ranks_decrease": 1
+    },
+    {
+      "control_form": "0x28",
+      "eligible_flag_rows": [
+        3
+      ],
+      "output_direction": "0x28",
+      "sum_of_chart_ranks_decrease": 1
+    },
+    {
+      "control_form": "0x48",
+      "eligible_flag_rows": [
+        3
+      ],
+      "output_direction": "0x48",
+      "sum_of_chart_ranks_decrease": 1
+    },
+    {
+      "control_form": "0x280",
+      "eligible_flag_rows": [
+        0
+      ],
+      "output_direction": "0x280",
+      "sum_of_chart_ranks_decrease": 1
+    },
+    {
+      "control_form": "0x300",
+      "eligible_flag_rows": [
+        4
+      ],
+      "output_direction": "0x300",
+      "sum_of_chart_ranks_decrease": 1
+    },
+    {
+      "control_form": "0x600",
+      "eligible_flag_rows": [
+        0
+      ],
+      "output_direction": "0x600",
+      "sum_of_chart_ranks_decrease": 1
+    },
+    {
+      "control_form": "0x880",
+      "eligible_flag_rows": [
+        4
+      ],
+      "output_direction": "0x880",
+      "sum_of_chart_ranks_decrease": 1
+    },
+    {
+      "pending_ranks": [
+        0,
+        9,
+        8,
+        0,
+        0,
+        7,
+        6,
+        9,
+        0,
+        5,
+        6
+      ]
+    }
+  ],
+  "native_cswap_count": 14,
+  "native_inclusive_lines": [
+    727,
+    812
+  ],
+  "permutation_affine_ranks": [
+    2,
+    9,
+    8,
+    5,
+    4,
+    7,
+    6,
+    9,
+    4,
+    5,
+    6
+  ],
+  "raw_selector_outputs": [
+    0,
+    1,
+    3,
+    7,
+    15,
+    31,
+    63,
+    127,
+    255,
+    511,
+    1023
+  ],
+  "raw_selector_words": [
+    0,
+    1,
+    3,
+    7,
+    15,
+    31,
+    63,
+    127,
+    255,
+    511,
+    1023
+  ],
+  "selector_population": [
+    2084877,
+    786432,
+    196608,
+    49152,
+    12288,
+    3072,
+    768,
+    192,
+    48,
+    12,
+    3
+  ],
+  "simulator_sha256": "4ab84ece02dd83ae4fa19054e5506f81924b47f5abee55f58d5de51528d8bb1c",
+  "source_sha256": "bb0d661114abbb4d43f8182c494338a7f06e6be098bab71ac283e5ac3224e3af",
+  "unique_chart_multiplicities": {
+    "0": 1,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1
+  },
+  "unique_permutations": [
+    [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      1024,
+      256,
+      128,
+      512,
+      2048
+    ],
+    [
+      4,
+      1,
+      2,
+      64,
+      8,
+      16,
+      32,
+      512,
+      128,
+      2048,
+      256,
+      1024
+    ],
+    [
+      2,
+      4,
+      1,
+      32,
+      64,
+      8,
+      16,
+      256,
+      2048,
+      1024,
+      128,
+      512
+    ],
+    [
+      1,
+      2,
+      4,
+      16,
+      32,
+      64,
+      8,
+      128,
+      1024,
+      512,
+      2048,
+      256
+    ],
+    [
+      4,
+      1,
+      2,
+      8,
+      16,
+      32,
+      64,
+      2048,
+      512,
+      256,
+      1024,
+      128
+    ],
+    [
+      2,
+      4,
+      1,
+      64,
+      8,
+      16,
+      32,
+      1024,
+      256,
+      128,
+      512,
+      2048
+    ],
+    [
+      1,
+      2,
+      4,
+      32,
+      64,
+      8,
+      16,
+      512,
+      128,
+      2048,
+      256,
+      1024
+    ],
+    [
+      4,
+      1,
+      2,
+      16,
+      32,
+      64,
+      8,
+      256,
+      2048,
+      1024,
+      128,
+      512
+    ],
+    [
+      2,
+      4,
+      1,
+      8,
+      16,
+      32,
+      64,
+      128,
+      1024,
+      512,
+      2048,
+      256
+    ],
+    [
+      1,
+      2,
+      4,
+      64,
+      8,
+      16,
+      32,
+      2048,
+      512,
+      256,
+      1024,
+      128
+    ],
+    [
+      4,
+      1,
+      2,
+      32,
+      64,
+      8,
+      16,
+      1024,
+      256,
+      128,
+      512,
+      2048
+    ]
+  ]
+}

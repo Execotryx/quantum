@@ -514,3 +514,8 @@
 - When joining Q35 slices, carry the physical-to-logical map across
   unconditional swaps. Prove the clean coordinates at the join and
   confirm that any removed measurement result has no later reader.
+- For a Q37 source rebuild, hash every recovered historical input against
+  the original pins and require matching published KMX and KMB bytes. A router
+  product bound must name its operand model and legal chart domains. For a
+  chemistry initializer, record the exact tensor residual before quantization
+  and hold the registered fitting gate before launching a full refit.

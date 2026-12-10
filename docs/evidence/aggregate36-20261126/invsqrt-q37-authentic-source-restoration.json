@@ -1,0 +1,133 @@
+{
+  "driver_sha256": "03c1d30bc0e8768ad4c9af553532dd967dfd6e58ee7c59aa322529aac9dde5ee",
+  "intake_sha256": "fee3f517d5075be9a9814561df848d84901175e50ef9743679759589cb219b20",
+  "pins_sha256": "638061222690d40415bb3c04b4f2bcaa751bc8148d47481111abc54c14440665",
+  "restored_bytes": 2665649,
+  "restored_files": {
+    "arithmetic_round2/research/divider/native_ar003/forward_endpoint.kmx": {
+      "bytes": 33188,
+      "sha256": "de8a4fb3e332db0283ec527f88bef248d2b69aaa2c71fe243205239a5234b2d5"
+    },
+    "arithmetic_round2/research/divider/native_ar004/divider_roundtrip.kmb": {
+      "bytes": 76043,
+      "sha256": "a3061154341f4f52f318132815758cc7042a5d7cb1c4ca40acdfc898253dfe91"
+    },
+    "arithmetic_round2/research/divider/native_ar004/divider_roundtrip.kmx": {
+      "bytes": 102504,
+      "sha256": "92eac7b70271fc6687a55317db88f0451a29a7568442c8a970da0f78bd78abc9"
+    },
+    "arithmetic_round2/research/divider/native_ar004/forward_endpoint.kmb": {
+      "bytes": 27105,
+      "sha256": "f2af43e88ecb0d95d8527e371e9946aba309fa3900144c5a73c63157deb595f3"
+    },
+    "arithmetic_round2/research/divider/native_ar004/forward_endpoint.kmx": {
+      "bytes": 33188,
+      "sha256": "de8a4fb3e332db0283ec527f88bef248d2b69aaa2c71fe243205239a5234b2d5"
+    },
+    "arithmetic_round2/research/divider/native_ar004/negative_original_carry.kmx": {
+      "bytes": 102498,
+      "sha256": "8c6ab15d34da6774858cc3f98519e20be58307fc2188969b28a618ec8b36bc78"
+    },
+    "arithmetic_round2/research/divider/native_ar004/negative_retirement.kmx": {
+      "bytes": 102493,
+      "sha256": "3d12c7157055e2b27b7dbe4b174ee2b2eeba5fd2511fe9a1993add854cfdad89"
+    },
+    "arithmetic_round2/research/product_coefficient/native_v3/result/seed_product_v3_roundtrip.kmb": {
+      "bytes": 30584,
+      "sha256": "bdfc81f9ed95dd37ad4659e014a4e58f14776b332a31669283496a2aeece0060"
+    },
+    "arithmetic_round2/research/product_coefficient/native_v3/result/seed_product_v3_roundtrip.kmx": {
+      "bytes": 41255,
+      "sha256": "a0ad2fd2a60a28951f87516f3dbcf98269b585394943821819dcde9c9be4c30f"
+    },
+    "arithmetic_round2/research/product_coefficient/top_transfer_native/coefficient_two_forward_inverse.kmb": {
+      "bytes": 10970,
+      "sha256": "e9271fc9c186ed7264bcc5a90bcd980ae4c330a07d1bf439a3aa46f6f29d5f4c"
+    },
+    "arithmetic_round2/research/product_coefficient/top_transfer_native/coefficient_two_forward_inverse.kmx": {
+      "bytes": 15096,
+      "sha256": "474647486aeeee08a73de648348eb99cc89a8248dc965cf25465b1175257f3a2"
+    },
+    "arithmetic_round2/research/product_coefficient/top_transfer_native/row.kmb": {
+      "bytes": 1596,
+      "sha256": "1c9eb3ff15c00fba54317f59630e783fc40b4a959193fe871f4abe32e2447316"
+    },
+    "arithmetic_round2/research/product_coefficient/top_transfer_native/row.kmx": {
+      "bytes": 1957,
+      "sha256": "f58ae99f881c51909048cdd85c20cad80614ed4fe1a16c15fd811afb662b4af2"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn2df/negative_omitted_helper_fix.kmx": {
+      "bytes": 10920,
+      "sha256": "00f3151164169c31d5ecbcff582aec965e901fc46c088a0979cf47068f00856f"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn2df/normalization9475_forward.kmb": {
+      "bytes": 5770,
+      "sha256": "e745204ea4a0a1a2059f5b18563b55f58f1d65d153d8b02e256a736b8fd31a1c"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn2df/normalization9475_forward.kmx": {
+      "bytes": 7779,
+      "sha256": "767af8ef0833a430d01a28c1b5327f4c9372223ac74a97e2972e2d345bc9520c"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn2df/normalization9475_roundtrip.kmb": {
+      "bytes": 8013,
+      "sha256": "66166ce9cdba28c4c344239aa35fce3d267a588ed9342691913d62f62fded8e1"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn2df/normalization9475_roundtrip.kmx": {
+      "bytes": 10931,
+      "sha256": "9388a8012d59fae0d13f85946eafc6dbde997ae9ad60b06282844ca584b4f39a"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn3/root192_forward.kmb": {
+      "bytes": 9994,
+      "sha256": "ac5415852f15886efe362718a3d742654585ab260dd8dc692c243aa712cdcc8d"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn3/root192_forward.kmx": {
+      "bytes": 12058,
+      "sha256": "800aaaa7ee5a201af43f472c7b26b92ff440cc3635a85247dd1074830a8597ba"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn3/root192_new_forward_original_inverse.kmb": {
+      "bytes": 20790,
+      "sha256": "a86834e4d079aadd031776cad1368e799429da907bbd0d87d09e609c3e3b52d7"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn3/root192_new_forward_original_inverse.kmx": {
+      "bytes": 24897,
+      "sha256": "c8b989ac02f77eb9c69be752ed41498ad4288510f0a0920dcb0f8bc2094bed10"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn3/root192_roundtrip.kmb": {
+      "bytes": 20427,
+      "sha256": "9a5225d564cd4577259eca98578d9a4cab09d80eed270ef333d7fd14008c5a7f"
+    },
+    "arithmetic_round2/research/root_normalization/native_rn3/root192_roundtrip.kmx": {
+      "bytes": 24454,
+      "sha256": "5e9705cc5420bb817ae3acc319142a424e537a8812d0da96dd52fb934883f643"
+    },
+    "native/candidate03/candidate03.kmb": {
+      "bytes": 289187,
+      "sha256": "e60699395ff7868de45b996bee8314238cac33f3ef7eff2f4dc17eb6cc70e094"
+    },
+    "native/candidate04/candidate04.kmb": {
+      "bytes": 289187,
+      "sha256": "72c37fcd020fc06bf68d106ecc4cf4b0be16e5b77bf98a8eeeb1f48f3b118dad"
+    },
+    "native/candidate04/candidate04.kmx": {
+      "bytes": 366998,
+      "sha256": "fe99d0e50303be9fc61574e8dbe271bb860a7427508431acbf06c3ec2bf79791"
+    },
+    "native/candidate05/candidate05.kmb": {
+      "bytes": 289161,
+      "sha256": "2abfa873b6d495398e4429250423e2c8eb8eda1c735b7401d45bf4c16fff4cbe"
+    },
+    "native/candidate05/candidate05.kmx": {
+      "bytes": 366964,
+      "sha256": "ec1ab326832aa6581af0254ff468c2f9c65e43793f318edf141d8e5138b77768"
+    },
+    "native/candidate06/candidate06.kmb": {
+      "bytes": 307762,
+      "sha256": "a918743ed2698925c6e927eeab63c8ca43cd322313c5882cd5a101e390d4d9e1"
+    },
+    "research/joint_loader/random_product_subspace.bin": {
+      "bytes": 21880,
+      "sha256": "d7a1a2142e76ac0c8442729cfaa761601e6c3f45a519901829beaff1921d8094"
+    }
+  },
+  "verified_package_files": 634
+}

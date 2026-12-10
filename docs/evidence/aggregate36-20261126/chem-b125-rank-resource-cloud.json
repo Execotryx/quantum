@@ -1,0 +1,2109 @@
+{
+  "cost_model_sha256": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+  "decoded_reference_sha256": "c3a84f04eccce1b695a6dc6a149d25719008e4b351cb0e129d05f9afbe860b92",
+  "driver_sha256": "b6884e4b4ae2c674f1dcc96dbff9400dd7da8914966ed671bc30de498ed604cd",
+  "exact_retained_parent_geometry_necessary_cover": {
+    "layout_skyline": [
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 27,
+        "r": 9,
+        "rank_feasible_priceable_C": 1,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 36,
+          "children_required_before_degree_slot_bound": 27,
+          "conditional_price_at_3223": 214274339.00758663,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5111,
+          "legal_addresses": 787,
+          "max_whole_angle_per_pass": 3270,
+          "shape": [
+            9,
+            79,
+            45
+          ],
+          "task_width": 390,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 35,
+        "r": 9,
+        "rank_feasible_priceable_C": 1,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 44,
+          "children_required_before_degree_slot_bound": 40,
+          "conditional_price_at_3223": 212308554.27550867,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5064,
+          "legal_addresses": 652,
+          "max_whole_angle_per_pass": 3324,
+          "shape": [
+            9,
+            64,
+            45
+          ],
+          "task_width": 388,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 7,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 47,
+        "r": 9,
+        "rank_feasible_priceable_C": 1,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 210983135.21068802,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4649,
+          "legal_addresses": 643,
+          "max_whole_angle_per_pass": 3356,
+          "shape": [
+            9,
+            63,
+            45
+          ],
+          "task_width": 400,
+          "within_model_at_3223": true,
+          "words_per_loader": 7
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 44,
+        "r": 12,
+        "rank_feasible_priceable_C": 1,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 209402425.60145968,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5300,
+          "legal_addresses": 832,
+          "max_whole_angle_per_pass": 3409,
+          "shape": [
+            12,
+            63,
+            45
+          ],
+          "task_width": 375,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 69,
+        "r": 12,
+        "rank_feasible_priceable_C": 1,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 205520583.12230387,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4696,
+          "legal_addresses": 640,
+          "max_whole_angle_per_pass": 3508,
+          "shape": [
+            12,
+            47,
+            45
+          ],
+          "task_width": 388,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 7,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 69,
+        "r": 12,
+        "rank_feasible_priceable_C": 1,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 212936274.26589215,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4696,
+          "legal_addresses": 640,
+          "max_whole_angle_per_pass": 3304,
+          "shape": [
+            12,
+            47,
+            45
+          ],
+          "task_width": 402,
+          "within_model_at_3223": true,
+          "words_per_loader": 7
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 66,
+        "r": 15,
+        "rank_feasible_priceable_C": 1,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 206337037.4630223,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5159,
+          "legal_addresses": 781,
+          "max_whole_angle_per_pass": 3495,
+          "shape": [
+            15,
+            47,
+            45
+          ],
+          "task_width": 374,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 66,
+        "r": 15,
+        "rank_feasible_priceable_C": 1,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 214060883.78516752,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5159,
+          "legal_addresses": 781,
+          "max_whole_angle_per_pass": 3276,
+          "shape": [
+            15,
+            47,
+            45
+          ],
+          "task_width": 388,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 65,
+        "r": 16,
+        "rank_feasible_priceable_C": 1,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 209616356.22526503,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5312,
+          "legal_addresses": 828,
+          "max_whole_angle_per_pass": 3403,
+          "shape": [
+            16,
+            47,
+            45
+          ],
+          "task_width": 375,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 64,
+        "r": 17,
+        "rank_feasible_priceable_C": 1,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 212945972.45417133,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5467,
+          "legal_addresses": 875,
+          "max_whole_angle_per_pass": 3309,
+          "shape": [
+            17,
+            47,
+            45
+          ],
+          "task_width": 376,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 18,
+        "r": 18,
+        "rank_feasible_priceable_C": 23,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 36,
+          "children_required_before_degree_slot_bound": 36,
+          "conditional_price_at_3223": 216025432.47364128,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5146,
+          "legal_addresses": 1354,
+          "max_whole_angle_per_pass": 3223,
+          "shape": [
+            18,
+            71,
+            23
+          ],
+          "task_width": 392,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 26,
+        "r": 18,
+        "rank_feasible_priceable_C": 16,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 44,
+          "children_required_before_degree_slot_bound": 40,
+          "conditional_price_at_3223": 214348501.62383914,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5115,
+          "legal_addresses": 1228,
+          "max_whole_angle_per_pass": 3268,
+          "shape": [
+            18,
+            64,
+            23
+          ],
+          "task_width": 390,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 7,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 38,
+        "r": 18,
+        "rank_feasible_priceable_C": 10,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 212311264.0634102,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4691,
+          "legal_addresses": 1210,
+          "max_whole_angle_per_pass": 3320,
+          "shape": [
+            18,
+            63,
+            23
+          ],
+          "task_width": 401,
+          "within_model_at_3223": true,
+          "words_per_loader": 7
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 25,
+        "r": 19,
+        "rank_feasible_priceable_C": 21,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 44,
+          "children_required_before_degree_slot_bound": 40,
+          "conditional_price_at_3223": 210412748.62748438,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5263,
+          "legal_addresses": 1292,
+          "max_whole_angle_per_pass": 3379,
+          "shape": [
+            19,
+            64,
+            23
+          ],
+          "task_width": 378,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 37,
+        "r": 19,
+        "rank_feasible_priceable_C": 14,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 208269449.01778662,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4816,
+          "legal_addresses": 1273,
+          "max_whole_angle_per_pass": 3433,
+          "shape": [
+            19,
+            63,
+            23
+          ],
+          "task_width": 389,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 7,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 37,
+        "r": 19,
+        "rank_feasible_priceable_C": 8,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 215765007.59426224,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4816,
+          "legal_addresses": 1273,
+          "max_whole_angle_per_pass": 3230,
+          "shape": [
+            19,
+            63,
+            23
+          ],
+          "task_width": 403,
+          "within_model_at_3223": true,
+          "words_per_loader": 7
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 24,
+        "r": 20,
+        "rank_feasible_priceable_C": 19,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 44,
+          "children_required_before_degree_slot_bound": 40,
+          "conditional_price_at_3223": 212766841.21183833,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5394,
+          "legal_addresses": 1356,
+          "max_whole_angle_per_pass": 3314,
+          "shape": [
+            20,
+            64,
+            23
+          ],
+          "task_width": 378,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 36,
+        "r": 20,
+        "rank_feasible_priceable_C": 12,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 210266705.32163328,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4924,
+          "legal_addresses": 1336,
+          "max_whole_angle_per_pass": 3379,
+          "shape": [
+            20,
+            63,
+            23
+          ],
+          "task_width": 389,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 7,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 61,
+        "r": 20,
+        "rank_feasible_priceable_C": 7,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 208044061.22057304,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4413,
+          "legal_addresses": 1016,
+          "max_whole_angle_per_pass": 3431,
+          "shape": [
+            20,
+            47,
+            23
+          ],
+          "task_width": 403,
+          "within_model_at_3223": true,
+          "words_per_loader": 7
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 23,
+        "r": 21,
+        "rank_feasible_priceable_C": 17,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 44,
+          "children_required_before_degree_slot_bound": 40,
+          "conditional_price_at_3223": 215174844.31339124,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5528,
+          "legal_addresses": 1420,
+          "max_whole_angle_per_pass": 3247,
+          "shape": [
+            21,
+            64,
+            23
+          ],
+          "task_width": 378,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 35,
+        "r": 21,
+        "rank_feasible_priceable_C": 11,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 212319440.96725345,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5035,
+          "legal_addresses": 1399,
+          "max_whole_angle_per_pass": 3323,
+          "shape": [
+            21,
+            63,
+            23
+          ],
+          "task_width": 389,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 7,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 60,
+        "r": 21,
+        "rank_feasible_priceable_C": 5,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 209615072.6415222,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4495,
+          "legal_addresses": 1063,
+          "max_whole_angle_per_pass": 3390,
+          "shape": [
+            21,
+            47,
+            23
+          ],
+          "task_width": 403,
+          "within_model_at_3223": true,
+          "words_per_loader": 7
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 32,
+        "r": 24,
+        "rank_feasible_priceable_C": 12,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 210926087.04433995,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5354,
+          "legal_addresses": 1588,
+          "max_whole_angle_per_pass": 3366,
+          "shape": [
+            24,
+            63,
+            23
+          ],
+          "task_width": 376,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 57,
+        "r": 24,
+        "rank_feasible_priceable_C": 6,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 206826986.13167515,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4738,
+          "legal_addresses": 1204,
+          "max_whole_angle_per_pass": 3472,
+          "shape": [
+            24,
+            47,
+            23
+          ],
+          "task_width": 389,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 7,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 57,
+        "r": 24,
+        "rank_feasible_priceable_C": 2,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 214270630.876774,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4738,
+          "legal_addresses": 1204,
+          "max_whole_angle_per_pass": 3269,
+          "shape": [
+            24,
+            47,
+            23
+          ],
+          "task_width": 403,
+          "within_model_at_3223": true,
+          "words_per_loader": 7
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [
+          {
+            "children_required_after_degree_slot_bound": 36,
+            "children_required_before_degree_slot_bound": 27,
+            "conditional_price_at_3223": 214823760.38965735,
+            "exact_regrouping_passes_necessary_cover": false,
+            "fixed_charge": 5111,
+            "legal_addresses": 2209,
+            "max_whole_angle_per_pass": 3255,
+            "shape": [
+              27,
+              79,
+              15
+            ],
+            "task_width": 391,
+            "within_model_at_3223": true,
+            "words_per_loader": 3
+          }
+        ],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 9,
+        "r": 27,
+        "rank_feasible_priceable_C": 16,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 36,
+          "children_required_before_degree_slot_bound": 27,
+          "conditional_price_at_3223": 214823760.38965735,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5111,
+          "legal_addresses": 2209,
+          "max_whole_angle_per_pass": 3255,
+          "shape": [
+            27,
+            79,
+            15
+          ],
+          "task_width": 391,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 17,
+        "r": 27,
+        "rank_feasible_priceable_C": 11,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 44,
+          "children_required_before_degree_slot_bound": 40,
+          "conditional_price_at_3223": 212855741.2710641,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5064,
+          "legal_addresses": 1804,
+          "max_whole_angle_per_pass": 3309,
+          "shape": [
+            27,
+            64,
+            15
+          ],
+          "task_width": 389,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 7,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 29,
+        "r": 27,
+        "rank_feasible_priceable_C": 7,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 211510593.04871476,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4649,
+          "legal_addresses": 1777,
+          "max_whole_angle_per_pass": 3341,
+          "shape": [
+            27,
+            63,
+            15
+          ],
+          "task_width": 401,
+          "within_model_at_3223": true,
+          "words_per_loader": 7
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 14,
+        "r": 30,
+        "rank_feasible_priceable_C": 13,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 44,
+          "children_required_before_degree_slot_bound": 40,
+          "conditional_price_at_3223": 211742541.38505837,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5337,
+          "legal_addresses": 1996,
+          "max_whole_angle_per_pass": 3342,
+          "shape": [
+            30,
+            64,
+            15
+          ],
+          "task_width": 378,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 26,
+        "r": 30,
+        "rank_feasible_priceable_C": 9,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 209397528.96718147,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4877,
+          "legal_addresses": 1966,
+          "max_whole_angle_per_pass": 3402,
+          "shape": [
+            30,
+            63,
+            15
+          ],
+          "task_width": 389,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 7,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 51,
+        "r": 30,
+        "rank_feasible_priceable_C": 5,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 81,
+          "children_required_before_degree_slot_bound": 72,
+          "conditional_price_at_3223": 207392666.2411551,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4379,
+          "legal_addresses": 1486,
+          "max_whole_angle_per_pass": 3448,
+          "shape": [
+            30,
+            47,
+            15
+          ],
+          "task_width": 403,
+          "within_model_at_3223": true,
+          "words_per_loader": 7
+        }
+      },
+      {
+        "batch": 3,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 8,
+        "r": 36,
+        "rank_feasible_priceable_C": 11,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 44,
+          "children_required_before_degree_slot_bound": 40,
+          "conditional_price_at_3223": 209067505.32485777,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 5219,
+          "legal_addresses": 2380,
+          "max_whole_angle_per_pass": 3417,
+          "shape": [
+            36,
+            64,
+            12
+          ],
+          "task_width": 377,
+          "within_model_at_3223": true,
+          "words_per_loader": 3
+        }
+      },
+      {
+        "batch": 5,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 20,
+        "r": 36,
+        "rank_feasible_priceable_C": 8,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 207014674.59896037,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4777,
+          "legal_addresses": 2344,
+          "max_whole_angle_per_pass": 3467,
+          "shape": [
+            36,
+            63,
+            12
+          ],
+          "task_width": 388,
+          "within_model_at_3223": true,
+          "words_per_loader": 5
+        }
+      },
+      {
+        "batch": 7,
+        "conditionally_priceable_before_degree_bound": [],
+        "exact_cover_survivors": [],
+        "minimum_geometric_child_shortfall": 20,
+        "r": 36,
+        "rank_feasible_priceable_C": 5,
+        "widest_priceable_at_rank": {
+          "children_required_after_degree_slot_bound": 56,
+          "children_required_before_degree_slot_bound": 45,
+          "conditional_price_at_3223": 214484276.2597476,
+          "exact_regrouping_passes_necessary_cover": false,
+          "fixed_charge": 4777,
+          "legal_addresses": 2344,
+          "max_whole_angle_per_pass": 3263,
+          "shape": [
+            36,
+            63,
+            12
+          ],
+          "task_width": 402,
+          "within_model_at_3223": true,
+          "words_per_loader": 7
+        }
+      }
+    ],
+    "parents": [
+      {
+        "active_projectors": 127,
+        "degree_counts": {
+          "124": 4,
+          "126": 123
+        },
+        "exact_zero_edges": 4,
+        "nonzero_gram_edges": 7997,
+        "rank_at_working_precision": 45
+      },
+      {
+        "active_projectors": 127,
+        "degree_counts": {
+          "124": 4,
+          "126": 123
+        },
+        "exact_zero_edges": 4,
+        "nonzero_gram_edges": 7997,
+        "rank_at_working_precision": 45
+      },
+      {
+        "active_projectors": 129,
+        "degree_counts": {
+          "124": 8,
+          "128": 121
+        },
+        "exact_zero_edges": 16,
+        "nonzero_gram_edges": 8240,
+        "rank_at_working_precision": 45
+      },
+      {
+        "active_projectors": 128,
+        "degree_counts": {
+          "124": 6,
+          "127": 122
+        },
+        "exact_zero_edges": 9,
+        "nonzero_gram_edges": 8119,
+        "rank_at_working_precision": 45
+      },
+      {
+        "active_projectors": 128,
+        "degree_counts": {
+          "124": 6,
+          "127": 122
+        },
+        "exact_zero_edges": 9,
+        "nonzero_gram_edges": 8119,
+        "rank_at_working_precision": 45
+      },
+      {
+        "active_projectors": 127,
+        "degree_counts": {
+          "124": 4,
+          "126": 123
+        },
+        "exact_zero_edges": 4,
+        "nonzero_gram_edges": 7997,
+        "rank_at_working_precision": 45
+      },
+      {
+        "active_projectors": 127,
+        "degree_counts": {
+          "124": 4,
+          "126": 123
+        },
+        "exact_zero_edges": 4,
+        "nonzero_gram_edges": 7997,
+        "rank_at_working_precision": 45
+      },
+      {
+        "active_projectors": 127,
+        "degree_counts": {
+          "124": 4,
+          "126": 123
+        },
+        "exact_zero_edges": 4,
+        "nonzero_gram_edges": 7997,
+        "rank_at_working_precision": 45
+      },
+      {
+        "active_projectors": 129,
+        "degree_counts": {
+          "124": 8,
+          "128": 121
+        },
+        "exact_zero_edges": 16,
+        "nonzero_gram_edges": 8240,
+        "rank_at_working_precision": 45
+      }
+    ],
+    "scope": "regrouping within each original pair, fixed decoded directions and unchanged physical coefficient Gram"
+  },
+  "factorization_sha256": "7abcb29c77656893f090602fb8eceb8180d15bbb8b40e69c52cc68963993861f",
+  "frontier_sha256": "0d045198d2e075b48d511241d34d865515ab63bcbf0f2d8705652a2d82609579",
+  "full_fixed_b125_projector_span": {
+    "irreducible_outside_span_residual_ha": 0.012352066658749744,
+    "minimum_qr_abs_diagonal": 0.006932894209761647,
+    "unique_projectors": 1149
+  },
+  "global_minimum_psd_rank_at_0p020": 290,
+  "grouped_physical_SVD_starter_2body_error_by_C": {
+    "16": 0.15173423210612724,
+    "17": 0.12052840199717968,
+    "18": 0.09446820280763206,
+    "19": 0.07248498407664575,
+    "20": 0.05467441106609206,
+    "21": 0.03848964774562137,
+    "22": 0.025693874769096577
+  },
+  "held_angle_per_pass": 3223,
+  "held_companion_price_exact": "199746694314071941628775031201414601980731033367919921875/924565127375037727433745616462344229038204125184",
+  "minimum_psd_rank_in_full_fixed_b125_projector_span_at_0p020": 303,
+  "native_angle_emitted": false,
+  "optimum_global_rank_common_C_floor_if_remerged_to_R9": {
+    "3": {
+      "conditional_price_at_3223": 221496922.10808662,
+      "fixed_charge": 5470,
+      "legal_addresses": 1219,
+      "max_whole_angle_per_pass": 3076,
+      "shape": [
+        9,
+        127,
+        33
+      ],
+      "task_width": 391,
+      "within_model_at_3223": false,
+      "words_per_loader": 3
+    },
+    "5": {
+      "conditional_price_at_3223": 229427758.19379815,
+      "fixed_charge": 5470,
+      "legal_addresses": 1219,
+      "max_whole_angle_per_pass": 2875,
+      "shape": [
+        9,
+        127,
+        33
+      ],
+      "task_width": 405,
+      "within_model_at_3223": false,
+      "words_per_loader": 5
+    },
+    "7": {
+      "conditional_price_at_3223": 237358594.2795097,
+      "fixed_charge": 5470,
+      "legal_addresses": 1219,
+      "max_whole_angle_per_pass": 2687,
+      "shape": [
+        9,
+        127,
+        33
+      ],
+      "task_width": 419,
+      "within_model_at_3223": false,
+      "words_per_loader": 7
+    }
+  },
+  "physical_spectrum_of_existing_groups_kept_at_b125": {
+    "3": {
+      "conditional_price_at_3223": 241183673.83314916,
+      "fixed_charge": 6496,
+      "legal_addresses": 2326,
+      "max_whole_angle_per_pass": 2548,
+      "shape": [
+        18,
+        125,
+        23
+      ],
+      "task_width": 392,
+      "within_model_at_3223": false,
+      "words_per_loader": 3
+    },
+    "5": {
+      "conditional_price_at_3223": 249797376.47004735,
+      "fixed_charge": 6496,
+      "legal_addresses": 2326,
+      "max_whole_angle_per_pass": 2348,
+      "shape": [
+        18,
+        125,
+        23
+      ],
+      "task_width": 406,
+      "within_model_at_3223": false,
+      "words_per_loader": 5
+    },
+    "7": {
+      "conditional_price_at_3223": 258411079.10694554,
+      "fixed_charge": 6496,
+      "legal_addresses": 2326,
+      "max_whole_angle_per_pass": 2162,
+      "shape": [
+        18,
+        125,
+        23
+      ],
+      "task_width": 420,
+      "within_model_at_3223": false,
+      "words_per_loader": 7
+    }
+  },
+  "rank_floor_by_common_C": {
+    "15": {
+      "full_fixed_span_psd_residual_floor": 0.02976486070104894,
+      "global_psd_residual_floor": 0.027328667163919663,
+      "maximum_total_psd_rank": 270
+    },
+    "16": {
+      "full_fixed_span_psd_residual_floor": 0.023712660892043998,
+      "global_psd_residual_floor": 0.020514349808452743,
+      "maximum_total_psd_rank": 288
+    },
+    "17": {
+      "full_fixed_span_psd_residual_floor": 0.01920221312019557,
+      "global_psd_residual_floor": 0.015007521224888945,
+      "maximum_total_psd_rank": 306
+    },
+    "18": {
+      "full_fixed_span_psd_residual_floor": 0.016276623188306805,
+      "global_psd_residual_floor": 0.010945595105193197,
+      "maximum_total_psd_rank": 324
+    },
+    "19": {
+      "full_fixed_span_psd_residual_floor": 0.014724576653161363,
+      "global_psd_residual_floor": 0.00838514398234575,
+      "maximum_total_psd_rank": 342
+    },
+    "20": {
+      "full_fixed_span_psd_residual_floor": 0.013866068529363288,
+      "global_psd_residual_floor": 0.0066756314075863184,
+      "maximum_total_psd_rank": 360
+    },
+    "21": {
+      "full_fixed_span_psd_residual_floor": 0.013320736438129368,
+      "global_psd_residual_floor": 0.005361443693703305,
+      "maximum_total_psd_rank": 378
+    },
+    "22": {
+      "full_fixed_span_psd_residual_floor": 0.012968015011607093,
+      "global_psd_residual_floor": 0.004320672521896292,
+      "maximum_total_psd_rank": 396
+    },
+    "23": {
+      "full_fixed_span_psd_residual_floor": 0.012746000839863849,
+      "global_psd_residual_floor": 0.003505856599860825,
+      "maximum_total_psd_rank": 414
+    }
+  },
+  "scope": "working-precision rank floors for fixed quantized projectors and scoped two-bank ANGLE lower bounds",
+  "separated_canonical_b125_angle_floor": {
+    "3": {
+      "per_pass_floor_adaptive_low_three_or_four": 7275,
+      "per_slot_mixed_and_side_floors": [
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            147,
+            147,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        }
+      ]
+    },
+    "5": {
+      "per_pass_floor_adaptive_low_three_or_four": 4365,
+      "per_slot_mixed_and_side_floors": [
+        {
+          "3": [
+            245,
+            245,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            210,
+            210,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            215,
+            215,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            216,
+            216,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            215,
+            215,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            212,
+            212,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            213,
+            213,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            215,
+            215,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            215,
+            215,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            216,
+            216,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            214,
+            214,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            216,
+            216,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            215,
+            215,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            216,
+            216,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            216,
+            216,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        }
+      ]
+    },
+    "7": {
+      "per_pass_floor_adaptive_low_three_or_four": 3201,
+      "per_slot_mixed_and_side_floors": [
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        },
+        {
+          "3": [
+            289,
+            280,
+            4
+          ],
+          "4": [
+            144,
+            136,
+            11
+          ]
+        }
+      ]
+    }
+  },
+  "verified_decoded_control": {
+    "E_SOS": -22144.193207180535,
+    "E_gap": 3.919857180535473,
+    "Lambda": 290.2440007186538,
+    "error_1": 0.019997410719189836,
+    "error_2": 0.020286921697258146,
+    "gap_in_domain": true,
+    "lambda_eff": 47.54013862340875
+  },
+  "widest_B_in_range_61_to_125_at_held_3223_for_each_rank": {
+    "3": {
+      "16": {
+        "conditional_price_at_3223": 214043056.23318374,
+        "fixed_charge": 5069,
+        "legal_addresses": 2074,
+        "max_whole_angle_per_pass": 3276,
+        "shape": [
+          18,
+          111,
+          16
+        ],
+        "task_width": 391,
+        "within_model_at_3223": true,
+        "words_per_loader": 3
+      },
+      "17": {
+        "conditional_price_at_3223": 210381181.97543845,
+        "fixed_charge": 4872,
+        "legal_addresses": 1786,
+        "max_whole_angle_per_pass": 3375,
+        "shape": [
+          18,
+          95,
+          17
+        ],
+        "task_width": 391,
+        "within_model_at_3223": true,
+        "words_per_loader": 3
+      },
+      "18": {
+        "conditional_price_at_3223": 212648941.6680523,
+        "fixed_charge": 4994,
+        "legal_addresses": 1786,
+        "max_whole_angle_per_pass": 3314,
+        "shape": [
+          18,
+          95,
+          18
+        ],
+        "task_width": 391,
+        "within_model_at_3223": true,
+        "words_per_loader": 3
+      },
+      "19": {
+        "conditional_price_at_3223": 215503631.91211072,
+        "fixed_charge": 5118,
+        "legal_addresses": 1786,
+        "max_whole_angle_per_pass": 3237,
+        "shape": [
+          18,
+          95,
+          19
+        ],
+        "task_width": 392,
+        "within_model_at_3223": true,
+        "words_per_loader": 3
+      },
+      "20": {
+        "conditional_price_at_3223": 209935065.31459635,
+        "fixed_charge": 4848,
+        "legal_addresses": 1498,
+        "max_whole_angle_per_pass": 3387,
+        "shape": [
+          18,
+          79,
+          20
+        ],
+        "task_width": 391,
+        "within_model_at_3223": true,
+        "words_per_loader": 3
+      },
+      "21": {
+        "conditional_price_at_3223": 211886825.70578042,
+        "fixed_charge": 4953,
+        "legal_addresses": 1498,
+        "max_whole_angle_per_pass": 3334,
+        "shape": [
+          18,
+          79,
+          21
+        ],
+        "task_width": 391,
+        "within_model_at_3223": true,
+        "words_per_loader": 3
+      },
+      "22": {
+        "conditional_price_at_3223": 213819997.9027627,
+        "fixed_charge": 5057,
+        "legal_addresses": 1498,
+        "max_whole_angle_per_pass": 3282,
+        "shape": [
+          18,
+          79,
+          22
+        ],
+        "task_width": 391,
+        "within_model_at_3223": true,
+        "words_per_loader": 3
+      },
+      "23": {
+        "conditional_price_at_3223": 216025432.47364128,
+        "fixed_charge": 5146,
+        "legal_addresses": 1354,
+        "max_whole_angle_per_pass": 3223,
+        "shape": [
+          18,
+          71,
+          23
+        ],
+        "task_width": 392,
+        "within_model_at_3223": true,
+        "words_per_loader": 3
+      }
+    },
+    "5": {
+      "16": {
+        "conditional_price_at_3223": 215545800.0150697,
+        "fixed_charge": 4749,
+        "legal_addresses": 1786,
+        "max_whole_angle_per_pass": 3235,
+        "shape": [
+          18,
+          95,
+          16
+        ],
+        "task_width": 405,
+        "within_model_at_3223": true,
+        "words_per_loader": 5
+      },
+      "17": {
+        "conditional_price_at_3223": 211406242.44443637,
+        "fixed_charge": 4534,
+        "legal_addresses": 1498,
+        "max_whole_angle_per_pass": 3343,
+        "shape": [
+          18,
+          79,
+          17
+        ],
+        "task_width": 405,
+        "within_model_at_3223": true,
+        "words_per_loader": 5
+      },
+      "18": {
+        "conditional_price_at_3223": 213408633.08325434,
+        "fixed_charge": 4638,
+        "legal_addresses": 1498,
+        "max_whole_angle_per_pass": 3291,
+        "shape": [
+          18,
+          79,
+          18
+        ],
+        "task_width": 405,
+        "within_model_at_3223": true,
+        "words_per_loader": 5
+      },
+      "19": {
+        "conditional_price_at_3223": 215449531.2343573,
+        "fixed_charge": 4744,
+        "legal_addresses": 1498,
+        "max_whole_angle_per_pass": 3238,
+        "shape": [
+          18,
+          79,
+          19
+        ],
+        "task_width": 405,
+        "within_model_at_3223": true,
+        "words_per_loader": 5
+      },
+      "20": {
+        "conditional_price_at_3223": 207992052.30891904,
+        "fixed_charge": 4801,
+        "legal_addresses": 1228,
+        "max_whole_angle_per_pass": 3440,
+        "shape": [
+          18,
+          64,
+          20
+        ],
+        "task_width": 389,
+        "within_model_at_3223": true,
+        "words_per_loader": 5
+      },
+      "21": {
+        "conditional_price_at_3223": 209933829.27099216,
+        "fixed_charge": 4906,
+        "legal_addresses": 1228,
+        "max_whole_angle_per_pass": 3388,
+        "shape": [
+          18,
+          64,
+          21
+        ],
+        "task_width": 389,
+        "within_model_at_3223": true,
+        "words_per_loader": 5
+      },
+      "22": {
+        "conditional_price_at_3223": 211857113.11914077,
+        "fixed_charge": 5010,
+        "legal_addresses": 1228,
+        "max_whole_angle_per_pass": 3336,
+        "shape": [
+          18,
+          64,
+          22
+        ],
+        "task_width": 389,
+        "within_model_at_3223": true,
+        "words_per_loader": 5
+      },
+      "23": {
+        "conditional_price_at_3223": 214348501.62383914,
+        "fixed_charge": 5115,
+        "legal_addresses": 1228,
+        "max_whole_angle_per_pass": 3268,
+        "shape": [
+          18,
+          64,
+          23
+        ],
+        "task_width": 390,
+        "within_model_at_3223": true,
+        "words_per_loader": 5
+      }
+    },
+    "7": {
+      "16": {
+        "conditional_price_at_3223": 207450142.2687508,
+        "fixed_charge": 4382,
+        "legal_addresses": 1228,
+        "max_whole_angle_per_pass": 3447,
+        "shape": [
+          18,
+          64,
+          16
+        ],
+        "task_width": 403,
+        "within_model_at_3223": true,
+        "words_per_loader": 7
+      },
+      "17": {
+        "conditional_price_at_3223": 209461803.23460034,
+        "fixed_charge": 4487,
+        "legal_addresses": 1228,
+        "max_whole_angle_per_pass": 3394,
+        "shape": [
+          18,
+          64,
+          17
+        ],
+        "task_width": 403,
+        "within_model_at_3223": true,
+        "words_per_loader": 7
+      },
+      "18": {
+        "conditional_price_at_3223": 211454305.52458465,
+        "fixed_charge": 4591,
+        "legal_addresses": 1228,
+        "max_whole_angle_per_pass": 3342,
+        "shape": [
+          18,
+          64,
+          18
+        ],
+        "task_width": 403,
+        "within_model_at_3223": true,
+        "words_per_loader": 7
+      },
+      "19": {
+        "conditional_price_at_3223": 213485125.1662994,
+        "fixed_charge": 4697,
+        "legal_addresses": 1228,
+        "max_whole_angle_per_pass": 3289,
+        "shape": [
+          18,
+          64,
+          19
+        ],
+        "task_width": 403,
+        "within_model_at_3223": true,
+        "words_per_loader": 7
+      },
+      "20": {
+        "conditional_price_at_3223": 215477627.45628372,
+        "fixed_charge": 4801,
+        "legal_addresses": 1228,
+        "max_whole_angle_per_pass": 3237,
+        "shape": [
+          18,
+          64,
+          20
+        ],
+        "task_width": 403,
+        "within_model_at_3223": true,
+        "words_per_loader": 7
+      },
+      "21": {
+        "conditional_price_at_3223": 209013262.0266885,
+        "fixed_charge": 4518,
+        "legal_addresses": 1210,
+        "max_whole_angle_per_pass": 3407,
+        "shape": [
+          18,
+          63,
+          21
+        ],
+        "task_width": 401,
+        "within_model_at_3223": true,
+        "words_per_loader": 7
+      },
+      "22": {
+        "conditional_price_at_3223": 210652731.24725536,
+        "fixed_charge": 4604,
+        "legal_addresses": 1210,
+        "max_whole_angle_per_pass": 3364,
+        "shape": [
+          18,
+          63,
+          22
+        ],
+        "task_width": 401,
+        "within_model_at_3223": true,
+        "words_per_loader": 7
+      },
+      "23": {
+        "conditional_price_at_3223": 212311264.0634102,
+        "fixed_charge": 4691,
+        "legal_addresses": 1210,
+        "max_whole_angle_per_pass": 3320,
+        "shape": [
+          18,
+          63,
+          23
+        ],
+        "task_width": 401,
+        "within_model_at_3223": true,
+        "words_per_loader": 7
+      }
+    }
+  }
+}

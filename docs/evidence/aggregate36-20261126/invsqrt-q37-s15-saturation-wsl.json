@@ -1,0 +1,133 @@
+{
+  "success": false,
+  "rank": 12,
+  "goal_rank": 19,
+  "gates": [
+    [
+      1706,
+      511
+    ],
+    [
+      2046,
+      1
+    ]
+  ],
+  "outputs": [],
+  "seconds": 0.0362016959999778,
+  "source_sha256": "c99be7e4b38b24207430fcbae0d25b978420415d806ba63562258f8457b6da55",
+  "scope": "Exact saturation at nine products only, one free chart mask times one currently available lane linear form per gate, unrestricted affine XOR readout.",
+  "within_existing_4d_defect_hyperplanes": [
+    {
+      "h": 1,
+      "rank": 19,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 2,
+      "rank": 19,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 3,
+      "rank": 18,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 4,
+      "rank": 17,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 5,
+      "rank": 16,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 6,
+      "rank": 16,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 7,
+      "rank": 15,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 8,
+      "rank": 17,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 9,
+      "rank": 16,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 10,
+      "rank": 16,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 11,
+      "rank": 15,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 12,
+      "rank": 14,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 13,
+      "rank": 13,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 14,
+      "rank": 13,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    },
+    {
+      "h": 15,
+      "rank": 12,
+      "success": false,
+      "gates": null,
+      "outputs": null
+    }
+  ],
+  "source_gate_families_that_generate_defect": [
+    5125,
+    4194312,
+    3378627433912320,
+    3384310480607232
+  ],
+  "wall_s": 1.1841589019999788
+}

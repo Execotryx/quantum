@@ -1,0 +1,150 @@
+{
+  "joint_lower_ha": 0.02780944222516967,
+  "joint_leak": 3.3433238841324093e-14,
+  "dual_gram_min_eigenvalue": 0.22943371755450764,
+  "scope": "Exact-arithmetic dual construction and working-precision evaluations for only the eighteen fixed B79 supports selected by the companion receipt. Uses arbitrary symmetric Gram coefficients and unlimited rank. Every shape-allowed tensor pair has zero witness contraction.",
+  "source_sha256": "ec6cc35d0c2f0630d331085ab7bbaa0e4b8763abb6324e7f670be554fe0c858b",
+  "parent_sha256": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+  "companion_sha256": "60e0f7ba5d0375e077bcec78af8a917a8084852a1852dbb6661fdd958680ebd1",
+  "outside_ha": 0.012380645773750117,
+  "records": [
+    {
+      "test": 0,
+      "group": 0,
+      "cross_frobenius": 0.005461833518746739,
+      "dual_pairing": 0.007665956564894992,
+      "complete_lower_ha": 0.014561843284074075,
+      "largest_admitted_atom_pair_overlap": 1.5074613939710252e-13
+    },
+    {
+      "test": 1,
+      "group": 1,
+      "cross_frobenius": 0.0035885749839043744,
+      "dual_pairing": 0.004996913935103557,
+      "complete_lower_ha": 0.01335101264511081,
+      "largest_admitted_atom_pair_overlap": 1.5690356973305943e-14
+    },
+    {
+      "test": 2,
+      "group": 2,
+      "cross_frobenius": 0.005166406900104594,
+      "dual_pairing": 0.007254008118638995,
+      "complete_lower_ha": 0.014349251672486516,
+      "largest_admitted_atom_pair_overlap": 1.4889755010558114e-14
+    },
+    {
+      "test": 3,
+      "group": 3,
+      "cross_frobenius": 0.00338459197241106,
+      "dual_pairing": 0.004700460330455431,
+      "complete_lower_ha": 0.013242911956713366,
+      "largest_admitted_atom_pair_overlap": 1.9956705279553654e-14
+    },
+    {
+      "test": 4,
+      "group": 4,
+      "cross_frobenius": 0.005581660601724788,
+      "dual_pairing": 0.007840046409474824,
+      "complete_lower_ha": 0.014654238891112555,
+      "largest_admitted_atom_pair_overlap": 4.599687375457741e-14
+    },
+    {
+      "test": 5,
+      "group": 5,
+      "cross_frobenius": 0.003195926052914208,
+      "dual_pairing": 0.00443104960550901,
+      "complete_lower_ha": 0.01314969925061247,
+      "largest_admitted_atom_pair_overlap": 1.2015552111457967e-13
+    },
+    {
+      "test": 6,
+      "group": 6,
+      "cross_frobenius": 0.0032841757863932377,
+      "dual_pairing": 0.004559346838440386,
+      "complete_lower_ha": 0.013193484504416299,
+      "largest_admitted_atom_pair_overlap": 1.7697085116785694e-13
+    },
+    {
+      "test": 7,
+      "group": 7,
+      "cross_frobenius": 0.003189769925415598,
+      "dual_pairing": 0.004434236864560293,
+      "complete_lower_ha": 0.013150773602571908,
+      "largest_admitted_atom_pair_overlap": 1.674445887075619e-13
+    },
+    {
+      "test": 8,
+      "group": 8,
+      "cross_frobenius": 0.003258986074671859,
+      "dual_pairing": 0.004529397576853851,
+      "complete_lower_ha": 0.013183164725675173,
+      "largest_admitted_atom_pair_overlap": 1.2709010291689963e-13
+    },
+    {
+      "test": 9,
+      "group": null,
+      "cross_frobenius": 0.00682294746698452,
+      "dual_pairing": 0.009608367885419968,
+      "complete_lower_ha": 0.015671666254634394,
+      "largest_admitted_atom_pair_overlap": 1.1217047518131455e-14
+    },
+    {
+      "test": 10,
+      "group": null,
+      "cross_frobenius": 0.006834739830622625,
+      "dual_pairing": 0.009581169164424263,
+      "complete_lower_ha": 0.015655005344374397,
+      "largest_admitted_atom_pair_overlap": 1.1614359991314726e-14
+    },
+    {
+      "test": 11,
+      "group": null,
+      "cross_frobenius": 0.006848873954045084,
+      "dual_pairing": 0.009635693926993996,
+      "complete_lower_ha": 0.015688434824092098,
+      "largest_admitted_atom_pair_overlap": 1.3694091828168747e-14
+    },
+    {
+      "test": 12,
+      "group": null,
+      "cross_frobenius": 0.0064261752985424365,
+      "dual_pairing": 0.00904395068138558,
+      "complete_lower_ha": 0.015332104672953786,
+      "largest_admitted_atom_pair_overlap": 1.3150565634402764e-14
+    },
+    {
+      "test": 13,
+      "group": null,
+      "cross_frobenius": 0.008965150022240699,
+      "dual_pairing": 0.012430215940753836,
+      "complete_lower_ha": 0.017543963580355707,
+      "largest_admitted_atom_pair_overlap": 1.2371801373079859e-14
+    },
+    {
+      "test": 14,
+      "group": null,
+      "cross_frobenius": 0.009631271082907676,
+      "dual_pairing": 0.013382013997657644,
+      "complete_lower_ha": 0.018230707293151897,
+      "largest_admitted_atom_pair_overlap": 1.5622003819087676e-14
+    },
+    {
+      "test": 15,
+      "group": null,
+      "cross_frobenius": 0.01160644105915971,
+      "dual_pairing": 0.016325291895167356,
+      "complete_lower_ha": 0.020488912739271784,
+      "largest_admitted_atom_pair_overlap": 5.836206437903126e-15
+    },
+    {
+      "test": 16,
+      "group": null,
+      "cross_frobenius": 0.006304337939197579,
+      "dual_pairing": 0.008862518124133304,
+      "complete_lower_ha": 0.01522578790328001,
+      "largest_admitted_atom_pair_overlap": 1.579112645695555e-14
+    }
+  ],
+  "best_lower_ha": 0.020488912739271784,
+  "seconds": 23.675444213000446
+}
