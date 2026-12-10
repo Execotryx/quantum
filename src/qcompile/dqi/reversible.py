@@ -8,13 +8,15 @@ def _check_width(field: Any, *registers: Sequence[Any]) -> None:
         raise ValueError("register width must match the field degree")
 
 
-def multiply_xor(builder: Any, field: Any, left: Sequence[Any], right: Sequence[Any],
-                 target: Sequence[Any]) -> None:
+def multiply_xor(
+    builder: Any, field: Any, left: Sequence[Any], right: Sequence[Any], target: Sequence[Any]
+) -> None:
     """Accumulate a field product into an arbitrary target on disjoint wires."""
     _check_width(field, left, right, target)
     degree = field.degree
-    monomials = [field.mul(1 << min(k, degree - 1), 1 << max(0, k - degree + 1))
-                 for k in range(2 * degree - 1)]
+    monomials = [
+        field.mul(1 << min(k, degree - 1), 1 << max(0, k - degree + 1)) for k in range(2 * degree - 1)
+    ]
     destinations = [[target[k] for k in range(degree) if word & (1 << k)] for word in monomials]
     temporary = builder.alloc_qubits(1)
     flag = temporary[0]
@@ -40,8 +42,10 @@ def inverse_xor(builder: Any, field: Any, source: Sequence[Any], target: Sequenc
     chain = ((1, 1), (1, 2), (2, 3), (5, 5), (1, 10))
     powers = {1: source}
     shifted = builder.alloc_qubits(field.degree)
-    maps = {count: [field.pow(1 << bit, 1 << count) for bit in range(field.degree)]
-            for count in {i for i, _ in chain}}
+    maps = {
+        count: [field.pow(1 << bit, 1 << count) for bit in range(field.degree)]
+        for count in {i for i, _ in chain}
+    }
 
     def frobenius_xor(inputs: Sequence[Any], outputs: Sequence[Any], count: int) -> None:
         for wire, column in zip(inputs, maps[count], strict=True):
@@ -64,8 +68,14 @@ def inverse_xor(builder: Any, field: Any, source: Sequence[Any], target: Sequenc
     builder.free(shifted)
 
 
-def phase_for_position(builder: Any, field: Any, located: Any, numerator: Sequence[Any],
-                       denominator: Sequence[Any], mask: Sequence[Any]) -> None:
+def phase_for_position(
+    builder: Any,
+    field: Any,
+    located: Any,
+    numerator: Sequence[Any],
+    denominator: Sequence[Any],
+    mask: Sequence[Any],
+) -> None:
     """Apply parity(mask & (numerator / denominator)) when the locator is set.
 
     The caller supplies the runtime classical mask and the coherent locator
@@ -84,18 +94,34 @@ def phase_for_position(builder: Any, field: Any, located: Any, numerator: Sequen
     builder.free(inverse)
 
 
-def locator_update(builder: Any, field: Any, current: Sequence[Any], previous: Sequence[Any],
-                   ratio: Sequence[Any], shift: int) -> None:
+def locator_update(
+    builder: Any,
+    field: Any,
+    current: Sequence[Any],
+    previous: Sequence[Any],
+    ratio: Sequence[Any],
+    shift: int,
+) -> None:
     """XOR the shifted, scaled previous row into the current polynomial row."""
     if len(current) != len(previous) or not 0 <= shift < len(current):
         raise ValueError("invalid locator slice shape or monomial shift")
-    for source, target in zip(previous[:len(current) - shift], current[shift:], strict=True):
+    for source, target in zip(previous[: len(current) - shift], current[shift:], strict=True):
         multiply_xor(builder, field, ratio, source, target)
 
 
-def eea_locator_slice(builder: Any, field: Any, current: Sequence[Any], previous: Sequence[Any],
-                      ratio: Sequence[Any], shift: int, swap: Any, *, adjoint: bool = False) -> None:
+def eea_locator_slice(
+    builder: Any,
+    field: Any,
+    current: Sequence[Any],
+    previous: Sequence[Any],
+    ratio: Sequence[Any],
+    shift: int,
+    swap: Any,
+    *,
+    adjoint: bool = False,
+) -> None:
     """One EEA elimination and conditional row swap, given retained metadata."""
+
     def swap_rows() -> None:
         for left, right in zip(current, previous, strict=True):
             for a, b in zip(left, right, strict=True):
@@ -108,9 +134,18 @@ def eea_locator_slice(builder: Any, field: Any, current: Sequence[Any], previous
         swap_rows()
 
 
-def bm_locator_slice(builder: Any, field: Any, current: Sequence[Any], previous: Sequence[Any],
-                     saved: Sequence[Any], ratio: Sequence[Any], shift: int, replace: Any, *,
-                     adjoint: bool = False) -> None:
+def bm_locator_slice(
+    builder: Any,
+    field: Any,
+    current: Sequence[Any],
+    previous: Sequence[Any],
+    saved: Sequence[Any],
+    ratio: Sequence[Any],
+    shift: int,
+    replace: Any,
+    *,
+    adjoint: bool = False,
+) -> None:
     """One BM update, retaining the displaced backup row on a degree increase."""
     if len(saved) != len(current):
         raise ValueError("saved row must match the locator width")

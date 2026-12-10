@@ -5,8 +5,8 @@ from tools.chem_b126_paired_channels import joint_basis, split_pair
 
 
 def test_paired_gauge_preserves_augmented_gram_and_both_supports():
-    weight = np.array([[1., -2., 0., 0.], [3., 1., 2., 5.], [0., 0., 4., -1.]])
-    offset = np.array([3., 0.5, 0.7, -1.])
+    weight = np.array([[1.0, -2.0, 0.0, 0.0], [3.0, 1.0, 2.0, 5.0], [0.0, 0.0, 4.0, -1.0]])
+    offset = np.array([3.0, 0.5, 0.7, -1.0])
     rows = [[0, 1], [1, 2]]
     exclusive = (0, 2)
     frame, protected, _ = joint_basis(weight, offset, np.eye(4)[:3], exclusive)

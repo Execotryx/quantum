@@ -39,7 +39,9 @@ def predict(fmt: DirectFormat, margin: int, *, trimmed: bool = False) -> dict[st
         raise ValueError("pass the unmodified DirectFormat and select trimmed explicitly")
     if fmt.n_p != 10 or fmt.segment_bits not in (5, 6, 7) or not 3 <= len(fmt.fractional) <= 5:
         raise ValueError("model is calibrated only for n_p=10, segment bits 5-7, and degree 2-4")
-    if trimmed and not (fmt.fused and fmt.reuse_lookup and fmt.binary_normalization and fmt.measurement_unlookup):
+    if trimmed and not (
+        fmt.fused and fmt.reuse_lookup and fmt.binary_normalization and fmt.measurement_unlookup
+    ):
         raise ValueError("trimmed model requires the supported v4 architecture")
     widths = tuple(width - 1 for width in fmt.widths) if trimmed else fmt.widths
     output_width = fmt.output_fractional + (0 if trimmed else 1)
@@ -88,14 +90,28 @@ def predict(fmt: DirectFormat, margin: int, *, trimmed: bool = False) -> dict[st
     arithmetic_base = base + max(widths) + (0 if fmt.fused else max(widths))
     if not (fmt.reuse_lookup or fmt.measurement_unlookup):
         arithmetic_base += path
-    width = max(base + path, arithmetic_base + carry_workspace,
-                base + repair_workspace if fmt.measurement_unlookup else 0, normalization_peak)
-    stages = {"coefficient_lookup": lookup, "coefficient_unlookup": unlookup, "horner": rows,
-              "normalization_flags": count, "input_shift": input_shift, "output_shift": output_shift}
+    width = max(
+        base + path,
+        arithmetic_base + carry_workspace,
+        base + repair_workspace if fmt.measurement_unlookup else 0,
+        normalization_peak,
+    )
+    stages = {
+        "coefficient_lookup": lookup,
+        "coefficient_unlookup": unlookup,
+        "horner": rows,
+        "normalization_flags": count,
+        "input_shift": input_shift,
+        "output_shift": output_shift,
+    }
     rotations = fmt.output_fractional - 3
     score = complete_cost(width, (sum(stages.values()), 1, rotations), margin)
-    return {"stages": stages, "horner_by_stage": rows_by_stage, "cost": score,
-            "assumptions": "Pinned direct primitives, uniform dyadic table and uncapped allocator. "
-                           "Unseen precisions extrapolate the formulas; trimmed widths additionally "
-                           "require a separately proved zero-bit invariant. Fitted-coefficient "
-                           "accuracy and phase-branch correctness are not implied."}
+    return {
+        "stages": stages,
+        "horner_by_stage": rows_by_stage,
+        "cost": score,
+        "assumptions": "Pinned direct primitives, uniform dyadic table and uncapped allocator. "
+        "Unseen precisions extrapolate the formulas; trimmed widths additionally "
+        "require a separately proved zero-bit invariant. Fitted-coefficient "
+        "accuracy and phase-branch correctness are not implied.",
+    }

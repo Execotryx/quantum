@@ -32,8 +32,9 @@ def _shifted(base: tuple[int, ...], amount: int, radius: int) -> list[int]:
     return [0] * amount + list(base)
 
 
-def step(state: VirtualState, syndromes: list[int], index: int, radius: int,
-         field: Any) -> tuple[VirtualState, History]:
+def step(
+    state: VirtualState, syndromes: list[int], index: int, radius: int, field: Any
+) -> tuple[VirtualState, History]:
     if not 0 <= index < len(syndromes) or state.age < 0 or not state.sigma or not state.sigma[0]:
         raise ValueError("invalid virtual routed state or round")
     delta = discrepancy(list(state.sigma), syndromes, index, field)
@@ -48,8 +49,9 @@ def step(state: VirtualState, syndromes: list[int], index: int, radius: int,
     return VirtualState(tuple(result), state.base, state.age + 1, state.counter + 1), History(False, delta)
 
 
-def reverse_step(state: VirtualState, history: History, syndromes: list[int], index: int,
-                 radius: int, field: Any) -> VirtualState:
+def reverse_step(
+    state: VirtualState, history: History, syndromes: list[int], index: int, radius: int, field: Any
+) -> VirtualState:
     if not state.sigma or not state.sigma[0]:
         raise ValueError("invalid virtual locator")
     if history.replace:
@@ -90,8 +92,9 @@ def forward(syndromes: list[int], radius: int, field: Any) -> tuple[VirtualState
     return state, history
 
 
-def reverse(state: VirtualState, history: list[History], syndromes: list[int],
-            radius: int, field: Any) -> VirtualState:
+def reverse(
+    state: VirtualState, history: list[History], syndromes: list[int], radius: int, field: Any
+) -> VirtualState:
     if len(history) != len(syndromes):
         raise ValueError("one history entry per round is required")
     for index in range(len(syndromes) - 1, -1, -1):

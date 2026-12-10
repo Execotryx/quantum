@@ -45,7 +45,7 @@ def unpack(weight: int, bank: list[int], field: Any) -> list[int]:
         raise ValueError("weight outside the registered decoding radius")
     for value in bank:
         field.symbol(value)
-    if any(bank[2 * weight:]):
+    if any(bank[2 * weight :]):
         raise ValueError("nonzero unused bank words")
     if weight == 0:
         return [0] * n
@@ -56,7 +56,7 @@ def unpack(weight: int, bank: list[int], field: Any) -> list[int]:
     # by the derivative; it rejects repeated-root encodings.
     derivative_reciprocal(locator, field)
     derivative = [locator[i] if i % 2 else 0 for i in range(1, len(locator))]
-    omega = _divide(_multiply(bank[weight:2 * weight], derivative, field), locator, field)[1]
+    omega = _divide(_multiply(bank[weight : 2 * weight], derivative, field), locator, field)[1]
     values: list[int] = []
     for k in range(n):
         value = omega[k] if k < len(omega) else 0
@@ -77,8 +77,9 @@ def transfer_forward(source: list[int], field: Any) -> tuple[list[int], int, lis
     return [a ^ b for a, b in zip(source, reconstructed, strict=True)], weight, bank
 
 
-def transfer_reverse(source: list[int], weight: int, bank: list[int],
-                     field: Any) -> tuple[list[int], int, list[int]]:
+def transfer_reverse(
+    source: list[int], weight: int, bank: list[int], field: Any
+) -> tuple[list[int], int, list[int]]:
     """Inverse oracle transfer: (0, w, bank) -> (S, 0, 0)."""
     if any(source) or len(source) != len(bank):
         raise ValueError("inverse transfer requires a clean source bank")

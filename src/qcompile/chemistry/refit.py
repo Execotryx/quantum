@@ -37,8 +37,11 @@ class FixedWordRefit:
         validate_tree(self.edges, n, 0)
         words = np.asarray(words)
         if (
-            not 1 <= brot <= 52 or words.shape != (inputs.num_vectors, n - 1)
-            or words.dtype.kind not in "iu" or np.any(words < 0) or np.any(words >= (1 << brot))
+            not 1 <= brot <= 52
+            or words.shape != (inputs.num_vectors, n - 1)
+            or words.dtype.kind not in "iu"
+            or np.any(words < 0)
+            or np.any(words >= (1 << brot))
         ):
             raise ValueError("invalid fixed angle words")
         self.two_body_words = words[n:].copy()

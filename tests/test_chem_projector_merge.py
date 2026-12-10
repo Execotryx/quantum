@@ -23,8 +23,8 @@ class ProjectorMergeTests(unittest.TestCase):
         point = merge_orbital(u, v, a, b)
         angles = np.linspace(0, np.pi, 1024)
         grid = np.stack((np.cos(angles), np.sin(angles), np.zeros_like(angles)), axis=1)
-        retained = np.linalg.norm((point @ u)**2 * a + (point @ v)**2 * b)**2
-        sampled = np.sum(((grid @ u)[:, None]**2 * a + (grid @ v)[:, None]**2 * b)**2, axis=1)
+        retained = np.linalg.norm((point @ u) ** 2 * a + (point @ v) ** 2 * b) ** 2
+        sampled = np.sum(((grid @ u)[:, None] ** 2 * a + (grid @ v)[:, None] ** 2 * b) ** 2, axis=1)
         self.assertGreaterEqual(retained, float(sampled.max()) - 1e-13)
         np.testing.assert_array_equal(merge_orbital(u, -u, a, b), u)
 
@@ -37,8 +37,11 @@ class ProjectorMergeTests(unittest.TestCase):
         new = group + weights @ features
         direct = new.T @ new - group.T @ group
         np.testing.assert_allclose(basis.T @ kernel @ basis, direct, rtol=1e-13, atol=1e-13)
-        self.assertAlmostEqual(delta_squared(residual, basis, kernel),
-                               float(np.linalg.norm(residual + direct)**2 - np.linalg.norm(residual)**2), places=10)
+        self.assertAlmostEqual(
+            delta_squared(residual, basis, kernel),
+            float(np.linalg.norm(residual + direct) ** 2 - np.linalg.norm(residual) ** 2),
+            places=10,
+        )
 
 
 if __name__ == "__main__":

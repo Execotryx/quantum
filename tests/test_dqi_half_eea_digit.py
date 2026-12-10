@@ -24,8 +24,7 @@ def test_native_eea_quotient_digit_and_reverse(project_root, monkeypatch, tmp_pa
     reverse = km.Circuit.from_file(str(tmp_path / "reverse/eea-digit.kmb"))
     shots = 128
     rng = np.random.default_rng(7015)
-    values = {name: rng.integers(0, 1 << len(reg), size=shots)
-              for name, reg in forward.register_data.items()}
+    values = {name: rng.integers(0, 1 << len(reg), size=shots) for name, reg in forward.register_data.items()}
     values["quotient"].fill(0)
     values["zero"].fill(0)
     for row in range(3):
@@ -47,7 +46,7 @@ def test_native_eea_quotient_digit_and_reverse(project_root, monkeypatch, tmp_pa
                 for i in range(3):
                     updated = int(values[f"left_{row}_{i}"][shot])
                     if i:
-                        updated ^= field.mul(quotient, int(values[f"right_{row}_{i-1}"][shot]))
+                        updated ^= field.mul(quotient, int(values[f"right_{row}_{i - 1}"][shot]))
                     expected[f"left_{row}_{i}"][shot] = values[f"right_{row}_{i}"][shot]
                     expected[f"right_{row}_{i}"][shot] = updated
             assert expected["right_0_2"][shot] == 0

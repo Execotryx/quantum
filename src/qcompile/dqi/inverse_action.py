@@ -10,8 +10,9 @@ from .subtower import inverse_xor
 from .tower import ProjectedFieldProduct, multiply_xor
 
 
-def _packed_divide(builder: Any, words: list[Any], divisor: list[Any], multiply: FieldProduct,
-                   *, adjoint: bool) -> None:
+def _packed_divide(
+    builder: Any, words: list[Any], divisor: list[Any], multiply: FieldProduct, *, adjoint: bool
+) -> None:
     """Pack X = D*C + E as E followed by C for a monic D."""
     degree = len(divisor)
     low, high = words[:degree], words[degree:]
@@ -33,8 +34,15 @@ def _rotate(builder: Any, words: list[Any], count: int) -> None:
     _reverse(builder, words)
 
 
-def _extend_series(builder: Any, modulus: list[Any], divisor: list[Any], words: list[Any],
-                   multiply: FieldProduct, *, adjoint: bool) -> None:
+def _extend_series(
+    builder: Any,
+    modulus: list[Any],
+    divisor: list[Any],
+    words: list[Any],
+    multiply: FieldProduct,
+    *,
+    adjoint: bool,
+) -> None:
     """Extend the child's reversed quotient series and add the packed C tail."""
     k = len(divisor)
     if adjoint:
@@ -48,7 +56,7 @@ def _extend_series(builder: Any, modulus: list[Any], divisor: list[Any], words: 
     _series_inplace(builder, tail, d, multiply, adjoint=False)
     if not adjoint:
         _series_inplace(builder, tail, a, multiply, adjoint=True)
-    _product_range(builder, prefix, d, tail[:len(d)], k - 1, multiply)
+    _product_range(builder, prefix, d, tail[: len(d)], k - 1, multiply)
     if adjoint:
         _series_inplace(builder, tail, a, multiply, adjoint=False)
     _series_inplace(builder, tail, d, multiply, adjoint=True)
@@ -56,15 +64,17 @@ def _extend_series(builder: Any, modulus: list[Any], divisor: list[Any], words: 
         _rotate(builder, words, k)
 
 
-def _polynomial_basis(builder: Any, modulus: list[Any], banks: list[list[Any]],
-                      multiply: FieldProduct, *, to_polynomial: bool) -> None:
+def _polynomial_basis(
+    builder: Any, modulus: list[Any], banks: list[list[Any]], multiply: FieldProduct, *, to_polynomial: bool
+) -> None:
     for words in banks:
         _series_inplace(builder, words[::-1], modulus[::-1], multiply, adjoint=not to_polynomial)
 
 
 @contextmanager
-def _reciprocal(builder: Any, factor: Any, *,
-                extend_zero: bool = False, compact_inner: bool = False) -> Iterator[Any]:
+def _reciprocal(
+    builder: Any, factor: Any, *, extend_zero: bool = False, compact_inner: bool = False
+) -> Iterator[Any]:
     if factor is None:
         yield None
         return
@@ -96,17 +106,34 @@ def _scale_words(builder: Any, words: list[Any], scale: Any, clear: Any, multipl
     builder.free(work)
 
 
-def _scale(builder: Any, factor: Any, normal: list[Any], data: list[Any], multiply: FieldProduct,
-           *, undo: bool, extend_zero: bool = False) -> None:
-    with _reciprocal(builder, factor, extend_zero=extend_zero,
-                     compact_inner=isinstance(multiply, ProjectedFieldProduct)) as inverse:
+def _scale(
+    builder: Any,
+    factor: Any,
+    normal: list[Any],
+    data: list[Any],
+    multiply: FieldProduct,
+    *,
+    undo: bool,
+    extend_zero: bool = False,
+) -> None:
+    with _reciprocal(
+        builder, factor, extend_zero=extend_zero, compact_inner=isinstance(multiply, ProjectedFieldProduct)
+    ) as inverse:
         scale, clear = (factor, inverse) if undo else (inverse, factor)
         _scale_words(builder, normal + data, scale, clear, multiply)
 
 
-def _projective_remainder(builder: Any, modulus: list[Any], divisor: list[Any],
-                          reduce_banks: list[list[Any]], multiply: FieldProduct, *,
-                          adjoint: bool, extend_zero: bool, extend_banks: Sequence[list[Any]] = ()) -> None:
+def _projective_remainder(
+    builder: Any,
+    modulus: list[Any],
+    divisor: list[Any],
+    reduce_banks: list[list[Any]],
+    multiply: FieldProduct,
+    *,
+    adjoint: bool,
+    extend_zero: bool,
+    extend_banks: Sequence[list[Any]] = (),
+) -> None:
     """Pack a linear quotient and optionally share its reciprocal with payload work.
 
     In the fused schedule each entering payload top is already divided by
@@ -146,10 +173,18 @@ def _projective_remainder(builder: Any, modulus: list[Any], divisor: list[Any],
     if a_head is None:
         with _reciprocal(builder, d_head, extend_zero=extend_zero, compact_inner=fused) as slope:
             extend_payloads(slope)
+
             def update_monically() -> None:
                 if fused and len(modulus) > 4:
-                    _interpolated_product_range(builder, (lead, slope), divisor[:-1], modulus[:-2], 0, multiply,
-                                                borrow_left_constant=True)
+                    _interpolated_product_range(
+                        builder,
+                        (lead, slope),
+                        divisor[:-1],
+                        modulus[:-2],
+                        0,
+                        multiply,
+                        borrow_left_constant=True,
+                    )
                     return
                 for i, word in enumerate(modulus[:-2]):
                     multiply(builder, lead, divisor[i], word)
@@ -194,8 +229,9 @@ def _projective_remainder(builder: Any, modulus: list[Any], divisor: list[Any],
         update_lower()
 
 
-def _projective_reduce(builder: Any, divisor: list[Any], banks: list[list[Any]],
-                       inverse: Any, multiply: FieldProduct) -> None:
+def _projective_reduce(
+    builder: Any, divisor: list[Any], banks: list[list[Any]], inverse: Any, multiply: FieldProduct
+) -> None:
     """Add the divisor reduction into each bank without replacing its top word."""
     for words in banks:
         top = words[-1]
@@ -207,18 +243,28 @@ def _projective_reduce(builder: Any, divisor: list[Any], banks: list[list[Any]],
         builder.free(quotient)
 
 
-def _projective_tail_dot(builder: Any, divisor: list[Any], banks: Sequence[list[Any]],
-                         multiply: FieldProduct) -> None:
+def _projective_tail_dot(
+    builder: Any, divisor: list[Any], banks: Sequence[list[Any]], multiply: FieldProduct
+) -> None:
     for words in banks:
         for coefficient, value in zip(divisor[:-1], words[-2::-1], strict=True):
             multiply(builder, coefficient, value, words[-1])
 
 
-def _projective_extend(builder: Any, modulus: list[Any], divisor: list[Any], banks: list[list[Any]],
-                       multiply: FieldProduct, *, adjoint: bool, extend_zero: bool) -> None:
+def _projective_extend(
+    builder: Any,
+    modulus: list[Any],
+    divisor: list[Any],
+    banks: list[list[Any]],
+    multiply: FieldProduct,
+    *,
+    adjoint: bool,
+    extend_zero: bool,
+) -> None:
     def scale_tails(head: Any) -> None:
-        with _reciprocal(builder, head, extend_zero=extend_zero,
-                         compact_inner=isinstance(multiply, ProjectedFieldProduct)) as inverse:
+        with _reciprocal(
+            builder, head, extend_zero=extend_zero, compact_inner=isinstance(multiply, ProjectedFieldProduct)
+        ) as inverse:
             scale, clear = (head, inverse) if adjoint else (inverse, head)
             _scale_words(builder, [words[-1] for words in banks], scale, clear, multiply)
 
@@ -243,9 +289,17 @@ def _toggle_regular(builder: Any, heads: tuple[Any, ...], validity: Any) -> None
     builder.free(zeros)
 
 
-def _projective_action(builder: Any, modulus: list[Any], divisor: list[Any], banks: list[list[Any]],
-                       multiply: FieldProduct, *, adjoint: bool, validity: Any = None,
-                       heads: tuple[Any, ...] = ()) -> None:
+def _projective_action(
+    builder: Any,
+    modulus: list[Any],
+    divisor: list[Any],
+    banks: list[list[Any]],
+    multiply: FieldProduct,
+    *,
+    adjoint: bool,
+    validity: Any = None,
+    heads: tuple[Any, ...] = (),
+) -> None:
     """Regular chart with a stored nonzero divisor lead and optional monic modulus lead."""
     guarded = validity is not None
     if guarded:
@@ -270,12 +324,29 @@ def _projective_action(builder: Any, modulus: list[Any], divisor: list[Any], ban
                 _rotate(builder, bank, 1)
         else:
             _projective_extend(builder, modulus, divisor, banks, multiply, adjoint=True, extend_zero=guarded)
-    _projective_remainder(builder, modulus, divisor, [] if adjoint else banks, multiply,
-                          adjoint=False, extend_zero=guarded, extend_banks=banks if fused and adjoint else ())
-    _projective_action(builder, divisor, modulus[:-2], children, multiply,
-                       adjoint=adjoint, validity=validity, heads=heads)
-    _projective_remainder(builder, modulus, divisor, banks if adjoint else [], multiply,
-                          adjoint=True, extend_zero=guarded, extend_banks=banks if fused and not adjoint else ())
+    _projective_remainder(
+        builder,
+        modulus,
+        divisor,
+        [] if adjoint else banks,
+        multiply,
+        adjoint=False,
+        extend_zero=guarded,
+        extend_banks=banks if fused and adjoint else (),
+    )
+    _projective_action(
+        builder, divisor, modulus[:-2], children, multiply, adjoint=adjoint, validity=validity, heads=heads
+    )
+    _projective_remainder(
+        builder,
+        modulus,
+        divisor,
+        banks if adjoint else [],
+        multiply,
+        adjoint=True,
+        extend_zero=guarded,
+        extend_banks=banks if fused and not adjoint else (),
+    )
     if banks and not adjoint:
         if fused:
             for bank in banks:
@@ -289,8 +360,9 @@ def _toggle_half_remainder(builder: Any, even: list[Any], odd: list[Any], multip
         multiply(builder, even[-1], coefficient, target)
 
 
-def projective_chart_xor(builder: Any, locator: list[Any], validity: Any, *,
-                         multiply: FieldProduct = multiply_xor) -> None:
+def projective_chart_xor(
+    builder: Any, locator: list[Any], validity: Any, *, multiply: FieldProduct = multiply_xor
+) -> None:
     """Toggle validity using only locator coefficients, restoring them on return."""
     if len(locator) < 3 or not len(locator) % 2 or any(len(word) != 12 for word in locator):
         raise ValueError("projective chart test requires a monic odd-degree locator")
@@ -300,9 +372,16 @@ def projective_chart_xor(builder: Any, locator: list[Any], validity: Any, *,
     _toggle_half_remainder(builder, even, odd, multiply)
 
 
-def inverse_action(builder: Any, modulus: list[Any], divisor: list[Any], words: list[Any],
-                   remainder_degrees: tuple[int, ...], *, adjoint: bool = False,
-                   multiply: FieldProduct = multiply_xor) -> None:
+def inverse_action(
+    builder: Any,
+    modulus: list[Any],
+    divisor: list[Any],
+    words: list[Any],
+    remainder_degrees: tuple[int, ...],
+    *,
+    adjoint: bool = False,
+    multiply: FieldProduct = multiply_xor,
+) -> None:
     """Replace X by X/D mod A, or apply its inverse, for a supplied Euclidean degree chart.
 
     A and D are monic and only their lower coefficients are stored. X has
@@ -310,13 +389,22 @@ def inverse_action(builder: Any, modulus: list[Any], divisor: list[Any], words: 
     down to the constant gcd. The caller must establish the chart; no
     input-dependent routing is performed here. A and D are restored.
     """
-    _inverse_actions(builder, modulus, divisor, [words], remainder_degrees, multiply,
-                     adjoint=adjoint, raw_output=True)
+    _inverse_actions(
+        builder, modulus, divisor, [words], remainder_degrees, multiply, adjoint=adjoint, raw_output=True
+    )
 
 
-def _inverse_actions(builder: Any, modulus: list[Any], divisor: list[Any], banks: list[list[Any]],
-                     remainder_degrees: tuple[int, ...], multiply: FieldProduct, *,
-                     adjoint: bool, raw_output: bool = False) -> None:
+def _inverse_actions(
+    builder: Any,
+    modulus: list[Any],
+    divisor: list[Any],
+    banks: list[list[Any]],
+    remainder_degrees: tuple[int, ...],
+    multiply: FieldProduct,
+    *,
+    adjoint: bool,
+    raw_output: bool = False,
+) -> None:
     n, k = len(modulus), len(divisor)
     chart = (n, k, *remainder_degrees)
     if not 0 < k < n or any(len(words) != n for words in banks) or chart[-1] != 0:
@@ -335,7 +423,7 @@ def _inverse_actions(builder: Any, modulus: list[Any], divisor: list[Any], banks
                 _packed_divide(builder, x, d, multiply, adjoint=False)
 
         # Account for the implicit leading one of A before dividing its bank.
-        for source, target in zip(d, a[len(a) - degree:], strict=True):
+        for source, target in zip(d, a[len(a) - degree :], strict=True):
             builder.cx(source, target)
         _packed_divide(builder, a, d, multiply, adjoint=False)
         r = remainder_degrees[depth]
@@ -349,7 +437,7 @@ def _inverse_actions(builder: Any, modulus: list[Any], divisor: list[Any], banks
             _polynomial_basis(builder, d, payloads, multiply, to_polynomial=adjoint)
         _scale(builder, factor, remainder, payload if adjoint else [], multiply, undo=True)
         _packed_divide(builder, a, d, multiply, adjoint=True)
-        for source, target in zip(d, a[len(a) - degree:], strict=True):
+        for source, target in zip(d, a[len(a) - degree :], strict=True):
             builder.cx(source, target)
 
         for x in xs:
@@ -365,9 +453,17 @@ def _inverse_actions(builder: Any, modulus: list[Any], divisor: list[Any], banks
         _polynomial_basis(builder, modulus, banks, multiply, to_polynomial=True)
 
 
-def odd_forney_inplace(builder: Any, locator: list[Any], words: list[Any], half_chart: tuple[int, ...],
-                       *, adjoint: bool = False, multiply: FieldProduct = multiply_xor,
-                       projective: bool = False, validity: Any = None) -> None:
+def odd_forney_inplace(
+    builder: Any,
+    locator: list[Any],
+    words: list[Any],
+    half_chart: tuple[int, ...],
+    *,
+    adjoint: bool = False,
+    multiply: FieldProduct = multiply_xor,
+    projective: bool = False,
+    validity: Any = None,
+) -> None:
     """Apply the derivative inverse using only the monic locator and evaluator banks.
 
     This fixed odd-degree chart receives the degrees of E mod D and its
@@ -404,8 +500,9 @@ def odd_forney_inplace(builder: Any, locator: list[Any], words: list[Any], half_
     payloads = [words[:-1:2], words[1::2]]
     remainder, factor = even[:r], even[r]
     if projective:
-        _projective_action(builder, [*dh, None], [*remainder, factor], payloads, multiply,
-                           adjoint=adjoint, validity=validity)
+        _projective_action(
+            builder, [*dh, None], [*remainder, factor], payloads, multiply, adjoint=adjoint, validity=validity
+        )
     else:
         payload = words[:-1]
         _scale(builder, factor, remainder, [] if adjoint else payload, multiply, undo=False)

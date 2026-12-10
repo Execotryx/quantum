@@ -10,9 +10,17 @@ from .subtower import inverse_xor
 from .tower import multiply_xor
 
 
-def quotient_eea_digit(builder: Any, left_rows: list[list[Any]], right_rows: list[list[Any]],
-                       numerator_degree: int, shift: int, quotient: Any, zero: Any,
-                       *, adjoint: bool = False) -> None:
+def quotient_eea_digit(
+    builder: Any,
+    left_rows: list[list[Any]],
+    right_rows: list[list[Any]],
+    numerator_degree: int,
+    shift: int,
+    quotient: Any,
+    zero: Any,
+    *,
+    adjoint: bool = False,
+) -> None:
     """Apply/reverse one selected monomial division digit on R, A and B rows.
 
     All registers are disjoint. Forward quotient and zero flag start at zero.
@@ -24,8 +32,11 @@ def quotient_eea_digit(builder: Any, left_rows: list[list[Any]], right_rows: lis
     if len(left_rows) != 3 or len(right_rows) != 3 or len(quotient) != 12:
         raise ValueError("EEA digit needs remainder, A and B row pairs")
     width = len(left_rows[0])
-    if (width < 1 or not 0 <= shift <= numerator_degree < width
-            or any(len(row) != width for row in (*left_rows, *right_rows))):
+    if (
+        width < 1
+        or not 0 <= shift <= numerator_degree < width
+        or any(len(row) != width for row in (*left_rows, *right_rows))
+    ):
         raise ValueError("invalid EEA digit width or selected degrees")
     if any(len(word) != 12 for row in (*left_rows, *right_rows) for word in row):
         raise ValueError("EEA digit requires 12-bit field words")

@@ -24,8 +24,7 @@ def test_native_counter_round_and_reverse(project_root, monkeypatch, tmp_path):
     reverse = km.Circuit.from_file(str(tmp_path / "reverse/counter-round.kmb"))
     shots = 256
     rng = np.random.default_rng(4815)
-    values = {name: rng.integers(0, 1 << len(reg), size=shots)
-              for name, reg in forward.register_data.items()}
+    values = {name: rng.integers(0, 1 << len(reg), size=shots) for name, reg in forward.register_data.items()}
     values["sigma_0"] = rng.integers(1, 4096, size=shots)
     values["shifted_0"].fill(0)
     values["history"].fill(0)
@@ -35,14 +34,15 @@ def test_native_counter_round_and_reverse(project_root, monkeypatch, tmp_path):
     field = GF4096()
     for shot in range(0, shots, 8):
         tail = field.mul(int(values["sigma_1"][shot]), int(values["S1"][shot])) ^ field.mul(
-            int(values["sigma_2"][shot]), int(values["S0"][shot]))
+            int(values["sigma_2"][shot]), int(values["S0"][shot])
+        )
         values["S2"][shot] = field.div(tail, int(values["sigma_0"][shot]))
     expected = {name: words.copy() for name, words in values.items()}
     branches = {"zero": 0, "retain": 0, "replace": 0}
     for shot in range(shots):
         delta = 0
         for i in range(3):
-            delta ^= field.mul(int(values[f"sigma_{i}"][shot]), int(values[f"S{2-i}"][shot]))
+            delta ^= field.mul(int(values[f"sigma_{i}"][shot]), int(values[f"S{2 - i}"][shot]))
         replace = delta != 0 and signed[shot] >= 0
         branches["replace" if replace else "retain" if delta else "zero"] += 1
         alpha = field.mul(delta, int(values["sigma_0"][shot]))

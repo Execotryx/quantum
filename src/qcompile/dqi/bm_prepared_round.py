@@ -19,8 +19,9 @@ def _select_old_constant(builder: Any, sigma0: Any, template0: Any, replace: Any
         builder.ccx(replace, b, target)
 
 
-def routed_update_with_multiplier(builder: Any, sigma: list[Any], shifted_tau: list[Any],
-                                  delta: Any, replace: Any, *, adjoint: bool = False) -> None:
+def routed_update_with_multiplier(
+    builder: Any, sigma: list[Any], shifted_tau: list[Any], delta: Any, replace: Any, *, adjoint: bool = False
+) -> None:
     """Compute alpha=Delta*sigma0, route its inverse on replace, then clear it.
 
     All registers are disjoint. In forward inputs shifted_tau[0] is zero

@@ -26,8 +26,7 @@ def test_prepared_routed_update_and_reverse(project_root, monkeypatch, tmp_path)
     assert reverse.operation_statistics().num_toffoli_like == 558
     shots = 256
     rng = np.random.default_rng(5851)
-    values = {name: rng.integers(0, 1 << len(reg), size=shots)
-              for name, reg in forward.register_data.items()}
+    values = {name: rng.integers(0, 1 << len(reg), size=shots) for name, reg in forward.register_data.items()}
     values["sigma_0"] = rng.integers(1, 4096, size=shots)
     values["shifted_0"].fill(0)
     values["delta"][::8] = 0

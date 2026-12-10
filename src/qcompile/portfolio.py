@@ -30,7 +30,9 @@ def cost_product_ceiling(baselines: dict, target: int) -> Fraction:
     return prod(values, start=Fraction(1)) / (target * target * target)
 
 
-def clears_target(score: float, target: int, baselines: dict, costs: dict, *, inclusive: bool = False) -> bool:
+def clears_target(
+    score: float, target: int, baselines: dict, costs: dict, *, inclusive: bool = False
+) -> bool:
     """Check the exact cost-product inequality after the numeric score calculation."""
     if (inclusive and target != 35) or (not inclusive and score <= target):
         return False
@@ -63,7 +65,9 @@ def portfolio_target(record: dict) -> int:
         source = component.get("source_sha256")
         builds = component.get("build_receipt_sha256")
         if (
-            not isinstance(builds, list) or len(builds) != 2 or builds[0] == builds[1]
+            not isinstance(builds, list)
+            or len(builds) != 2
+            or builds[0] == builds[1]
             or not all(is_digest(digest) for digest in [source, *builds])
             or component.get("members") != component_hashes(members, name)
         ):
@@ -71,7 +75,9 @@ def portfolio_target(record: dict) -> int:
     return target
 
 
-def bind_lineage(path: Path, members: dict[str, str], *, minimum_score: int = 34, inclusive: bool = False) -> dict:
+def bind_lineage(
+    path: Path, members: dict[str, str], *, minimum_score: int = 34, inclusive: bool = False
+) -> dict:
     """Pin reviewed source manifests and build receipts to the supplied member hashes."""
     if minimum_score not in VERSIONED_FORMATS or (inclusive and minimum_score != 35):
         raise ValueError("Unsupported portfolio registration or score target")
@@ -81,8 +87,10 @@ def bind_lineage(path: Path, members: dict[str, str], *, minimum_score: int = 34
     components = {}
     for name, declaration in declarations.items():
         if (
-            not isinstance(declaration, dict) or not isinstance(declaration.get("source"), str)
-            or not isinstance(declaration.get("builds"), list) or len(declaration["builds"]) != 2
+            not isinstance(declaration, dict)
+            or not isinstance(declaration.get("source"), str)
+            or not isinstance(declaration.get("builds"), list)
+            or len(declaration["builds"]) != 2
             or any(not isinstance(build, str) for build in declaration["builds"])
         ):
             raise ValueError(f"{name} requires a source manifest and two build receipts")
@@ -103,7 +111,10 @@ def bind_lineage(path: Path, members: dict[str, str], *, minimum_score: int = 34
             "build_receipt_sha256": receipts,
             "members": expected,
         }
-    binding = {"format": AT_LEAST_35 if inclusive else VERSIONED_FORMATS[minimum_score],
-               "minimum_score": minimum_score, "components": components}
+    binding = {
+        "format": AT_LEAST_35 if inclusive else VERSIONED_FORMATS[minimum_score],
+        "minimum_score": minimum_score,
+        "components": components,
+    }
     portfolio_target({**binding, "artifact_hashes": members})
     return binding

@@ -60,8 +60,9 @@ def direct_scan(builder: Any, field: Any, locator: list[Any], omega: list[Any], 
         builder.free(register)
 
 
-def evaluator_and_scan(builder: Any, field: Any, locator: list[Any],
-                       syndromes: list[Any], masks: list[Any]) -> None:
+def evaluator_and_scan(
+    builder: Any, field: Any, locator: list[Any], syndromes: list[Any], masks: list[Any]
+) -> None:
     """Construct evaluator, run exact direct scan, and uncompute evaluator."""
     if not locator or len(syndromes) < len(locator) - 1:
         raise ValueError("invalid locator or syndrome shape")
@@ -73,8 +74,9 @@ def evaluator_and_scan(builder: Any, field: Any, locator: list[Any],
         builder.free(word)
 
 
-def inplace_evaluator_and_scan(builder: Any, field: Any, locator: list[Any],
-                               syndromes: list[Any], masks: list[Any]) -> None:
+def inplace_evaluator_and_scan(
+    builder: Any, field: Any, locator: list[Any], syndromes: list[Any], masks: list[Any]
+) -> None:
     """Use the first syndrome words as scan workspace, then restore them."""
     count = len(locator) - 1
     if not 1 <= count <= min(len(syndromes), 35):

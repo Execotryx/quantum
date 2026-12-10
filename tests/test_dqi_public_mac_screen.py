@@ -17,8 +17,13 @@ def test_suffix_packing_matches_exhaustive_windows():
         gates = []
         for _ in range(12):
             a, b = rng.sample(range(1, 16), 2)
-            d = rng.choice([wire for wire in range(1, 16)
-                            if not ((a & wire).bit_count() & 1 or (b & wire).bit_count() & 1)])
+            d = rng.choice(
+                [
+                    wire
+                    for wire in range(1, 16)
+                    if not ((a & wire).bit_count() & 1 or (b & wire).bit_count() & 1)
+                ]
+            )
             gates.append((a, b, d))
 
         accumulation = Accumulations(field_width=1, replacement_gates=2)
@@ -31,8 +36,11 @@ def test_suffix_packing_matches_exhaustive_windows():
                 terms = gates[start:stop]
                 controls = binary_span([v for a, b, _ in terms for v in (a, b)])
                 directions = binary_span([d for _, _, d in terms])
-                if (len(controls) <= 4 and len(directions) <= 2
-                        and all((v & d).bit_count() % 2 == 0 for v in controls for d in directions)):
+                if (
+                    len(controls) <= 4
+                    and len(directions) <= 2
+                    and all((v & d).bit_count() % 2 == 0 for v in controls for d in directions)
+                ):
                     earliest = min(earliest, start)
                     gain = max(gain, best[start] + stop - start - 2)
             best.append(gain)

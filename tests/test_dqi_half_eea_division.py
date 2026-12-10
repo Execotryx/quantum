@@ -26,8 +26,7 @@ def test_native_two_digit_division_and_reverse(project_root, monkeypatch, tmp_pa
     assert reverse.operation_statistics().num_toffoli_like == 1242
     shots = 128
     rng = np.random.default_rng(3264)
-    values = {name: rng.integers(0, 1 << len(reg), size=shots)
-              for name, reg in forward.register_data.items()}
+    values = {name: rng.integers(0, 1 << len(reg), size=shots) for name, reg in forward.register_data.items()}
     for name in ("quotient_0", "quotient_1", "zero"):
         values[name].fill(0)
     for row in range(3):
@@ -93,8 +92,7 @@ def test_native_three_digit_constant_divisor(project_root, monkeypatch, tmp_path
     assert reverse.operation_statistics().num_toffoli_like == 1458
     shots = 64
     rng = np.random.default_rng(9017)
-    values = {name: rng.integers(0, 1 << len(reg), size=shots)
-              for name, reg in forward.register_data.items()}
+    values = {name: rng.integers(0, 1 << len(reg), size=shots) for name, reg in forward.register_data.items()}
     for name in ("quotient_0", "quotient_1", "quotient_2", "zero"):
         values[name].fill(0)
     for row in range(3):

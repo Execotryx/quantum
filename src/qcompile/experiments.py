@@ -60,7 +60,7 @@ def screen_outcome(
         return "no_go"
     if len(objectives) >= 4:
         window = max(2, (len(objectives) + 3) // 4)
-        before = min(objectives[:len(objectives) - window + 1])
+        before = min(objectives[: len(objectives) - window + 1])
         relative_gain = (before - best) / before
         if relative_gain < 0.001 and best > 2 * threshold:
             return "no_go"
@@ -195,7 +195,8 @@ class CandidateStore:
             for name, item in record["artifacts"].items()
         }
         if (
-            identity(frozen) != record["id"] or record["id"] != candidate_id
+            identity(frozen) != record["id"]
+            or record["id"] != candidate_id
             or hashes(record["artifacts"]) != record["artifact_hashes"]
             or actual_sources != record["artifact_sources"]
         ):
@@ -256,7 +257,8 @@ class CandidateStore:
                     coverage = registered_coverage(record)
                     hybrid = coverage is not None or bool(record["config"].get("hybrid_archive_sha256"))
                     full_hybrid = (
-                        hybrid and evidence.get("tier") == "full"
+                        hybrid
+                        and evidence.get("tier") == "full"
                         and has_full_hybrid_coverage(evidence, coverage)
                     )
                     if (
@@ -357,10 +359,13 @@ class CandidateStore:
     def _standalone_invsqrt(record, protocol):
         scope = protocol["standalone_invsqrt"]
         if registered_coverage(record) is None or protocol.get("benchmark") != "invsqrt":
-            raise ValidationError("standalone review applies only to a candidate-v1 inverse-square-root confirmation")
+            raise ValidationError(
+                "standalone review applies only to a candidate-v1 inverse-square-root confirmation"
+            )
         read_confirmation_backend(protocol)
         review = review_invsqrt_confirmation(
-            Path(scope["directory"]), record["artifact_hashes"]["invsqrt.kmb"],
+            Path(scope["directory"]),
+            record["artifact_hashes"]["invsqrt.kmb"],
             protocol["backend_inventory"]["sha256"],
         )
         if (
@@ -378,7 +383,9 @@ class CandidateStore:
         parent_id = binding.get("candidate_id")
         changed = generated_benchmarks(record)
         if not isinstance(parent_id, str) or parent_id == record["id"] or not changed:
-            raise BlockedError("candidate release requires changed components and a distinct certified parent")
+            raise BlockedError(
+                "candidate release requires changed components and a distinct certified parent"
+            )
         parent = self.get(parent_id)
         anchor_path = self._path(parent_id).with_name("local-certificate.json")
         if not anchor_path.is_file():
@@ -392,8 +399,12 @@ class CandidateStore:
         if (
             parent["state"] not in ("release_selected", "remote_accepted")
             or anchor["candidate_id"] != parent_id
-            or any(anchor.get(key) != binding.get(key) for key in ("zip_sha256", "certificate_sha256", "backend_hash"))
-            or parent["contract_hash"] != record["contract_hash"] or anchor["contract_hash"] != record["contract_hash"]
+            or any(
+                anchor.get(key) != binding.get(key)
+                for key in ("zip_sha256", "certificate_sha256", "backend_hash")
+            )
+            or parent["contract_hash"] != record["contract_hash"]
+            or anchor["contract_hash"] != record["contract_hash"]
             or anchor["dependency_lock_sha256"] != record["environment"]["dependency_lock_sha256"]
             or certificate["artifact_hashes"] != parent["artifact_hashes"]
             or verification.get("artifact_hashes") != parent["artifact_hashes"]
@@ -575,10 +586,14 @@ class CandidateStore:
             if development.is_file():
                 reserved = read_json(development).get(seed["salt"])
                 if reserved is not None and not (
-                    isinstance(reserved, dict) and reserved.get("role") == "confirmation"
-                    and benchmark == "dqi" and reserved.get("component_hashes") == binding["component_hashes"]
+                    isinstance(reserved, dict)
+                    and reserved.get("role") == "confirmation"
+                    and benchmark == "dqi"
+                    and reserved.get("component_hashes") == binding["component_hashes"]
                 ):
-                    raise ValidationError("salt is registered for development or reserved for another component")
+                    raise ValidationError(
+                        "salt is registered for development or reserved for another component"
+                    )
             ledger_path = self.root / "confirmation-ledger.json"
             ledger = self._ledger()
             # Salt identifies the challenge material, even if renamed with a new distribution label.
@@ -650,14 +665,20 @@ class CandidateStore:
                 )
             ):
                 raise ValidationError("confirmation receipt differs from its registered benchmark or runtime")
-            if coverage is not None and benchmark == "dqi" and (
-                evidence.get("benchmark") != benchmark
-                or evidence.get("backend_hash") != protocol["backend_hash"]
-                or evidence.get("component_hashes") != confirmation["component_hashes"]
-                or raw.get("circuit_sha256") != confirmation["component_hashes"]["dqi.kmb"]
-                or observed != dqi_observed(raw, coverage["dqi"])
+            if (
+                coverage is not None
+                and benchmark == "dqi"
+                and (
+                    evidence.get("benchmark") != benchmark
+                    or evidence.get("backend_hash") != protocol["backend_hash"]
+                    or evidence.get("component_hashes") != confirmation["component_hashes"]
+                    or raw.get("circuit_sha256") != confirmation["component_hashes"]["dqi.kmb"]
+                    or observed != dqi_observed(raw, coverage["dqi"])
+                )
             ):
-                raise ValidationError("DQI confirmation receipt differs from its registered benchmark or runtime")
+                raise ValidationError(
+                    "DQI confirmation receipt differs from its registered benchmark or runtime"
+                )
             if coverage is not None:
                 if "standalone_invsqrt" in protocol:
                     if (
@@ -665,10 +686,13 @@ class CandidateStore:
                         or evidence.get("tier") != "full"
                         or raw != self._standalone_invsqrt(record, protocol)
                     ):
-                        raise ValidationError("candidate confirmation requires the bound standalone inverse-square-root receipt")
+                        raise ValidationError(
+                            "candidate confirmation requires the bound standalone inverse-square-root receipt"
+                        )
                 elif (
                     evidence.get("tier") != "full"
-                    or raw != (evidence.get("official_results") or {}).get("raw_verifier_results", {}).get(benchmark)
+                    or raw
+                    != (evidence.get("official_results") or {}).get("raw_verifier_results", {}).get(benchmark)
                     or not has_full_hybrid_coverage(evidence, coverage)
                 ):
                     raise ValidationError("candidate confirmation requires the bound full metric receipt")

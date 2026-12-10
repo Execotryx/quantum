@@ -33,7 +33,9 @@ def test_pinned_deflate_builds_are_deterministic(tmp_path, artifact_set):
     assert a.read_bytes() == b.read_bytes()
     with zipfile.ZipFile(a) as archive:
         assert archive.namelist() == sorted(files)
-        assert all(info.compress_type == zipfile.ZIP_DEFLATED and not info.extra for info in archive.infolist())
+        assert all(
+            info.compress_type == zipfile.ZIP_DEFLATED and not info.extra for info in archive.infolist()
+        )
     assert extract_archive(a, tmp_path / "extract", expected=hashes(artifact_set)) == hashes(artifact_set)
 
 

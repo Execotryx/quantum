@@ -66,7 +66,9 @@ def fail_fast_observed(
 
 
 def review_invsqrt_confirmation(
-    directory: Path, artifact_sha256: str, backend_inventory_sha256: str,
+    directory: Path,
+    artifact_sha256: str,
+    backend_inventory_sha256: str,
 ) -> dict[str, Any]:
     """Review full standalone receipts against the original frozen screen."""
     screen_path = directory / "screen-registration.json"
@@ -75,11 +77,14 @@ def review_invsqrt_confirmation(
     environment = screen["environment"]
     n = FAIL_FAST["invsqrt"]
     if (
-        environment.get("dirty") is not False or not environment.get("source_revision")
+        environment.get("dirty") is not False
+        or not environment.get("source_revision")
         or screen["inputs"].get("vendor/backend.json") != backend_inventory_sha256
         or screen["driver_sha256"] != sha256(directory / "campaign.py")
-        or screen["candidate_sha256"] != artifact_sha256 or screen["expected_shots"] != n
-        or decision["status"] != "go" or decision["winner_sha256"] != artifact_sha256
+        or screen["candidate_sha256"] != artifact_sha256
+        or screen["expected_shots"] != n
+        or decision["status"] != "go"
+        or decision["winner_sha256"] != artifact_sha256
         or decision["registration_sha256"] != sha256(screen_path)
         or decision["limit"] > 0.95 * screen["control_cost"]
         or not 0 < decision["cost"] <= decision["limit"]
@@ -96,14 +101,20 @@ def review_invsqrt_confirmation(
         registration, raw, receipt = (read_json(p) for p in (registration_path, raw_path, receipt_path))
         salt = registration["salt"]
         if (
-            registration["role"] != role or registration["artifact_sha256"] != artifact_sha256
-            or registration["decision_sha256"] != decision_sha or registration["expected_shots"] != n
+            registration["role"] != role
+            or registration["artifact_sha256"] != artifact_sha256
+            or registration["decision_sha256"] != decision_sha
+            or registration["expected_shots"] != n
             or registration["source_revision"] != environment["source_revision"]
             or registration["preceding_full_sha256"] != previous_full
-            or not isinstance(salt, str) or len(salt) < 32 or salt in salts
+            or not isinstance(salt, str)
+            or len(salt) < 32
+            or salt in salts
             or receipt["registration_sha256"] != sha256(registration_path)
-            or receipt["raw_sha256"] != sha256(raw_path) or receipt["result"] != raw
-            or raw["circuit_sha256"] != artifact_sha256 or raw["score"] != decision["cost"]
+            or receipt["raw_sha256"] != sha256(raw_path)
+            or receipt["result"] != raw
+            or raw["circuit_sha256"] != artifact_sha256
+            or raw["score"] != decision["cost"]
             or not 0 <= raw["worst_error_over_tolerance"] <= 0.90
         ):
             raise ValidationError(f"standalone {role} receipt differs from the frozen screen")
@@ -117,24 +128,30 @@ def review_invsqrt_confirmation(
 def dqi_observed(raw: dict[str, Any], expected: int) -> dict[str, int]:
     n, value, phase = (raw.get(key) for key in ("verified_shots", "value_errors", "phase_errors"))
     if (
-        raw.get("status") != "PASS" or type(n) is not int or n != expected
-        or type(value) is not int or type(phase) is not int
-        or min(value, phase) < 0 or value + phase > n
+        raw.get("status") != "PASS"
+        or type(n) is not int
+        or n != expected
+        or type(value) is not int
+        or type(phase) is not int
+        or min(value, phase) < 0
+        or value + phase > n
     ):
         raise ValidationError("confirmation requires complete DQI counters")
     return {"n": n, "k": value + phase}
 
 
 def dqi_counts(raw: dict[str, Any]) -> dict[str, Any]:
-    return {name: raw.get(name) for name in ("circuit_sha256", "verified_shots", "value_errors", "phase_errors")}
+    return {
+        name: raw.get(name) for name in ("circuit_sha256", "verified_shots", "value_errors", "phase_errors")
+    }
 
 
-def has_full_hybrid_coverage(
-    report: dict[str, Any], coverage: dict[str, int] | None = None
-) -> bool:
+def has_full_hybrid_coverage(report: dict[str, Any], coverage: dict[str, int] | None = None) -> bool:
     results = report.get("official_results") or {}
     expected = coverage or HYBRID_COVERAGE
-    if results.get("coverage_counts") != {name: {"completed": n, "expected": n} for name, n in expected.items()}:
+    if results.get("coverage_counts") != {
+        name: {"completed": n, "expected": n} for name, n in expected.items()
+    }:
         return False
     if coverage is not None:
         raw = results.get("raw_verifier_results") or {}

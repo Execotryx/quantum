@@ -80,8 +80,9 @@ def bezout_reciprocal(locator: list[int], field: Any) -> Bezout:
     return Bezout(tuple(even), tuple(odd), tuple(a), tuple(b), tuple(quotients), gcd, tuple(reciprocal))
 
 
-def reverse_remainders(gcd: int, quotients: tuple[tuple[int, ...], ...],
-                       field: Any) -> tuple[list[int], list[int]]:
+def reverse_remainders(
+    gcd: int, quotients: tuple[tuple[int, ...], ...], field: Any
+) -> tuple[list[int], list[int]]:
     """Reverse Euclidean remainders using every saved quotient exactly."""
     previous, current = [gcd], [0]
     for quotient in reversed(quotients):

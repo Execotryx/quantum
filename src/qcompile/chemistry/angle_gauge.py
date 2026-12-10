@@ -24,8 +24,13 @@ def recode_cosine_signs(
     table, requested = np.asarray(words), np.asarray(cosine_negative)
     if type(brot) is not int or not 2 <= brot <= 52:
         raise ValueError("The angle gauge requires between 2 and 52 bits")
-    if (table.ndim != 2 or not all(table.shape) or table.dtype.kind not in "iu"
-            or requested.shape != table.shape or requested.dtype.kind != "b"):
+    if (
+        table.ndim != 2
+        or not all(table.shape)
+        or table.dtype.kind not in "iu"
+        or requested.shape != table.shape
+        or requested.dtype.kind != "b"
+    ):
         raise ValueError("Expected integer word rows and a matching Boolean marker table")
     turn = 1 << brot
     if np.any((table < 0) | (table >= turn)):

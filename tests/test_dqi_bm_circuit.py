@@ -25,8 +25,7 @@ def test_native_routed_shared_update_and_adjoint(project_root, monkeypatch, tmp_
     assert forward.operation_statistics().num_toffoli_like == 198
     shots = 128
     rng = np.random.default_rng(3552)
-    values = {name: rng.integers(0, 1 << len(reg), size=shots)
-              for name, reg in forward.register_data.items()}
+    values = {name: rng.integers(0, 1 << len(reg), size=shots) for name, reg in forward.register_data.items()}
     values["branch"] = np.arange(shots) % 2
     expected = {name: words.copy() for name, words in values.items()}
     field = GF4096()

@@ -28,10 +28,14 @@ def test_screen_rejects_missing_degree_and_counts_three_distinct_classes() -> No
     labels = ("q0", "q1", "q2")
     assert not fit_phase(labels, 2, full, 0xFF, full, 0xFF, "target")["sample_expression_exists"]
     assert fit_phase(labels, 3, full, 0xFF, full, 0xFF, "target")["full_domain_mismatches"] == 0
-    counts = max_classes(np.array([1, 1, 1, 1, 2], dtype=np.uint64),
-                         np.array([0, 0, 1, 2, 1], dtype=np.uint64), 2)
-    assert counts == {"max_classes_per_key": 3, "keys_requiring_more_than_one_bit": 1,
-                      "keys_with_conflicting_classes": 1}
+    counts = max_classes(
+        np.array([1, 1, 1, 1, 2], dtype=np.uint64), np.array([0, 0, 1, 2, 1], dtype=np.uint64), 2
+    )
+    assert counts == {
+        "max_classes_per_key": 3,
+        "keys_requiring_more_than_one_bit": 1,
+        "keys_with_conflicting_classes": 1,
+    }
 
 
 def test_measurement_atom_is_tracked_through_products_and_reversed_guards() -> None:

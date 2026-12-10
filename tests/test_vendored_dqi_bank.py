@@ -32,30 +32,62 @@ def test_bank_rechecks_registered_full_draws(monkeypatch, tmp_path, project_root
     write_json(backend, settings)
     registration = tmp_path / "salts.json"
     salts = [f"{i:064x}" for i in range(8)]
-    write_json(registration, {
-        "backend_inventory_sha256": bank.backend_pin(settings), "salts": salts, "shots": bank.SHOTS,
-        "candidates": {"d4": {"artifact": str(artifact), "sha256": digest, "build_receipts": build_receipts}},
-    })
+    write_json(
+        registration,
+        {
+            "backend_inventory_sha256": bank.backend_pin(settings),
+            "salts": salts,
+            "shots": bank.SHOTS,
+            "candidates": {
+                "d4": {"artifact": str(artifact), "sha256": digest, "build_receipts": build_receipts}
+            },
+        },
+    )
     pin = sha256(registration)
     run = tmp_path / "run"
     result = {
-        "status": "PASS", "circuit_sha256": digest, "verified_shots": bank.SHOTS,
-        "value_errors": 0, "phase_errors": 0, "log2_delta": -128,
-        "num_qubits": 897, "toffoli_count": 430_000.0,
+        "status": "PASS",
+        "circuit_sha256": digest,
+        "verified_shots": bank.SHOTS,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "log2_delta": -128,
+        "num_qubits": 897,
+        "toffoli_count": 430_000.0,
     }
     for i, salt in enumerate(salts, 1):
-        write_json(run / f"d4/s{i}.json", {
-            "candidate": "d4", "registration_sha256": pin, "salt": salt, "result": result,
-        })
+        write_json(
+            run / f"d4/s{i}.json",
+            {
+                "candidate": "d4",
+                "registration_sha256": pin,
+                "salt": salt,
+                "result": result,
+            },
+        )
     price = bank.pooled_price([result] * 8, api)
     ratio = bank.REFERENCE / price["cost"]
     zero = result["num_qubits"] ** 2 * result["toffoli_count"]
-    write_json(run / "decision.json", {
-        "status": "go", "banked": True, "selected": "d4", "sha256": digest,
-        "registration_sha256": pin, "pooled_ratio": ratio, "stage2": [{
-            **price, "candidate": "d4", "qubits": 897, "mean_toffolis": 430_000.0, "zero_failure_cost": zero,
-        }],
-    })
+    write_json(
+        run / "decision.json",
+        {
+            "status": "go",
+            "banked": True,
+            "selected": "d4",
+            "sha256": digest,
+            "registration_sha256": pin,
+            "pooled_ratio": ratio,
+            "stage2": [
+                {
+                    **price,
+                    "candidate": "d4",
+                    "qubits": 897,
+                    "mean_toffolis": 430_000.0,
+                    "zero_failure_cost": zero,
+                }
+            ],
+        },
+    )
     destination = tmp_path / "member.json"
     bank.bank(registration, backend, run, destination)
     assert read_json(destination)["sha256"] == digest

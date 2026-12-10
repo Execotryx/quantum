@@ -11,9 +11,11 @@ from qcompile.dqi.field import GF4096
 
 
 @pytest.mark.official
-@pytest.mark.parametrize(("degree", "rank", "clean"),
-                         [(d, 54, False) for d in (1, 2, 3, 5, 6, 11, 35)]
-                         + [(35, 42, False), (1, 54, True), (6, 54, True), (35, 42, True)])
+@pytest.mark.parametrize(
+    ("degree", "rank", "clean"),
+    [(d, 54, False) for d in (1, 2, 3, 5, 6, 11, 35)]
+    + [(35, 42, False), (1, 54, True), (6, 54, True), (35, 42, True)],
+)
 def test_native_quotient_product_and_cleanup(project_root, monkeypatch, tmp_path, degree, rank, clean):
     if not sys.platform.startswith("linux") or not (project_root / "vendor/backend.json").is_file():
         pytest.skip("pinned native Linux backend required")

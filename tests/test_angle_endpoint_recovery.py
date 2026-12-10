@@ -15,7 +15,9 @@ from qcompile.chemistry.endpoint_recovery import (
 
 
 def planes(states: tuple[int, ...], width: int) -> tuple[int, ...]:
-    return tuple(sum((value >> bit & 1) << index for index, value in enumerate(states)) for bit in range(width))
+    return tuple(
+        sum((value >> bit & 1) << index for index, value in enumerate(states)) for bit in range(width)
+    )
 
 
 def test_refinement_combines_sample_relations_that_fail_individually():

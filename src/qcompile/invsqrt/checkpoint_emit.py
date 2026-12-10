@@ -6,32 +6,60 @@ from typing import Any
 from .rounded_product import add_with_borrowed_carry
 
 SQUARE_ROWS_5 = (
-    ((0,), 0), ((1,), 2), ((2,), 4), ((0, 1), 2), ((0, 2), 3),
-    ((1, 2), 4), ((0, 3), 4), ((1, 3), 5), ((2, 3), 6), ((0, 4), 5),
-    ((3,), 6), ((1, 4), 6), ((2, 4), 7), ((4,), 8), ((3, 4), 8),
+    ((0,), 0),
+    ((1,), 2),
+    ((2,), 4),
+    ((0, 1), 2),
+    ((0, 2), 3),
+    ((1, 2), 4),
+    ((0, 3), 4),
+    ((1, 3), 5),
+    ((2, 3), 6),
+    ((0, 4), 5),
+    ((3,), 6),
+    ((1, 4), 6),
+    ((2, 4), 7),
+    ((4,), 8),
+    ((3, 4), 8),
 )
 SQUARE_ROWS_4 = (
-    ((0,), 0), ((1,), 2), ((0, 1), 2), ((0, 2), 3), ((1, 2), 4),
-    ((2,), 4), ((0, 3), 4), ((1, 3), 5), ((3,), 6), ((2, 3), 6),
+    ((0,), 0),
+    ((1,), 2),
+    ((0, 1), 2),
+    ((0, 2), 3),
+    ((1, 2), 4),
+    ((2,), 4),
+    ((0, 3), 4),
+    ((1, 3), 5),
+    ((3,), 6),
+    ((2, 3), 6),
 )
 
 
-def odd_product_in_place(builder: Any, high: Any, low_extended: Any, carry: Any, dirty: Any,
-                         *, inverse: bool = False) -> None:
+def odd_product_in_place(
+    builder: Any, high: Any, low_extended: Any, carry: Any, dirty: Any, *, inverse: bool = False
+) -> None:
     """Map b to (2h+1)b using eleven low/output wires and disjoint workspace."""
     top = 9 - len(high)
     if len(high) not in (4, 5) or len(low_extended) != 11 or len(carry) != 2 or len(dirty) < top + 1:
         raise ValueError("Invalid high, low, carry, or dirty register width for the odd product")
     # The top row writes into clean padding on entry, so it needs no ripple.
     if not inverse:
-        builder.init_and(low_extended[top], high, low_extended[top + 1:10])
+        builder.init_and(low_extended[top], high, low_extended[top + 1 : 10])
     # Descending rows touch only higher bits. The active low bit still
     # holds the original control, including during the reversed traversal.
-    for bit in (range(top) if inverse else range(top - 1, -1, -1)):
-        add_with_borrowed_carry(builder, high, low_extended[bit + 1:], carry, control=low_extended[bit],
-                                subtract=inverse, dirty=dirty)
+    for bit in range(top) if inverse else range(top - 1, -1, -1):
+        add_with_borrowed_carry(
+            builder,
+            high,
+            low_extended[bit + 1 :],
+            carry,
+            control=low_extended[bit],
+            subtract=inverse,
+            dirty=dirty,
+        )
     if inverse:
-        builder.del_and(low_extended[top], high, low_extended[top + 1:10])
+        builder.del_and(low_extended[top], high, low_extended[top + 1 : 10])
 
 
 def _toggle(builder: Any, controls: list[Any], target: Any, clean: Any, dirty: Any) -> None:
@@ -46,7 +74,7 @@ def _toggle(builder: Any, controls: list[Any], target: Any, clean: Any, dirty: A
         _toggle(builder, [clean[0], *controls[2:]], target, clean[1:], dirty)
         builder.del_and(first, second, clean[0])
     else:
-        chain = dirty[:count - 2]
+        chain = dirty[: count - 2]
 
         def cascade() -> None:
             for i in reversed(range(1, len(chain))):
@@ -106,7 +134,7 @@ def add_curvature_square(builder: Any, high: Any, product: Any, dirty: Any, *, i
     for controls, shift in rows:
         ceiling += 1 << shift
         schedule.append((controls, shift, ceiling.bit_length()))
-    for controls, shift, width in (reversed(schedule) if inverse else schedule):
+    for controls, shift, width in reversed(schedule) if inverse else schedule:
         target = word[shift:width]
         if inverse:
             builder.x(target)

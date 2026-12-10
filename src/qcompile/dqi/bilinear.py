@@ -24,8 +24,9 @@ def erase_product(builder: Any, left: Any, right: Any, product: Any) -> None:
     erase_product_tensor(builder, left, right, product, product_tensor())
 
 
-def erase_product_tensor(builder: Any, left: Any, right: Any, product: Any,
-                         tensor: tuple[tuple[int, ...], ...]) -> None:
+def erase_product_tensor(
+    builder: Any, left: Any, right: Any, product: Any, tensor: tuple[tuple[int, ...], ...]
+) -> None:
     """Erase a fresh bilinear product using its basis-pair output tensor."""
     if len(tensor) != len(left) or any(len(row) != len(right) for row in tensor):
         raise ValueError("product tensor dimensions do not match input registers")

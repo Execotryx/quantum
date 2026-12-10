@@ -33,11 +33,14 @@ def test_portfolio_binds_two_builds_and_each_component(tmp_path):
         receipts = []
         for build in range(2):
             receipt = tmp_path / f"{name}-build-{build}.json"
-            write_json(receipt, {
-                "build": build,
-                "source_sha256": sha256(source),
-                "members": component_hashes(members, name),
-            })
+            write_json(
+                receipt,
+                {
+                    "build": build,
+                    "source_sha256": sha256(source),
+                    "members": component_hashes(members, name),
+                },
+            )
             receipts.append(receipt.name)
         declaration[name] = {"source": source.name, "builds": receipts}
     lineage = tmp_path / "lineage.json"
@@ -51,14 +54,22 @@ def test_portfolio_binds_two_builds_and_each_component(tmp_path):
         successor = {"artifact_hashes": members, **bind_lineage(lineage, members, minimum_score=target)}
         assert successor["format"] == version
         assert portfolio_target(successor) == target
-    inclusive = {"artifact_hashes": members, **bind_lineage(lineage, members, minimum_score=35, inclusive=True)}
+    inclusive = {
+        "artifact_hashes": members,
+        **bind_lineage(lineage, members, minimum_score=35, inclusive=True),
+    }
     assert inclusive["format"] == AT_LEAST_35
     assert portfolio_target(inclusive) == 35
     with pytest.raises(ValueError, match="score target"):
         portfolio_target({**inclusive, "minimum_score": 36})
 
-    for key, value in (("minimum_score", 20), ("minimum_score", 35), ("minimum_score", 36),
-                       ("format", "portfolio-v999"), ("components", {})):
+    for key, value in (
+        ("minimum_score", 20),
+        ("minimum_score", 35),
+        ("minimum_score", 36),
+        ("format", "portfolio-v999"),
+        ("components", {}),
+    ):
         altered = {**record, key: value}
         with pytest.raises(ValueError):
             portfolio_target(altered)
@@ -143,11 +154,14 @@ def test_comparison_storage_retry_keeps_raw_failure_and_development_salt(project
     write_json(backend, {"metric_sha256": "m"})
     registration = tmp_path / "registration.json"
     salt = "d" * 64
-    write_json(registration, {
-        "public_comparison": {"archive_sha256": sha256(archive), "member_sha256": members},
-        "development_salt": salt,
-        "metric_sha256": "m",
-    })
+    write_json(
+        registration,
+        {
+            "public_comparison": {"archive_sha256": sha256(archive), "member_sha256": members},
+            "development_salt": salt,
+            "metric_sha256": "m",
+        },
+    )
     contract = SimpleNamespace(hash="c", require_ready=lambda _root: None)
     monkeypatch.setattr(comparison, "load_contract", lambda _path: contract)
     monkeypatch.setattr(preflight, "validate_backend", lambda _backend: None)
@@ -185,9 +199,11 @@ def test_comparison_storage_retry_keeps_raw_failure_and_development_salt(project
             comparison.retry_link(failure, {**attempt, **changed})
 
     monkeypatch.setenv("TMPDIR", str(repaired_scratch))
-    monkeypatch.setattr(comparison, "manifest", lambda *_args, **_kwargs: {
-        name: {"sha256": digest} for name, digest in members.items()
-    })
+    monkeypatch.setattr(
+        comparison,
+        "manifest",
+        lambda *_args, **_kwargs: {name: {"sha256": digest} for name, digest in members.items()},
+    )
 
     def benchmark(_members, _contract, tier, seed, *_args, **_kwargs):
         assert tier == "full"
@@ -211,7 +227,9 @@ def test_comparison_storage_retry_keeps_raw_failure_and_development_salt(project
     assert not (retry / "comparison.json").exists()
 
 
-@pytest.mark.parametrize("minimum_score,version", [(34, ABOVE_34), (35, ABOVE_35), (36, ABOVE_36), (35, AT_LEAST_35)])
+@pytest.mark.parametrize(
+    "minimum_score,version", [(34, ABOVE_34), (35, ABOVE_35), (36, ABOVE_36), (35, AT_LEAST_35)]
+)
 @pytest.mark.parametrize("margin", [-1, 0, 1])
 def test_certificate_requires_both_role_scores_to_meet_registered_target(
     project_root, tmp_path, monkeypatch, minimum_score, version, margin
@@ -220,54 +238,97 @@ def test_certificate_requires_both_role_scores_to_meet_registered_target(
     audit = import_module("dqi_aggregate_audit").audit
     archive = tmp_path / "test.zip"
     archive.write_bytes(b"synthetic archive for the report audit only")
-    members = {"invsqrt.kmb": "1" * 64, "dqi.kmb": "2" * 64,
-               "dfthcsos/submission.npz": "3" * 64, "dfthcsos/angle_k_0.kmb": "4" * 64}
+    members = {
+        "invsqrt.kmb": "1" * 64,
+        "dqi.kmb": "2" * 64,
+        "dfthcsos/submission.npz": "3" * 64,
+        "dfthcsos/angle_k_0.kmb": "4" * 64,
+    }
     coverage = {**HYBRID_COVERAGE, "dfthcsos": (76 + 9 * 127) * 64}
     preflight = tmp_path / "preflight.json"
-    shape = {"archive_sha256": sha256(archive), "members": members, "metric_sha256": "m",
-             "checks": {"dfthcsos": {"shape": [9, 127, 46]}},
-             "expected_full_coverage": coverage}
+    shape = {
+        "archive_sha256": sha256(archive),
+        "members": members,
+        "metric_sha256": "m",
+        "checks": {"dfthcsos": {"shape": [9, 127, 46]}},
+        "expected_full_coverage": coverage,
+    }
     write_json(preflight, shape)
     registration = tmp_path / "registration.json"
     salts = {"metric": "metric", "confirmation": "confirmation"}
-    write_json(registration, {
-        "format": version, "minimum_score": minimum_score,
-        "archive_sha256": shape["archive_sha256"], "metric_sha256": "m",
-        "artifact_hashes": members, "salts": salts,
-        "baseline_costs": dict.fromkeys(BENCHMARKS, minimum_score),
-        "components": {
-            name: {"source_sha256": "a" * 64, "build_receipt_sha256": ["b" * 64, "c" * 64],
-                   "members": component_hashes(members, name)}
-            for name in BENCHMARKS
+    write_json(
+        registration,
+        {
+            "format": version,
+            "minimum_score": minimum_score,
+            "archive_sha256": shape["archive_sha256"],
+            "metric_sha256": "m",
+            "artifact_hashes": members,
+            "salts": salts,
+            "baseline_costs": dict.fromkeys(BENCHMARKS, minimum_score),
+            "components": {
+                name: {
+                    "source_sha256": "a" * 64,
+                    "build_receipt_sha256": ["b" * 64, "c" * 64],
+                    "members": component_hashes(members, name),
+                }
+                for name in BENCHMARKS
+            },
         },
-    })
-    for role, verification_role, score in (("metric", "official_local", minimum_score + 1),
-                                           ("confirmation", "confirmation", minimum_score + margin)):
+    )
+    for role, verification_role, score in (
+        ("metric", "official_local", minimum_score + 1),
+        ("confirmation", "confirmation", minimum_score + margin),
+    ):
         root = tmp_path / role
         request = root / "verification/request.json"
         report = root / "verification/verification.json"
         costs = dict.fromkeys(BENCHMARKS, minimum_score / score)
         write_json(root / "preflight.json", shape)
         seed_policy = {"salt": salts[role]}
-        write_json(request, {"backend": {"metric_sha256": "m"}, "seed_policy": seed_policy,
-                             "tier": "full", "expected_coverage": coverage,
-                             "artifacts": {name: {"sha256": digest} for name, digest in members.items()}})
-        write_json(report, {
-            "request_hash": sha256(request), "role": verification_role, "status": "passed",
-            "complete": True, "tier": "full", "artifact_hashes": members,
-            "seed_policy": seed_policy,
-            "official_results": {
-                "completed": True, "verification_shot_divisor": 1,
-                "coverage_counts": {name: {"completed": count, "expected": count}
-                                    for name, count in coverage.items()},
+        write_json(
+            request,
+            {
+                "backend": {"metric_sha256": "m"},
+                "seed_policy": seed_policy,
+                "tier": "full",
+                "expected_coverage": coverage,
+                "artifacts": {name: {"sha256": digest} for name, digest in members.items()},
+            },
+        )
+        write_json(
+            report,
+            {
+                "request_hash": sha256(request),
+                "role": verification_role,
+                "status": "passed",
+                "complete": True,
+                "tier": "full",
+                "artifact_hashes": members,
+                "seed_policy": seed_policy,
+                "official_results": {
+                    "completed": True,
+                    "verification_shot_divisor": 1,
+                    "coverage_counts": {
+                        name: {"completed": count, "expected": count} for name, count in coverage.items()
+                    },
+                    "costs": costs,
+                },
+            },
+        )
+        write_json(
+            root / "decision.json",
+            {
+                "registration_sha256": sha256(registration),
+                "archive_sha256": sha256(archive),
+                "metric_sha256": "m",
+                "role": role,
+                "verification_sha256": sha256(report),
+                "status": "go",
+                "aggregate": score,
                 "costs": costs,
             },
-        })
-        write_json(root / "decision.json", {
-            "registration_sha256": sha256(registration), "archive_sha256": sha256(archive),
-            "metric_sha256": "m", "role": role, "verification_sha256": sha256(report),
-            "status": "go", "aggregate": score, "costs": costs,
-        })
+        )
     certificate = tmp_path / "certificate.json"
     inclusive = version == AT_LEAST_35
     if margin < 0 or (margin == 0 and not inclusive):

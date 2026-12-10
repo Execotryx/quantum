@@ -69,7 +69,9 @@ def test_s2_settings_accept_the_pinned_reference_npz(project_root, monkeypatch):
         pytest.skip("reference chemistry factorization unavailable")
     settings = tool.settings_record(tool.REFERENCE)
     assert settings["reference_offsets"]["reference"]["sha256"] == tool.REFERENCE_HASH
-    assert settings["limits"]["offset_bound"] == max(1.0, ceil(4 * settings["reference_offsets"]["m_ref"]) / 2)
+    assert settings["limits"]["offset_bound"] == max(
+        1.0, ceil(4 * settings["reference_offsets"]["m_ref"]) / 2
+    )
     assert settings["limits"]["penalty"] == 1.0
 
 
@@ -83,9 +85,15 @@ def test_sibling_lookup_preserves_native_phase(project_root, monkeypatch):
     fmt = TrimmedFormat(10, 7, (28, 20, 14), True, True, True, True, sibling_cnot=True)
     circuit = build_circuit(km, primitives, fmt, table)
     spec = api.ProblemSpecInvSqrt.for_n_p(10)
-    tool.native_smoke(km, api, circuit, spec, partial(phase64, fmt, table),
-                      [1, 2, 3, 4, 15, 16, 940030, 2416632, spec.max_x],
-                      {"seed": 9201, "repeat": 8, "batch": 64})
+    tool.native_smoke(
+        km,
+        api,
+        circuit,
+        spec,
+        partial(phase64, fmt, table),
+        [1, 2, 3, 4, 15, 16, 940030, 2416632, spec.max_x],
+        {"seed": 9201, "repeat": 8, "batch": 64},
+    )
 
 
 @pytest.mark.official

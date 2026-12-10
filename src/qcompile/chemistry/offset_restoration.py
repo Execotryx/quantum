@@ -14,8 +14,9 @@ Floats = NDArray[np.float64]
 ExactMetrics = Callable[[Floats], dict[str, Any]]
 
 
-def retarget_gap(initial: Floats, physical: Floats, h1_base: Floats, gap_base: float,
-                 target: float) -> tuple[Floats, dict[str, Any]]:
+def retarget_gap(
+    initial: Floats, physical: Floats, h1_base: Floats, gap_base: float, target: float
+) -> tuple[Floats, dict[str, Any]]:
     """Search the convex offset gap and bracket a target when the minimum crosses it."""
     matrices = physical.reshape(initial.size, -1)
     identity = np.eye(len(h1_base))
@@ -37,8 +38,9 @@ def retarget_gap(initial: Floats, physical: Floats, h1_base: Floats, gap_base: f
 
     start = initial.ravel()
     before = exact(start)
-    result = minimize(objective, start, jac=True, method="L-BFGS-B",
-                      options={"maxiter": 64, "maxfun": 64, "gtol": 1e-10})
+    result = minimize(
+        objective, start, jac=True, method="L-BFGS-B", options={"maxiter": 64, "maxfun": 64, "gtol": 1e-10}
+    )
     endpoint = np.asarray(result.x, dtype=np.float64)
     after = exact(endpoint)
     smoothed, gradient = objective(endpoint)
@@ -55,14 +57,19 @@ def retarget_gap(initial: Floats, physical: Floats, h1_base: Floats, gap_base: f
         root, _ = brentq(bracket, 0.0, 1.0, full_output=True)
         fraction = float(root)
         used = start + fraction * direction
-    return used.reshape(initial.shape), {"initial_gap": before, "minimizer_gap": after,
-                                         "working_precision_gap_lower_bound": lower_bound,
-                                         "fraction": fraction, "evaluations": int(result.nfev),
-                                         "optimizer_status": str(result.message)}
+    return used.reshape(initial.shape), {
+        "initial_gap": before,
+        "minimizer_gap": after,
+        "working_precision_gap_lower_bound": lower_bound,
+        "fraction": fraction,
+        "evaluations": int(result.nfev),
+        "optimizer_status": str(result.message),
+    }
 
 
-def require_s1(target: Floats, vectors: Floats, weights: Floats, status: str,
-               *, residual_limit: float = 0.019) -> float:
+def require_s1(
+    target: Floats, vectors: Floats, weights: Floats, status: str, *, residual_limit: float = 0.019
+) -> float:
     """Independently recompute the continuous S1 gate before later stages."""
     if status != "go" or not np.isfinite(residual_limit) or residual_limit <= 0:
         raise ValueError("S2 requires a go S1 decision and a positive residual limit")
@@ -77,10 +84,21 @@ def require_s1(target: Floats, vectors: Floats, weights: Floats, status: str,
     return residual
 
 
-def restore_offsets(vectors: Floats, weights: Floats, h1_base: Floats, gap_base: float,
-                    exact_metrics: ExactMetrics, *, max_evaluations: int, max_seconds: float,
-                    offset_bound: float, lambda_floor: float = 49.05, gap_floor: float = 3.916,
-                    gap_target: float = 3.9161, epsilon: float = 1e-8) -> dict[str, Any]:
+def restore_offsets(
+    vectors: Floats,
+    weights: Floats,
+    h1_base: Floats,
+    gap_base: float,
+    exact_metrics: ExactMetrics,
+    *,
+    max_evaluations: int,
+    max_seconds: float,
+    offset_bound: float,
+    lambda_floor: float = 49.05,
+    gap_floor: float = 3.916,
+    gap_target: float = 3.9161,
+    epsilon: float = 1e-8,
+) -> dict[str, Any]:
     """Search a bounded offset box and check admission points with pinned metrics.
 
     The gap is convex in offsets: its variable part is the trace norm minus
@@ -89,10 +107,18 @@ def restore_offsets(vectors: Floats, weights: Floats, h1_base: Floats, gap_base:
     caller's exact evaluator for all decisions. Exhaustion never proves that
     the box, a shape, or the original problem is infeasible.
     """
-    if (type(max_evaluations) is not int or max_evaluations < 1 or not np.isfinite(max_seconds)
-            or max_seconds <= 0 or not np.isfinite(offset_bound) or offset_bound <= 0
-            or not np.isfinite(epsilon) or epsilon <= 0
-            or not 0 < gap_floor < gap_target or not 0 < lambda_floor):
+    if (
+        type(max_evaluations) is not int
+        or max_evaluations < 1
+        or not np.isfinite(max_seconds)
+        or max_seconds <= 0
+        or not np.isfinite(offset_bound)
+        or offset_bound <= 0
+        or not np.isfinite(epsilon)
+        or epsilon <= 0
+        or not 0 < gap_floor < gap_target
+        or not 0 < lambda_floor
+    ):
         raise ValueError("invalid restoration registration")
     lengths = np.linalg.norm(vectors, axis=-1, keepdims=True)
     if not np.all(np.isfinite(lengths)) or np.any(lengths == 0):
@@ -129,29 +155,53 @@ def restore_offsets(vectors: Floats, weights: Floats, h1_base: Floats, gap_base:
         exact_evaluations += 1
         metrics = exact_metrics(offsets)
         lam, gap = float(metrics["Lambda"]), float(metrics["E_gap"])
-        valid = (np.isfinite(lam) and np.isfinite(gap) and lam >= lambda_floor
-                 and gap >= gap_floor and 0 < gap <= 2 * lam and bool(metrics["gap_in_domain"]))
+        valid = (
+            np.isfinite(lam)
+            and np.isfinite(gap)
+            and lam >= lambda_floor
+            and gap >= gap_floor
+            and 0 < gap <= 2 * lam
+            and bool(metrics["gap_in_domain"])
+        )
         return metrics, bool(valid)
 
     initial_metrics, valid = check(initial)
     if valid:
-        return {"status": "restored", "offsets": initial, "metrics": initial_metrics,
-                "evaluations": 0, "exact_evaluations": exact_evaluations}
+        return {
+            "status": "restored",
+            "offsets": initial,
+            "metrics": initial_metrics,
+            "evaluations": 0,
+            "exact_evaluations": exact_evaluations,
+        }
     try:
-        result = minimize(gap_and_gradient, initial.ravel(), method="L-BFGS-B", jac=True,
-                          bounds=[(-offset_bound, offset_bound)] * initial.size,
-                          options={"maxfun": max_evaluations, "maxiter": max_evaluations})
+        result = minimize(
+            gap_and_gradient,
+            initial.ravel(),
+            method="L-BFGS-B",
+            jac=True,
+            bounds=[(-offset_bound, offset_bound)] * initial.size,
+            options={"maxfun": max_evaluations, "maxiter": max_evaluations},
+        )
         optimizer = str(result.message)
     except LimitReached:
         optimizer = "registered evaluation or wall cap"
     best_metrics, valid = check(best)
     if valid:
-        return {"status": "restored", "offsets": best, "metrics": best_metrics,
-                "evaluations": evaluations, "exact_evaluations": exact_evaluations, "optimizer": optimizer}
+        return {
+            "status": "restored",
+            "offsets": best,
+            "metrics": best_metrics,
+            "evaluations": evaluations,
+            "exact_evaluations": exact_evaluations,
+            "optimizer": optimizer,
+        }
     # If the gap minimum lies below the desired margin, continuity allows a
     # bounded segment search from the original offsets to that minimum.
-    if (float(initial_metrics["E_gap"]) > gap_target > float(best_metrics["E_gap"])
-            and time.monotonic() < deadline):
+    if (
+        float(initial_metrics["E_gap"]) > gap_target > float(best_metrics["E_gap"])
+        and time.monotonic() < deadline
+    ):
         lo, hi = 0.0, 1.0
         for _ in range(32):
             if time.monotonic() >= deadline:
@@ -160,14 +210,26 @@ def restore_offsets(vectors: Floats, weights: Floats, h1_base: Floats, gap_base:
             candidate = best * mid
             metrics, valid = check(candidate)
             if valid:
-                return {"status": "restored", "offsets": candidate, "metrics": metrics,
-                        "evaluations": evaluations, "exact_evaluations": exact_evaluations,
-                        "optimizer": optimizer}
+                return {
+                    "status": "restored",
+                    "offsets": candidate,
+                    "metrics": metrics,
+                    "evaluations": evaluations,
+                    "exact_evaluations": exact_evaluations,
+                    "optimizer": optimizer,
+                }
             if float(metrics["E_gap"]) > gap_target:
                 lo = mid
             else:
                 hi = mid
-    return {"status": "budget_limited" if evaluations >= max_evaluations or time.monotonic() >= deadline
-            else "inconclusive", "offsets": best, "metrics": best_metrics,
-            "evaluations": evaluations, "exact_evaluations": exact_evaluations,
-            "optimizer": optimizer, "scope": "bounded search; no infeasibility conclusion"}
+    return {
+        "status": "budget_limited"
+        if evaluations >= max_evaluations or time.monotonic() >= deadline
+        else "inconclusive",
+        "offsets": best,
+        "metrics": best_metrics,
+        "evaluations": evaluations,
+        "exact_evaluations": exact_evaluations,
+        "optimizer": optimizer,
+        "scope": "bounded search; no infeasibility conclusion",
+    }

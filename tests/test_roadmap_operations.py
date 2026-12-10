@@ -26,7 +26,11 @@ SUBMISSIONS = (
 @pytest.fixture
 def tools(monkeypatch, project_root):
     monkeypatch.syspath_prepend(str(project_root / "tools"))
-    return import_module("kaggle_receipt"), import_module("dqi_development"), import_module("hybrid_preflight")
+    return (
+        import_module("kaggle_receipt"),
+        import_module("dqi_development"),
+        import_module("hybrid_preflight"),
+    )
 
 
 @pytest.fixture
@@ -63,40 +67,70 @@ def test_v8_upload_gate_binds_full_receipts(monkeypatch, tools, tmp_path):
     members = {"dqi.kmb": "a" * 64}
     costs = dict.fromkeys(("dqi", "invsqrt", "dfthcsos"), 1.0)
     registration = tmp_path / "registration.json"
-    write_json(registration, {
-        "archive_sha256": digest, "artifact_hashes": members, "metric_salt": "m" * 64,
-        "confirmation_salt": "c" * 64, "score_conservative": 1.0, "score_full": 1.0,
-        "baseline_costs": costs, "full_costs": costs,
-    })
+    write_json(
+        registration,
+        {
+            "archive_sha256": digest,
+            "artifact_hashes": members,
+            "metric_salt": "m" * 64,
+            "confirmation_salt": "c" * 64,
+            "score_conservative": 1.0,
+            "score_full": 1.0,
+            "baseline_costs": costs,
+            "full_costs": costs,
+        },
+    )
     backend = {"metric_sha256": METRIC_V10_SHA256}
     coverage = {**HYBRID_COVERAGE, "dfthcsos": 77 * 64}
     for role, seed_role in (("metric", "official_local"), ("confirmation", "confirmation")):
         directory = tmp_path / role
-        write_json(directory / "preflight.json", {
-            "archive_sha256": digest, "members": members, "metric_sha256": METRIC_V10_SHA256,
-            "checks": {"dfthcsos": {"shape": [1, 1, 1]}},
-        })
+        write_json(
+            directory / "preflight.json",
+            {
+                "archive_sha256": digest,
+                "members": members,
+                "metric_sha256": METRIC_V10_SHA256,
+                "checks": {"dfthcsos": {"shape": [1, 1, 1]}},
+            },
+        )
         path = directory / "verification/request.json"
         seed_policy = {"role": seed_role, "salt": role[0] * 64}
         common = {"seed_policy": seed_policy, "environment": {}, "tier": "full", "contract_hash": "contract"}
-        write_json(path, {**common, "backend": backend, "artifacts": {"dqi.kmb": {"sha256": members["dqi.kmb"]}}})
+        write_json(
+            path, {**common, "backend": backend, "artifacts": {"dqi.kmb": {"sha256": members["dqi.kmb"]}}}
+        )
         report = path.with_name("verification.json")
-        write_json(report, {
-            **common, "kind": "official_metric_execution", "status": "passed", "complete": True,
-            "backend_hash": identity(backend), "role": seed_role, "request_hash": sha256(path),
-            "artifact_hashes": members,
-            "official_results": {
-                "costs": costs,
-                "coverage_counts": {key: {"completed": count, "expected": count} for key, count in coverage.items()},
-                "raw_verifier_results": {
-                    key: {"status": "PASS", "verified_shots": count} for key, count in coverage.items()
+        write_json(
+            report,
+            {
+                **common,
+                "kind": "official_metric_execution",
+                "status": "passed",
+                "complete": True,
+                "backend_hash": identity(backend),
+                "role": seed_role,
+                "request_hash": sha256(path),
+                "artifact_hashes": members,
+                "official_results": {
+                    "costs": costs,
+                    "coverage_counts": {
+                        key: {"completed": count, "expected": count} for key, count in coverage.items()
+                    },
+                    "raw_verifier_results": {
+                        key: {"status": "PASS", "verified_shots": count} for key, count in coverage.items()
+                    },
                 },
             },
-        })
-        write_json(directory / "decision.json", {
-            "status": "go", "registration_sha256": sha256(registration),
-            "verification_sha256": sha256(report), "aggregate": 1.0,
-        })
+        )
+        write_json(
+            directory / "decision.json",
+            {
+                "status": "go",
+                "registration_sha256": sha256(registration),
+                "verification_sha256": sha256(report),
+                "aggregate": 1.0,
+            },
+        )
     listing = tmp_path / "listing.csv"
     message = receipt.submission_message("v8.0", digest)
     listing.write_text(SUBMISSIONS + f"175,submission.zip,2026-11-15T00:00:00Z,{message},complete,1.0,\n")
@@ -128,11 +162,18 @@ def test_bound_external_observation_and_immutable_ledger(tools, tmp_path):
     with pytest.raises(ValueError, match="no terminal score"):
         receipt.read_submission(SUBMISSIONS.replace("COMPLETE", "PENDING"), "v3 920fcfba647e")
     record = tmp_path / "prepared.json"
-    write_json(record, {
-        "zip_sha256": digest, "zip_bytes": archive.stat().st_size, "archive_class": "exact",
-        "local_score": "1.5753293577", "local_certificate": {"path": str(certificate), "sha256": sha256(certificate)},
-        "submission_message": message, "preflight_sha256": sha256(preflight),
-    })
+    write_json(
+        record,
+        {
+            "zip_sha256": digest,
+            "zip_bytes": archive.stat().st_size,
+            "archive_class": "exact",
+            "local_score": "1.5753293577",
+            "local_certificate": {"path": str(certificate), "sha256": sha256(certificate)},
+            "submission_message": message,
+            "preflight_sha256": sha256(preflight),
+        },
+    )
     bound = receipt.read_submission(SUBMISSIONS.replace("v3 920fcfba647e", message), message)
     write_json(tmp_path / "observed.json", {"prepared_sha256": sha256(record), **bound})
     ledger = tmp_path / "ledger"
@@ -164,14 +205,23 @@ def test_prepare_blocks_drift_before_writing_archive(tools, tmp_path, monkeypatc
     release.mkdir()
     archive = release / "submission.zip"
     archive.write_bytes(b"unit test archive")
-    write_json(release / "certificate.json", {
-        "status": "locally_verified_awaiting_kaggle_acceptance", "two_builds_identical": True,
-        "zip_sha256": sha256(archive), "predicted_aggregate_score": 1.5753293577,
-        "verification": {
-            "status": "passed", "tier": "full", "complete": True,
-            "official_results": {"raw_verifier_results": {"dqi": {"circuit_sha256": receipt.REFERENCE_DQI}}},
+    write_json(
+        release / "certificate.json",
+        {
+            "status": "locally_verified_awaiting_kaggle_acceptance",
+            "two_builds_identical": True,
+            "zip_sha256": sha256(archive),
+            "predicted_aggregate_score": 1.5753293577,
+            "verification": {
+                "status": "passed",
+                "tier": "full",
+                "complete": True,
+                "official_results": {
+                    "raw_verifier_results": {"dqi": {"circuit_sha256": receipt.REFERENCE_DQI}}
+                },
+            },
         },
-    })
+    )
 
     def fake_cli(_, *args):
         if args == ("--version",):
@@ -192,7 +242,10 @@ def test_full_development_schedule(tools):
     _, development, _ = tools
     config = {
         "trials": [{"role": "full_development", "salt": str(i) * 32} for i in range(5)],
-        "confirmation_salt": "r" * 32, "workers": 2, "wall_seconds": 3600, "dqi_kind": "failure_priced",
+        "confirmation_salt": "r" * 32,
+        "workers": 2,
+        "wall_seconds": 3600,
+        "dqi_kind": "failure_priced",
     }
     assert development.validate_schedule(config)[1] == "r" * 32
     with pytest.raises(ValueError, match="five"):
@@ -205,29 +258,61 @@ def test_score_range_is_derived_from_bound_campaign(tools, tmp_path):
     receipt, _, _ = tools
     digest = "c" * 64
     trials = [{"role": "full_development", "salt": str(i) * 32} for i in range(5)]
-    write_json(tmp_path / "registration.json", {"config": {
-        "trials": trials, "confirmation_salt": "r" * 32, "workers": 2, "wall_seconds": 3600,
-        "dqi_kind": "failure_priced", "candidate": {"sha256": digest},
-    }})
-    write_json(tmp_path / "pricing.json", {
-        "status": "priced", "failures_by_salt": list(range(5)), "k_max": 4, "priced_failures": 6,
-    })
+    write_json(
+        tmp_path / "registration.json",
+        {
+            "config": {
+                "trials": trials,
+                "confirmation_salt": "r" * 32,
+                "workers": 2,
+                "wall_seconds": 3600,
+                "dqi_kind": "failure_priced",
+                "candidate": {"sha256": digest},
+            }
+        },
+    )
+    write_json(
+        tmp_path / "pricing.json",
+        {
+            "status": "priced",
+            "failures_by_salt": list(range(5)),
+            "k_max": 4,
+            "priced_failures": 6,
+        },
+    )
     for i, trial in enumerate(trials):
         lane = tmp_path / f"trial-{i:02}"
         write_json(lane / "trial.json", trial)
         write_json(lane / "cases.json", {"salt": trial["salt"], "shots": 102400})
         write_json(lane / "status.json", {"status": "complete"})
-        write_json(lane / "candidate.json", {
-            "status": "PASS", "circuit_sha256": digest, "verified_shots": 102400,
-            "score": 1 + i, "value_errors": i, "phase_errors": 0,
-        })
+        write_json(
+            lane / "candidate.json",
+            {
+                "status": "PASS",
+                "circuit_sha256": digest,
+                "verified_shots": 102400,
+                "score": 1 + i,
+                "value_errors": i,
+                "phase_errors": 0,
+            },
+        )
     costs = dict.fromkeys(("invsqrt", "dqi", "dfthcsos"), 1)
     certificate = {
         "artifact_hashes": {"dqi.kmb": digest},
         "supporting_evidence": {"accepted_reference_costs": costs},
-        "verification": {"official_results": {"costs": costs, "raw_verifier_results": {"dqi": {
-            "circuit_sha256": digest, "verified_shots": 102400, "num_qubits": 10, "toffoli_count": 20,
-        }}}},
+        "verification": {
+            "official_results": {
+                "costs": costs,
+                "raw_verifier_results": {
+                    "dqi": {
+                        "circuit_sha256": digest,
+                        "verified_shots": 102400,
+                        "num_qubits": 10,
+                        "toffoli_count": 20,
+                    }
+                },
+            }
+        },
     }
     observed = receipt.matched_score_range(tmp_path, certificate)
     assert list(map(float, observed["local_score_range"])) == pytest.approx([5 ** (-1 / 3), 1])
@@ -240,10 +325,17 @@ def test_score_range_is_derived_from_bound_campaign(tools, tmp_path):
 def test_pinned_conservative_pricing(tools, official):
     _, development, _ = tools
     api = import_module("dqi.verify_submission_dqi")
-    trials = [{
-        "value_errors": 0, "phase_errors": 0, "verified_shots": 102400,
-        "log2_delta": api.DEFAULT_LOG2_DELTA, "num_qubits": 10, "toffoli_count": 20,
-    } for _ in range(5)]
+    trials = [
+        {
+            "value_errors": 0,
+            "phase_errors": 0,
+            "verified_shots": 102400,
+            "log2_delta": api.DEFAULT_LOG2_DELTA,
+            "num_qubits": 10,
+            "toffoli_count": 20,
+        }
+        for _ in range(5)
+    ]
     assert api.repetition_overhead(api.clopper_pearson_upper_bound(0, 102400, api.DEFAULT_LOG2_DELTA)) == (
         pytest.approx(1.19126, abs=0.00002)
     )
@@ -259,19 +351,26 @@ def test_pinned_conservative_pricing(tools, official):
 
 
 @pytest.mark.official
-@pytest.mark.parametrize(("bad_case", "message"), [
-    ("version", "format 1.0"),
-    ("endianness", "plain number type"),
-    ("integer", "plain number type"),
-    ("physical_size", "physical NPZ exceeds 64 MiB"),
-])
+@pytest.mark.parametrize(
+    ("bad_case", "message"),
+    [
+        ("version", "format 1.0"),
+        ("endianness", "plain number type"),
+        ("integer", "plain number type"),
+        ("physical_size", "physical NPZ exceeds 64 MiB"),
+    ],
+)
 def test_preflight_npz_boundaries(tools, official, tmp_path, bad_case, message):
     _, _, preflight = tools
     metric, _ = official
     path = tmp_path / "submission.npz"
     arrays = {
-        "U": np.zeros((1, 1, 76)), "W": np.zeros((1, 1, 1)), "H2_I": np.zeros((1, 1)),
-        "H1_I": np.array(0.), "Hsym_lower": np.zeros(2926), "tree_edges": np.zeros((75, 2), dtype=np.int64),
+        "U": np.zeros((1, 1, 76)),
+        "W": np.zeros((1, 1, 1)),
+        "H2_I": np.zeros((1, 1)),
+        "H1_I": np.array(0.0),
+        "Hsym_lower": np.zeros(2926),
+        "tree_edges": np.zeros((75, 2), dtype=np.int64),
     }
     if bad_case == "physical_size":
         with path.open("wb") as stream:
@@ -295,13 +394,16 @@ def test_preflight_npz_boundaries(tools, official, tmp_path, bad_case, message):
 
 
 @pytest.mark.official
-@pytest.mark.parametrize(("bad_case", "message"), [
-    ("id", "qubit or bit id 699050"),
-    ("register", "register"),
-    ("dqi_rotation", "DQI does not permit Z_POW"),
-    ("angle_rotation", "Z_POW rotations are not allowed"),
-    ("angle_width", "exceeds 128-qubit cap"),
-])
+@pytest.mark.parametrize(
+    ("bad_case", "message"),
+    [
+        ("id", "qubit or bit id 699050"),
+        ("register", "register"),
+        ("dqi_rotation", "DQI does not permit Z_POW"),
+        ("angle_rotation", "Z_POW rotations are not allowed"),
+        ("angle_width", "exceeds 128-qubit cap"),
+    ],
+)
 def test_preflight_circuit_boundaries(tools, official, tmp_path, bad_case, message):
     _, _, preflight = tools
     metric, km = official
@@ -350,11 +452,14 @@ def test_preflight_circuit_boundaries(tools, official, tmp_path, bad_case, messa
 
 
 @pytest.mark.official
-@pytest.mark.parametrize(("extra", "message"), [
-    ("dfthcsos/angle_k_2.kmb", "angle indices must be contiguous"),
-    ("dfthcsos/angle_k_0.kmb", "duplicate archive member"),
-    ("unexpected.kmb", "canonical binary circuits"),
-])
+@pytest.mark.parametrize(
+    ("extra", "message"),
+    [
+        ("dfthcsos/angle_k_2.kmb", "angle indices must be contiguous"),
+        ("dfthcsos/angle_k_0.kmb", "duplicate archive member"),
+        ("unexpected.kmb", "canonical binary circuits"),
+    ],
+)
 def test_preflight_zip_layout(tools, official, project_root, tmp_path, extra, message):
     _, _, preflight = tools
     archive = tmp_path / "malformed.zip"

@@ -26,7 +26,7 @@ def history_statistics(syndromes: np.ndarray, field: GF4096, *, block_size: int 
         return np.where((a == 0) | (b == 0), np.uint16(0), exponents[powers])
 
     for start in range(0, len(syndromes), block_size):
-        shots = syndromes[start:start + block_size].astype(np.uint16, copy=False)
+        shots = syndromes[start : start + block_size].astype(np.uint16, copy=False)
         sigma = np.zeros((len(shots), rounds + 1), dtype=np.uint16)
         tau = np.zeros_like(sigma)
         sigma[:, 0] = tau[:, 0] = 1
@@ -36,13 +36,13 @@ def history_statistics(syndromes: np.ndarray, field: GF4096, *, block_size: int 
         retains = np.zeros_like(counter)
         first_violation = None
         for j in range(rounds):
-            delta = np.bitwise_xor.reduce(multiply(sigma[:, :j + 1], shots[:, j::-1]), axis=1)
+            delta = np.bitwise_xor.reduce(multiply(sigma[:, : j + 1], shots[:, j::-1]), axis=1)
             active = delta != 0
             replace = active & (counter >= 0)
             retain = active & ~replace
             alpha = multiply(delta, sigma[:, 0])
             width = j + 2
-            tau[:, 1:width] = tau[:, :width - 1]
+            tau[:, 1:width] = tau[:, : width - 1]
             tau[:, 0] = 0
             tau_degree += 1
             if np.any(active):
@@ -55,7 +55,8 @@ def history_statistics(syndromes: np.ndarray, field: GF4096, *, block_size: int 
             shifted_exceeded = active & (tau_degree > 35)
             previous_degree = sigma_degree[replace]
             sigma_degree[active] = np.max(
-                np.where(sigma[active, :width] != 0, positions[:width], 0), axis=1,
+                np.where(sigma[active, :width] != 0, positions[:width], 0),
+                axis=1,
             )
             counter = np.where(replace, -counter, counter + 1)
             retains += retain
@@ -64,12 +65,21 @@ def history_statistics(syndromes: np.ndarray, field: GF4096, *, block_size: int 
             if len(bad):
                 i = int(bad[0])
                 if first_violation is None or i < first_violation["shot"] - start:
-                    first_violation = {"status": "degree_violation", "shot": start + i, "round": j + 1,
-                                       "degree": int(sigma_degree[i]),
-                                       "shifted_degree": int(tau_degree[i]) if active[i] else 0}
+                    first_violation = {
+                        "status": "degree_violation",
+                        "shot": start + i,
+                        "round": j + 1,
+                        "degree": int(sigma_degree[i]),
+                        "shifted_degree": int(tau_degree[i]) if active[i] else 0,
+                    }
             tau_degree[replace] = previous_degree
         if first_violation is not None:
             return first_violation
         histogram += np.bincount(retains, minlength=rounds + 1)
-    return {"status": "complete", "shots": len(syndromes), "histogram": histogram.tolist(),
-            "max_degree_by_round": maximum.tolist(), "max_active_shifted_degree": max_shifted}
+    return {
+        "status": "complete",
+        "shots": len(syndromes),
+        "histogram": histogram.tolist(),
+        "max_degree_by_round": maximum.tolist(),
+        "max_active_shifted_degree": max_shifted,
+    }

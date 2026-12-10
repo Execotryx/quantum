@@ -9,8 +9,9 @@ from qcompile.invsqrt.signed_row import signed_row
 
 
 @pytest.mark.official
-@pytest.mark.parametrize("shift,subtract", [(shift, subtract) for shift in (-4, -2, -1, 0, 1)
-                                             for subtract in (False, True)])
+@pytest.mark.parametrize(
+    "shift,subtract", [(shift, subtract) for shift in (-4, -2, -1, 0, 1) for subtract in (False, True)]
+)
 def test_booth_row_exhaustive_basis_and_measurement_trajectories(project_root, monkeypatch, shift, subtract):
     monkeypatch.syspath_prepend(str(project_root / "vendor/official/kickmix"))
     km = import_module("kickmix")
@@ -29,15 +30,21 @@ def test_booth_row_exhaustive_basis_and_measurement_trajectories(project_root, m
     targets = (inputs >> 6) & 15
     sim = km.Simulator(batch_size=len(inputs), seed=338 + shift + 2 * subtract)
     sim.use_same_registers_as(circuit)
+
     def write(register, values):
         bits = np.arange(len(register))[:, None]
         sim.write_across_shots(register, (values[None, :] >> bits) & 1 == 1)
+
     write(digit, digits)
     write(operand, operands)
     write(target, targets)
     sim.do(circuit)
+
     def read(register):
-        return (sim.read_across_shots(register).astype(np.int64) * (1 << np.arange(len(register)))[:, None]).sum(axis=0)
+        return (
+            sim.read_across_shots(register).astype(np.int64) * (1 << np.arange(len(register)))[:, None]
+        ).sum(axis=0)
+
     decoded = (digits & 1) + ((digits >> 1) & 1) - 2 * ((digits >> 2) & 1)
     product = decoded * operands
     product = product << shift if shift >= 0 else product >> -shift

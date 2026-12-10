@@ -23,8 +23,10 @@ class HistoryStack:
         if depth not in (1, 2, 3):
             raise ValueError("history depth must be 1, 2 or 3")
         self.depth = depth
-        self.entries = [(builder.alloc_qubits(12), builder.alloc_qubits(7), builder.alloc_qubits(1)[0])
-                        for _ in range(depth)]
+        self.entries = [
+            (builder.alloc_qubits(12), builder.alloc_qubits(7), builder.alloc_qubits(1)[0])
+            for _ in range(depth)
+        ]
         self.occupancy = builder.alloc_qubits(2)
         self.transfer = builder.alloc_qubits(12)
         self.overflows = builder.alloc_qubits(7)
@@ -85,4 +87,3 @@ class HistoryStack:
         builder.flip_if_equal(self.overflows, 0, target=clean)
         for flag in (clean, tag_match, nonzero, *selectors):
             builder.free(flag)
-

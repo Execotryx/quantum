@@ -26,9 +26,15 @@ def banked_circuit(km: Any, api: Any, delta: Any, brot: int, *, low_bits: int) -
         raise ValueError("expected an integer table with at least three rows")
     rows, width = table.shape
     address_bits = (rows - 1).bit_length()
-    if (type(brot) is not int or not 1 <= brot <= 52 or width < 1
-            or type(low_bits) is not int or not 1 <= low_bits < address_bits
-            or np.any(table < 0) or np.any(table >= (1 << brot))):
+    if (
+        type(brot) is not int
+        or not 1 <= brot <= 52
+        or width < 1
+        or type(low_bits) is not int
+        or not 1 <= low_bits < address_bits
+        or np.any(table < 0)
+        or np.any(table >= (1 << brot))
+    ):
         raise ValueError("invalid banked lookup dimensions or values")
     high_bits = address_bits - low_bits
     flag_slots = int(high_bits > 1)
@@ -39,7 +45,7 @@ def banked_circuit(km: Any, api: Any, delta: Any, brot: int, *, low_bits: int) -
     selection = builder.create_quantum_register(address_bits, api.SELECTION_REGISTER)
     words = [builder.create_quantum_register(brot, api.word_register(j)) for j in range(width)]
     scratch = list(builder.alloc_qubits(scratch_size))
-    flag, helpers = scratch[0], scratch[1:high_bits - 1]
+    flag, helpers = scratch[0], scratch[1 : high_bits - 1]
     bits = list(reversed(list(selection)))
     high, low = bits[:-low_bits], bits[-low_bits:]
 
@@ -90,8 +96,9 @@ def family(km: Any, api: Any, words: Any, brot: int, batch: int, low_bits: int) 
     return [banked_circuit(km, api, delta, brot, low_bits=low_bits) for delta in deltas]
 
 
-def verify_nonzero_xor(km: Any, api: Any, circuits: list[Any], words: Any,
-                       brot: int, batch: int, seed: int) -> dict[str, int]:
+def verify_nonzero_xor(
+    km: Any, api: Any, circuits: list[Any], words: Any, brot: int, batch: int, seed: int
+) -> dict[str, int]:
     """Check arbitrary targets, selection, workspace and phase on the full binary domain."""
     table = np.asarray(words)
     _, deltas = batch_words(table, batch, brot)
@@ -99,8 +106,12 @@ def verify_nonzero_xor(km: Any, api: Any, circuits: list[Any], words: Any,
         raise ValueError("family size does not match angle batches")
     layout = api.register_layout(circuits)
     address_count = 1 << len(layout.selection)
-    if (address_count < len(table) or layout.brot != brot or layout.batch_size != batch
-            or len(layout.selection) != (len(table) - 1).bit_length()):
+    if (
+        address_count < len(table)
+        or layout.brot != brot
+        or layout.batch_size != batch
+        or len(layout.selection) != (len(table) - 1).bit_length()
+    ):
         raise ValueError("family register layout disagrees with the table")
     addresses = np.arange(address_count, dtype=np.int64)
     selection = ((addresses[None, :] >> np.arange(len(layout.selection))[:, None]) & 1).astype(bool)
@@ -117,17 +128,24 @@ def verify_nonzero_xor(km: Any, api: Any, circuits: list[Any], words: Any,
         sim.do(circuits[index])
         api._check_state(sim, circuits[index], layout, selection, f"nonzero ANGLE_{index}")
         expected ^= padded[index]
-        actual = np.stack([(1 << bits) @ sim.read_across_shots(register) for register in layout.words], axis=1)
+        actual = np.stack(
+            [(1 << bits) @ sim.read_across_shots(register) for register in layout.words], axis=1
+        )
         if not np.array_equal(actual, expected):
             raise ValueError(f"nonzero XOR fixture mismatch at ANGLE_{index}")
     if not np.array_equal(expected, initial):
         raise ValueError("nonzero XOR fixture did not restore the initial targets")
-    return {"valid_addresses": len(table), "padding_addresses": address_count - len(table),
-            "shots": address_count, "circuit_applications": 2 * len(circuits)}
+    return {
+        "valid_addresses": len(table),
+        "padding_addresses": address_count - len(table),
+        "shots": address_count,
+        "circuit_applications": 2 * len(circuits),
+    }
 
 
-def rank_complete_cost(api: Any, inputs: Any, candidates: list[tuple[int, list[Any], float]],
-                       brot: int, lambda_eff: float) -> list[dict[str, Any]]:
+def rank_complete_cost(
+    api: Any, inputs: Any, candidates: list[tuple[int, list[Any], float]], brot: int, lambda_eff: float
+) -> list[dict[str, Any]]:
     """Rank native-verified families with the pinned resource-cost function.
 
     Each Toffoli value must cover both forward and reverse passes, as returned
@@ -141,13 +159,21 @@ def rank_complete_cost(api: Any, inputs: Any, candidates: list[tuple[int, list[A
             raise ValueError("invalid verified Toffoli count")
         layout = api.register_layout(circuits)
         r, b, _ = inputs.w.shape
-        if (layout.batch_size != batch or layout.brot != brot
-                or len(layout.selection) != (inputs.num_orbitals + r * b - 1).bit_length()
-                or len(circuits) != (inputs.num_orbitals - 2 + batch) // batch):
+        if (
+            layout.batch_size != batch
+            or layout.brot != brot
+            or len(layout.selection) != (inputs.num_orbitals + r * b - 1).bit_length()
+            or len(circuits) != (inputs.num_orbitals - 2 + batch) // batch
+        ):
             raise ValueError("candidate layout does not match its declared shape")
         resources = api.resource_costs(inputs, circuits, brot, toffoli)
         if not resources["angles_within_cap"]:
             raise ValueError("ANGLE family exceeds the qubit cap")
-        results.append({"batch": batch, "resources": resources,
-                        "modeled_cost": float(lambda_eff * resources["toffoli"] * resources["qubits"])})
+        results.append(
+            {
+                "batch": batch,
+                "resources": resources,
+                "modeled_cost": float(lambda_eff * resources["toffoli"] * resources["qubits"]),
+            }
+        )
     return sorted(results, key=lambda row: (row["modeled_cost"], row["batch"]))

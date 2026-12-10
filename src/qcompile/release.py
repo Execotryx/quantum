@@ -83,7 +83,8 @@ def package_release(selection, contract, output_dir, *, source_environment, cand
     if selected_sources != record["artifact_sources"]:
         raise ValidationError("release selection changed frozen artifact provenance")
     retained = {
-        name for name, item in selection["artifacts"].items()
+        name
+        for name, item in selection["artifacts"].items()
         if item["origin"] in ("retained_certified", "retained_parent")
     }
     parent = None
@@ -144,7 +145,10 @@ def _compare_candidate_parent(parent, candidate, verification, supporting_eviden
         if parent_report["backend_hash"] != parent["backend_hash"]:
             raise ValidationError("parent verification backend differs from the certificate anchor")
         relocation = review_backend_pair(
-            parent_report, Path(parent_request), verification, Path(successor_request),
+            parent_report,
+            Path(parent_request),
+            verification,
+            Path(successor_request),
         )
     for name, limit in candidate["config"].get("component_cost_limits", {}).items():
         if name not in changed or costs[name] > limit:
@@ -166,17 +170,21 @@ def _compare_candidate_parent(parent, candidate, verification, supporting_eviden
         replay_results = replay.get("official_results") or {}
         if (
             replay.get("kind") != "official_metric_execution"
-            or replay.get("tier") != "full" or replay.get("status") != "passed"
+            or replay.get("tier") != "full"
+            or replay.get("status") != "passed"
             or replay.get("complete") is not True
             or replay.get("artifact_hashes") != parent["artifact_hashes"]
             or replay.get("contract_hash") != verification["contract_hash"]
             or replay.get("backend_hash") != verification["backend_hash"]
             or replay.get("seed_policy") != verification["seed_policy"]
-            or dqi_counts(replay_results.get("raw_verifier_results", {}).get("dqi", {})) != dqi_counts(raw["dqi"])
+            or dqi_counts(replay_results.get("raw_verifier_results", {}).get("dqi", {}))
+            != dqi_counts(raw["dqi"])
         ):
             raise BlockedError("matched replay does not bind the retained DQI draws")
         comparison = replay_results["costs"]
-        if score <= aggregate(baselines, comparison) or any(costs[name] >= comparison[name] for name in changed):
+        if score <= aggregate(baselines, comparison) or any(
+            costs[name] >= comparison[name] for name in changed
+        ):
             raise BlockedError("successor did not improve on the matched parent")
     if any(not isclose(costs[name], comparison[name], rel_tol=1e-12) for name in retained):
         raise BlockedError("retained component cost differs from its verified parent")
@@ -281,7 +289,12 @@ def certify_release(release, verification, contract, *, supporting_evidence):
                 raise BlockedError("archive verification must use a fresh salt")
         if parent and coverage is not None:
             backend_review = _compare_candidate_parent(
-                parent, candidate, verification, supporting_evidence, baselines, score,
+                parent,
+                candidate,
+                verification,
+                supporting_evidence,
+                baselines,
+                score,
             )
         elif parent:
             if (
@@ -297,7 +310,11 @@ def certify_release(release, verification, contract, *, supporting_evidence):
     return {
         **release,
         **({"parent_backend_review": backend_review} if backend_review is not None else {}),
-        **({"confirmation_backend_reviews": confirmation_backend_reviews} if confirmation_backend_reviews else {}),
+        **(
+            {"confirmation_backend_reviews": confirmation_backend_reviews}
+            if confirmation_backend_reviews
+            else {}
+        ),
         "predicted_aggregate_score": score,
         "status": "locally_verified_awaiting_kaggle_acceptance",
         "verification": verification,

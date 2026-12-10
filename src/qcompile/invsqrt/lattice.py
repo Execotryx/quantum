@@ -37,7 +37,7 @@ def search_table(
     selected = list(table)
     choices = []
     for segment, row in enumerate(table):
-        group = xs[order[offsets[segment]:offsets[segment + 1]]]
+        group = xs[order[offsets[segment] : offsets[segment + 1]]]
         if not len(group):
             choices.append((0, 0, 0))
             continue
@@ -58,8 +58,11 @@ def search_table(
             at_worst = int(np.argmax(used / allowed))
             numerator, denominator = int(used[at_worst]), int(allowed[at_worst])
             margin = int(np.min((allowed - used).view(np.int64)))
-            if (best is None or numerator * best[1] < best[0] * denominator
-                    or (numerator * best[1] == best[0] * denominator and margin > best[2])):
+            if (
+                best is None
+                or numerator * best[1] < best[0] * denominator
+                or (numerator * best[1] == best[0] * denominator and margin > best[2])
+            ):
                 best = (numerator, denominator, margin)
                 best_offset = delta
         if best is None:

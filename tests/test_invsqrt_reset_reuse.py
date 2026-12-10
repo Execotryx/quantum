@@ -19,8 +19,8 @@ def test_reset_delimited_scratch_reuse_preserves_public_input(project_root, monk
         "CX q35 q36\n",
     ]
     result, report = reuse(heading + operations)
-    assert result[:len(heading)] == heading
-    assert result[len(heading):] == [
+    assert result[: len(heading)] == heading
+    assert result[len(heading) :] == [
         "CX q0 q22\n",
         "HMR q22 b0\n",
         "PUSH_CONDITION if b0\n",
@@ -63,6 +63,6 @@ def test_named_input_is_only_lent_between_proven_zero_boundaries(project_root, m
     heading = [*(f"APPEND_TO_REGISTER q{q} r0\n" for q in range(22)), 'REGISTER r0 "x"\n']
     lines = ["SWAP q0 q22\n", "CX q1 q23\n", "Z q23\n", "CX q1 q23\n", "SWAP q0 q22\n"]
     output, stats = lend(heading + lines)
-    assert output[:len(heading)] == heading
-    assert output[len(heading):] == [lines[0], "CX q1 q0\n", "Z q0\n", "CX q1 q0\n", lines[-1]]
+    assert output[: len(heading)] == heading
+    assert output[len(heading) :] == [lines[0], "CX q1 q0\n", "Z q0\n", "CX q1 q0\n", lines[-1]]
     assert stats["width"] == stats["interval_peak"] == 23

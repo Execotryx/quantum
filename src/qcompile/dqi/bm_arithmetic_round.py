@@ -19,7 +19,7 @@ def discrepancy_xor(builder: Any, sigma: list[Any], syndromes: list[Any], index:
         raise ValueError("invalid discrepancy shape or index")
     if any(len(word) != 12 for word in (*sigma, *syndromes)):
         raise ValueError("discrepancy requires 12-bit words")
-    for i, word in enumerate(sigma[:index + 1]):
+    for i, word in enumerate(sigma[: index + 1]):
         multiply_xor(builder, word, syndromes[index - i], target)
 
 
@@ -37,9 +37,17 @@ def _replace_discrepancy(builder: Any, sigma0: Any, replace: Any, delta: Any, in
     inverse_xor(builder, sigma0, inverse)
 
 
-def arithmetic_round(builder: Any, sigma: list[Any], shifted_tau: list[Any],
-                     syndromes: list[Any], index: int, replace: Any, history: Any,
-                     *, adjoint: bool = False) -> None:
+def arithmetic_round(
+    builder: Any,
+    sigma: list[Any],
+    shifted_tau: list[Any],
+    syndromes: list[Any],
+    index: int,
+    replace: Any,
+    history: Any,
+    *,
+    adjoint: bool = False,
+) -> None:
     """Apply or reverse the arithmetic round, leaving only retain history live.
 
     Forward requires history and scratch zero, shifted_tau[0]=0 and a valid

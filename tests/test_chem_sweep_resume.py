@@ -18,9 +18,14 @@ def test_completed_sweeps_require_all_hashes_and_keep_first_minimum(project_root
     for step, residual in ((0, 0.04), (10, 0.02), (20, 0.02)):
         artifact = directory / f"sweep-{step:03}.npz"
         artifact.write_bytes(str(step).encode())
-        write_json(artifact.with_suffix(".json"), {
-            "sweep": step, "continuous_residual": residual, "continuous_sha256": sha256(artifact),
-        })
+        write_json(
+            artifact.with_suffix(".json"),
+            {
+                "sweep": step,
+                "continuous_residual": residual,
+                "continuous_sha256": sha256(artifact),
+            },
+        )
     points, pins, best = tool.completed_sweeps(tmp_path, plan)
     assert [point["sweep"] for point in points] == [0, 10, 20]
     assert len(pins) == 7

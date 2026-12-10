@@ -20,8 +20,9 @@ class TruthBuilder:
 
     def __init__(self, values: Sequence[int], bits: int, width: int):
         self.full = (1 << len(values)) - 1
-        self.wires = [sum((value >> bit & 1) << index for index, value in enumerate(values))
-                      for bit in range(bits)] + [0] * (width - bits)
+        self.wires = [
+            sum((value >> bit & 1) << index for index, value in enumerate(values)) for bit in range(bits)
+        ] + [0] * (width - bits)
         self.phase = 0
         self.charge = 0
         self.erased = 0
@@ -58,7 +59,10 @@ class TruthBuilder:
         self.erased += 1
 
     def rows(self, bits: int, count: int) -> list[int]:
-        return [sum((column >> i & 1) << bit for bit, column in enumerate(self.wires[:bits])) for i in range(count)]
+        return [
+            sum((column >> i & 1) << bit for bit, column in enumerate(self.wires[:bits]))
+            for i in range(count)
+        ]
 
 
 def test_common_affine_frame_preserves_both_endpoints_and_arbitrary_inverse():
@@ -91,8 +95,15 @@ def test_router_full_binary_domain_and_live_factor_negative_controls(compact):
     inputs = tuple(range(4096))
     for clean in (False, True):
         builder = TruthBuilder(inputs, 12, 19)
-        emit_route(builder, tuple(range(12)), 12, inverse=False, compact_header=compact,
-                   clean_boundary=clean, work=tuple(range(13, 19)))
+        emit_route(
+            builder,
+            tuple(range(12)),
+            12,
+            inverse=False,
+            compact_header=compact,
+            clean_boundary=clean,
+            work=tuple(range(13, 19)),
+        )
         expected = []
         for raw in inputs:
             child, low = divmod(raw, PADDED_ROWS)
@@ -105,14 +116,26 @@ def test_router_full_binary_domain_and_live_factor_negative_controls(compact):
         assert (builder.wires[12] == 0) is clean
         assert not any(builder.wires[13:])
         assert builder.phase == 0
-        emit_route(builder, tuple(range(12)), 12, inverse=True, compact_header=compact,
-                   clean_boundary=clean, work=tuple(range(13, 19)))
+        emit_route(
+            builder,
+            tuple(range(12)),
+            12,
+            inverse=True,
+            compact_header=compact,
+            clean_boundary=clean,
+            work=tuple(range(13, 19)),
+        )
         assert builder.rows(12, len(inputs)) == list(inputs)
         assert not any(builder.wires[12:]) and builder.phase == 0
         assert builder.charge == 16
         assert builder.erased == (14 if clean else 12)
 
-    kwargs = {"inverse": False, "compact_header": compact, "clean_boundary": True, "work": tuple(range(13, 19))}
+    kwargs = {
+        "inverse": False,
+        "compact_header": compact,
+        "clean_boundary": True,
+        "work": tuple(range(13, 19)),
+    }
     builder = TruthBuilder(inputs, 12, 19)
     builder.mutate_factor_at = 12
     with pytest.raises(AssertionError, match="live factors"):
@@ -175,7 +198,14 @@ def test_remaining_slots_allowance_requires_the_same_bound_identity():
     remaining = (Fraction(236),) * 4
     assert fits_remaining(Fraction(1303), (Fraction(359),), remaining, actual=bound, proof=bound)
     assert not fits_remaining(Fraction(1303), (Fraction(360),), remaining, actual=bound, proof=bound)
-    assert fits_remaining(Fraction(1303), (Fraction(343) + bound.route_charge,), remaining, actual=bound, proof=bound)
+    assert fits_remaining(
+        Fraction(1303), (Fraction(343) + bound.route_charge,), remaining, actual=bound, proof=bound
+    )
     with pytest.raises(ValueError, match="does not match"):
-        fits_remaining(Fraction(1303), (Fraction(359),), remaining,
-                       actual=BoundIdentity("other", "frame", "seven-cache", Fraction(16)), proof=bound)
+        fits_remaining(
+            Fraction(1303),
+            (Fraction(359),),
+            remaining,
+            actual=BoundIdentity("other", "frame", "seven-cache", Fraction(16)),
+            proof=bound,
+        )

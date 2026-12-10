@@ -24,7 +24,9 @@ class ChemistryPruneTests(unittest.TestCase):
             retained = dictionary[result.selected].T
             direct = np.linalg.lstsq(retained, target, rcond=None)[0]
             np.testing.assert_allclose(direct, result.weights, atol=1e-12)
-            self.assertAlmostEqual(float(np.linalg.norm(retained @ direct - target) ** 2), result.total_squared_loss)
+            self.assertAlmostEqual(
+                float(np.linalg.norm(retained @ direct - target) ** 2), result.total_squared_loss
+            )
 
     def test_singleton_bound_matches_direct_selected_span(self) -> None:
         features = np.asarray([[1.0, 1.0, 0.0], [0.0, 1.0, 1.0]])
@@ -37,7 +39,9 @@ class ChemistryPruneTests(unittest.TestCase):
         for omitted in range(2):
             retained = features[1 - omitted]
             projector = np.outer(retained, retained) / np.dot(retained, retained)
-            self.assertAlmostEqual(float(bounds[omitted]), float(np.linalg.norm(target - projector @ target @ projector)))
+            self.assertAlmostEqual(
+                float(bounds[omitted]), float(np.linalg.norm(target - projector @ target @ projector))
+            )
 
     def test_pair_coloring_distinguishes_compatible_and_incompatible(self) -> None:
         dual = np.asarray([[1.0, 0.6], [0.0, 0.8]])
@@ -59,8 +63,10 @@ class ChemistryPruneTests(unittest.TestCase):
             upper = np.triu(rng.random((8, 8)) < density, k=1)
             edges = upper | upper.T
             for size in range(1, 9):
-                brute = any(all(edges[i, j] for i, j in combinations(vertices, 2))
-                            for vertices in combinations(range(8), size))
+                brute = any(
+                    all(edges[i, j] for i, j in combinations(vertices, 2))
+                    for vertices in combinations(range(8), size)
+                )
                 self.assertEqual(find_clique(edges, size)["status"], "found" if brute else "excluded")
 
     def test_target_guided_omission_respects_group_sizes(self) -> None:

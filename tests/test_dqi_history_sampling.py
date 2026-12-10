@@ -21,14 +21,24 @@ def scalar_statistics(rows, field):
             degree = len(state.sigma) - 1
             shifted = len(previous.tau) if history.replace or history.retained_discrepancy else 0
             if degree > min(j + 1, 35) or shifted > 35:
-                return {"status": "degree_violation", "shot": shot, "round": j + 1,
-                        "degree": degree, "shifted_degree": shifted}
+                return {
+                    "status": "degree_violation",
+                    "shot": shot,
+                    "round": j + 1,
+                    "degree": degree,
+                    "shifted_degree": shifted,
+                }
             retains += bool(history.retained_discrepancy)
             maximum[j] = max(maximum[j], degree)
             shifted_max = max(shifted_max, shifted)
         histogram[retains] += 1
-    return {"status": "complete", "shots": len(rows), "histogram": histogram,
-            "max_degree_by_round": maximum, "max_active_shifted_degree": shifted_max}
+    return {
+        "status": "complete",
+        "shots": len(rows),
+        "histogram": histogram,
+        "max_degree_by_round": maximum,
+        "max_active_shifted_degree": shifted_max,
+    }
 
 
 def test_history_batches_match_scalar_for_every_weight():

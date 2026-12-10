@@ -56,8 +56,14 @@ def forward(syndromes: list[int], field: GF4096) -> tuple[list[int], list[int], 
     return locator, auxiliary, degree, history
 
 
-def reverse(syndromes: list[int], locator: list[int], auxiliary: list[int], degree: int,
-            history: list[History], field: GF4096) -> tuple[list[int], list[int], int]:
+def reverse(
+    syndromes: list[int],
+    locator: list[int],
+    auxiliary: list[int],
+    degree: int,
+    history: list[History],
+    field: GF4096,
+) -> tuple[list[int], list[int], int]:
     """Undo each round, reconstructing replace discrepancies from T[1]."""
     if len(history) != len(syndromes):
         raise ValueError("one history entry is required per syndrome")
@@ -77,8 +83,11 @@ def reverse(syndromes: list[int], locator: list[int], auxiliary: list[int], degr
             old_auxiliary = _unshift(auxiliary)
             old_locator = _add(locator, _scale(old_auxiliary, delta, field))
             old_degree = degree
-        if (old_degree < 0 or discrepancy(old_locator, syndromes, index, field) != delta
-                or entry.replace != (delta != 0 and 2 * old_degree <= index)):
+        if (
+            old_degree < 0
+            or discrepancy(old_locator, syndromes, index, field) != delta
+            or entry.replace != (delta != 0 and 2 * old_degree <= index)
+        ):
             raise ValueError("history does not invert the BM round")
         locator, auxiliary, degree = old_locator, old_auxiliary, old_degree
     if (locator, auxiliary, degree) != ([1], [0, 1], 0):

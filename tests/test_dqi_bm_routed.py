@@ -85,13 +85,17 @@ def test_all_gf16_four_symbol_rounds_and_reverse():
             if symbols in valid:
                 max_sigma[index] = max(max_sigma[index], len(state.sigma) - 1)
                 max_tau[index] = max(max_tau[index], len(state.tau) - 1)
-                max_history[index] = max(max_history[index], sum(bool(h.retained_discrepancy) for h in history))
+                max_history[index] = max(
+                    max_history[index], sum(bool(h.retained_discrepancy) for h in history)
+                )
                 assert len(state.sigma) - 1 <= min(index + 1, 2)
         assert reverse(state, history, values, field) == State((1,), (1,), 0)
         if symbols in valid:
             assert normalized(state, field) == valid[symbols]
     assert all(branches.values())
-    print(f"decodable per-round max sigma={max_sigma}, tau={max_tau}, retained={max_history}; branches={branches}")
+    print(
+        f"decodable per-round max sigma={max_sigma}, tau={max_tau}, retained={max_history}; branches={branches}"
+    )
 
 
 def test_tie_policy_can_differ_outside_decoding_radius():

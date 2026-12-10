@@ -26,14 +26,22 @@ def test_review_backend_pair_binds_receipts_and_accepts_only_path_changes(tmp_pa
     def make_receipt(name, settings):
         request = tmp_path / f"{name}.json"
         bindings = {
-            "tier": "full", "contract_hash": "c" * 64,
-            "seed_policy": {"role": "official_local", "salt": "d" * 64}, "environment": {},
+            "tier": "full",
+            "contract_hash": "c" * 64,
+            "seed_policy": {"role": "official_local", "salt": "d" * 64},
+            "environment": {},
         }
-        write_json(request, {**bindings, "backend": settings, "artifacts": {"invsqrt.kmb": {"sha256": "e" * 64}}})
+        write_json(
+            request, {**bindings, "backend": settings, "artifacts": {"invsqrt.kmb": {"sha256": "e" * 64}}}
+        )
         return {
-            **bindings, "kind": "official_metric_execution", "status": "passed", "complete": True,
+            **bindings,
+            "kind": "official_metric_execution",
+            "status": "passed",
+            "complete": True,
             "role": "official_local",
-            "backend_hash": identity(settings), "request_hash": sha256(request),
+            "backend_hash": identity(settings),
+            "request_hash": sha256(request),
             "artifact_hashes": {"invsqrt.kmb": "e" * 64},
         }, request
 

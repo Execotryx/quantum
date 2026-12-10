@@ -22,10 +22,18 @@ def fixed_basis_rank_bound(target: Floats, vectors: Floats, rank: int, *, block:
     Floating-point output is an estimate, not a certified lower bound. It may
     only bound this fixed basis, never a shape whose basis can change.
     """
-    if (target.ndim != 2 or target.shape[0] != target.shape[1] or vectors.ndim != 3
-            or type(rank) is not int or rank < 1 or type(block) is not int or block < 1
-            or not np.isfinite(target).all() or not np.isfinite(vectors).all()
-            or not np.allclose(target, target.T, rtol=0, atol=1e-12)):
+    if (
+        target.ndim != 2
+        or target.shape[0] != target.shape[1]
+        or vectors.ndim != 3
+        or type(rank) is not int
+        or rank < 1
+        or type(block) is not int
+        or block < 1
+        or not np.isfinite(target).all()
+        or not np.isfinite(vectors).all()
+        or not np.allclose(target, target.T, rtol=0, atol=1e-12)
+    ):
         raise ValueError("expected finite symmetric target, basis and positive bounds")
     n = vectors.shape[-1]
     if target.shape != (n * (n + 1) // 2,) * 2:
@@ -51,7 +59,9 @@ def fixed_basis_rank_bound(target: Floats, vectors: Floats, rank: int, *, block:
         "estimate": float(np.sqrt(residual_squared + tail * tail)),
         "outside_span_residual": float(np.sqrt(residual_squared)),
         "inside_psd_rank_residual": tail,
-        "relaxed_span_columns": q.shape[1], "feature_rows": len(features), "factor_rank_cap": rank,
+        "relaxed_span_columns": q.shape[1],
+        "feature_rows": len(features),
+        "factor_rank_cap": rank,
         "qr_orthogonality_frobenius": orthogonality_error,
         "scope": "fixed basis only; floating-point estimate is not a certified exclusion bound",
     }

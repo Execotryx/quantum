@@ -51,7 +51,7 @@ def rank_lower_bound(spectrum: Floats, rank: int) -> float:
     if type(rank) is not int or rank < 1 or np.any(np.diff(spectrum) < 0):
         raise ValueError("expected ascending eigenvalues and a positive rank")
     keep = min(rank, int(np.count_nonzero(spectrum > 0)))
-    tail = spectrum[:len(spectrum) - keep]
+    tail = spectrum[: len(spectrum) - keep]
     return float(np.linalg.norm(tail))
 
 
@@ -73,12 +73,14 @@ def direct_residual(target: Floats, rows: Floats, *, block: int = 128) -> float:
     return float(np.sqrt(total))
 
 
-def initialize(spectrum: Floats, vectors: Floats, n: int, shape: tuple[int, int, int]) -> tuple[Floats, Floats]:
+def initialize(
+    spectrum: Floats, vectors: Floats, n: int, shape: tuple[int, int, int]
+) -> tuple[Floats, Floats]:
     """Group consecutive positive spectral factors and fit real rank-one features."""
     r, b, c = shape
     if min(shape) < 1 or r * c > np.count_nonzero(spectrum > 0) or b > n * c:
         raise ValueError("requested shape exceeds available positive spectral features")
-    groups = (vectors[:, -r * c:] * np.sqrt(spectrum[-r * c:])).T.reshape(r, c, -1)
+    groups = (vectors[:, -r * c :] * np.sqrt(spectrum[-r * c :])).T.reshape(r, c, -1)
     basis = np.empty((r, b, n), dtype=np.float64)
     weights = np.empty((r, b, c), dtype=np.float64)
     for k, group in enumerate(groups):
@@ -104,15 +106,24 @@ class AlternatingFit:
 
 
 def fit_alternating(
-    target: Floats, vectors: Floats, weights: Floats, sweeps: int, record_every: int,
-    *, spectrum: tuple[Floats, Floats] | None = None,
+    target: Floats,
+    vectors: Floats,
+    weights: Floats,
+    sweeps: int,
+    record_every: int,
+    *,
+    spectrum: tuple[Floats, Floats] | None = None,
     checkpoint: Callable[[dict[str, int | float], Floats, Floats], None] | None = None,
 ) -> AlternatingFit:
     """Fit spectral rows by exact block updates, retaining the best true residual."""
     if (
-        vectors.ndim != 3 or weights.ndim != 3 or vectors.shape[:2] != weights.shape[:2]
+        vectors.ndim != 3
+        or weights.ndim != 3
+        or vectors.shape[:2] != weights.shape[:2]
         or min(*vectors.shape, *weights.shape) < 1
-        or type(sweeps) is not int or type(record_every) is not int or min(sweeps, record_every) < 1
+        or type(sweeps) is not int
+        or type(record_every) is not int
+        or min(sweeps, record_every) < 1
     ):
         raise ValueError("invalid alternating-fit shapes or sweep budget")
     groups, features_per_group, n = vectors.shape
@@ -133,8 +144,13 @@ def fit_alternating(
     if keep:
         spectral[-keep:] = (eigenvectors[:, -keep:] * np.sqrt(values[-keep:])).T
 
-    best = AlternatingFit(vectors.copy(), weights.copy(), direct_residual(target, factor_rows(features, weights)),
-                          rank_lower_bound(values, row_count), [])
+    best = AlternatingFit(
+        vectors.copy(),
+        weights.copy(),
+        direct_residual(target, factor_rows(features, weights)),
+        rank_lower_bound(values, row_count),
+        [],
+    )
     trace_start: dict[str, int | float] = {"sweep": 0, "continuous_residual": best.residual}
     best.trace.append(trace_start)
     if checkpoint is not None:
@@ -181,8 +197,9 @@ def fit_alternating(
     return best
 
 
-def joint_residual(target: Floats, vectors: Floats, weights: Floats,
-                   target_norm_squared: float) -> tuple[float, Floats, Floats]:
+def joint_residual(
+    target: Floats, vectors: Floats, weights: Floats, target_norm_squared: float
+) -> tuple[float, Floats, Floats]:
     """Squared residual and gradients for unconstrained, normalized basis vectors."""
     lengths = np.linalg.norm(vectors, axis=-1, keepdims=True)
     if not np.all(np.isfinite(lengths)) or np.any(lengths == 0):
@@ -193,8 +210,9 @@ def joint_residual(target: Floats, vectors: Floats, weights: Floats,
     row_grad = row_grad.reshape(weights.shape[0], weights.shape[2], -1)
     weight_grad = np.einsum("rcd,rbd->rbc", row_grad, features, optimize=True)
     feature_grad = np.einsum("rbc,rcd->rbd", weights, row_grad, optimize=True)
-    unit_grad = 2 * np.einsum("rbij,rbj->rbi", symmetric_matrix(feature_grad, vectors.shape[-1]),
-                              unit, optimize=True)
+    unit_grad = 2 * np.einsum(
+        "rbij,rbj->rbi", symmetric_matrix(feature_grad, vectors.shape[-1]), unit, optimize=True
+    )
     vector_grad = (unit_grad - unit * np.sum(unit * unit_grad, axis=-1, keepdims=True)) / lengths
     return squared, vector_grad, weight_grad
 
@@ -223,13 +241,14 @@ def pursuit(candidates: Floats, targets: Floats, count: int) -> tuple[Floats, Fl
     return basis, weights
 
 
-def clustered_initialize(spectrum: Floats, eigenvectors: Floats, n: int,
-                         shape: tuple[int, int, int], seed: int) -> tuple[Floats, Floats]:
+def clustered_initialize(
+    spectrum: Floats, eigenvectors: Floats, n: int, shape: tuple[int, int, int], seed: int
+) -> tuple[Floats, Floats]:
     """Cluster spectral factors by dominant-vector overlap, then pursue bases."""
     r, b, c = shape
     if min(shape) < 1 or r * c > np.count_nonzero(spectrum > 0) or b > n * c:
         raise ValueError("requested shape exceeds available positive spectral features")
-    groups = (eigenvectors[:, -r * c:] * np.sqrt(spectrum[-r * c:])).T
+    groups = (eigenvectors[:, -r * c :] * np.sqrt(spectrum[-r * c :])).T
     values, vectors = np.linalg.eigh(symmetric_matrix(groups, n))
     order = np.argsort(-np.abs(values), axis=1, kind="stable")
     vectors = np.take_along_axis(vectors.swapaxes(-1, -2), order[..., None], axis=1)
@@ -250,13 +269,15 @@ def clustered_initialize(spectrum: Floats, eigenvectors: Floats, n: int,
     weights = np.empty((r, b, c))
     per_factor = min(n, max(1, (b + c - 1) // c + 1))
     for k in range(r):
-        basis[k], weights[k] = pursuit(vectors[assignment == k, :per_factor].reshape(-1, n),
-                                       groups[assignment == k], b)
+        basis[k], weights[k] = pursuit(
+            vectors[assignment == k, :per_factor].reshape(-1, n), groups[assignment == k], b
+        )
     return basis, weights
 
 
-def continuation_initialize(reference_vectors: Floats, reference_weights: Floats,
-                            shape: tuple[int, int, int]) -> tuple[Floats, Floats]:
+def continuation_initialize(
+    reference_vectors: Floats, reference_weights: Floats, shape: tuple[int, int, int]
+) -> tuple[Floats, Floats]:
     """Merge reference groups by basis similarity and compress their factor rows."""
     r, b, c = shape
     original_r, original_b, n = reference_vectors.shape
@@ -264,8 +285,11 @@ def continuation_initialize(reference_vectors: Floats, reference_weights: Floats
         raise ValueError("invalid continuation shape")
     vectors = reference_vectors / np.linalg.norm(reference_vectors, axis=-1, keepdims=True)
     features = svec(vectors[..., :, None] * vectors[..., None, :])
-    labels = (np.zeros(original_r, dtype=int) if r == 1 else
-              cut_tree(linkage(features.mean(axis=1), method="average"), n_clusters=r).ravel())
+    labels = (
+        np.zeros(original_r, dtype=int)
+        if r == 1
+        else cut_tree(linkage(features.mean(axis=1), method="average"), n_clusters=r).ravel()
+    )
     basis = np.empty((r, b, n))
     weights = np.empty((r, b, c))
     for k in range(r):
@@ -277,7 +301,9 @@ def continuation_initialize(reference_vectors: Floats, reference_weights: Floats
         targets = singular[:c, None] * right[:c]
         candidates = vectors[selected].reshape(-1, n)
         if len(candidates) < b:
-            candidates = np.concatenate((candidates, vectors[~selected].reshape(-1, n)[:b - len(candidates)]))
+            candidates = np.concatenate(
+                (candidates, vectors[~selected].reshape(-1, n)[: b - len(candidates)])
+            )
         basis[k], weights[k] = pursuit(candidates, targets, b)
     return basis, weights
 

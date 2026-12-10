@@ -41,8 +41,11 @@ def test_joint_gradient_all_coordinates():
 
 
 def pinned_math():
-    source = (Path(__file__).resolve().parents[1] / "vendor/official/verifiers/dfthcsos"
-              / "scoreinfra/dfthc_math.py")
+    source = (
+        Path(__file__).resolve().parents[1]
+        / "vendor/official/verifiers/dfthcsos"
+        / "scoreinfra/dfthc_math.py"
+    )
     if not source.exists():
         pytest.skip("pinned verifier sources unavailable")
     spec = importlib.util.spec_from_file_location("pinned_dfthc_math", source)
@@ -97,7 +100,9 @@ def test_balanced_projection_score():
     features = svec(basis[0, :, :, None] * basis[0, :, None, :])
     assert projection_score(features[:2], basis, 2) == pytest.approx(0, abs=1e-14)
     off_diagonal = svec((np.ones((3, 3)) - np.eye(3))[None, :, :])
-    assert projection_score(np.concatenate((features[:1], off_diagonal)), basis, 2) == pytest.approx(np.sqrt(6))
+    assert projection_score(np.concatenate((features[:1], off_diagonal)), basis, 2) == pytest.approx(
+        np.sqrt(6)
+    )
 
 
 def test_smooth_terms_gradient_and_pinned_formula():
@@ -111,7 +116,9 @@ def test_smooth_terms_gradient_and_pinned_formula():
     unit = vectors / np.linalg.norm(vectors, axis=-1, keepdims=True)
     x = np.einsum("rbc,rbi,rbj->rcij", weights, unit, unit)
     eig = np.linalg.eigvalsh(base - np.einsum("rc,rcij->ij", offsets, x))
-    assert terms[0] == pytest.approx(np.sum(np.abs(eig)) + pinned_math().lambda_h2(weights, offsets), rel=1e-12)
+    assert terms[0] == pytest.approx(
+        np.sum(np.abs(eig)) + pinned_math().lambda_h2(weights, offsets), rel=1e-12
+    )
     assert terms[1] == pytest.approx(2.5 + np.sum(np.abs(eig) - eig) + np.sum(offsets**2) / 2, rel=1e-12)
     for values, gradient in ((vectors, grad_v), (weights, grad_w), (offsets, grad_offsets)):
         for index in np.ndindex(values.shape):
@@ -162,7 +169,12 @@ def test_smooth_terms_agree_with_pinned_evaluator():
     beta, upper, ecore = 0.3, 5.0, -2.0
     ref = {"oei": oei, "tei": tei, "electrons": electrons, "ecore": ecore}
     pinned = pinned_math().evaluate_dfthc_vectors(
-        np.concatenate((np.eye(n), vectors.reshape(-1, n))), weights, offsets, shift, beta, ref,
+        np.concatenate((np.eye(n), vectors.reshape(-1, n))),
+        weights,
+        offsets,
+        shift,
+        beta,
+        ref,
         energy_upper=upper,
     )
     base = oei - electrons * shift / 2 + beta * np.eye(n)

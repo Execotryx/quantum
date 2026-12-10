@@ -73,14 +73,16 @@ def test_family_mutations_and_complete_cost_ranking(backend):
     mutant = words.copy()
     mutant[31, 2] ^= 1
     circuits = family(km, api, mutant, 4, 5, 3)
-    actual, _, _ = api.recover_words_from_circuits(circuits, num_vectors=82, num_angles=75,
-                                                    shots_per_address=2, seed=74)
+    actual, _, _ = api.recover_words_from_circuits(
+        circuits, num_vectors=82, num_angles=75, shots_per_address=2, seed=74
+    )
     assert not np.array_equal(actual, words)
     circuits = family(km, api, words, 4, 5, 3)
     circuits[0], circuits[1] = circuits[1], circuits[0]
     try:
-        actual, _, _ = api.recover_words_from_circuits(circuits, num_vectors=82, num_angles=75,
-                                                        shots_per_address=2, seed=74)
+        actual, _, _ = api.recover_words_from_circuits(
+            circuits, num_vectors=82, num_angles=75, shots_per_address=2, seed=74
+        )
     except api.InvalidCircuits:
         pass
     else:

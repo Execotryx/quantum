@@ -17,8 +17,13 @@ class RetainedSpan:
 
 def retained_span(target: Floats, features: Floats) -> RetainedSpan:
     """Project onto the numerical span of decoded projector rows."""
-    if (features.ndim != 2 or not features.size or target.shape != (features.shape[1],) * 2
-            or not np.isfinite(target).all() or not np.isfinite(features).all()):
+    if (
+        features.ndim != 2
+        or not features.size
+        or target.shape != (features.shape[1],) * 2
+        or not np.isfinite(target).all()
+        or not np.isfinite(features).all()
+    ):
         raise ValueError("Expected finite projector rows and a matching square target")
     basis, triangular = np.linalg.qr(features.T, mode="reduced")
     columns, singular, _ = np.linalg.svd(triangular, full_matrices=False)
@@ -30,7 +35,9 @@ def retained_span(target: Floats, features: Floats) -> RetainedSpan:
     return RetainedSpan(error, rank, float(singular[-1]))
 
 
-def truncate_channels(features: Floats, weights: Floats, offsets: Floats, copies: int) -> tuple[Floats, Floats]:
+def truncate_channels(
+    features: Floats, weights: Floats, offsets: Floats, copies: int
+) -> tuple[Floats, Floats]:
     """Project weights and native offsets onto the leading physical channels."""
     if not 1 <= copies <= weights.shape[2] or offsets.shape != (weights.shape[0], weights.shape[2]):
         raise ValueError("invalid channel dimensions")
@@ -64,5 +71,7 @@ class FixedDictionaryGram:
         blocks = weights.swapaxes(1, 2) @ weighted
         projected = self.projected @ weights
         squared = self.norm_sq - 2 * np.vdot(weights, projected) + np.vdot(blocks, blocks)
-        gradient = 4 * (weighted @ blocks.reshape(groups * copies, groups, copies).transpose(1, 0, 2) - projected)
+        gradient = 4 * (
+            weighted @ blocks.reshape(groups * copies, groups, copies).transpose(1, 0, 2) - projected
+        )
         return float(squared), gradient

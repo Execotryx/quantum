@@ -9,8 +9,11 @@ def test_endpoint_proof_replaces_only_equal_product(project_root, monkeypatch):
     monkeypatch.syspath_prepend(str(project_root / "tools"))
     rewrite = import_module("chem_endpoint_products").rewrite
     header = [
-        "APPEND_TO_REGISTER q0 r0\n", "APPEND_TO_REGISTER q1 r0\n", 'REGISTER r0 "selection"\n',
-        "APPEND_TO_REGISTER q2 r1\n", 'REGISTER r1 "word_0"\n',
+        "APPEND_TO_REGISTER q0 r0\n",
+        "APPEND_TO_REGISTER q1 r0\n",
+        'REGISTER r0 "selection"\n',
+        "APPEND_TO_REGISTER q2 r1\n",
+        'REGISTER r1 "word_0"\n',
     ]
     words = np.array([[0], [0], [0], [1]], dtype=np.int64)
     operations = ["CCX q0 q1 q3\n", "CCX q1 q0 q2\n", "HMR q3 b0\n", "CZ q0 q1 if b0\n"]
@@ -25,18 +28,32 @@ def test_endpoint_span_preserves_product_value_and_measurement_guard(project_roo
     monkeypatch.syspath_prepend(str(project_root / "tools"))
     rewrite = import_module("chem_endpoint_products").rewrite
     header = [
-        "APPEND_TO_REGISTER q0 r0\n", "APPEND_TO_REGISTER q1 r0\n", 'REGISTER r0 "selection"\n',
-        "APPEND_TO_REGISTER q2 r1\n", 'REGISTER r1 "word_0"\n',
+        "APPEND_TO_REGISTER q0 r0\n",
+        "APPEND_TO_REGISTER q1 r0\n",
+        'REGISTER r0 "selection"\n',
+        "APPEND_TO_REGISTER q2 r1\n",
+        'REGISTER r1 "word_0"\n',
     ]
     words = np.array([[0], [0], [0], [0]], dtype=np.int64)
     operations = [
-        "HMR q5 b0\n", "CCX q0 q1 q3\n", "CX q0 q3\n", "CCX q0 q1 q4\n",
-        "CCZ q0 q1 q4 if b0\n", "CX q3 q4\n", "CX q0 q4\n",
-        "CX q0 q3\n", "HMR q3 b1\n", "CZ q0 q1 if b1\n",
+        "HMR q5 b0\n",
+        "CCX q0 q1 q3\n",
+        "CX q0 q3\n",
+        "CCX q0 q1 q4\n",
+        "CCZ q0 q1 q4 if b0\n",
+        "CX q3 q4\n",
+        "CX q0 q4\n",
+        "CX q0 q3\n",
+        "HMR q3 b1\n",
+        "CZ q0 q1 if b1\n",
     ]
     actual, stats = rewrite(header + operations, words, 0, linear_span=True)
     assert actual == header + [
-        *operations[:3], "CX q0 q4\n", "CX q3 q4\n", "Z q4 if b0\n", *operations[5:],
+        *operations[:3],
+        "CX q0 q4\n",
+        "CX q3 q4\n",
+        "Z q4 if b0\n",
+        *operations[5:],
     ]
     assert stats["replaced_by_clifford"] == 2
     assert stats["screened_products"] == 3

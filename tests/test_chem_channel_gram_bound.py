@@ -9,7 +9,9 @@ from tools.chem_channel_gram_bound import Normalizations, exact_group
 class ChannelGramBoundTests(unittest.TestCase):
     def test_signed_pair_cancellation(self) -> None:
         weights = np.asarray([[1.0, 1.0], [1.0, -1.0]])
-        self.assertEqual(exact_group(weights), Normalizations(Fraction(1), Fraction(2), Fraction(1, 2), Fraction(0)))
+        self.assertEqual(
+            exact_group(weights), Normalizations(Fraction(1), Fraction(2), Fraction(1, 2), Fraction(0))
+        )
 
     def test_common_scale_and_orthogonal_invariance(self) -> None:
         weights = np.asarray([[1.0, 0.0, 0.0, 0.0], [-0.25, 0.5, 0.0, 0.0]])

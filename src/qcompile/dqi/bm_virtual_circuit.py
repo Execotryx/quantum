@@ -3,8 +3,7 @@
 from typing import Any
 
 
-def shifted_template_xor(builder: Any, base: list[Any], age: Any,
-                         enabled: Any, output: list[Any]) -> None:
+def shifted_template_xor(builder: Any, base: list[Any], age: Any, enabled: Any, output: list[Any]) -> None:
     """XOR the in-range coefficients of z**(age+1)*base into output.
 
     All words and control wires are disjoint. This is a lookup primitive, not

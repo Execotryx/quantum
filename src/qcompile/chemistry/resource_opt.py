@@ -10,8 +10,9 @@ Floats = NDArray[np.float64]
 Words = NDArray[np.int64]
 
 
-def tangent_step(vectors: Floats, gradient: Floats, rows: int, angle: float,
-                 seed: int) -> tuple[Floats, NDArray[np.intp]]:
+def tangent_step(
+    vectors: Floats, gradient: Floats, rows: int, angle: float, seed: int
+) -> tuple[Floats, NDArray[np.intp]]:
     """Move the strongest rows along unit-sphere geodesics."""
     unit = vectors.reshape(-1, vectors.shape[-1])
     grad = gradient.reshape(unit.shape)
@@ -28,12 +29,13 @@ def tangent_step(vectors: Floats, gradient: Floats, rows: int, angle: float,
 def transition_bits(words: Words) -> int:
     """Count address-to-address bit changes in five-word XOR packets."""
     _, packets = batch_words(words, 5, 7)
-    return sum(int(np.bitwise_count(packet[:1]).sum() + np.bitwise_count(packet[1:] ^ packet[:-1]).sum())
-               for packet in packets)
+    return sum(
+        int(np.bitwise_count(packet[:1]).sum() + np.bitwise_count(packet[1:] ^ packet[:-1]).sum())
+        for packet in packets
+    )
 
 
-def one_body_residual(target: Floats, eig: Floats, ideal: Floats,
-                      decoded: Floats) -> tuple[Floats, Floats]:
+def one_body_residual(target: Floats, eig: Floats, ideal: Floats, decoded: Floats) -> tuple[Floats, Floats]:
     """Match decoded rows to current eigenvalues, then reconstruct the residual."""
     rows, pairing = linear_sum_assignment(-np.abs(decoded @ ideal))
     matched = np.empty_like(eig)
@@ -48,16 +50,21 @@ def replacement_loss(residual: Floats, weight: float, old: Floats, candidates: F
     return 2 * weight * shifted + 2 * weight**2 * projector_delta
 
 
-def gram_replacement_loss(residual: Floats, channels: Floats, weights: Floats,
-                          deltas: Floats) -> Floats:
+def gram_replacement_loss(residual: Floats, channels: Floats, weights: Floats, deltas: Floats) -> Floats:
     """Score one changed packed projector per trial with fixed channel weights."""
     z = weights @ channels
     a = float(weights @ weights)
     dd = np.einsum("ij,ij->i", deltas, deltas)
     zd = deltas @ z
     ed = np.einsum("ij,ij->i", deltas @ residual, deltas)
-    return (4 * (deltas @ (residual @ z)) + 2 * a * ed
-            + 2 * (z @ z) * dd + 2 * zd**2 + 4 * a * zd * dd + (a * dd)**2)
+    return (
+        4 * (deltas @ (residual @ z))
+        + 2 * a * ed
+        + 2 * (z @ z) * dd
+        + 2 * zd**2
+        + 4 * a * zd * dd
+        + (a * dd) ** 2
+    )
 
 
 def word_neighbors(row: Words) -> Words:

@@ -35,10 +35,15 @@ class LivenessBuilder:
 
     def _event(self, name: str) -> dict[str, Any]:
         groups = Counter(self.live.values())
-        return {"method": name, "allocated": self.builder.num_allocated_qubits,
-                "path": self._path(),
-                "live_allocations": [{"site": site, "width": width, "qubits": count}
-                                     for (site, width), count in sorted(groups.items())]}
+        return {
+            "method": name,
+            "allocated": self.builder.num_allocated_qubits,
+            "path": self._path(),
+            "live_allocations": [
+                {"site": site, "width": width, "qubits": count}
+                for (site, width), count in sorted(groups.items())
+            ],
+        }
 
     def __getattr__(self, name: str) -> Any:
         member = getattr(self.builder, name)
@@ -66,6 +71,7 @@ class LivenessBuilder:
                 self.peak = allocated
                 self.peak_event = self._event(name)
             return result
+
         return call
 
 
@@ -96,7 +102,11 @@ def operation_intervals(lines: Any, declared: int) -> dict[str, Any]:
     for index in sorted(changes):
         active += changes[index]
         peak = max(peak, active)
-    return {"declared": declared, "max_id_plus_one": max(intervals, default=-1) + 1,
-            "distinct_ids": len(intervals), "maximum_interval_overlap": peak,
-            "intervals": {str(q): span for q, span in sorted(intervals.items())},
-            "resets": {str(q): points for q, points in sorted(resets.items())}}
+    return {
+        "declared": declared,
+        "max_id_plus_one": max(intervals, default=-1) + 1,
+        "distinct_ids": len(intervals),
+        "maximum_interval_overlap": peak,
+        "intervals": {str(q): span for q, span in sorted(intervals.items())},
+        "resets": {str(q): points for q, points in sorted(resets.items())},
+    }

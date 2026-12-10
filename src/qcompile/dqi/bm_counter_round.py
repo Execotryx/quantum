@@ -41,9 +41,18 @@ def _counter_step(builder: Any, counter: Any, branch: Any, *, adjoint: bool) -> 
         builder.x(branch)
 
 
-def round_with_counter(builder: Any, sigma: list[Any], shifted_tau: list[Any], syndromes: list[Any],
-                       index: int, counter: Any, branch: Any, history: Any,
-                       *, adjoint: bool = False) -> None:
+def round_with_counter(
+    builder: Any,
+    sigma: list[Any],
+    shifted_tau: list[Any],
+    syndromes: list[Any],
+    index: int,
+    counter: Any,
+    branch: Any,
+    history: Any,
+    *,
+    adjoint: bool = False,
+) -> None:
     """Compute branch, arithmetic, and signed counter; retain exact history.
 
     Exact restoration requires a clean forward branch and history. The

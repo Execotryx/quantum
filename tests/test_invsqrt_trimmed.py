@@ -35,8 +35,15 @@ def test_trimmed_native_parity_and_high_bit_mutation(project_root, monkeypatch):
     spec = official.ProblemSpecInvSqrt.for_n_p(10)
     circuit = build_circuit(km, primitives, fmt, table)
     points = [1, 2, 3, 4, 15, 16, 17, 940030, 2416632, spec.max_x]
-    tool.native_smoke(km, official, circuit, spec, partial(phase64, fmt, table), points,
-                      {"seed": 7701, "random_inputs": 0, "repeat": 16, "batch": 64})
+    tool.native_smoke(
+        km,
+        official,
+        circuit,
+        spec,
+        partial(phase64, fmt, table),
+        points,
+        {"seed": 7701, "random_inputs": 0, "repeat": 16, "batch": 64},
+    )
     bad = ((table[0][0] | (1 << fmt.widths[0]), *table[0][1:]), *table[1:])
     with pytest.raises(ValueError, match="trimmed bit"):
         build_circuit(km, primitives, fmt, bad)

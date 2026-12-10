@@ -40,7 +40,7 @@ def test_native_half_eea_monomial_step(project_root, monkeypatch, tmp_path, shif
                 right = int(values[f"right_{row}_{i}"][shot])
                 current = int(values[f"left_{row}_{i}"][shot])
                 if i >= shift:
-                    current ^= field.mul(quotient, int(values[f"right_{row}_{i-shift}"][shot]))
+                    current ^= field.mul(quotient, int(values[f"right_{row}_{i - shift}"][shot]))
                 expected[f"left_{row}_{i}"][shot] = right
                 expected[f"right_{row}_{i}"][shot] = current
     sim = km.Simulator(batch_size=shots, seed=919)

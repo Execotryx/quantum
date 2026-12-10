@@ -72,8 +72,15 @@ class DomainRelations:
     relations: tuple[int, ...]
 
 
-def paired_relations(addresses: Sequence[int], before: Sequence[int], after: Sequence[int], *,
-                     address_bits: int, word_bits: int, word_order: Sequence[int] | None = None) -> DomainRelations:
+def paired_relations(
+    addresses: Sequence[int],
+    before: Sequence[int],
+    after: Sequence[int],
+    *,
+    address_bits: int,
+    word_bits: int,
+    word_order: Sequence[int] | None = None,
+) -> DomainRelations:
     """Return independent mixed relations in constant, address, word order."""
     if not addresses or len(addresses) != len(before) or len(before) != len(after):
         raise ValueError("Endpoint families must contain matching nonempty address and word sequences")
@@ -96,13 +103,19 @@ def paired_relations(addresses: Sequence[int], before: Sequence[int], after: Seq
             packed[index >> 3] |= (row >> bit & 1) << (index & 7)
         return int.from_bytes(packed, "little")
 
-    address = [(1 << len(values)) - 1, *(truth_column(repeated_addresses, bit) for bit in range(address_bits))]
+    address = [
+        (1 << len(values)) - 1,
+        *(truth_column(repeated_addresses, bit) for bit in range(address_bits)),
+    ]
     rank, kernel = column_relations(chain(address, (truth_column(values, bit) for bit in order)))
     address_width = address_bits + 1
     mask = (1 << address_width) - 1
-    relations = tuple((relation & mask) | sum(1 << (address_width + order[bit])
-                       for bit in set_indices(relation >> address_width)) for relation in kernel
-                      if relation >> address_width)
+    relations = tuple(
+        (relation & mask)
+        | sum(1 << (address_width + order[bit]) for bit in set_indices(relation >> address_width))
+        for relation in kernel
+        if relation >> address_width
+    )
     return DomainRelations(address_width - (len(kernel) - len(relations)), rank, relations)
 
 
@@ -140,13 +153,20 @@ class AffineFrame:
 
     def __post_init__(self) -> None:
         width = len(self.word_rows)
-        if not width or self.address_bits < 0 or len(self.address_rows) != width or len(self.constants) != width:
+        if (
+            not width
+            or self.address_bits < 0
+            or len(self.address_rows) != width
+            or len(self.constants) != width
+        ):
             raise ValueError("Inconsistent affine frame dimensions")
-        if (any(not 0 <= row < 1 << width for row in self.word_rows)
-                or any(not 0 <= row < 1 << self.address_bits for row in self.address_rows)
-                or any(value not in (0, 1) for value in self.constants)
-                or len(set(self.clean_indices)) != len(self.clean_indices)
-                or any(not 0 <= index < width for index in self.clean_indices)):
+        if (
+            any(not 0 <= row < 1 << width for row in self.word_rows)
+            or any(not 0 <= row < 1 << self.address_bits for row in self.address_rows)
+            or any(value not in (0, 1) for value in self.constants)
+            or len(set(self.clean_indices)) != len(self.clean_indices)
+            or any(not 0 <= index < width for index in self.clean_indices)
+        ):
             raise ValueError("Invalid endpoint frame coefficient or clean coordinate")
         _ = self._reduction
 
@@ -155,16 +175,19 @@ class AffineFrame:
         return _matrix_operations(self.word_rows)
 
     def _offset(self, address: int) -> int:
-        return sum((((address & row).bit_count() & 1) ^ constant) << index
-                   for index, (row, constant) in enumerate(zip(self.address_rows, self.constants, strict=True)))
+        return sum(
+            (((address & row).bit_count() & 1) ^ constant) << index
+            for index, (row, constant) in enumerate(zip(self.address_rows, self.constants, strict=True))
+        )
 
     def apply(self, address: int, word: int, *, inverse: bool = False) -> int:
         if not 0 <= address < 1 << self.address_bits or not 0 <= word < 1 << len(self.word_rows):
             raise ValueError("Address or word does not fit its frame")
         offset = self._offset(address)
         if not inverse:
-            return offset ^ sum(((word & row).bit_count() & 1) << index
-                                for index, row in enumerate(self.word_rows))
+            return offset ^ sum(
+                ((word & row).bit_count() & 1) << index for index, row in enumerate(self.word_rows)
+            )
         word ^= offset
         for source, target in self._reduction:
             word ^= (word >> source & 1) << target
@@ -185,15 +208,23 @@ class AffineFrame:
     def leases[W](self, wires: FrameWires[W]) -> tuple[CleanWordLease[W], ...]:
         """Name the physical coordinates zero on both verified endpoints of E."""
         self._check_wires(wires)
-        return tuple(CleanWordLease(wires.words[i], i, self.word_rows[i], self.address_rows[i], self.constants[i])
-                     for i in self.clean_indices)
+        return tuple(
+            CleanWordLease(wires.words[i], i, self.word_rows[i], self.address_rows[i], self.constants[i])
+            for i in self.clean_indices
+        )
 
     def controlled_charge(self) -> int:
         """Controlled binary row additions become CCX. Controlled X becomes CX."""
         return len(self._reduction) + sum(row.bit_count() for row in self.address_rows)
 
-    def emit[W](self, builder: FrameBuilder[W], wires: FrameWires[W], *, inverse: bool = False,
-                control: W | None = None) -> None:
+    def emit[W](
+        self,
+        builder: FrameBuilder[W],
+        wires: FrameWires[W],
+        *,
+        inverse: bool = False,
+        control: W | None = None,
+    ) -> None:
         """Emit E or E^-1 using phase-free gates on the supplied physical map."""
         self._check_wires(wires)
         if control is not None and control in wires.addresses + wires.words:
@@ -223,12 +254,21 @@ class AffineFrame:
             offsets()
 
 
-def derive_frame(addresses: Sequence[int], before: Sequence[int], after: Sequence[int], *,
-                 address_bits: int, word_bits: int, clear_count: int | None = None,
-                 word_order: Sequence[int] | None = None, preferred: Sequence[int] = ()) -> AffineFrame:
+def derive_frame(
+    addresses: Sequence[int],
+    before: Sequence[int],
+    after: Sequence[int],
+    *,
+    address_bits: int,
+    word_bits: int,
+    clear_count: int | None = None,
+    word_order: Sequence[int] | None = None,
+    preferred: Sequence[int] = (),
+) -> AffineFrame:
     """Complete selected paired-domain relations to an invertible word matrix."""
-    relation_space = paired_relations(addresses, before, after, address_bits=address_bits,
-                                      word_bits=word_bits, word_order=word_order)
+    relation_space = paired_relations(
+        addresses, before, after, address_bits=address_bits, word_bits=word_bits, word_order=word_order
+    )
     limit = len(relation_space.relations) if clear_count is None else clear_count
     if not 0 <= limit <= len(relation_space.relations):
         raise ValueError("Requested clean coordinates exceed paired word nullity")
@@ -256,7 +296,12 @@ def derive_frame(addresses: Sequence[int], before: Sequence[int], after: Sequenc
         if independent(row):
             selected.append(row)
     mask = (1 << address_bits) - 1
-    frame = AffineFrame(tuple(row >> word_shift for row in selected), tuple(row >> 1 & mask for row in selected),
-                        tuple(row & 1 for row in selected), address_bits, tuple(range(limit)))
+    frame = AffineFrame(
+        tuple(row >> word_shift for row in selected),
+        tuple(row >> 1 & mask for row in selected),
+        tuple(row & 1 for row in selected),
+        address_bits,
+        tuple(range(limit)),
+    )
     frame.verify_endpoints(addresses, before, after)
     return frame

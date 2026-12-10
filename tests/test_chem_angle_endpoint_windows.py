@@ -23,12 +23,30 @@ from tools.chem_angle_window import compose_candidate, prefix_states, value_gate
 
 
 def _cubic_window() -> WindowContract:
-    rows = tuple(CutState(address, returning, address | (8 if returning and address == 7 else 0),
-                          address | (8 if not returning and address == 7 else 0))
-                 for address in range(8) for returning in (False, True))
-    return WindowContract(5, FrameWires((0, 1, 2), (3,)), 8, (0, 1, 2, 3, 4), (3, 4),
-                          (0, 1, 2, 3), (0, 1, 2, 3), (4,), "a" * 64, "b" * 64,
-                          support_identity(rows), rows)
+    rows = tuple(
+        CutState(
+            address,
+            returning,
+            address | (8 if returning and address == 7 else 0),
+            address | (8 if not returning and address == 7 else 0),
+        )
+        for address in range(8)
+        for returning in (False, True)
+    )
+    return WindowContract(
+        5,
+        FrameWires((0, 1, 2), (3,)),
+        8,
+        (0, 1, 2, 3, 4),
+        (3, 4),
+        (0, 1, 2, 3),
+        (0, 1, 2, 3),
+        (4,),
+        "a" * 64,
+        "b" * 64,
+        support_identity(rows),
+        rows,
+    )
 
 
 def test_finite_cegis_checks_held_out_paired_rows_and_finds_cubic_composition():
@@ -47,11 +65,17 @@ def test_affine_exclusion_and_caps_are_distinct():
     contract = _cubic_window()
     unsat = synthesize_window(contract, Limits(4, 0, 750_000, 16, 20, 1 << 26))
     assert (unsat.outcome, unsat.diagnostic_code, unsat.reason) == (
-        "rejected", "unsat_scoped", "output_outside_affine_span",
+        "rejected",
+        "unsat_scoped",
+        "output_outside_affine_span",
     )
     assert unsat.counterexamples
     capped = synthesize_window(contract, Limits(3, 3, 1, 16, 20, 1 << 26))
-    assert (capped.outcome, capped.diagnostic_code, capped.reason) == ("budget_limited", "search_cap", "node_cap")
+    assert (capped.outcome, capped.diagnostic_code, capped.reason) == (
+        "budget_limited",
+        "search_cap",
+        "node_cap",
+    )
     mem = synthesize_window(contract, Limits(3, 3, 1000, 16, 20, 1))
     assert (mem.outcome, mem.reason) == ("budget_limited", "memo_memory_cap")
     refinements = synthesize_window(contract, Limits(3, 3, 1000, 0, 20, 1 << 26))
@@ -115,8 +139,9 @@ def test_prefix_replay_covers_value_independence_or_rejects_guarded_value():
 
 def test_extraction_binds_exact_slice_and_later_measurement_observer():
     frame = FrameWires((0,), (1,))
-    contract, report = window_contract(b"R q2\nCX q0 q1\nHMR q2 b0\nCZ q0 q1 if b0\n", 1, 2,
-                                       3, frame, (0, 0, 1, 3))
+    contract, report = window_contract(
+        b"R q2\nCX q0 q1\nHMR q2 b0\nCZ q0 q1 if b0\n", 1, 2, 3, frame, (0, 0, 1, 3)
+    )
     assert contract.observers == (0, 1, 2)
     assert report["outcome_proof"]["retained_classical_wires"] == [0]
     assert [(row.before, row.after) for row in contract.support] == [(0, 0), (0, 0), (1, 3), (3, 1)]
@@ -125,7 +150,9 @@ def test_extraction_binds_exact_slice_and_later_measurement_observer():
 
 
 @pytest.mark.official
-def test_native_composition_reads_serialized_width_and_prices_paired_visits(project_root: Path, tmp_path: Path):
+def test_native_composition_reads_serialized_width_and_prices_paired_visits(
+    project_root: Path, tmp_path: Path
+):
     if not (project_root / "vendor/backend.json").is_file():
         pytest.skip("pinned native backend required")
     _, km, api, _, _ = backend()
@@ -137,13 +164,27 @@ def test_native_composition_reads_serialized_width_and_prices_paired_visits(proj
     circuit = builder.finish_circuit()
     source = str(circuit).encode()
     lines = source.splitlines(keepends=True)
-    states = tuple(address | (4 if returning and address == 3 else 0)
-                   for address in range(4) for returning in (False, True))
-    contract, window = window_contract(source, len(lines) - 3, len(lines), 3, FrameWires((0, 1), (2,)), states)
+    states = tuple(
+        address | (4 if returning and address == 3 else 0)
+        for address in range(4)
+        for returning in (False, True)
+    )
+    contract, window = window_contract(
+        source, len(lines) - 3, len(lines), 3, FrameWires((0, 1), (2,)), states
+    )
     witness = planned_schedule(contract, (Gate((0, 1), 2),))
     assert check_schedule(contract, witness) is None
-    result = compose_candidate(km, api, circuit, source, window, witness, tmp_path, states,
-                               {"shots_per_visit": 2, "measurement_seed": 1210})
+    result = compose_candidate(
+        km,
+        api,
+        circuit,
+        source,
+        window,
+        witness,
+        tmp_path,
+        states,
+        {"shots_per_visit": 2, "measurement_seed": 1210},
+    )
     assert result["candidate"]["width"] == 3
     assert result["candidate"]["paired_visit_shots"] == 16
     assert result["charge_savings"] == 32

@@ -34,8 +34,11 @@ def review_verification_request(report: dict, path: Path) -> dict:
         or report.get("complete") is not True
         or report.get("backend_hash") != identity(backend)
         or report.get("role") != request["seed_policy"]["role"]
-        or any(report.get(key) != request[key] for key in ("tier", "environment", "seed_policy", "contract_hash"))
-        or report.get("artifact_hashes") != {name: item["sha256"] for name, item in request["artifacts"].items()}
+        or any(
+            report.get(key) != request[key] for key in ("tier", "environment", "seed_policy", "contract_hash")
+        )
+        or report.get("artifact_hashes")
+        != {name: item["sha256"] for name, item in request["artifacts"].items()}
     ):
         raise ValidationError("verification receipt differs from its request")
     return backend
@@ -78,7 +81,9 @@ def compare_backend_inventories(left: dict, right: dict) -> dict:
     }
 
 
-def review_backend_pair(left_report: dict, left_request: Path, right_report: dict, right_request: Path) -> dict:
+def review_backend_pair(
+    left_report: dict, left_request: Path, right_report: dict, right_request: Path
+) -> dict:
     """Compare inventories while preserving their individual receipt identities."""
     left = review_verification_request(left_report, left_request)
     right = review_verification_request(right_report, right_request)
@@ -123,8 +128,15 @@ def validate_backend(config):
 
 
 def verify_candidate(
-    artifacts, contract, tier, seed_policy, backend, output_dir, *,
-    timeout=86400, verification_profile=None,
+    artifacts,
+    contract,
+    tier,
+    seed_policy,
+    backend,
+    output_dir,
+    *,
+    timeout=86400,
+    verification_profile=None,
 ):
     if tier not in ("smoke", "full") or seed_policy.get("role") not in (
         "development",
@@ -187,8 +199,10 @@ def verify_candidate(
         validate_manifest(artifacts)
         validate_backend(backend)
     complete = status == "passed" and worker is not None and worker.get("completed") is True
-    if complete and "expected_coverage" in request and not has_full_hybrid_coverage(
-        {"official_results": worker}, request["expected_coverage"]
+    if (
+        complete
+        and "expected_coverage" in request
+        and not has_full_hybrid_coverage({"official_results": worker}, request["expected_coverage"])
     ):
         complete, status = False, "failed"
         diagnostic = "official worker returned incomplete or inconsistent candidate coverage"

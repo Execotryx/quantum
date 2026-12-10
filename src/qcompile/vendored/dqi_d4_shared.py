@@ -27,13 +27,24 @@ def _scale_words(builder, reference, words, lead, *, reverse):
 
 
 def _xor_tail_seed(
-    builder, reference, words, denominator, extraction, failures, *,
-    targets=None, phase_masks=None, reverse=False, release_collapses=False,
+    builder,
+    reference,
+    words,
+    denominator,
+    extraction,
+    failures,
+    *,
+    targets=None,
+    phase_masks=None,
+    reverse=False,
+    release_collapses=False,
 ):
     """Write the tail seed or repay its measured phase from the same products."""
+
     def chart_flags():
-        return ([collapse for collapse, _, _ in extraction]
-                + [chain["pole"] for _, _, chain in extraction if chain is not None])
+        return [collapse for collapse, _, _ in extraction] + [
+            chain["pole"] for _, _, chain in extraction if chain is not None
+        ]
 
     regular = _flag(builder, reference, [], chart_flags())
     if release_collapses:
@@ -42,10 +53,10 @@ def _xor_tail_seed(
         # coordinate change. Recover the same flags after the solve.
         for index, (collapse, _, _) in enumerate(extraction):
             start = 4 * index + 2
-            reference.clear_flag(builder, reference.combine(words[start:start + 2]), collapse)
+            reference.clear_flag(builder, reference.combine(words[start : start + 2]), collapse)
     n0, wronskian = words[-2:]
     d0 = denominator
-    heads = [words[i:i + 2] for i in range(0, 68, 2)]
+    heads = [words[i : i + 2] for i in range(0, 68, 2)]
     a, b, area = (builder.alloc_qubits(12) for _ in range(3))
     multiply = reference.ar.mul_xor0
 
@@ -70,6 +81,7 @@ def _xor_tail_seed(
     builder.x(b[0])
     transfer()
     product, determinant = (builder.alloc_qubits(12) for _ in range(2))
+
     # Eliminating the degree-34 root coordinate gives
     # det=d0*area+n0*b² and t=(d0²*a+b*W)/det. Build the
     # determinant as zero on mixed charts so inverse(0)=0
@@ -145,7 +157,7 @@ def _xor_tail_seed(
     if release_collapses:
         for index, (_, local, chain) in enumerate(extraction):
             start = 4 * index + 2
-            collapse = reference.zero_flag(builder, reference.combine(words[start:start + 2]))
+            collapse = reference.zero_flag(builder, reference.combine(words[start : start + 2]))
             extraction[index] = collapse, local, chain
     _flag(builder, reference, [], chart_flags(), regular)
     return targets
@@ -226,7 +238,7 @@ def _pad_to_monic_degree(builder, reference, evaluator, locator):
 
     history = []
     for polynomial in factors:
-        high = locator[1 - len(polynomial):]
+        high = locator[1 - len(polynomial) :]
         enable = padding_control(high)
         for bank in (evaluator, locator):
             _multiply_padding(builder, reference, bank, enable, polynomial, reverse=False)
@@ -242,7 +254,7 @@ def _pad_to_monic_degree(builder, reference, evaluator, locator):
 
 
 def _zero_syndrome(builder, reference, words, target=None):
-    chunks = [reference.combine(words[i:i + 4]) for i in range(0, len(words), 4)]
+    chunks = [reference.combine(words[i : i + 4]) for i in range(0, len(words), 4)]
     zeroes = [reference.zero_flag(builder, chunk) for chunk in chunks]
     result = _flag(builder, reference, zeroes, [], target)
     for chunk, zero in zip(chunks, zeroes, strict=True):
@@ -251,7 +263,15 @@ def _zero_syndrome(builder, reference, words, target=None):
 
 
 def emit_shared_projected_d4(
-    builder, reference, converter, words, masks, *, on_coefficients=None, rejected=None, outer_poles=(),
+    builder,
+    reference,
+    converter,
+    words,
+    masks,
+    *,
+    on_coefficients=None,
+    rejected=None,
+    outer_poles=(),
 ):
     """Emit one compact shelf, one conversion and a guarded residual scan.
 
@@ -280,7 +300,13 @@ def emit_shared_projected_d4(
     else:
         eligible = None
         tail = _xor_tail_seed(
-            builder, reference, words, denominator, extraction, failures, release_collapses=True,
+            builder,
+            reference,
+            words,
+            denominator,
+            extraction,
+            failures,
+            release_collapses=True,
         )
         assert tail is not None
         u, v = [words[-2], *tail[:2]], [denominator, tail[2]]
@@ -288,12 +314,23 @@ def emit_shared_projected_d4(
     history = []
 
     def fold(heads, a, b, coordinate, collapse, incoming, *, reverse=False):
-        return absorb_compact_pair(builder, reference, heads, a, b, coordinate, collapse, incoming_pole=incoming,
-                                   reverse=reverse, phase_masks=phases, zero_pivots=failures)
+        return absorb_compact_pair(
+            builder,
+            reference,
+            heads,
+            a,
+            b,
+            coordinate,
+            collapse,
+            incoming_pole=incoming,
+            reverse=reverse,
+            phase_masks=phases,
+            zero_pivots=failures,
+        )
 
     for index in reversed(range(1, 17)):
         start = 4 * index
-        heads = words[start:start + 2], words[start + 2:start + 4]
+        heads = words[start : start + 2], words[start + 2 : start + 4]
         collapse, _, chain = extraction[index]
         history.append((heads, u, v, 2 * index, collapse, chain["pole"]))
         u, v = fold(*history[-1])
@@ -308,7 +345,9 @@ def emit_shared_projected_d4(
             _toggle_bound(builder, reference, words[:2], e, d, failures, certified)
         else:
             zero = reference.zero_flag(builder, excess)
-            _toggle_bound(builder, reference, words[:2], e, d, failures, certified, extra_ones=(eligible, zero))
+            _toggle_bound(
+                builder, reference, words[:2], e, d, failures, certified, extra_ones=(eligible, zero)
+            )
             reference.clear_flag(builder, excess, zero)
 
     toggle_certificate()
@@ -349,16 +388,29 @@ def emit_shared_projected_d4(
         builder.free(word)
         tail_masks.append(mask)
     if mixed_solver is None:
-        _xor_tail_seed(builder, reference, words, denominator, extraction, failures, reverse=True,
-                       phase_masks=tail_masks, release_collapses=True)
+        _xor_tail_seed(
+            builder,
+            reference,
+            words,
+            denominator,
+            extraction,
+            failures,
+            reverse=True,
+            phase_masks=tail_masks,
+            release_collapses=True,
+        )
     else:
         mixed_solver(builder, reference, words, denominator, extraction, tail_masks, eligible, phase=True)
         builder.free(eligible)
     for mask in tail_masks:
         builder.free(mask)
     builder.free(failures)
-    compact_tail_jet(builder, reference, words, extraction, reverse=True, denominator=denominator, unit_first=True)
-    extract_compact_heads(builder, reference, words, reverse=True, token=extraction, unit_first=True, replay_norms=True)
+    compact_tail_jet(
+        builder, reference, words, extraction, reverse=True, denominator=denominator, unit_first=True
+    )
+    extract_compact_heads(
+        builder, reference, words, reverse=True, token=extraction, unit_first=True, replay_norms=True
+    )
     reference.linear_words(builder, words, reference.matrix, True)
     reference.baseline.restore(builder, masks, mask_token)
     if zero_input is not None:

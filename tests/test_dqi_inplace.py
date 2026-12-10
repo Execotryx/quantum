@@ -51,9 +51,9 @@ def test_all_decodable_gf16_n4_end_states_and_transfers():
                 assert clean == [0] * 4 and encoded_weight == weight
                 restored, cleared_weight, cleared_bank = transfer_reverse(clean, encoded_weight, bank, field)
                 assert restored == values and cleared_weight == 0 and cleared_bank == [0] * 4
-                assert not any(bank[2 * weight:])
+                assert not any(bank[2 * weight :])
                 locator = [1, *bank[:weight]]
-                g = bank[weight:2 * weight]
+                g = bank[weight : 2 * weight]
                 for position, magnitude in errors.items():
                     root = field.exp[-position % 15]
                     assert field.evaluate(locator, root) == 0
@@ -89,7 +89,7 @@ def test_pinned_field_end_state_all_weights(weight):
     clean, actual_weight, bank = transfer_forward(values, field)
     assert actual_weight == weight and clean == [0] * 70
     assert transfer_reverse(clean, actual_weight, bank, field) == (values, 0, [0] * 70)
-    g = bank[weight:2 * weight]
+    g = bank[weight : 2 * weight]
     for position, magnitude in errors.items():
         assert field.evaluate(g, field.exp[-position % 4095]) == magnitude
     assert degree_bits(70) == 6

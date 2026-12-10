@@ -3,8 +3,16 @@
 from typing import Any
 
 
-def add_row(builder: Any, inverse: bool, control: Any, terms: list[tuple[Any, int]],
-            target: Any, scratch: Any, *, subtract: bool = False) -> None:
+def add_row(
+    builder: Any,
+    inverse: bool,
+    control: Any,
+    terms: list[tuple[Any, int]],
+    target: Any,
+    scratch: Any,
+    *,
+    subtract: bool = False,
+) -> None:
     """Ripple using scratch as carry bits and a single measured gated bit.
 
     The target width must fit in scratch. Carry bits are uncomputed before the
@@ -20,7 +28,7 @@ def add_row(builder: Any, inverse: bool, control: Any, terms: list[tuple[Any, in
     sources = {column - low: source for source, column in terms}
     if len(sources) != len(terms) or any(column < 0 or column >= len(lane) for column in sources):
         raise ValueError("invalid row columns")
-    carries = scratch[:len(lane) - 1]
+    carries = scratch[: len(lane) - 1]
     gated = scratch[len(lane) - 1]
     if inverse != subtract:
         builder.x(lane)

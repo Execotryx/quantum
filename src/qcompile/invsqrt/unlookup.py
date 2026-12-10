@@ -10,7 +10,7 @@ def repair_table(rows: tuple[int, ...], low_bits: int) -> tuple[tuple[int, ...],
         raise ValueError("incomplete repair truth table")
     banks = []
     for start in range(0, len(rows), span):
-        words = list(rows[start:start + span])
+        words = list(rows[start : start + span])
         for bit in range(low_bits):
             mask = 1 << bit
             for subset in range(span):
@@ -20,8 +20,14 @@ def repair_table(rows: tuple[int, ...], low_bits: int) -> tuple[tuple[int, ...],
     return tuple(banks)
 
 
-def unlookup(builder: Any, address: Any, registers: list[Any],
-             table: tuple[tuple[int, ...], ...], *, sibling_cnot: bool = False) -> None:
+def unlookup(
+    builder: Any,
+    address: Any,
+    registers: list[Any],
+    table: tuple[tuple[int, ...], ...],
+    *,
+    sibling_cnot: bool = False,
+) -> None:
     wires = [wire for register in registers for wire in register]
     packed = []
     for row in table:

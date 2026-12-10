@@ -137,7 +137,12 @@ def escape_normalized_affine_chart(builder, reference, numerator, derivative, co
         denominator = builder.alloc_qubits(24)
         builder.x(denominator[0])
         affine_denominator_jet(
-            builder, reference, (numerator, denominator, slope), coordinate, enable, translation,
+            builder,
+            reference,
+            (numerator, denominator, slope),
+            coordinate,
+            enable,
+            translation,
         )
         return denominator
 
@@ -151,7 +156,12 @@ def escape_normalized_affine_chart(builder, reference, numerator, derivative, co
 
     normalization, gauge = token[2:]
     reciprocal, norm = reference.external_normalize_paired(
-        builder, numerator, denominator, derivative, True, normalization,
+        builder,
+        numerator,
+        denominator,
+        derivative,
+        True,
+        normalization,
     )
     inverse_mask = builder.alloc_bits(24)
     builder.hmr(denominator, inverse_mask)
@@ -162,7 +172,12 @@ def escape_normalized_affine_chart(builder, reference, numerator, derivative, co
     reference.external_inverse_phase_norm_pair(builder, denominator, inverse_mask, reciprocal, norm)
     builder.free(inverse_mask)
     affine_denominator_jet(
-        builder, reference, (numerator, denominator, None), coordinate, enable, translation,
+        builder,
+        reference,
+        (numerator, denominator, None),
+        coordinate,
+        enable,
+        translation,
     )
     builder.x(denominator[0])
     builder.free(denominator)
@@ -173,8 +188,18 @@ def escape_normalized_affine_chart(builder, reference, numerator, derivative, co
 
 
 def compact_pair_jet(
-    builder, reference, heads, state, factor: int, coordinate: int, incoming_pole, collapse, *,
-    reverse=False, unit=False, normalize_token=None,
+    builder,
+    reference,
+    heads,
+    state,
+    factor: int,
+    coordinate: int,
+    incoming_pole,
+    collapse,
+    *,
+    reverse=False,
+    unit=False,
+    normalize_token=None,
 ):
     """Transport the finite chart to another node, with an optional derivative."""
     if not factor:
@@ -265,7 +290,12 @@ def compact_pair_jet(
             # h0*D, q*D and their derivative terms become simple additions
             # only after division by D and D² has restored the input jet.
             normalization = reference.external_normalize_paired(
-                builder, n, d, derivative, True, normalize_token,
+                builder,
+                n,
+                d,
+                derivative,
+                True,
+                normalize_token,
             )
         first_head()
         if incoming_pole is not None:
@@ -295,14 +325,17 @@ def _affine_chart_state(row):
 
 def _chart_transport(builder, reference, heads, chart, state, factor, coordinate, *, reverse=False):
     incoming_pole, collapse = chart
-    compact_pair_jet(builder, reference, heads, state, factor, coordinate, incoming_pole, collapse, reverse=reverse)
+    compact_pair_jet(
+        builder, reference, heads, state, factor, coordinate, incoming_pole, collapse, reverse=reverse
+    )
 
 
 def _affine_chart_transport(builder, reference, heads, chart, state, factor, coordinate, *, reverse=False):
     incoming, collapse, affine = chart
     if affine is None:
-        return _chart_transport(builder, reference, heads, (incoming, collapse), state, factor, coordinate,
-                                reverse=reverse)
+        return _chart_transport(
+            builder, reference, heads, (incoming, collapse), state, factor, coordinate, reverse=reverse
+        )
     enable, translation = affine[:2]
     n, d, _ = state
     jet_node = None if len(n) == 12 else coordinate
@@ -317,15 +350,37 @@ def _affine_chart_transport(builder, reference, heads, chart, state, factor, coo
         compact_pair_jet(builder, reference, heads, state, factor, coordinate, None, collapse)
 
 
-def _unit_chart_transport(builder, reference, heads, chart, state, factor, coordinate, *,
-                          reverse=False, normalize_token=None):
+def _unit_chart_transport(
+    builder, reference, heads, chart, state, factor, coordinate, *, reverse=False, normalize_token=None
+):
     incoming, collapse = chart[:2]
-    return compact_pair_jet(builder, reference, heads, state, factor, coordinate, incoming, collapse,
-                            reverse=reverse, unit=True, normalize_token=normalize_token)
+    return compact_pair_jet(
+        builder,
+        reference,
+        heads,
+        state,
+        factor,
+        coordinate,
+        incoming,
+        collapse,
+        reverse=reverse,
+        unit=True,
+        normalize_token=normalize_token,
+    )
 
 
-def extract_compact_heads(builder, reference, words, *, reverse=False, token=None, scalar_replay=True,
-                          affine_group=None, unit_first=False, replay_norms=False):
+def extract_compact_heads(
+    builder,
+    reference,
+    words,
+    *,
+    reverse=False,
+    token=None,
+    scalar_replay=True,
+    affine_group=None,
+    unit_first=False,
+    replay_norms=False,
+):
     """Extract and restore the doubled-node heads with both charts intact."""
     if reverse and token is not None:
         recorded = next((i for i, row in enumerate(token) if row[2] is not None and "affine" in row[2]), None)
@@ -344,9 +399,14 @@ def extract_compact_heads(builder, reference, words, *, reverse=False, token=Non
 
     affine = affine_group is not None
     return paired_external_extraction(
-        builder, reference, words, reverse=reverse, token=token,
+        builder,
+        reference,
+        words,
+        reverse=reverse,
+        token=token,
         transport=_affine_chart_transport if affine else _chart_transport,
-        scalar_replay=scalar_replay, chart_state=_affine_chart_state if affine else _chart_state,
+        scalar_replay=scalar_replay,
+        chart_state=_affine_chart_state if affine else _chart_state,
         local_chart=prepare_local if affine else None,
         unit_transport=_unit_chart_transport if unit_first else None,
         replay_norms=replay_norms,
@@ -358,8 +418,13 @@ def compact_tail_jet(builder, reference, words, token, *, reverse=False, denomin
     affine = any(row[2] is not None and "affine" in row[2] for row in token)
     chart_state = _affine_chart_state if affine else _chart_state
     return paired_tail(
-        builder, reference, words, [chart_state(row) for row in token],
-        reverse=reverse, denominator=denominator, transport=_affine_chart_transport if affine else _chart_transport,
+        builder,
+        reference,
+        words,
+        [chart_state(row) for row in token],
+        reverse=reverse,
+        denominator=denominator,
+        transport=_affine_chart_transport if affine else _chart_transport,
         unit_transport=_unit_chart_transport if unit_first else None,
     )
 
@@ -400,7 +465,7 @@ def xor_terminated_compact_tail(builder, reference, words, charts, target):
 
     def suffix_flag(group, next_flag, flag=None):
         incoming, collapse = charts[group]
-        head = reference.combine(words[4 * group:4 * group + 2])
+        head = reference.combine(words[4 * group : 4 * group + 2])
         zero_head = reference.zero_flag(builder, head)
         required = [incoming, collapse, zero_head]
         if next_flag is not None:
@@ -474,10 +539,17 @@ def xor_unit_tail_certificate(builder, reference, charts, jet, group, target):
     _unit_tail_flag(builder, reference, charts, jet, group, flag)
 
 
-def xor_unit_tail_degree_certificate(builder, reference, charts, group, first, evaluator, locator, layout_ok, target):
+def xor_unit_tail_degree_certificate(
+    builder, reference, charts, group, first, evaluator, locator, layout_ok, target
+):
     """Check a projected unit-tail reconstruction against the external degree bound."""
-    if (len(evaluator) != 32 or len(locator) != 33 or len(charts) != 17 or charts[0][0] is not None
-            or not 1 <= group <= 15):
+    if (
+        len(evaluator) != 32
+        or len(locator) != 33
+        or len(charts) != 17
+        or charts[0][0] is not None
+        or not 1 <= group <= 15
+    ):
         raise ValueError("Expected the tight projected unit-tail banks and an interior collapse")
     # N=q0*E+h0*D has degree at most 33. If the top coefficient
     # vanishes, the root cross-product has degree strictly below 68.
@@ -494,11 +566,24 @@ def xor_unit_tail_degree_certificate(builder, reference, charts, group, first, e
 
 
 def xor_unit_tail_degree31_certificate(
-    builder, reference, charts, group, evaluator, locator, layout_ok, zero_pivots, target,
+    builder,
+    reference,
+    charts,
+    group,
+    evaluator,
+    locator,
+    layout_ok,
+    zero_pivots,
+    target,
 ):
     """Qualify the tight unit-tail layout for the degree-31 scan."""
-    if (len(evaluator) != 32 or len(locator) != 33 or len(charts) != 17 or charts[0][0] is not None
-            or not 1 <= group <= 15):
+    if (
+        len(evaluator) != 32
+        or len(locator) != 33
+        or len(charts) != 17
+        or charts[0][0] is not None
+        or not 1 <= group <= 15
+    ):
         raise ValueError("Expected the tight projected unit-tail banks and an interior collapse")
     # These two high coefficients imply deg(N)<=32 and deg(D)<=31,
     # giving a cross product of degree at most 67 against the original pair.
@@ -516,12 +601,28 @@ def xor_unit_tail_degree31_certificate(
 
 
 def xor_incoming_degree_certificate(
-    builder, reference, charts, group, first, evaluator, locator, discarded, zero_pivots, target, *, tail_zero=None,
+    builder,
+    reference,
+    charts,
+    group,
+    first,
+    evaluator,
+    locator,
+    discarded,
+    zero_pivots,
+    target,
+    *,
+    tail_zero=None,
 ):
     """Qualify a single incoming pole with an otherwise regular chain."""
     degree = len(evaluator)
-    if (degree not in (32, 33) or len(locator) != degree + 1 or len(discarded) != 2
-            or len(charts) != 17 or not 1 <= group <= 14):
+    if (
+        degree not in (32, 33)
+        or len(locator) != degree + 1
+        or len(discarded) != 2
+        or len(charts) != 17
+        or not 1 <= group <= 14
+    ):
         raise ValueError("Expected the compact degree-32 or degree-33 single-pole layout")
     # N = q0*E + h0*D. Require deg(N)<=32 so the candidate cross
     # product with the original degree-(34,35) bounds is below 68.
@@ -584,7 +685,7 @@ def xor_unit_tail_preshear(builder, reference, words, charts, jet, group, output
     for index in range(15, group, -1):
         kappa = reference.ks[2 * index]
         for offset in (2, 0):
-            head = words[4 * index + offset:4 * index + offset + 2][::-1]
+            head = words[4 * index + offset : 4 * index + offset + 2][::-1]
             aligned_quadratic(builder, reference, b, kappa)
             aligned_head_product(builder, reference, head, a, b)
             steps.append((a, b, head, kappa))
@@ -682,8 +783,9 @@ def xor_aligned_history_overflow(builder, reference, charts, capacity, target):
     builder.free(counter)
 
 
-def replay_aligned_chart(builder, reference, heads, banks, history, kappa, incoming, previous, collapse,
-                         *, reverse=False):
+def replay_aligned_chart(
+    builder, reference, heads, banks, history, kappa, incoming, previous, collapse, *, reverse=False
+):
     """Update one leading row with a shared LIFO spill bank.
 
     Use absent incoming and previous flags for the initial chart. There
@@ -838,8 +940,21 @@ def _count_layout_failure(builder, reference, word, branch, count, *, reverse, w
     reference.clear_flag(builder, word, zero)
 
 
-def _absorb(builder, reference, head_words, middle, u, v, coordinate, *, reverse, omit_top_slope=False,
-            phase_masks=None, zero_pivots=None, add_quadratic=None):
+def _absorb(
+    builder,
+    reference,
+    head_words,
+    middle,
+    u,
+    v,
+    coordinate,
+    *,
+    reverse,
+    omit_top_slope=False,
+    phase_masks=None,
+    zero_pivots=None,
+    add_quadratic=None,
+):
     """Overwrite head, middle and V with (h + add_quadratic*q)*U + q^order*V."""
     needed = len(u) if omit_top_slope else len(u) + 1
     if add_quadratic is not None and needed < len(v) + 2 + len(middle):
@@ -872,12 +987,14 @@ def _absorb(builder, reference, head_words, middle, u, v, coordinate, *, reverse
         weights = quotient_interpolation(needed, len(numerator), kappa, order, tuple(map(tuple, inverse)))
         target = numerator[2:]
         for point, column in enumerate(weights):
-            bit_positions = () if add_quadratic is None else tuple(
-                reference.ar.bits(reference.mul(point, point) ^ point ^ kappa)
+            bit_positions = (
+                ()
+                if add_quadratic is None
+                else tuple(reference.ar.bits(reference.mul(point, point) ^ point ^ kappa))
             )
             for bit in bit_positions:
                 builder.cx(add_quadratic, head_words[0][bit])
-            old.rank_affine(builder, head_words, [1, point], u, evaluation[point][:len(u)], target, column)
+            old.rank_affine(builder, head_words, [1, point], u, evaluation[point][: len(u)], target, column)
             for bit in bit_positions:
                 builder.cx(add_quadratic, head_words[0][bit])
 
@@ -943,8 +1060,18 @@ def _absorb(builder, reference, head_words, middle, u, v, coordinate, *, reverse
 
 
 def absorb_compact_pair(
-    builder, reference, heads, u, v, coordinate: int, collapse, *,
-    incoming_pole=None, reverse=False, phase_masks=None, zero_pivots=None,
+    builder,
+    reference,
+    heads,
+    u,
+    v,
+    coordinate: int,
+    collapse,
+    *,
+    incoming_pole=None,
+    reverse=False,
+    phase_masks=None,
+    zero_pivots=None,
 ):
     """Use two finite folds and a conditional shear for a collapsed pair.
 
@@ -967,8 +1094,9 @@ def absorb_compact_pair(
         raise ValueError("Shared compact layout needs one or two more U slots than V slots")
     first, second = heads
     numerator, denominator = [*first, *u], [*second, *v]
+
     def incoming_check():
-        for word in numerator[len(denominator):]:
+        for word in numerator[len(denominator) :]:
             _count_layout_failure(builder, reference, word, incoming_pole, zero_pivots, reverse=reverse)
 
     def collapse_check():
@@ -978,12 +1106,37 @@ def absorb_compact_pair(
     if reverse:
         incoming_check()
         if incoming_pole is not None:
-            builder.cswap(incoming_pole, reference.combine(numerator[:len(denominator)]),
-                          reference.combine(denominator))
-        _absorb(builder, reference, first, (), denominator, u, coordinate, reverse=True, phase_masks=phase_masks,
-                zero_pivots=zero_pivots, add_quadratic=collapse)
-        _absorb(builder, reference, second, (), u, v, coordinate,
-                reverse=True, omit_top_slope=not tight, phase_masks=phase_masks, zero_pivots=zero_pivots)
+            builder.cswap(
+                incoming_pole,
+                reference.combine(numerator[: len(denominator)]),
+                reference.combine(denominator),
+            )
+        _absorb(
+            builder,
+            reference,
+            first,
+            (),
+            denominator,
+            u,
+            coordinate,
+            reverse=True,
+            phase_masks=phase_masks,
+            zero_pivots=zero_pivots,
+            add_quadratic=collapse,
+        )
+        _absorb(
+            builder,
+            reference,
+            second,
+            (),
+            u,
+            v,
+            coordinate,
+            reverse=True,
+            omit_top_slope=not tight,
+            phase_masks=phase_masks,
+            zero_pivots=zero_pivots,
+        )
         if collapse is not None:
             builder.cx(collapse, second[0][0])
         collapse_check()
@@ -991,19 +1144,53 @@ def absorb_compact_pair(
         collapse_check()
         if collapse is not None:
             builder.cx(collapse, second[0][0])
-        _absorb(builder, reference, second, (), u, v, coordinate,
-                reverse=False, omit_top_slope=not tight, phase_masks=phase_masks, zero_pivots=zero_pivots)
-        _absorb(builder, reference, first, (), denominator, u, coordinate, reverse=False, phase_masks=phase_masks,
-                zero_pivots=zero_pivots, add_quadratic=collapse)
+        _absorb(
+            builder,
+            reference,
+            second,
+            (),
+            u,
+            v,
+            coordinate,
+            reverse=False,
+            omit_top_slope=not tight,
+            phase_masks=phase_masks,
+            zero_pivots=zero_pivots,
+        )
+        _absorb(
+            builder,
+            reference,
+            first,
+            (),
+            denominator,
+            u,
+            coordinate,
+            reverse=False,
+            phase_masks=phase_masks,
+            zero_pivots=zero_pivots,
+            add_quadratic=collapse,
+        )
         incoming_check()
         if incoming_pole is not None:
-            builder.cswap(incoming_pole, reference.combine(numerator[:len(denominator)]),
-                          reference.combine(denominator))
+            builder.cswap(
+                incoming_pole,
+                reference.combine(numerator[: len(denominator)]),
+                reference.combine(denominator),
+            )
     return numerator, denominator
 
 
 def absorb_incoming_regular_pair(
-    builder, reference, heads, u, v, coordinate, *, reverse=False, phase_masks=None, zero_pivots=None,
+    builder,
+    reference,
+    heads,
+    u,
+    v,
+    coordinate,
+    *,
+    reverse=False,
+    phase_masks=None,
+    zero_pivots=None,
 ):
     """Invert the regular pair after an incoming first-head pole.
 
@@ -1027,15 +1214,26 @@ def absorb_incoming_regular_pair(
 
     if reverse:
         multiply_quadratic()
-    numerator = _absorb(builder, reference, second, (), u, v, coordinate,
-                        reverse=reverse, phase_masks=phase_masks, zero_pivots=zero_pivots)
+    numerator = _absorb(
+        builder,
+        reference,
+        second,
+        (),
+        u,
+        v,
+        coordinate,
+        reverse=reverse,
+        phase_masks=phase_masks,
+        zero_pivots=zero_pivots,
+    )
     if not reverse:
         multiply_quadratic()
     return numerator, denominator
 
 
-def absorb_projected_outer(builder, reference, second, u, v, collapse, *, reverse=False, phase_masks=None,
-                           zero_pivots=None):
+def absorb_projected_outer(
+    builder, reference, second, u, v, collapse, *, reverse=False, phase_masks=None, zero_pivots=None
+):
     """Omit the first quadratic fold and produce the locator and its evaluator.
 
     At the first external node the incoming denominator has no extension
@@ -1050,7 +1248,7 @@ def absorb_projected_outer(builder, reference, second, u, v, collapse, *, revers
 
     def unshear_evaluator():
         if collapse is not None:
-            for word, target in zip(locator[:len(u)], u, strict=True):
+            for word, target in zip(locator[: len(u)], u, strict=True):
                 builder.ccx(collapse, word, target)
 
     def collapse_check():
@@ -1059,8 +1257,19 @@ def absorb_projected_outer(builder, reference, second, u, v, collapse, *, revers
 
     if reverse:
         unshear_evaluator()
-        _absorb(builder, reference, second, (), u, v, 0, reverse=True, omit_top_slope=not tight,
-                phase_masks=phase_masks, zero_pivots=zero_pivots)
+        _absorb(
+            builder,
+            reference,
+            second,
+            (),
+            u,
+            v,
+            0,
+            reverse=True,
+            omit_top_slope=not tight,
+            phase_masks=phase_masks,
+            zero_pivots=zero_pivots,
+        )
         if collapse is not None:
             builder.cx(collapse, second[0][0])
         collapse_check()
@@ -1068,7 +1277,18 @@ def absorb_projected_outer(builder, reference, second, u, v, collapse, *, revers
         collapse_check()
         if collapse is not None:
             builder.cx(collapse, second[0][0])
-        _absorb(builder, reference, second, (), u, v, 0, reverse=False, omit_top_slope=not tight,
-                phase_masks=phase_masks, zero_pivots=zero_pivots)
+        _absorb(
+            builder,
+            reference,
+            second,
+            (),
+            u,
+            v,
+            0,
+            reverse=False,
+            omit_top_slope=not tight,
+            phase_masks=phase_masks,
+            zero_pivots=zero_pivots,
+        )
         unshear_evaluator()
     return u, locator

@@ -103,7 +103,9 @@ def _candidate_run(args, root, contract):
         if protocol["seed_policy"] != seed or args.tier != "full":
             raise ValidationError("confirmation must use full verification and its registered seed policy")
         benchmark = protocol["benchmark"]
-        if (benchmark in FAIL_FAST or coverage is not None) and protocol.get("backend_hash") != identity(settings):
+        if (benchmark in FAIL_FAST or coverage is not None) and protocol.get("backend_hash") != identity(
+            settings
+        ):
             raise ValidationError("confirmation backend differs from the registered backend")
         store.register_confirmation(args.id, protocol)
     report = verify_candidate(
@@ -122,7 +124,8 @@ def _candidate_run(args, root, contract):
         if benchmark in FAIL_FAST or coverage is not None:
             raw = results.get("raw_verifier_results", {}).get(benchmark, {})
             observed = (
-                dqi_observed(raw, coverage["dqi"]) if benchmark == "dqi" and coverage is not None
+                dqi_observed(raw, coverage["dqi"])
+                if benchmark == "dqi" and coverage is not None
                 else fail_fast_observed(benchmark, raw, coverage)
             )
             return store.finish_confirmation(

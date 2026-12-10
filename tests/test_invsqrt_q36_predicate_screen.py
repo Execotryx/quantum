@@ -15,8 +15,11 @@ def test_deleted_phases_are_rounded_after_the_exact_subtraction() -> None:
     totals = [sum(angle for angle, active in zip(angles, row, strict=True) if active) for row in features]
     high = np.array([(value >> 64) & UINT64_MASK for value in totals], dtype=np.uint64)
     low = np.array([value & UINT64_MASK for value in totals], dtype=np.uint64)
-    expected = [((value - (angles[1] if row[1] else 0) - (angles[2] if row[2] else 0) + (1 << 63))
-                 >> 64) & UINT64_MASK for value, row in zip(totals, features, strict=True)]
+    expected = [
+        ((value - (angles[1] if row[1] else 0) - (angles[2] if row[2] else 0) + (1 << 63)) >> 64)
+        & UINT64_MASK
+        for value, row in zip(totals, features, strict=True)
+    ]
     np.testing.assert_array_equal(phase_with_deletions(high, low, features, angles, [1, 2]), expected)
 
 

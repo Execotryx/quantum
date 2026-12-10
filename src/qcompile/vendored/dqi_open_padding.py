@@ -12,8 +12,12 @@ class Padding:
     replacement: tuple[int, ...]
 
     def __post_init__(self):
-        if (len(self.original) < 3 or len(self.original) != len(self.replacement)
-                or self.original[-1] != 1 or self.replacement[-1] != 1):
+        if (
+            len(self.original) < 3
+            or len(self.original) != len(self.replacement)
+            or self.original[-1] != 1
+            or self.replacement[-1] != 1
+        ):
             raise ValueError("The two padding factors must be monic and have the same degree")
 
 
@@ -28,7 +32,9 @@ def selected_padding(field: GF4096, finish_modulus: list[int]) -> tuple[Padding,
         original, replacement = [1], [1]
         for index in range(4 + parity, 10 + parity, 2):
             coordinate = 2 * index
-            original = _multiply(original, [2048 ^ field.mul(coordinate, coordinate) ^ coordinate, 1, 1], field)
+            original = _multiply(
+                original, [2048 ^ field.mul(coordinate, coordinate) ^ coordinate, 1, 1], field
+            )
         for constant, linear, monic in factors:
             term = field.div(constant, field.mul(linear, linear))
             trace = term
@@ -54,7 +60,9 @@ def _basis(builder, bank, padding, field, xor_linear, *, inverse, flag=None):
     degree = len(padding.original) - 1
     offsets = range(len(bank) - degree)
     original = [field.fixed_map(coefficient) for coefficient in padding.original[:-1]]
-    delta = [field.fixed_map(p ^ q) for p, q in zip(padding.original[:-1], padding.replacement[:-1], strict=True)]
+    delta = [
+        field.fixed_map(p ^ q) for p, q in zip(padding.original[:-1], padding.replacement[:-1], strict=True)
+    ]
     masked = builder.alloc_qubits(12) if flag is not None else None
     for i in reversed(offsets) if inverse else offsets:
         source = bank[i + degree]

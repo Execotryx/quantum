@@ -22,11 +22,21 @@ def registered_parent(tmp_path):
     checkpoint.write_bytes(b"immutable checkpoint")
     write_json(registration, {"plan": {"shape": [1, 1, 1], "factorization_sha256": "a" * 64}})
     write_json(decision, {"status": "budget_limited", "evaluations": 7, "best_continuous_residual": 0.08})
-    write_json(receipt, {"continuous_sha256": sha256(checkpoint), "evaluations": 7, "continuous_residual": 0.08})
-    paths = {"registration": registration, "decision": decision, "checkpoint_receipt": receipt,
-             "checkpoint": checkpoint}
-    return {"factorization_sha256": "a" * 64, "target_sha256": "b" * 64, "shape": [1, 1, 1],
-            "parent": {name: {"path": str(path), "sha256": sha256(path)} for name, path in paths.items()}}
+    write_json(
+        receipt, {"continuous_sha256": sha256(checkpoint), "evaluations": 7, "continuous_residual": 0.08}
+    )
+    paths = {
+        "registration": registration,
+        "decision": decision,
+        "checkpoint_receipt": receipt,
+        "checkpoint": checkpoint,
+    }
+    return {
+        "factorization_sha256": "a" * 64,
+        "target_sha256": "b" * 64,
+        "shape": [1, 1, 1],
+        "parent": {name: {"path": str(path), "sha256": sha256(path)} for name, path in paths.items()},
+    }
 
 
 def test_parent_lineage_and_bytes_are_bound(tool, tmp_path):
@@ -50,6 +60,7 @@ def test_parent_must_be_budget_limited_and_match_terminal_checkpoint(tool, tmp_p
 def test_real_i3_continuation_registration(tool, project_root):
     path = project_root / "tools/chem-s1-resume-smoke.json"
     from qcompile.io import read_json
+
     plan = read_json(path)
     if not Path(plan["parent"]["checkpoint"]["path"]).exists():
         pytest.skip("locally retained I3 checkpoint unavailable")

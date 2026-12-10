@@ -70,8 +70,11 @@ def flip(terms: tuple[BilinearTerm, ...], rng: random.Random) -> tuple[BilinearT
             groups[term[axis]].append(index)
         for indices in groups.values():
             for i, left in enumerate(indices):
-                choices.extend((axis, left, right) for right in indices[i + 1:]
-                               if sum(a == b for a, b in zip(terms[left], terms[right], strict=True)) == 1)
+                choices.extend(
+                    (axis, left, right)
+                    for right in indices[i + 1 :]
+                    if sum(a == b for a, b in zip(terms[left], terms[right], strict=True)) == 1
+                )
     if not choices:
         return None
     shared, i, j = rng.choice(choices)
@@ -146,6 +149,13 @@ def search(seed: int, max_steps: int, max_seconds: float, restart_steps: int) ->
         if len(best) <= 15:
             reason = "rank_15_found"
     verify(best, exhaustive=True)
-    return {"initial_rank": len(initial), "best_rank": len(best), "terms": best,
-            "basis": tower().basis[:6], "steps_completed": completed, "restarts": restarts,
-            "termination": reason, "elapsed_seconds": time.monotonic() - started}
+    return {
+        "initial_rank": len(initial),
+        "best_rank": len(best),
+        "terms": best,
+        "basis": tower().basis[:6],
+        "steps_completed": completed,
+        "restarts": restarts,
+        "termination": reason,
+        "elapsed_seconds": time.monotonic() - started,
+    }

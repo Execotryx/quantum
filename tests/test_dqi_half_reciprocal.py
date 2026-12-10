@@ -35,8 +35,10 @@ class GF16(GF4096):
 
 def check(locator, field):
     result = bezout_reciprocal(locator, field)
-    assert _add(_multiply(list(result.a), list(result.even), field),
-                _multiply(list(result.b), list(result.odd), field)) == [1]
+    assert _add(
+        _multiply(list(result.a), list(result.even), field),
+        _multiply(list(result.b), list(result.odd), field),
+    ) == [1]
     assert reverse_remainders(result.gcd, result.quotients, field) == (list(result.even), list(result.odd))
     assert list(result.reciprocal) == derivative_reciprocal(locator, field)
     if len(locator) > 1:
@@ -80,4 +82,7 @@ def test_zero_case_repeated_root_and_missing_history():
         bezout_reciprocal([1, 0, 1], field)
     sample = bezout_reciprocal([1, 1, 1, 2, 3], field)
     assert sample.quotients
-    assert reverse_remainders(sample.gcd, sample.quotients[:-1], field) != (list(sample.even), list(sample.odd))
+    assert reverse_remainders(sample.gcd, sample.quotients[:-1], field) != (
+        list(sample.even),
+        list(sample.odd),
+    )

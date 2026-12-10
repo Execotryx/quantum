@@ -5,7 +5,11 @@ from .field import GF4096
 
 
 def split_local_pole(
-    numerator: list[int], denominator: list[int], head: list[int], kappa: int, field: GF4096,
+    numerator: list[int],
+    denominator: list[int],
+    head: list[int],
+    kappa: int,
+    field: GF4096,
 ) -> tuple[list[int], list[int]]:
     """Write N/D = h + q²/(D/R), where R = (N + hD)/q².
 
@@ -26,7 +30,11 @@ def split_local_pole(
 
 
 def join_local_pole(
-    next_numerator: list[int], next_denominator: list[int], head: list[int], kappa: int, field: GF4096,
+    next_numerator: list[int],
+    next_denominator: list[int],
+    head: list[int],
+    kappa: int,
+    field: GF4096,
 ) -> tuple[list[int], list[int]]:
     """Expand the paired branch with transfer matrix [[h, q²], [1, 0]]."""
     product = _multiply([field.mul(kappa, kappa), 0, 1, 0, 1], next_denominator, field)
@@ -34,7 +42,11 @@ def join_local_pole(
 
 
 def forward_local_pole_jet(
-    state: tuple[int, int, int], head: int, slope: int, factor: int, field: GF4096,
+    state: tuple[int, int, int],
+    head: int,
+    slope: int,
+    factor: int,
+    field: GF4096,
 ) -> tuple[int, int, int]:
     """Evaluate the forward paired transfer at a different node.
 
@@ -51,7 +63,11 @@ def forward_local_pole_jet(
 
 
 def reverse_local_pole_jet(
-    state: tuple[int, int, int], head: int, slope: int, factor: int, field: GF4096,
+    state: tuple[int, int, int],
+    head: int,
+    slope: int,
+    factor: int,
+    field: GF4096,
 ) -> tuple[int, int, int]:
     """Invert the evaluated paired transfer without dividing by S."""
     n, d, derivative = state
@@ -66,7 +82,11 @@ def reverse_local_pole_jet(
 
 
 def synthesize_pair(
-    tail: tuple[list[int], list[int]], heads: tuple[list[int], list[int]], kappa: int, pole: bool, field: GF4096,
+    tail: tuple[list[int], list[int]],
+    heads: tuple[list[int], list[int]],
+    kappa: int,
+    pole: bool,
+    field: GF4096,
 ) -> tuple[list[int], list[int]]:
     """Apply the inverse of a regular or local-pole extraction pair to polynomials."""
     numerator, denominator = tail
@@ -75,7 +95,10 @@ def synthesize_pair(
         return join_local_pole(numerator, denominator, first, kappa, field)
     q = [kappa, 1, 1]
     for head in (second, first):
-        numerator, denominator = _add(_multiply(head, numerator, field), _multiply(q, denominator, field)), numerator
+        numerator, denominator = (
+            _add(_multiply(head, numerator, field), _multiply(q, denominator, field)),
+            numerator,
+        )
     return numerator, denominator
 
 

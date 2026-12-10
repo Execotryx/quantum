@@ -10,27 +10,48 @@ from qcompile.invsqrt.direct import DirectFormat
 from qcompile.invsqrt.trimmed import TrimmedFormat
 
 
-@pytest.mark.parametrize("receipt,trimmed", [
-    ("docs/evidence/invsqrt-direct-20261107/direct-control/attempt.json", False),
-    ("docs/evidence/invsqrt-direct-20261107/quartic/attempt.json", False),
-    ("docs/evidence/invsqrt-direct-20261107/combined/attempt.json", False),
-    ("docs/evidence/next-hybrid-20261108/invsqrt/minimax-quadratic.json", False),
-    ("docs/evidence/advance-hybrid-20261108/invsqrt/attempt-combined-v3.json", False),
-    ("docs/evidence/invsqrt-v4-screen-20261108/attempt-combined-lattice.json", False),
-    ("docs/evidence/invsqrt-trimmed-v4-20261108/development-a.json", True),
-])
+@pytest.mark.parametrize(
+    "receipt,trimmed",
+    [
+        ("docs/evidence/invsqrt-direct-20261107/direct-control/attempt.json", False),
+        ("docs/evidence/invsqrt-direct-20261107/quartic/attempt.json", False),
+        ("docs/evidence/invsqrt-direct-20261107/combined/attempt.json", False),
+        ("docs/evidence/next-hybrid-20261108/invsqrt/minimax-quadratic.json", False),
+        ("docs/evidence/advance-hybrid-20261108/invsqrt/attempt-combined-v3.json", False),
+        ("docs/evidence/invsqrt-v4-screen-20261108/attempt-combined-lattice.json", False),
+        ("docs/evidence/invsqrt-trimmed-v4-20261108/development-a.json", True),
+    ],
+)
 def test_resource_model_matches_retained_native_counts(project_root: Path, receipt: str, trimmed: bool):
     record = json.loads((project_root / receipt).read_text(encoding="utf-8"))
-    params = record.get("parameters", {"fractional": [28, 20, 14], "segment_bits": 7,
-                                          "fused": True, "reuse_lookup": True,
-                                          "binary_normalization": True, "measurement_unlookup": True})
-    fmt = DirectFormat(10, params["segment_bits"], tuple(params["fractional"]),
-                       params.get("fused", False), params.get("reuse_lookup", False),
-                       params.get("binary_normalization", False), params.get("measurement_unlookup", False))
+    params = record.get(
+        "parameters",
+        {
+            "fractional": [28, 20, 14],
+            "segment_bits": 7,
+            "fused": True,
+            "reuse_lookup": True,
+            "binary_normalization": True,
+            "measurement_unlookup": True,
+        },
+    )
+    fmt = DirectFormat(
+        10,
+        params["segment_bits"],
+        tuple(params["fractional"]),
+        params.get("fused", False),
+        params.get("reuse_lookup", False),
+        params.get("binary_normalization", False),
+        params.get("measurement_unlookup", False),
+    )
     estimate = predict(fmt, record["margins"]["minimum_margin_phase64"], trimmed=trimmed)["cost"]
     actual = record["cost"]
     assert (estimate["qubits"], estimate["toffoli_like"], estimate["t_like"], estimate["fine_rotations"]) == (
-        actual["qubits"], actual["toffoli_like"], actual["t_like"], actual["fine_rotations"])
+        actual["qubits"],
+        actual["toffoli_like"],
+        actual["t_like"],
+        actual["fine_rotations"],
+    )
     assert estimate["score"] == pytest.approx(actual["score"], rel=1e-12)
 
 

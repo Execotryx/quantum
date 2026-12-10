@@ -3,8 +3,9 @@
 from typing import Any
 
 
-def toggle_magnitudes(builder: Any, low: Any, middle: Any, high: Any,
-                      one: Any, two: Any, parity: Any, *, inverse: bool = False) -> None:
+def toggle_magnitudes(
+    builder: Any, low: Any, middle: Any, high: Any, one: Any, two: Any, parity: Any, *, inverse: bool = False
+) -> None:
     """XOR the flags for |low + middle - 2*high| equal to one or two.
 
     The parity and flag scratch must start at zero. Apply the gates in reverse
@@ -25,8 +26,18 @@ def toggle_magnitudes(builder: Any, low: Any, middle: Any, high: Any,
         builder.cx(middle, one)
 
 
-def signed_row(builder: Any, low: Any, middle: Any, high: Any, operand: Any,
-               target: Any, scratch: Any, shift: int, *, subtract: bool = False) -> None:
+def signed_row(
+    builder: Any,
+    low: Any,
+    middle: Any,
+    high: Any,
+    operand: Any,
+    target: Any,
+    scratch: Any,
+    shift: int,
+    *,
+    subtract: bool = False,
+) -> None:
     """Add a signed Booth row, with arithmetic right shifts and modular target.
 
     Scratch comprises four clean qubits. Negative products are rounded toward
@@ -44,7 +55,7 @@ def signed_row(builder: Any, low: Any, middle: Any, high: Any, operand: Any,
     for amount, flag in ((1, one), (2, two)):
         start = shift + amount - 1
         if 0 <= start < len(target):
-            builder.iadd(operand[:len(target) - start], target=target[start:], control=flag)
+            builder.iadd(operand[: len(target) - start], target=target[start:], control=flag)
         elif start < 0:
             dropped = min(-start, len(operand))
             if dropped < len(operand):

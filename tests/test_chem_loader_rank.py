@@ -39,21 +39,50 @@ def test_s3_handoff_rejects_unselected_or_failed_step(tool, tmp_path):
     factor, words = directory / "submission.npz", directory / "words.npy"
     factor.write_bytes(b"factor")
     words.write_bytes(b"words")
-    metrics = {"error_1": 0.01, "error_2": 0.01, "Lambda": 50.0, "E_gap": 4.0,
-               "lambda_eff": 20.0, "gap_in_domain": True}
+    metrics = {
+        "error_1": 0.01,
+        "error_2": 0.01,
+        "Lambda": 50.0,
+        "E_gap": 4.0,
+        "lambda_eff": 20.0,
+        "gap_in_domain": True,
+    }
     result = directory / "result.json"
-    write_json(result, {"eligible": True, "metrics": metrics,
-                        "hashes": {"submission.npz": sha256(factor), "words.npy": sha256(words)}})
+    write_json(
+        result,
+        {
+            "eligible": True,
+            "metrics": metrics,
+            "hashes": {"submission.npz": sha256(factor), "words.npy": sha256(words)},
+        },
+    )
     decision = worker / "decision.json"
-    write_json(decision, {"status": "budget_limited", "last_passing": 10,
-                          "steps": [{"brot": 10, "eligible": True,
-                                     "result": {"checkpoint": "precision-10"}}]})
+    write_json(
+        decision,
+        {
+            "status": "budget_limited",
+            "last_passing": 10,
+            "steps": [{"brot": 10, "eligible": True, "result": {"checkpoint": "precision-10"}}],
+        },
+    )
     reg = worker / "registration.json"
     write_json(reg, {"plan_sha256": "a" * 64})
-    paths = {"factorization": factor, "words": words, "s3_registration": reg,
-             "s3_decision": decision, "s3_result": result}
-    plan = {"mode": "s3", **{key: {"path": str(value), "sha256": sha256(value)} for key, value in paths.items()},
-            "brot": 10, "low_bits": 1, "shots_per_address": 2, "seed": 3, "wall_seconds": 60}
+    paths = {
+        "factorization": factor,
+        "words": words,
+        "s3_registration": reg,
+        "s3_decision": decision,
+        "s3_result": result,
+    }
+    plan = {
+        "mode": "s3",
+        **{key: {"path": str(value), "sha256": sha256(value)} for key, value in paths.items()},
+        "brot": 10,
+        "low_bits": 1,
+        "shots_per_address": 2,
+        "seed": 3,
+        "wall_seconds": 60,
+    }
     tool.validate_registration(plan)
     bad = {**plan, "brot": 9}
     with pytest.raises(ValueError, match="terminal S3 passing"):
@@ -67,12 +96,17 @@ def test_synthetic_worker_builds_two_identical_native_families(tool, tmp_path, m
     factor.write_bytes(b"synthetic reference bytes")
     words = np.random.default_rng(351).integers(0, 16, size=(7, 4), dtype=np.int64)
     np.save(words_file, words, allow_pickle=False)
-    plan = {"mode": "s3", "brot": 4, "low_bits": 1, "shots_per_address": 2,
-            "seed": 73, "wall_seconds": 60}
+    plan = {"mode": "s3", "brot": 4, "low_bits": 1, "shots_per_address": 2, "seed": 73, "wall_seconds": 60}
     plan_path = tmp_path / "plan.json"
     write_json(plan_path, plan)
-    metrics = {"error_1": 0.01, "error_2": 0.01, "Lambda": 50.0, "E_gap": 4.0,
-               "lambda_eff": 20.0, "gap_in_domain": True}
+    metrics = {
+        "error_1": 0.01,
+        "error_2": 0.01,
+        "Lambda": 50.0,
+        "E_gap": 4.0,
+        "lambda_eff": 20.0,
+        "gap_in_domain": True,
+    }
     result = tmp_path / "s3-result.json"
     write_json(result, {"metrics": metrics})
     paths = {"factorization": factor, "words": words_file, "s3_result": result}
@@ -90,9 +124,13 @@ def test_synthetic_worker_builds_two_identical_native_families(tool, tmp_path, m
     inputs = SimpleNamespace(num_orbitals=5, w=np.zeros((1, 2, 1)), params={"tree_edges": np.zeros((4, 2))})
     monkeypatch.setattr(tool, "backend", lambda: (settings, km, api, None, Verifier))
     monkeypatch.setattr(tool, "fixed_inputs", lambda *_: inputs)
-    monkeypatch.setattr(tool, "rank_complete_cost", lambda _api, _inputs, candidates, _brot, _lam: [
-        {"batch": candidates[0][0], "modeled_cost": float(candidates[0][0]), "resources": {}}
-    ])
+    monkeypatch.setattr(
+        tool,
+        "rank_complete_cost",
+        lambda _api, _inputs, candidates, _brot, _lam: [
+            {"batch": candidates[0][0], "modeled_cost": float(candidates[0][0]), "resources": {}}
+        ],
+    )
     output = tmp_path / "output"
     tool.run_worker(plan_path, output, sha256(plan_path))
     report = read_json(output / "ranking.json")

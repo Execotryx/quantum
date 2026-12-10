@@ -7,8 +7,14 @@ from .quotient import FieldProduct, _truncate_inplace
 from .tower import multiply_xor
 
 
-def inplace_evaluator(builder: Any, locator: Sequence[Any], syndromes: Sequence[Any],
-                      *, adjoint: bool = False, multiply: FieldProduct = multiply_xor) -> None:
+def inplace_evaluator(
+    builder: Any,
+    locator: Sequence[Any],
+    syndromes: Sequence[Any],
+    *,
+    adjoint: bool = False,
+    multiply: FieldProduct = multiply_xor,
+) -> None:
     """Replace a syndrome prefix with the truncated locator convolution.
 
     The locator constant must be nonzero, and all input words must be
@@ -20,5 +26,6 @@ def inplace_evaluator(builder: Any, locator: Sequence[Any], syndromes: Sequence[
         raise ValueError("expected a syndrome prefix and its locator coefficients")
     if any(len(word) != 12 for word in (*locator, *syndromes)):
         raise ValueError("the evaluator requires 12-bit field words")
-    _truncate_inplace(builder, list(syndromes), list(locator[:count]), multiply,
-                      adjoint=adjoint, compact=True)
+    _truncate_inplace(
+        builder, list(syndromes), list(locator[:count]), multiply, adjoint=adjoint, compact=True
+    )

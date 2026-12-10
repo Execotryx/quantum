@@ -87,8 +87,9 @@ def phase64(fmt: DirectFormat, table: tuple[tuple[int, ...], ...], xs: Words) ->
     return scaled << np.uint64(64 - fmt.output_fractional)
 
 
-def _load_table(builder: Any, address: Any, path: Any, registers: list[Any], table,
-                *, sibling_cnot: bool = False) -> None:
+def _load_table(
+    builder: Any, address: Any, path: Any, registers: list[Any], table, *, sibling_cnot: bool = False
+) -> None:
     """XOR a row with a unary prefix traversal and phase-correct temporary ANDs."""
     first = 1 << (len(address) - 2)
 
@@ -167,8 +168,15 @@ def _binary_shift(builder: Any, inverse: bool, count: Any, *lanes: Any) -> None:
             rotate(lane, 1 << i, control=count[i])
 
 
-def build_circuit(km: Any, primitives: Any, fmt: DirectFormat, table: tuple[tuple[int, ...], ...],
-                  *, liveness: dict[str, int] | None = None, builder: Any = None) -> Any:
+def build_circuit(
+    km: Any,
+    primitives: Any,
+    fmt: DirectFormat,
+    table: tuple[tuple[int, ...], ...],
+    *,
+    liveness: dict[str, int] | None = None,
+    builder: Any = None,
+) -> Any:
     """Emit the clean phase oracle using the pinned reference arithmetic primitives."""
     if builder is None:
         builder = km.CircuitBuilder()
@@ -177,6 +185,7 @@ def build_circuit(km: Any, primitives: Any, fmt: DirectFormat, table: tuple[tupl
         if liveness is not None:
             allocated = builder.num_allocated_qubits
             liveness[stage] = cast(int, allocated() if callable(allocated) else allocated)
+
     x = builder.create_quantum_register(2 * fmt.n_p + 2, name="x")
     flags = builder.alloc_qubits(fmt.n_p.bit_length() if fmt.binary_normalization else fmt.n_p)
     if fmt.binary_normalization:

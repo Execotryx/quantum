@@ -10,7 +10,7 @@ def _transfer_band(builder, reference, words, u, v, first_head, *, reverse=False
     heads = range(first_head, 34)
     a, b = reference.combine(u), reference.combine(v)
     for head in reversed(heads) if reverse else heads:
-        low, high = words[2 * head:2 * head + 2]
+        low, high = words[2 * head : 2 * head + 2]
         kappa = reference.ks[head]
         if not reverse:
             builder.swap(a, b)
@@ -33,7 +33,15 @@ def _transfer_band(builder, reference, words, u, v, first_head, *, reverse=False
 
 
 def xor_adjacent_outer_tail(
-    builder, reference, words, denominator, extraction, targets, eligible, *, phase=False,
+    builder,
+    reference,
+    words,
+    denominator,
+    extraction,
+    targets,
+    eligible,
+    *,
+    phase=False,
 ):
     """XOR (n1,n2,n3,d1,d2), or pay the same products into HMR masks."""
     collapse = [flag for flag, _, _ in extraction]
@@ -128,9 +136,9 @@ def _with_solution(builder, reference, rows, consume):
             return
         pivot = rows[k][k]
         inverse = reference.ar.inverse(builder, pivot)
-        for row in rows[k + 1:]:
+        for row in rows[k + 1 :]:
             multiply(builder, row[k], inverse, factor)
-            for source, target in zip(rows[k][k + 1:], row[k + 1:], strict=True):
+            for source, target in zip(rows[k][k + 1 :], row[k + 1 :], strict=True):
                 multiply(builder, factor, source, target)
             multiply(builder, row[k], inverse, factor)
         reference.ar.erase_inverse(builder, pivot, inverse)
@@ -152,13 +160,13 @@ def _with_solution(builder, reference, rows, consume):
         row = rows[k]
         pivot = row[k]
         builder.cx(row[-1], factor)
-        for value, coefficient in zip(solution[k + 1:], row[k + 1:-1], strict=True):
+        for value, coefficient in zip(solution[k + 1 :], row[k + 1 : -1], strict=True):
             multiply(builder, value, coefficient, factor)
         inverse = reference.ar.inverse(builder, pivot)
         multiply(builder, factor, inverse, solution[k])
         reference.ar.erase_inverse(builder, pivot, inverse)
         builder.free(inverse)
-        for value, coefficient in zip(solution[k + 1:], row[k + 1:-1], strict=True):
+        for value, coefficient in zip(solution[k + 1 :], row[k + 1 : -1], strict=True):
             multiply(builder, value, coefficient, factor)
         builder.cx(row[-1], factor)
 
@@ -246,7 +254,15 @@ def _separated_direction(builder, reference, words, v, *, reverse=False):
 
 
 def xor_separated_outer_tail(
-    builder, reference, words, denominator, extraction, targets, eligible, *, phase=False,
+    builder,
+    reference,
+    words,
+    denominator,
+    extraction,
+    targets,
+    eligible,
+    *,
+    phase=False,
 ):
     """XOR the degree-(4,3) tail for outer poles at groups 0 and 2."""
     collapse = [flag for flag, _, _ in extraction]

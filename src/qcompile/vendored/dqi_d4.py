@@ -31,7 +31,9 @@ def homogeneous_groups(module: ModuleType, groups: tuple[int, ...]):
             scope["EXTERNAL_HOMOGENEOUS"] = original
 
 
-def local_pole_jet(builder, reference, head, numerator, denominator, derivative, factor, coordinate, *, reverse=False):
+def local_pole_jet(
+    builder, reference, head, numerator, denominator, derivative, factor, coordinate, *, reverse=False
+):
     """Emit the paired transfer on one other external node's live projective jet.
 
     The branch has already been selected by the caller. The extension
@@ -87,13 +89,24 @@ def _slope_product(builder, reference, slope, denominator, derivative):
     reference.external_square24(builder, denominator)
     for offset in (0, 12):
         reference.ar.mul_xor0(
-            builder, slope, denominator[offset:offset + 12], derivative[offset:offset + 12],
+            builder,
+            slope,
+            denominator[offset : offset + 12],
+            derivative[offset : offset + 12],
         )
     reference.external_square24(builder, denominator, True)
 
 
 def paired_external_jet(
-    builder, reference, heads, chart, state, factor, coordinate, *, reverse=False,
+    builder,
+    reference,
+    heads,
+    chart,
+    state,
+    factor,
+    coordinate,
+    *,
+    reverse=False,
 ):
     """Apply one doubled-node transfer at another node without reading chart."""
     if not factor:
@@ -173,8 +186,17 @@ def paired_external_jet(
 
 
 def paired_external_node_chain(
-    builder, reference, words, group, charts, *,
-    reverse=False, token=None, transport=paired_external_jet, scalar_replay=False, unit_transport=None,
+    builder,
+    reference,
+    words,
+    group,
+    charts,
+    *,
+    reverse=False,
+    token=None,
+    transport=paired_external_jet,
+    scalar_replay=False,
+    unit_transport=None,
     replay_norms=False,
 ):
     """Evaluate previous doubled-node heads with their retained live charts."""
@@ -182,13 +204,13 @@ def paired_external_node_chain(
         raise ValueError("The chain requires one chart per preceding external group")
     geometry = reference.groups[group]
     start = geometry["word"]
-    numerator = reference.combine(words[start:start + 2])
-    derivative = reference.combine(words[start + 2:start + 4])
+    numerator = reference.combine(words[start : start + 2])
+    derivative = reference.combine(words[start + 2 : start + 4])
     denominator = builder.alloc_qubits(24)
     builder.x(denominator[0])
     steps = [
         (
-            (words[index * 4:index * 4 + 2], words[index * 4 + 2:index * 4 + 4]),
+            (words[index * 4 : index * 4 + 2], words[index * 4 + 2 : index * 4 + 4]),
             chart,
             reference.ks[index * 2] ^ geometry["kap"],
         )
@@ -203,8 +225,14 @@ def paired_external_node_chain(
             heads, chart, factor = steps[i]
             emit = unit_transport if unit and i == 0 and unit_transport is not None else transport
             emit(
-                builder, reference, heads, chart, (numerator, denominator, None if scalar else derivative),
-                factor, geometry["c"], reverse=undo,
+                builder,
+                reference,
+                heads,
+                chart,
+                (numerator, denominator, None if scalar else derivative),
+                factor,
+                geometry["c"],
+                reverse=undo,
             )
 
     if not reverse:
@@ -224,14 +252,26 @@ def paired_external_node_chain(
     if unit_transport is None:
         transfer(undo=True)
         reciprocal, norm = reference.external_normalize_paired(
-            builder, numerator, denominator, derivative, True, token["norm"],
+            builder,
+            numerator,
+            denominator,
+            derivative,
+            True,
+            token["norm"],
         )
     else:
         transfer(undo=True, skip_first=True)
         heads, chart, factor = steps[0]
         reciprocal, norm = unit_transport(
-            builder, reference, heads, chart, (numerator, denominator, derivative),
-            factor, geometry["c"], reverse=True, normalize_token=token["norm"],
+            builder,
+            reference,
+            heads,
+            chart,
+            (numerator, denominator, derivative),
+            factor,
+            geometry["c"],
+            reverse=True,
+            normalize_token=token["norm"],
         )
     deferred_norm = None
     if replay_norms:
@@ -273,22 +313,33 @@ def paired_external_node_chain(
 
 
 def paired_external_extraction(
-    builder, reference, words, *, reverse=False, token=None, transport=paired_external_jet,
-    scalar_replay=False, chart_state=None, local_chart=None, unit_transport=None, replay_norms=False,
+    builder,
+    reference,
+    words,
+    *,
+    reverse=False,
+    token=None,
+    transport=paired_external_jet,
+    scalar_replay=False,
+    chart_state=None,
+    local_chart=None,
+    unit_transport=None,
+    replay_norms=False,
 ):
     """Extract doubled external heads with a live bit for each local zero chart."""
     groups = reference.groups[:-1]
     if reverse and (token is None or len(token) != len(groups)):
         raise ValueError("The reverse extractor requires all forward chart tokens")
     history = list(token) if reverse and token is not None else []
+
     def charts():
         return [row[0] if chart_state is None else chart_state(row) for row in history]
 
     for group, geometry in reversed(list(enumerate(groups))) if reverse else enumerate(groups):
         start = geometry["word"]
         coordinate = geometry["c"]
-        low, slope = words[start:start + 2]
-        derivative = reference.combine(words[start + 2:start + 4])
+        low, slope = words[start : start + 2]
+        derivative = reference.combine(words[start + 2 : start + 4])
         if reverse:
             chart, local, chain = history.pop()
             reference.cx(builder, words[start + 3], words[start + 2], coordinate)
@@ -297,20 +348,47 @@ def paired_external_extraction(
             builder.cx(slope, derivative[:12])
             reference.cx(builder, slope, low, coordinate)
             if local_chart is not None and chain is not None:
-                local_chart(builder, reference, reference.combine(words[start:start + 2]), derivative, group,
-                            chain, reverse=True)
+                local_chart(
+                    builder,
+                    reference,
+                    reference.combine(words[start : start + 2]),
+                    derivative,
+                    group,
+                    chain,
+                    reverse=True,
+                )
             if group:
                 paired_external_node_chain(
-                    builder, reference, words, group, charts(), reverse=True, token=chain,
-                    transport=transport, scalar_replay=scalar_replay, unit_transport=unit_transport,
+                    builder,
+                    reference,
+                    words,
+                    group,
+                    charts(),
+                    reverse=True,
+                    token=chain,
+                    transport=transport,
+                    scalar_replay=scalar_replay,
+                    unit_transport=unit_transport,
                     replay_norms=replay_norms,
                 )
         else:
-            chain = paired_external_node_chain(
-                builder, reference, words, group, charts(), transport=transport, unit_transport=unit_transport,
-            ) if group else None
+            chain = (
+                paired_external_node_chain(
+                    builder,
+                    reference,
+                    words,
+                    group,
+                    charts(),
+                    transport=transport,
+                    unit_transport=unit_transport,
+                )
+                if group
+                else None
+            )
             if local_chart is not None and chain is not None:
-                local_chart(builder, reference, reference.combine(words[start:start + 2]), derivative, group, chain)
+                local_chart(
+                    builder, reference, reference.combine(words[start : start + 2]), derivative, group, chain
+                )
             reference.cx(builder, slope, low, coordinate)
             builder.cx(slope, derivative[:12])
             chart = reference.zero_flag(builder, derivative)
@@ -320,8 +398,17 @@ def paired_external_extraction(
     return history
 
 
-def paired_tail(builder, reference, words, charts, *, reverse=False, denominator=None,
-                transport=paired_external_jet, unit_transport=None):
+def paired_tail(
+    builder,
+    reference,
+    words,
+    charts,
+    *,
+    reverse=False,
+    denominator=None,
+    transport=paired_external_jet,
+    unit_transport=None,
+):
     """Evaluate the retained chart at zero without measuring the tail gauge."""
     if len(charts) != len(reference.groups) - 1:
         raise ValueError("The tail requires all external pair charts")
@@ -334,7 +421,7 @@ def paired_tail(builder, reference, words, charts, *, reverse=False, denominator
     steps = list(enumerate(charts))
     for index, chart in reversed(steps) if reverse else steps:
         start = reference.groups[index]["word"]
-        heads = words[start:start + 2], words[start + 2:start + 4]
+        heads = words[start : start + 2], words[start + 2 : start + 4]
         emit = unit_transport if index == 0 and unit_transport is not None else transport
         emit(builder, reference, heads, chart, states, reference.ks[2 * index], 0, reverse=reverse)
     if reverse:
@@ -422,7 +509,7 @@ def _xor_regular_tail_correction(builder, reference, words, jet, charts, targets
     regular = reference.zero_flag(builder, charts)
     singular, mode = builder.alloc_qubits(2)
     correction = tuple(builder.alloc_qubits(12) for _ in range(3))
-    heads = [words[index:index + 2] for index in range(0, 4 * len(charts), 2)]
+    heads = [words[index : index + 2] for index in range(0, 4 * len(charts), 2)]
     xor_regular_tail_coefficients(builder, reference, heads, jet, correction, singular)
     _xor_linear_tail_slopes(builder, reference, jet, correction[0], correction[2])
     builder.x(singular)
@@ -440,7 +527,16 @@ def _xor_regular_tail_correction(builder, reference, words, jet, charts, targets
 
 
 def synthesize_linear_tail(
-    builder, reference, words, slopes, charts, width, *, reverse=False, banks=None, regular_solver=False,
+    builder,
+    reference,
+    words,
+    slopes,
+    charts,
+    width,
+    *,
+    reverse=False,
+    banks=None,
+    regular_solver=False,
 ):
     """Reconstruct polynomial banks with optional all-regular quadratic recovery.
 
@@ -470,8 +566,10 @@ def synthesize_linear_tail(
     steps = list(enumerate(charts))
     for index, chart in steps if reverse else reversed(steps):
         start = reference.groups[index]["word"]
-        heads = words[start:start + 2], words[start + 2:start + 4]
-        paired_polynomial_synthesis(builder, reference, heads, chart, banks, reference.ks[2 * index], reverse=reverse)
+        heads = words[start : start + 2], words[start + 2 : start + 4]
+        paired_polynomial_synthesis(
+            builder, reference, heads, chart, banks, reference.ks[2 * index], reverse=reverse
+        )
     if reverse:
         seed_tail()
         for word in nc + dc:
@@ -495,7 +593,13 @@ def _count_repeated_root(builder, reference, root, derivative, count):
 
 
 def paired_residue_scan(
-    builder, reference, banks, masks, positions: Iterable[int] = range(4095), *, repeated_root_count=None,
+    builder,
+    reference,
+    banks,
+    masks,
+    positions: Iterable[int] = range(4095),
+    *,
+    repeated_root_count=None,
 ):
     """Apply residue phase from explicit coefficient banks and restore those banks."""
     positions = tuple(positions)

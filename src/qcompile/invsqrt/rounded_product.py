@@ -7,8 +7,16 @@ import numpy as np
 from .direct import Words
 
 
-def _ripple_add(builder: Any, source: Any, target: Any, initial: Any, *,
-                control: Any = None, extend: Any = None, dirty: Any = None) -> None:
+def _ripple_add(
+    builder: Any,
+    source: Any,
+    target: Any,
+    initial: Any,
+    *,
+    control: Any = None,
+    extend: Any = None,
+    dirty: Any = None,
+) -> None:
     equal_width = len(source) == len(target)
     stages = len(source) - int(equal_width)
     for i in range(stages):
@@ -29,7 +37,7 @@ def _ripple_add(builder: Any, source: Any, target: Any, initial: Any, *,
         builder.cx(a, c)
     else:
         c = source[-1]
-        high = target[len(source):]
+        high = target[len(source) :]
         active = c
         if control is not None:
             builder.init_and(control, c, extend)
@@ -39,12 +47,12 @@ def _ripple_add(builder: Any, source: Any, target: Any, initial: Any, *,
         else:
             # Add an arbitrary dirty word with the carry, then subtract
             # the same word. Both equal-width ripples restore that word.
-            _ripple_add(builder, dirty[:len(high)], high, active)
+            _ripple_add(builder, dirty[: len(high)], high, active)
         if control is not None:
             builder.del_and(control, c, extend)
         if dirty is not None:
             builder.x(high)
-            _ripple_add(builder, dirty[:len(high)], high, extend)
+            _ripple_add(builder, dirty[: len(high)], high, extend)
             builder.x(high)
 
     for i in range(stages - 1, -1, -1):
@@ -60,8 +68,16 @@ def _ripple_add(builder: Any, source: Any, target: Any, initial: Any, *,
         builder.cx(a, c)
 
 
-def add_with_borrowed_carry(builder: Any, source: Any, target: Any, scratch: Any, *,
-                            control: Any = None, subtract: bool = False, dirty: Any = None) -> None:
+def add_with_borrowed_carry(
+    builder: Any,
+    source: Any,
+    target: Any,
+    scratch: Any,
+    *,
+    control: Any = None,
+    subtract: bool = False,
+    dirty: Any = None,
+) -> None:
     """Add or subtract using the source words as the ripple carry chain.
 
     Both scratch qubits start clean. An optional disjoint dirty word avoids
@@ -94,10 +110,21 @@ def row_sum(magnitude: Words, signed: Words, bits: int, guard: int, *, signed_di
     return total
 
 
-def rounded_product(builder: Any, magnitude: Any, signed: Any, accumulator: Any, guard: int,
-                    *, negate: bool = False, round_before_negation: bool = False,
-                    adjoint: bool = False, scratch: Any = None, carry: Any = None, dirty: Any = None,
-                    signed_digits: bool = False) -> None:
+def rounded_product(
+    builder: Any,
+    magnitude: Any,
+    signed: Any,
+    accumulator: Any,
+    guard: int,
+    *,
+    negate: bool = False,
+    round_before_negation: bool = False,
+    adjoint: bool = False,
+    scratch: Any = None,
+    carry: Any = None,
+    dirty: Any = None,
+    signed_digits: bool = False,
+) -> None:
     """Add a rounded product to the high accumulator bits, retaining the guards.
 
     The signed input is a fractional two's-complement word. The other input
@@ -125,13 +152,15 @@ def rounded_product(builder: Any, magnitude: Any, signed: Any, accumulator: Any,
     order = reversed(rows) if adjoint else rows
     for bit in order:
         shift = max(bit, 0) + guard - len(signed) - int(signed_digits)
-        target = accumulator[max(0, shift):]
+        target = accumulator[max(0, shift) :]
         start = max(0, -shift)
-        row = magnitude[start:start + len(target)]
+        row = magnitude[start : start + len(target)]
         if not len(row):
             continue
         control = signed[bit] if bit >= 0 else None
-        upper = None if dirty is None else [wire for wire in dirty if control is None or wire.id != control.id]
+        upper = (
+            None if dirty is None else [wire for wire in dirty if control is None or wire.id != control.id]
+        )
         subtract = negate ^ adjoint ^ (bit in (-1, len(signed) - 1))
         apply = builder.isub if subtract else builder.iadd
         if signed_digits and control is not None:
@@ -153,9 +182,11 @@ def rounded_product(builder: Any, magnitude: Any, signed: Any, accumulator: Any,
                 else:
                     apply(row, target=target, control=control)
             else:
-                add_with_borrowed_carry(builder, row, target, carry, control=control, subtract=subtract, dirty=upper)
+                add_with_borrowed_carry(
+                    builder, row, target, carry, control=control, subtract=subtract, dirty=upper
+                )
         else:
-            products = scratch[:len(row)]
+            products = scratch[: len(row)]
             builder.init_and(control, row, products)
             if carry is None:
                 apply(products, target=target)

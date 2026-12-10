@@ -13,8 +13,11 @@ def test_bank_order_keeps_each_residue_pool_at_unaligned_group_boundary():
 
 
 def test_address_reorder_carries_both_factor_rows_and_excludes_cross_group_moves():
-    arrays = {"W": np.arange(4).reshape(2, 2, 1), "U": np.arange(8).reshape(2, 2, 2),
-              "angle_words": np.arange(ORBITALS + 4).reshape(-1, 1)}
+    arrays = {
+        "W": np.arange(4).reshape(2, 2, 1),
+        "U": np.arange(8).reshape(2, 2, 2),
+        "angle_words": np.arange(ORBITALS + 4).reshape(-1, 1),
+    }
     order = np.arange(ORBITALS + 4, dtype=np.int64)
     order[0], order[1] = order[1], order[0]
     order[ORBITALS], order[ORBITALS + 1] = order[ORBITALS + 1], order[ORBITALS]

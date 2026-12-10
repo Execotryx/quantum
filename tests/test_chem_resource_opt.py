@@ -22,13 +22,17 @@ def test_tangent_step_descends_the_normalized_residual() -> None:
     before, selected = tangent_step(vectors, gradient, 3, -angle, 35102)
     after, _ = tangent_step(vectors, gradient, 3, angle, 35102)
     np.testing.assert_allclose(np.linalg.norm(after, axis=-1), 1.0)
-    np.testing.assert_array_equal(np.flatnonzero(np.any(after.reshape(-1, 3) != vectors.reshape(-1, 3), axis=1)),
-                                  np.sort(selected))
+    np.testing.assert_array_equal(
+        np.flatnonzero(np.any(after.reshape(-1, 3) != vectors.reshape(-1, 3), axis=1)), np.sort(selected)
+    )
     left = joint_residual(target, before, weights, 6.0)[0]
     right = joint_residual(target, after, weights, 6.0)[0]
     assert right < squared
-    np.testing.assert_allclose((right - left) / (2 * angle),
-                               -np.linalg.norm(gradient.reshape(-1, 3)[selected], axis=1).sum(), rtol=1e-7)
+    np.testing.assert_allclose(
+        (right - left) / (2 * angle),
+        -np.linalg.norm(gradient.reshape(-1, 3)[selected], axis=1).sum(),
+        rtol=1e-7,
+    )
 
 
 def test_one_body_replacement_includes_the_projector_displacement() -> None:
@@ -60,9 +64,10 @@ def test_gram_replacement_matches_direct_reconstruction() -> None:
     for delta in deltas:
         moved = factors.copy()
         moved[:3] += weights[:, None] * delta
-        expected.append(np.linalg.norm(moved.T @ moved - target)**2 - np.linalg.norm(residual)**2)
-    np.testing.assert_allclose(gram_replacement_loss(residual, factors[:3], weights, deltas), expected,
-                               atol=1e-12, rtol=2e-13)
+        expected.append(np.linalg.norm(moved.T @ moved - target) ** 2 - np.linalg.norm(residual) ** 2)
+    np.testing.assert_allclose(
+        gram_replacement_loss(residual, factors[:3], weights, deltas), expected, atol=1e-12, rtol=2e-13
+    )
 
 
 def test_word_neighbors_wrap_at_both_ends() -> None:

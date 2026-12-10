@@ -35,19 +35,31 @@ def mock_grid(tool, tmp_path, monkeypatch, *, count=3, mode="success"):
         "import hashlib,json,pathlib,sys,time\n"
         "plan=pathlib.Path(sys.argv[1]); out=pathlib.Path(sys.argv[2])\n"
         + ("time.sleep(5)\n" if mode == "slow" else "time.sleep(1.4)\n")
-        + ("sys.exit(7)\n" if mode == "fail" else
-           "out.mkdir(parents=True)\n"
-           "sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\n"
-           "dump=lambda p,x:p.write_text(json.dumps(x))\n"
-           "artifact=out/'continuous-00001.npz'; artifact.write_bytes(b'checkpoint')\n"
-           "dump(out/'registration.json',{'plan_sha256':sha(plan),'runner_sha256':'a'*64,'factorization_module_sha256':'b'*64})\n"
-           "dump(out/'checkpoint-00001.json',{'evaluations':1,'continuous_sha256':sha(artifact),'continuous_residual':0.1})\n"
-           "dump(out/'decision.json',{'status':'budget_limited','evaluations':1,'best_continuous_residual':0.1})\n"),
+        + (
+            "sys.exit(7)\n"
+            if mode == "fail"
+            else "out.mkdir(parents=True)\n"
+            "sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\n"
+            "dump=lambda p,x:p.write_text(json.dumps(x))\n"
+            "artifact=out/'continuous-00001.npz'; artifact.write_bytes(b'checkpoint')\n"
+            "dump(out/'registration.json',{'plan_sha256':sha(plan),'runner_sha256':'a'*64,'factorization_module_sha256':'b'*64})\n"
+            "dump(out/'checkpoint-00001.json',{'evaluations':1,'continuous_sha256':sha(artifact),'continuous_residual':0.1})\n"
+            "dump(out/'decision.json',{'status':'budget_limited','evaluations':1,'best_continuous_residual':0.1})\n"
+        ),
         encoding="utf-8",
     )
-    monkeypatch.setattr(tool, "worker_command", lambda plan, output: [sys.executable, str(script), str(plan), str(output)])
-    config = {"lanes": names, "limits": {"max_workers": 2, "max_lanes_per_session": min(2, count),
-                                            "worker_seconds": 10, "session_seconds": 20}}
+    monkeypatch.setattr(
+        tool, "worker_command", lambda plan, output: [sys.executable, str(script), str(plan), str(output)]
+    )
+    config = {
+        "lanes": names,
+        "limits": {
+            "max_workers": 2,
+            "max_lanes_per_session": min(2, count),
+            "worker_seconds": 10,
+            "session_seconds": 20,
+        },
+    }
     path = tmp_path / "config.json"
     write_json(path, config)
     return path, names
@@ -131,11 +143,13 @@ def test_manifest_revalidation_and_plan_hashes(tool, tmp_path, monkeypatch):
         shutil.copyfile(manifest_path, output / "manifest.json")
 
     monkeypatch.setattr(tool, "regenerate_manifest", regenerate)
-    config = {"manifest": {"path": str(manifest_path), "sha256": sha256(manifest_path)},
-              "manifest_plan": {"path": str(factor_plan), "sha256": sha256(factor_plan)},
-              "lane_plan_directory": str(lane_dir), "lanes": [entries[0]["id"]],
-              "limits": {"max_workers": 1, "max_lanes_per_session": 1, "worker_seconds": 10,
-                         "session_seconds": 20}}
+    config = {
+        "manifest": {"path": str(manifest_path), "sha256": sha256(manifest_path)},
+        "manifest_plan": {"path": str(factor_plan), "sha256": sha256(factor_plan)},
+        "lane_plan_directory": str(lane_dir),
+        "lanes": [entries[0]["id"]],
+        "limits": {"max_workers": 1, "max_lanes_per_session": 1, "worker_seconds": 10, "session_seconds": 20},
+    }
     _, plans = tool.validated_manifest(config)
     assert len(plans) == 24
     (lane_dir / f"{entries[0]['id']}.json").write_text(json.dumps({"changed": True}))

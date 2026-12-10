@@ -25,8 +25,8 @@ def aligned_head_product(builder, reference, head, source, target):
     old = reference.folds.old
     nodes, interpolation = old.base.vandermonde(len(source) + len(head) - 1)
     for node, y in enumerate(nodes):
-        output = [row[node] for row in interpolation[:len(target)]]
-        old.rank_affine(builder, head, y[:len(head)], source, y[:len(source)], target, output)
+        output = [row[node] for row in interpolation[: len(target)]]
+        old.rank_affine(builder, head, y[: len(head)], source, y[: len(source)], target, output)
 
 
 def xor_leading_factor(builder, reference, heads, inputs, outputs, kappa, collapse, incoming=None):

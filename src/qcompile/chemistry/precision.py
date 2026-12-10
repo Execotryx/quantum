@@ -18,9 +18,17 @@ def passes_margins(metrics: dict[str, Any]) -> bool:
     try:
         values = [float(metrics[k]) for k in ("error_1", "error_2", "Lambda", "E_gap", "lambda_eff")]
         e1, e2, lam, gap, _ = values
-        return bool(all(np.isfinite(values)) and e1 <= 0.0195 and e2 <= 0.0195
-                    and e1 >= 0 and e2 >= 0 and lam >= 49.05 and gap >= 3.916
-                    and 0 < gap <= 2 * lam and metrics["gap_in_domain"] is True)
+        return bool(
+            all(np.isfinite(values))
+            and e1 <= 0.0195
+            and e2 <= 0.0195
+            and e1 >= 0
+            and e2 >= 0
+            and lam >= 49.05
+            and gap >= 3.916
+            and 0 < gap <= 2 * lam
+            and metrics["gap_in_domain"] is True
+        )
     except (KeyError, TypeError, ValueError):
         return False
 
@@ -43,8 +51,9 @@ def precision_ladder(evaluate_step: Callable[[int], dict[str, Any]]) -> dict[str
     return {"status": "ladder_passed", "last_passing": last_passing, "steps": steps}
 
 
-def refit_weights(target: Floats, decoded: Floats, initial: Floats, *,
-                  max_evaluations: int, deadline: float) -> dict[str, Any]:
+def refit_weights(
+    target: Floats, decoded: Floats, initial: Floats, *, max_evaluations: int, deadline: float
+) -> dict[str, Any]:
     """Fit every weight with decoded vectors fixed; retain the best evaluated point."""
     if type(max_evaluations) is not int or not 1 <= max_evaluations <= 5000:
         raise ValueError("invalid registered precision refit cap")
@@ -80,13 +89,24 @@ def refit_weights(target: Floats, decoded: Floats, initial: Floats, *,
         return squared, grad_w.ravel()
 
     try:
-        result = minimize(objective, initial.ravel(), jac=True, method="L-BFGS-B",
-                          options={"maxiter": max_evaluations, "maxfun": max_evaluations})
+        result = minimize(
+            objective,
+            initial.ravel(),
+            jac=True,
+            method="L-BFGS-B",
+            options={"maxiter": max_evaluations, "maxfun": max_evaluations},
+        )
         converged = bool(result.success)
         reason = str(result.message)
     except Stop:
         reason = "registered evaluation or wall cap"
     capped = len(history) >= max_evaluations or time.monotonic() >= deadline
-    return {"weights": best, "residual": direct_residual(target, factor_rows(features, best)),
-            "evaluations": len(history), "running_best": history, "converged": converged,
-            "capped": capped, "reason": reason}
+    return {
+        "weights": best,
+        "residual": direct_residual(target, factor_rows(features, best)),
+        "evaluations": len(history),
+        "running_best": history,
+        "converged": converged,
+        "capped": capped,
+        "reason": reason,
+    }

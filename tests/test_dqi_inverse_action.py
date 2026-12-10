@@ -31,14 +31,24 @@ def _inverse_and_chart(modulus, divisor, field):
 
 
 @pytest.mark.official
-@pytest.mark.parametrize(("degree", "divisor_degree", "compact", "skip_to_constant", "projective"),
-                         [(3, 2, False, False, False), (9, 2, False, False, False), (7, 6, False, False, False),
-                          (9, 4, False, True, False), (3, 2, True, False, False), (7, 6, True, False, False),
-                          (3, 2, True, False, True), (7, 6, True, False, True),
-                          pytest.param(35, 34, True, False, False, marks=pytest.mark.slow),
-                          pytest.param(35, 34, True, False, True, marks=pytest.mark.slow)])
-def test_euclidean_inverse_action(project_root, monkeypatch, tmp_path, degree, divisor_degree, compact,
-                                  skip_to_constant, projective):
+@pytest.mark.parametrize(
+    ("degree", "divisor_degree", "compact", "skip_to_constant", "projective"),
+    [
+        (3, 2, False, False, False),
+        (9, 2, False, False, False),
+        (7, 6, False, False, False),
+        (9, 4, False, True, False),
+        (3, 2, True, False, False),
+        (7, 6, True, False, False),
+        (3, 2, True, False, True),
+        (7, 6, True, False, True),
+        pytest.param(35, 34, True, False, False, marks=pytest.mark.slow),
+        pytest.param(35, 34, True, False, True, marks=pytest.mark.slow),
+    ],
+)
+def test_euclidean_inverse_action(
+    project_root, monkeypatch, tmp_path, degree, divisor_degree, compact, skip_to_constant, projective
+):
     backend = project_root / "vendor/backend.json"
     if not sys.platform.startswith("linux") or not backend.is_file():
         pytest.skip("pinned native backend required")
@@ -93,10 +103,14 @@ def test_euclidean_inverse_action(project_root, monkeypatch, tmp_path, degree, d
 
     def build(adjoint):
         builder = km.CircuitBuilder()
-        a, x = [[builder.create_quantum_register(12, f"{label}_{i}") for i in range(degree)]
-                for label in ("a", "x")]
+        a, x = [
+            [builder.create_quantum_register(12, f"{label}_{i}") for i in range(degree)]
+            for label in ("a", "x")
+        ]
         if compact:
-            odd_forney_inplace(builder, a, x, chart, adjoint=adjoint, multiply=multiply, projective=projective)
+            odd_forney_inplace(
+                builder, a, x, chart, adjoint=adjoint, multiply=multiply, projective=projective
+            )
         else:
             d = [builder.create_quantum_register(12, f"d_{i}") for i in range(divisor_degree)]
             inverse_action(builder, a, d, x, chart, adjoint=adjoint, multiply=multiply)
@@ -139,10 +153,19 @@ def test_euclidean_inverse_action(project_root, monkeypatch, tmp_path, degree, d
             assert circuit.num_qubits <= 888
         records[name] = {"sha256": sha256(artifact), "qubits": circuit.num_qubits, "toffoli_like": charge}
         del circuit, sim
-    write_json(tmp_path / "inverse-action.json", {
-        "scope": "implicit derivative" if compact else "supplied monic divisor",
-        "degree": degree, "divisor_degree": divisor_degree, "degree_chart": chart,
-        "projective": projective,
-        "shots": len(samples), "sample_seed": seed, "native_seed": 36139, "backend_sha256": sha256(backend),
-        "tensor_sha256": tensor_sha, "observations": records,
-    })
+    write_json(
+        tmp_path / "inverse-action.json",
+        {
+            "scope": "implicit derivative" if compact else "supplied monic divisor",
+            "degree": degree,
+            "divisor_degree": divisor_degree,
+            "degree_chart": chart,
+            "projective": projective,
+            "shots": len(samples),
+            "sample_seed": seed,
+            "native_seed": 36139,
+            "backend_sha256": sha256(backend),
+            "tensor_sha256": tensor_sha,
+            "observations": records,
+        },
+    )

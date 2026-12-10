@@ -51,16 +51,20 @@ def subtower() -> Subtower:
     powers8 = [1]
     for _ in range(4):
         powers8.append(field.mul(powers8[-1], generator))
-    product8 = tuple((mask, mask, sub8[linear(powers8, polynomial)])
-                     for mask, polynomial in _cubic_products())
+    product8 = tuple(
+        (mask, mask, sub8[linear(powers8, polynomial)]) for mask, polynomial in _cubic_products()
+    )
 
     def inv8(value: int) -> int:
         external = linear(basis8, value)
         return sub8[field.inv(external)] if external else 0
 
     inverse_linear = tuple(inv8(1 << i) for i in range(3))
-    quadratic = tuple((i, j, inv8((1 << i) | (1 << j)) ^ inverse_linear[i] ^ inverse_linear[j])
-                      for i in range(3) for j in range(i + 1, 3))
+    quadratic = tuple(
+        (i, j, inv8((1 << i) | (1 << j)) ^ inverse_linear[i] ^ inverse_linear[j])
+        for i in range(3)
+        for j in range(i + 1, 3)
+    )
     for value in range(8):
         result = linear(inverse_linear, value)
         for i, j, word in quadratic:
@@ -68,9 +72,16 @@ def subtower() -> Subtower:
                 result ^= word
         if result != inv8(value):
             raise ValueError("GF(8) inverse is not the expected quadratic map")
-    return Subtower(to_subtower, square8, square_norm8, inverse_linear, quadratic, product8,
-                    tuple(sub64[value] for value in basis8),
-                    tuple(sub64[field.mul(z, value)] for value in basis8))
+    return Subtower(
+        to_subtower,
+        square8,
+        square_norm8,
+        inverse_linear,
+        quadratic,
+        product8,
+        tuple(sub64[value] for value in basis8),
+        tuple(sub64[field.mul(z, value)] for value in basis8),
+    )
 
 
 @cache
@@ -81,11 +92,13 @@ def _product_tensor(terms: tuple[BilinearTerm, ...], width: int) -> tuple[tuple[
             if left >> i & right >> j & 1:
                 word ^= output
         return word
+
     return tuple(tuple(basis_product(i, j) for j in range(width)) for i in range(width))
 
 
-def erase_bilinear(builder: Any, left: Any, right: Any, product: Any,
-                   terms: tuple[BilinearTerm, ...]) -> None:
+def erase_bilinear(
+    builder: Any, left: Any, right: Any, product: Any, terms: tuple[BilinearTerm, ...]
+) -> None:
     """Erase a fresh bilinear product, repairing each measured X-basis phase."""
     if len(left) != len(right):
         raise ValueError("bilinear operand widths differ")
@@ -108,8 +121,9 @@ def inverse8_xor(builder: Any, source: Any, target: Any, maps: Subtower) -> None
 
 
 @contextmanager
-def _inverse64_factors(builder: Any, source: Any, maps: Subtower, *,
-                       borrow_source: bool) -> Iterator[tuple[Any, Any, Any]]:
+def _inverse64_factors(
+    builder: Any, source: Any, maps: Subtower, *, borrow_source: bool
+) -> Iterator[tuple[Any, Any, Any]]:
     """Keep the conjugate and inverse norm live for products in the subfield."""
     ab = source if borrow_source else builder.alloc_qubits(6)
     a, b = ab[:3], ab[3:]
@@ -144,7 +158,9 @@ def _inverse64_factors(builder: Any, source: Any, maps: Subtower, *,
         builder.free(ab)
 
 
-def inverse64_xor(builder: Any, source: Any, target: Any, maps: Subtower, *, borrow_source: bool = False) -> None:
+def inverse64_xor(
+    builder: Any, source: Any, target: Any, maps: Subtower, *, borrow_source: bool = False
+) -> None:
     """XOR the GF(64) inverse in the original six-bit tower coordinates."""
     with _inverse64_factors(builder, source, maps, borrow_source=borrow_source) as (a, b, inv):
         for factor, columns in ((a, maps.low_output), (b, maps.high_output)):
@@ -170,8 +186,7 @@ def _reciprocal64(builder: Any, source: Any, maps: Subtower, *, borrow_source: b
 @cache
 def _basis_elimination(columns: tuple[int, ...]) -> tuple[tuple[int, int, bool], ...]:
     """Reversible row operations reducing the coordinate map to identity."""
-    rows = [sum((column >> i & 1) << j for j, column in enumerate(columns))
-            for i in range(len(columns))]
+    rows = [sum((column >> i & 1) << j for j, column in enumerate(columns)) for i in range(len(columns))]
     gates = []
     for i in range(len(rows)):
         pivot = next(j for j in range(i, len(rows)) if rows[j] >> i & 1)
@@ -187,15 +202,16 @@ def _basis_elimination(columns: tuple[int, ...]) -> tuple[tuple[int, int, bool],
 
 def _change_basis(builder: Any, words: Any, columns: tuple[int, ...], *, undo: bool) -> None:
     gates = _basis_elimination(columns)
-    for i, j, exchange in (gates if undo else reversed(gates)):
+    for i, j, exchange in gates if undo else reversed(gates):
         if exchange:
             builder.swap(words[i], words[j])
         else:
             builder.cx(words[i], words[j])
 
 
-def inverse_xor(builder: Any, source: Any, target: Any, *,
-                borrow_source: bool = False, compact_inner: bool = False) -> None:
+def inverse_xor(
+    builder: Any, source: Any, target: Any, *, borrow_source: bool = False, compact_inner: bool = False
+) -> None:
     """XOR the GF(4096) inverse on disjoint registers, with clean scratch."""
     if len(source) != 12 or len(target) != 12:
         raise ValueError("subtower inversion requires two 12-bit registers")
@@ -204,8 +220,9 @@ def inverse_xor(builder: Any, source: Any, target: Any, *,
     maps = subtower()
     low_basis, high_basis = outer.basis[:6], outer.basis[6:]
     square = tuple(linear(outer.coordinates, field.mul(v, v)) for v in low_basis)
-    square_norm = tuple(linear(outer.coordinates, field.mul(outer.quadratic_norm, field.mul(v, v)))
-                        for v in low_basis)
+    square_norm = tuple(
+        linear(outer.coordinates, field.mul(outer.quadratic_norm, field.mul(v, v))) for v in low_basis
+    )
     ab = source if borrow_source else builder.alloc_qubits(12)
     a, b = ab[:6], ab[6:]
     norm = builder.alloc_qubits(6)

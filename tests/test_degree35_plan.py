@@ -46,15 +46,18 @@ class PlanTests(unittest.TestCase):
         self.assertTrue(allowance(baselines, {**costs, "dqi": bound})["clears_35"])
         self.assertFalse(allowance(baselines, {**costs, "dqi": bound + Fraction(1, 100)})["clears_35"])
         self.assertTrue(allowance(baselines, {**costs, "dqi": dev_bound})["clears_development_margin"])
-        self.assertFalse(allowance(baselines, {**costs, "dqi": dev_bound + Fraction(1, 100)})[
-            "clears_development_margin"])
+        self.assertFalse(
+            allowance(baselines, {**costs, "dqi": dev_bound + Fraction(1, 100)})["clears_development_margin"]
+        )
         remaining = allowance(baselines, {"dfthcsos": costs["dfthcsos"], "dqi": Fraction("305778717495.14")})
         self.assertAlmostEqual(remaining["component_ceiling"], 56482.23, places=2)
-        for invalid in (lambda: allowance(baselines, costs, width=0),
-                        lambda: allowance(baselines, costs, width=900, shots=0),
-                        lambda: allowance(baselines, costs, width=900, failures=-1),
-                        lambda: allowance(baselines, costs, width=900, shots=1024, failures=1025),
-                        lambda: allowance(baselines, costs, margin=Fraction(1))):
+        for invalid in (
+            lambda: allowance(baselines, costs, width=0),
+            lambda: allowance(baselines, costs, width=900, shots=0),
+            lambda: allowance(baselines, costs, width=900, failures=-1),
+            lambda: allowance(baselines, costs, width=900, shots=1024, failures=1025),
+            lambda: allowance(baselines, costs, margin=Fraction(1)),
+        ):
             with self.assertRaises(ValueError):
                 invalid()
 
@@ -64,9 +67,11 @@ class PlanTests(unittest.TestCase):
             path = root / "registration.json"
             self.assertEqual(sha256(OPTIMIZATION_FREEZE), OPTIMIZATION_SHA256)
             trusted = OPTIMIZATION_FREEZE.read_bytes()
-            for raw in (trusted.replace(b'"7e1d1d91fe04"', b'"substituted"'),
-                        trusted.replace(b'"uv.lock"', b'"omitted.lock"'),
-                        trusted.replace(OPTIMIZATION_BASE.encode(), b"0" * 40)):
+            for raw in (
+                trusted.replace(b'"7e1d1d91fe04"', b'"substituted"'),
+                trusted.replace(b'"uv.lock"', b'"omitted.lock"'),
+                trusted.replace(OPTIMIZATION_BASE.encode(), b"0" * 40),
+            ):
                 path.write_bytes(raw)
                 with self.assertRaisesRegex(ValueError, "trusted digest"):
                     verify_optimization_freeze(root, path)
@@ -77,9 +82,13 @@ class PlanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing pinned input"):
                 verify_optimization_freeze(root, path)
             # Model an independently pinned but defective registration, with prior paths present.
-            record = {"format": "degree35-optimization-freeze-v1", "parent_commit": OPTIMIZATION_BASE,
-                      "controls_registration": "../uv.lock", "selected_controls": dict.fromkeys(
-                          ("invsqrt", "dfthcsos", "dqi"), "test"), "inputs": {"../uv.lock": "a" * 64}}
+            record = {
+                "format": "degree35-optimization-freeze-v1",
+                "parent_commit": OPTIMIZATION_BASE,
+                "controls_registration": "../uv.lock",
+                "selected_controls": dict.fromkeys(("invsqrt", "dfthcsos", "dqi"), "test"),
+                "inputs": {"../uv.lock": "a" * 64},
+            }
             path.unlink()
             write_json(path, record)
             with self.assertRaisesRegex(ValueError, "Invalid pinned input"):
@@ -89,7 +98,10 @@ class PlanTests(unittest.TestCase):
         with TemporaryDirectory() as temp:
             root = Path(temp)
             lock = {}
-            for name, path in (("metric", "vendor/metric/google-quantum-ai-metric.ipynb"), ("backend", "vendor/backend.json")):
+            for name, path in (
+                ("metric", "vendor/metric/google-quantum-ai-metric.ipynb"),
+                ("backend", "vendor/backend.json"),
+            ):
                 item = root / path
                 item.parent.mkdir(parents=True, exist_ok=True)
                 item.write_text(name)
@@ -97,7 +109,9 @@ class PlanTests(unittest.TestCase):
             write_json(root / "contracts/sources.lock.json", {"sources": lock})
             write_json(root / "control.json", {"baseline_costs": {}})
             pins = {item["path"]: item["sha256"] for item in lock.values()}
-            pins.update({name: sha256(root / name) for name in ("control.json", "contracts/sources.lock.json")})
+            pins.update(
+                {name: sha256(root / name) for name in ("control.json", "contracts/sources.lock.json")}
+            )
             record = {"format": "portfolio-v5", "inputs": pins, "controls_registration": "control.json"}
             self.assertEqual(verify_freeze(root, record), {})
             for item in lock.values():
@@ -114,7 +128,10 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(result["registration_sha256"], CURRENT_SHA256)
         self.assertFalse(result["runtime_inputs_verified"])
         self.assertAlmostEqual(result["public_cloud_comparison"]["observed_score"], 33.20483975308007)
-        self.assertAlmostEqual(result["historical_rebuilt_archive"]["roles"]["confirmation"]["observed_score"], 26.783031917711348)
+        self.assertAlmostEqual(
+            result["historical_rebuilt_archive"]["roles"]["confirmation"]["observed_score"],
+            26.783031917711348,
+        )
         components = result["component_observations"]
         self.assertEqual(components["v245-chemistry"]["evidence_class"], "official_component")
         self.assertEqual(components["tony-dqi"]["source_status"], "rebuilt_pending_qualification")
@@ -123,7 +140,9 @@ class PlanTests(unittest.TestCase):
         self.assertAlmostEqual(planning["projected_score"], 33.5992006960155)
         dqi = Fraction(planning["component_ceilings"]["dqi"]["release"])
         self.assertAlmostEqual(float(dqi) / 1e9, 270.51413279, places=4)
-        self.assertAlmostEqual(float(Fraction(planning["exact_required_cost_product_reduction"])), 0.11532688, places=6)
+        self.assertAlmostEqual(
+            float(Fraction(planning["exact_required_cost_product_reduction"])), 0.11532688, places=6
+        )
         self.assertFalse(planning["clears_35"])
 
     def test_current_freeze_rejects_replaced_bytes_before_reading_receipts(self) -> None:
@@ -148,15 +167,21 @@ class PlanTests(unittest.TestCase):
         second = first | (1 << ROOT_WIRES[-1]) | (1 << SCALE_WIRES[0])
         # A weighted word of two contributes exactly -1; a word of one gives a -0.5 tie rounded up.
         tie = first | (1 << WORD_WIRES[0])
-        np.testing.assert_array_equal(model.phase64(np.array([first, second, tie], dtype=np.uint64)),
-                                      np.array([9 << 14, 22 << 15, 10 << 14], dtype=np.uint64))
-
+        np.testing.assert_array_equal(
+            model.phase64(np.array([first, second, tie], dtype=np.uint64)),
+            np.array([9 << 14, 22 << 15, 10 << 14], dtype=np.uint64),
+        )
 
     def test_curvature_matches_scalar_for_every_remainder(self) -> None:
         row = ((1 << 41) + 2048, -(1 << 41) + 2048, (1 << 42) - 2048)
         control = WeightedWordCheckpoint((row,) * 256, 10)
-        states = np.array([sum(((r >> bit) & 1) << wire for bit, wire in enumerate(REMAINDER_WIRES[3:]))
-                           for r in range(1024)], dtype=np.uint64)
+        states = np.array(
+            [
+                sum(((r >> bit) & 1) << wire for bit, wire in enumerate(REMAINDER_WIRES[3:]))
+                for r in range(1024)
+            ],
+            dtype=np.uint64,
+        )
         for low_bits in (5, 6, 7):
             cell = 1 << low_bits
             for fractional in (28, 40):
@@ -167,29 +192,45 @@ class PlanTests(unittest.TestCase):
                 unrounded = []
                 for r, raw in enumerate(read_word(states, WORD_WIRES)):
                     low = r % cell
-                    square = r*r + low*(cell-low) - cell*cell//8
+                    square = r * r + low * (cell - low) - cell * cell // 8
                     word = (int(raw) ^ 1) - 1
-                    phase = const + (slope*word + 2**18)//2**19 + (curve*square + 2**19)//2**20
+                    phase = const + (slope * word + 2**18) // 2**19 + (curve * square + 2**19) // 2**20
                     expected.append((phase << (54 - fractional)) % (1 << 64))
                     if fractional == 28:
-                        unrounded.append(((const << 26) + (slope*word << 7) + (curve*square << 6)) % (1 << 64))
+                        unrounded.append(
+                            ((const << 26) + (slope * word << 7) + (curve * square << 6)) % (1 << 64)
+                        )
                 np.testing.assert_array_equal(model.phase64(states), np.asarray(expected, dtype=np.uint64))
                 if fractional == 28:
                     exact = InterpolatedCurvature(control, low_bits, fractional, round_products=False)
-                    np.testing.assert_array_equal(exact.phase64(states), np.asarray(unrounded, dtype=np.uint64))
-                    midpoint = InterpolatedCurvature(control, low_bits, fractional, round_products=False,
-                                                     omit_low_remainder_bits=1)
-                    corrections = [(curve * (2 * (r >> low_bits) + 1) * (1 - 2 * (r & 1))) << (5 + low_bits)
-                                   for r in range(1024)]
-                    expected_midpoint = [(v + adjustment) % (1 << 64)
-                                         for v, adjustment in zip(unrounded, corrections, strict=True)]
-                    np.testing.assert_array_equal(midpoint.phase64(states, normalized=True),
-                                                  np.asarray(expected_midpoint, dtype=np.uint64))
+                    np.testing.assert_array_equal(
+                        exact.phase64(states), np.asarray(unrounded, dtype=np.uint64)
+                    )
+                    midpoint = InterpolatedCurvature(
+                        control, low_bits, fractional, round_products=False, omit_low_remainder_bits=1
+                    )
+                    corrections = [
+                        (curve * (2 * (r >> low_bits) + 1) * (1 - 2 * (r & 1))) << (5 + low_bits)
+                        for r in range(1024)
+                    ]
+                    expected_midpoint = [
+                        (v + adjustment) % (1 << 64)
+                        for v, adjustment in zip(unrounded, corrections, strict=True)
+                    ]
+                    np.testing.assert_array_equal(
+                        midpoint.phase64(states, normalized=True),
+                        np.asarray(expected_midpoint, dtype=np.uint64),
+                    )
                     for cut in (24, 27, 30):
-                        rounded = InterpolatedCurvature(control, low_bits, fractional,
-                                                       round_products=False, drop_phase64_bits=cut)
-                        expected_once = [((v + (1 << (cut - 1))) & -(1 << cut)) % (1 << 64) for v in unrounded]
-                        np.testing.assert_array_equal(rounded.phase64(states), np.asarray(expected_once, dtype=np.uint64))
+                        rounded = InterpolatedCurvature(
+                            control, low_bits, fractional, round_products=False, drop_phase64_bits=cut
+                        )
+                        expected_once = [
+                            ((v + (1 << (cut - 1))) & -(1 << cut)) % (1 << 64) for v in unrounded
+                        ]
+                        np.testing.assert_array_equal(
+                            rounded.phase64(states), np.asarray(expected_once, dtype=np.uint64)
+                        )
 
 
 if __name__ == "__main__":

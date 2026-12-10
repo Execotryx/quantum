@@ -118,7 +118,9 @@ def hashes(artifacts):
 
 
 def deterministic_zip(
-    path, files, *,
+    path,
+    files,
+    *,
     compression: Literal["stored", "deflate9"] = "stored",
     zlib_runtime: str | None = None,
 ):

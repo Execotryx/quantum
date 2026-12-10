@@ -31,7 +31,9 @@ class ReturnBankScreenTests(unittest.TestCase):
             else:
                 space.swap(left, right)
                 states = {
-                    state ^ (left_bit | right_bit) if bool(state & left_bit) != bool(state & right_bit) else state
+                    state ^ (left_bit | right_bit)
+                    if bool(state & left_bit) != bool(state & right_bit)
+                    else state
                     for state in states
                 }
             self.assertEqual(1 << space.dimension, len(states))
@@ -58,8 +60,9 @@ class ReturnBankScreenTests(unittest.TestCase):
         with TemporaryDirectory() as temporary:
             path = Path(temporary) / "assembly.kmx"
             for op, expected in ((b"CZ", 1), (b"CX", 0)):
-                path.write_bytes(prefix + b"CCX q0 q1 q2\nPUSH_CONDITION b0\n"
-                                 + op + b" q2 q3\nPOP_CONDITION\nHMR q2 b1\n")
+                path.write_bytes(
+                    prefix + b"CCX q0 q1 q2\nPUSH_CONDITION b0\n" + op + b" q2 q3\nPOP_CONDITION\nHMR q2 b1\n"
+                )
                 with path.open("rb") as stream, mmap(stream.fileno(), 0, access=ACCESS_READ) as body:
                     strict = scan(body, 5, beginning=len(prefix))
                     relaxed = scan(body, 5, beginning=len(prefix), relaxed=True)

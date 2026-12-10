@@ -76,8 +76,7 @@ def test_shifted_symmetric_gram_and_gradient():
     rows = svec(factors)
     target = shifted_target(tei, shift)
     ident = np.eye(4)
-    dense_shift = (np.einsum("pq,rs->pqrs", shift, ident)
-                   + np.einsum("pq,rs->pqrs", ident, shift)) / 2
+    dense_shift = (np.einsum("pq,rs->pqrs", shift, ident) + np.einsum("pq,rs->pqrs", ident, shift)) / 2
     assert direct_residual(target, rows) == pytest.approx(np.linalg.norm(dense_shift))
     norm = float(np.vdot(target, target))
     squared, grad = gram_residual(target, rows, norm)
@@ -97,10 +96,24 @@ def test_native_invsqrt_ablations(monkeypatch, project_root, tmp_path, binary, m
     monkeypatch.syspath_prepend(str(project_root / "tools"))
     tool = import_module("invsqrt_direct")
     km, primitives, official = tool.backend()
-    fmt = DirectFormat(3, 2, (13, 9, 5), fused=True, reuse_lookup=True,
-                       binary_normalization=binary, measurement_unlookup=measurement)
+    fmt = DirectFormat(
+        3,
+        2,
+        (13, 9, 5),
+        fused=True,
+        reuse_lookup=True,
+        binary_normalization=binary,
+        measurement_unlookup=measurement,
+    )
     table = coefficient_table(fmt)
     circuit, _ = tool.emit(km, build_circuit(km, primitives, fmt, table), official, tmp_path / "invsqrt.kmb")
     spec = official.ProblemSpecInvSqrt.for_n_p(3)
-    tool.native_smoke(km, official, circuit, spec, partial(phase64, fmt, table),
-                      list(range(1, spec.max_x + 1)), {"batch": 64, "repeat": 4, "seed": 884})
+    tool.native_smoke(
+        km,
+        official,
+        circuit,
+        spec,
+        partial(phase64, fmt, table),
+        list(range(1, spec.max_x + 1)),
+        {"batch": 64, "repeat": 4, "seed": 884},
+    )

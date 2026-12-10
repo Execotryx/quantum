@@ -68,10 +68,17 @@ class InterpolatedCurvature:
                 mask = (1 << omitted) - 1
                 doubled_curvature += (2 * high + 1) * (mask - 2 * (low & mask))
             # With Q28 coefficients both products fit exactly in phase64 units.
-            exact = (constant << 26) + (slope * word << 7) + (curvature * doubled_curvature << (25 - curvature_bits))
+            exact = (
+                (constant << 26)
+                + (slope * word << 7)
+                + (curvature * doubled_curvature << (25 - curvature_bits))
+            )
             if cut := self.drop_phase64_bits:
                 exact = ((exact + (1 << (cut - 1))) >> cut) << cut
             return exact.astype(np.uint64) << exponent.astype(np.uint64)
-        phase = (constant + ((slope * word + (1 << 18)) >> 19)
-                 + ((curvature * curvature_word + (1 << (curvature_bits - 1))) >> curvature_bits))
+        phase = (
+            constant
+            + ((slope * word + (1 << 18)) >> 19)
+            + ((curvature * curvature_word + (1 << (curvature_bits - 1))) >> curvature_bits)
+        )
         return phase.astype(np.uint64) << (54 - self.fractional + exponent).astype(np.uint64)

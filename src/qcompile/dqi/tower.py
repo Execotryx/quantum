@@ -70,8 +70,9 @@ def tower() -> Tower:
     powers = tuple(field.exp[65 * i] for i in range(11))
     subfield = _basis_table(powers[:6])
     assert all(v == 0 or field.exp[(field.log[v] * 64) % 4095] == v for v in subfield)
-    z = next(v for v in range(2, 4096) if v not in subfield
-             and field.exp[(field.log[v] * 64) % 4095] ^ v == 1)
+    z = next(
+        v for v in range(2, 4096) if v not in subfield and field.exp[(field.log[v] * 64) % 4095] ^ v == 1
+    )
     norm = field.mul(z, z ^ 1)
     basis = powers[:6] + tuple(field.mul(z, p) for p in powers[:6])
     inverse = _basis_table(basis)
@@ -84,10 +85,7 @@ def tower() -> Tower:
             result ^= value
         return result
 
-    dual = {
-        sum(trace(field.mul(v, 1 << i)) << i for i in range(12)): v
-        for v in range(4096)
-    }
+    dual = {sum(trace(field.mul(v, 1 << i)) << i for i in range(12)): v for v in range(4096)}
     if len(dual) != 4096 or field.mul(generator, generator) != powers[2]:
         raise ValueError("invalid field trace or subfield generator")
     gf64_terms = []
@@ -104,7 +102,9 @@ def tower() -> Tower:
             parity = parity_map(coordinates, form)
             terms.append((parity, parity, field.mul(word, scale)))
     subfield_terms = tuple((mask, mask, subfield[word]) for mask, word in gf64_terms)
-    return Tower(basis, coordinates, tuple(dual[1 << i] for i in range(12)), tuple(terms), subfield_terms, norm)
+    return Tower(
+        basis, coordinates, tuple(dual[1 << i] for i in range(12)), tuple(terms), subfield_terms, norm
+    )
 
 
 def multiply_xor(builder: Any, left: Sequence[Any], right: Sequence[Any], target: Sequence[Any]) -> None:
@@ -114,13 +114,23 @@ def multiply_xor(builder: Any, left: Sequence[Any], right: Sequence[Any], target
     _product_xor(builder, left, right, target, tower().terms)
 
 
-def _product_xor(builder: Any, left: Sequence[Any], right: Sequence[Any], target: Sequence[Any],
-                 terms: Sequence[BilinearTerm]) -> None:
+def _product_xor(
+    builder: Any,
+    left: Sequence[Any],
+    right: Sequence[Any],
+    target: Sequence[Any],
+    terms: Sequence[BilinearTerm],
+) -> None:
     _product_xor_to(builder, left, right, ((target, 1),), terms)
 
 
-def _product_xor_to(builder: Any, left: Sequence[Any], right: Sequence[Any],
-                    targets: Sequence[tuple[Sequence[Any], int]], terms: Sequence[BilinearTerm]) -> None:
+def _product_xor_to(
+    builder: Any,
+    left: Sequence[Any],
+    right: Sequence[Any],
+    targets: Sequence[tuple[Sequence[Any], int]],
+    terms: Sequence[BilinearTerm],
+) -> None:
     scratch = builder.alloc_qubits(3)
     a, b, product = scratch
     for left_mask, right_mask, word in terms:
@@ -150,11 +160,18 @@ class ProjectedFieldProduct:
 
     terms: tuple[BilinearTerm, ...]
 
-    def __call__(self, builder: Any, left: Sequence[Any], right: Sequence[Any], target: Sequence[Any]) -> None:
+    def __call__(
+        self, builder: Any, left: Sequence[Any], right: Sequence[Any], target: Sequence[Any]
+    ) -> None:
         _product_xor(builder, left, right, target, self.terms)
 
-    def project(self, builder: Any, left: Sequence[Any], right: Sequence[Any],
-                targets: Sequence[tuple[Sequence[Any], int]]) -> None:
+    def project(
+        self,
+        builder: Any,
+        left: Sequence[Any],
+        right: Sequence[Any],
+        targets: Sequence[tuple[Sequence[Any], int]],
+    ) -> None:
         _product_xor_to(builder, left, right, targets, self.terms)
 
 
@@ -173,12 +190,14 @@ def inverse_xor(builder: Any, source: Sequence[Any], target: Sequence[Any]) -> N
     field = GF4096()
     low_basis, high_basis = maps.basis[:6], maps.basis[6:]
     square = tuple(linear(maps.coordinates, field.mul(v, v)) for v in low_basis)
-    square_norm = tuple(linear(maps.coordinates, field.mul(maps.quadratic_norm, field.mul(v, v)))
-                        for v in low_basis)
+    square_norm = tuple(
+        linear(maps.coordinates, field.mul(maps.quadratic_norm, field.mul(v, v))) for v in low_basis
+    )
     fourth = tuple(linear(square, v) for v in square)
     ab = builder.alloc_qubits(12)
     a, b = ab[:6], ab[6:]
     norm = builder.alloc_qubits(6)
+
     def accumulate_norm() -> None:
         # (a + bz)(a + b + bz) = a² + ab + b² N(z).
         _xor_map(builder, a, norm, square)
@@ -204,8 +223,10 @@ def inverse_xor(builder: Any, source: Sequence[Any], target: Sequence[Any]) -> N
     identity = tuple(1 << i for i in range(6))
     _xor_map(builder, b, a, identity)
     for conjugate, columns in ((a, low_basis), (b, high_basis)):
-        terms = [(left_mask, right_mask, linear(columns, word))
-                 for left_mask, right_mask, word in maps.subfield_terms]
+        terms = [
+            (left_mask, right_mask, linear(columns, word))
+            for left_mask, right_mask, word in maps.subfield_terms
+        ]
         _product_xor(builder, conjugate, inverse_norm, target, terms)
     _xor_map(builder, b, a, identity)
     _xor_map(builder, powers[3], inverse_norm, square)

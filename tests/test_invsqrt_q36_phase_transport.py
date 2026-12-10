@@ -21,7 +21,9 @@ def test_guarded_transport_fences_only_the_intersecting_outcome():
         return counter.probability(guard)[0]
 
     assert transport(counter, probability, trace[2], trace[3:]) == {
-        "isolated": Fraction(1, 4), "unresolved": Fraction(0), "CCX": Fraction(1, 4),
+        "isolated": Fraction(1, 4),
+        "unresolved": Fraction(0),
+        "CCX": Fraction(1, 4),
     }
 
 

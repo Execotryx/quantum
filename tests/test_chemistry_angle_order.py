@@ -13,8 +13,9 @@ def test_commuting_givens_move_lowers_mixed_rank():
     second = ((addresses & 2) != 0) & ((addresses & 4) != 0)
     angles = np.column_stack((first, first, second, second)).astype(np.int64)
     edges = np.array([[0, 1], [0, 2], [1, 3], [2, 4]])
-    order, before, after = search_angle_order(angles, edges, brot=2, batch=2, low_bits=2,
-                                              seed=71, proposals=100)
+    order, before, after = search_angle_order(
+        angles, edges, brot=2, batch=2, low_bits=2, seed=71, proposals=100
+    )
     assert before == 3 and after == 2
     assert order == (0, 2, 1, 3)
     for row in angles:

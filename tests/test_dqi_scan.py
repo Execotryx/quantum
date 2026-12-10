@@ -73,7 +73,7 @@ def test_native_evaluator_xor_and_reverse(project_root, monkeypatch, t):
         for k in range(t):
             for i in range(k + 1):
                 expected[f"omega_{k}"][shot] ^= field.mul(
-                    int(values[f"locator_{i}"][shot]), int(values[f"syndrome_{k-i}"][shot])
+                    int(values[f"locator_{i}"][shot]), int(values[f"syndrome_{k - i}"][shot])
                 )
     for output in (expected, values):
         sim.do(circuit)
@@ -131,7 +131,7 @@ def test_native_position_kernel(project_root, monkeypatch, mutation):
         "psi": rng.integers(0, 4096, size=shots),
         "mask": rng.integers(0, 4096, size=shots),
     }
-    words["sigma"][:shots // 2] = 0
+    words["sigma"][: shots // 2] = 0
     words["omega"][0] = words["psi"][0] = words["mask"][0] = 1
     actual_mask = words["mask"] ^ (1 if mutation == "wrong_mask" else 0)
     sim = km.Simulator(batch_size=shots, seed=49)
@@ -143,16 +143,22 @@ def test_native_position_kernel(project_root, monkeypatch, mutation):
     sim.do(circuit)
     for name, reg in (("sigma", sigma), ("omega", omega), ("psi", psi)):
         if name != "sigma" or mutation != "skip_transform_reversal":
-            np.testing.assert_array_equal(sim.read_across_shots(reg), ((words[name][None, :] >> bits) & 1).astype(bool))
+            np.testing.assert_array_equal(
+                sim.read_across_shots(reg), ((words[name][None, :] >> bits) & 1).astype(bool)
+            )
     live = {q.id for reg in circuit.register_data.values() for q in reg if isinstance(q, km.q)}
     scratch = km.array([km.q(i) for i in range(circuit.num_qubits) if i not in live])
     dirty = bool(len(scratch) and sim.read_across_shots(scratch).any())
     field = GF4096()
-    expected = np.array([
-        not int(words["sigma"][j]) and (
-            field.mul(int(words["omega"][j]), int(words["psi"][j])) & int(words["mask"][j])
-        ).bit_count() % 2 == 1 for j in range(shots)
-    ])
+    expected = np.array(
+        [
+            not int(words["sigma"][j])
+            and (field.mul(int(words["omega"][j]), int(words["psi"][j])) & int(words["mask"][j])).bit_count()
+            % 2
+            == 1
+            for j in range(shots)
+        ]
+    )
     wrong_phase = bool(np.any(sim.read_phase_flipped_across_shots() != expected))
     if mutation == "none":
         assert not dirty and not wrong_phase
@@ -211,7 +217,9 @@ def test_native_full_scan(project_root, monkeypatch, tmp_path, m, n, residue):
     sim.do(circuit)
     np.testing.assert_array_equal(sim.read_phase_flipped_across_shots(), expected)
     for name, reg in circuit.register_data.items():
-        np.testing.assert_array_equal(sim.read_across_shots(reg), ((values[name][None, :] >> bits) & 1).astype(bool))
+        np.testing.assert_array_equal(
+            sim.read_across_shots(reg), ((values[name][None, :] >> bits) & 1).astype(bool)
+        )
     live = {q.id for reg in circuit.register_data.values() for q in reg if isinstance(q, km.q)}
     scratch = km.array([km.q(i) for i in range(circuit.num_qubits) if i not in live])
     assert not len(scratch) or not sim.read_across_shots(scratch).any()

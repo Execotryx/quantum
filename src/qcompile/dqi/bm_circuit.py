@@ -5,8 +5,15 @@ from typing import Any
 from .tower import multiply_xor
 
 
-def routed_update(builder: Any, sigma: list[Any], shifted_tau: list[Any],
-                  multiplier: Any, replace: Any, *, adjoint: bool = False) -> None:
+def routed_update(
+    builder: Any,
+    sigma: list[Any],
+    shifted_tau: list[Any],
+    multiplier: Any,
+    replace: Any,
+    *,
+    adjoint: bool = False,
+) -> None:
     """Route rows, then XOR multiplier*template into locator.
 
     Inputs are disjoint equal-length rows of 12-bit words. The caller supplies

@@ -60,9 +60,11 @@ def _product_bands(low: int, high: int, stride: int, first: int) -> tuple[dict[i
     bands = {}
     savings = 0
     for residue in range(min(stride, high - low)):
-        pairs = [(j - stride * i, i, j)
-                 for j in range(low + residue, high, stride)
-                 for i in range(max(first, (j - low) // stride + 1), min(low, (j - first) // stride + 1))]
+        pairs = [
+            (j - stride * i, i, j)
+            for j in range(low + residue, high, stride)
+            for i in range(max(first, (j - low) // stride + 1), min(low, (j - first) // stride + 1))
+        ]
         if not pairs:
             continue
         left, right, output = zip(*pairs, strict=True)
@@ -77,7 +79,9 @@ def _product_bands(low: int, high: int, stride: int, first: int) -> tuple[dict[i
 
 
 @cache
-def _power_blocks(length: int, stride: int, first: int) -> tuple[tuple[int, int, dict[int, _ProductBand]], ...]:
+def _power_blocks(
+    length: int, stride: int, first: int
+) -> tuple[tuple[int, int, dict[int, _ProductBand]], ...]:
     # Maximize the savings over scalar products by splitting into contiguous blocks.
     best = [0] * (length + 1)
     cuts = [0] * (length + 1)
@@ -120,8 +124,15 @@ def _invert_unit_tail(builder: Any, words: list[Any], multiply: FieldProduct, *,
                     _xor_map(builder, words[i], words[j], columns)
             builder.free(squared)
             for left, right, output, coefficient in bands.values():
-                _interpolated_product_range(builder, [words[i] for i in left], [words[i] for i in right],
-                                            [words[i] for i in output], coefficient, multiply, right_columns=columns)
+                _interpolated_product_range(
+                    builder,
+                    [words[i] for i in left],
+                    [words[i] for i in right],
+                    [words[i] for i in output],
+                    coefficient,
+                    multiply,
+                    right_columns=columns,
+                )
 
 
 def _series_inverse(builder: Any, words: list[Any], multiply: FieldProduct) -> None:
@@ -135,8 +146,15 @@ def _series_inverse(builder: Any, words: list[Any], multiply: FieldProduct) -> N
     _invert_word(builder, constant)
 
 
-def blocked_suffix_inplace(builder: Any, words: list[Any], previous: list[Any], current: list[Any],
-                           *, adjoint: bool = False, multiply: FieldProduct = multiply_xor) -> None:
+def blocked_suffix_inplace(
+    builder: Any,
+    words: list[Any],
+    previous: list[Any],
+    current: list[Any],
+    *,
+    adjoint: bool = False,
+    multiply: FieldProduct = multiply_xor,
+) -> None:
     """Map G to D*G/(1+t²*E*G) on the supplied regular prefix chart.
 
     The disjoint ascending coefficient banks supply E, whose constant is
@@ -157,22 +175,40 @@ def blocked_suffix_inplace(builder: Any, words: list[Any], previous: list[Any], 
         _series_inplace(builder, words, current, multiply, adjoint=False)
 
 
-def _advance_numerator_block(builder: Any, numerator: list[Any], denominator_tail: list[Any],
-                             multiply: ProjectedFieldProduct, reciprocal: Any, *, adjoint: bool) -> None:
+def _advance_numerator_block(
+    builder: Any,
+    numerator: list[Any],
+    denominator_tail: list[Any],
+    multiply: ProjectedFieldProduct,
+    reciprocal: Any,
+    *,
+    adjoint: bool,
+) -> None:
     """Advance a rational sequence by one block of denominator degree."""
     # In the reversed polynomial basis the shift multiplies by x**degree
     # modulo the locator. The low half of that dividend is zero. Pack the
     # quotient first, then compute its product with the locator's low half.
     low = denominator_tail[::-1]
     if adjoint:
-        _series_inplace(builder, numerator[::-1], low[1:], multiply, adjoint=True, scales=(reciprocal, low[0]))
+        _series_inplace(
+            builder, numerator[::-1], low[1:], multiply, adjoint=True, scales=(reciprocal, low[0])
+        )
     _series_inplace(builder, numerator, denominator_tail, multiply, adjoint=not adjoint)
     if not adjoint:
-        _series_inplace(builder, numerator[::-1], low[1:], multiply, adjoint=False, scales=(low[0], reciprocal))
+        _series_inplace(
+            builder, numerator[::-1], low[1:], multiply, adjoint=False, scales=(low[0], reciprocal)
+        )
 
 
-def prefold_raw_suffix(builder: Any, words: list[Any], numerator: list[Any], denominator_tail: list[Any],
-                      *, adjoint: bool = False, multiply: ProjectedFieldProduct) -> None:
+def prefold_raw_suffix(
+    builder: Any,
+    words: list[Any],
+    numerator: list[Any],
+    denominator_tail: list[Any],
+    *,
+    adjoint: bool = False,
+    multiply: ProjectedFieldProduct,
+) -> None:
     """Overwrite raw suffix Y with D*Y + B_shifted, preserving the prefix pair.
 
     The numerator and the unit-constant denominator's tail have equal
@@ -189,7 +225,9 @@ def prefold_raw_suffix(builder: Any, words: list[Any], numerator: list[Any], den
     correction_length = min(len(numerator), len(words))
     with _reciprocal(builder, denominator_tail[-1], compact_inner=True) as reciprocal:
         for _ in range(2):
-            _advance_numerator_block(builder, numerator, denominator_tail, multiply, reciprocal, adjoint=False)
+            _advance_numerator_block(
+                builder, numerator, denominator_tail, multiply, reciprocal, adjoint=False
+            )
         for coefficient, target in zip(numerator[:correction_length], words[:correction_length], strict=True):
             builder.cx(coefficient, target)
         for _ in range(2):
@@ -198,8 +236,16 @@ def prefold_raw_suffix(builder: Any, words: list[Any], numerator: list[Any], den
         _series_inplace(builder, words, denominator_tail, multiply, adjoint=True)
 
 
-def _projective_fold(builder: Any, a: Any, b: Any, denominator: list[Any], numerator: list[Any],
-                     multiply: ProjectedFieldProduct, *, adjoint: bool) -> None:
+def _projective_fold(
+    builder: Any,
+    a: Any,
+    b: Any,
+    denominator: list[Any],
+    numerator: list[Any],
+    multiply: ProjectedFieldProduct,
+    *,
+    adjoint: bool,
+) -> None:
     """Replace (D,N,a,b) by ((a*z+b)*D+N,D)."""
     if not adjoint:
         _product_range(builder, [b, a], denominator[:-1], numerator, 0, multiply)
@@ -217,8 +263,9 @@ def _projective_fold(builder: Any, a: Any, b: Any, denominator: list[Any], numer
         _product_range(builder, [b, a], denominator[:-1], numerator, 0, multiply)
 
 
-def projective_continuant(builder: Any, words: list[Any], unit: Any, *,
-                          adjoint: bool = False, multiply: ProjectedFieldProduct) -> tuple[list[Any], list[Any]]:
+def projective_continuant(
+    builder: Any, words: list[Any], unit: Any, *, adjoint: bool = False, multiply: ProjectedFieldProduct
+) -> tuple[list[Any], list[Any]]:
     """Fold a regular linear-quotient tape to an ascending (D,N) pair.
 
     Every slope is nonzero. The extra word starts clean in the forward
@@ -230,20 +277,19 @@ def projective_continuant(builder: Any, words: list[Any], unit: Any, *,
     denominator, numerator = [words[-1], words[-2]], [unit]
     steps = []
     for index in range(len(words) - 4, -1, -2):
-        a, b = words[index:index + 2]
+        a, b = words[index : index + 2]
         steps.append((a, b, denominator, numerator))
         denominator, numerator = [*numerator, b, a], denominator
     if not adjoint:
         builder.x(unit[0])
-    for a, b, d, n in (reversed(steps) if adjoint else steps):
+    for a, b, d, n in reversed(steps) if adjoint else steps:
         _projective_fold(builder, a, b, d, n, multiply, adjoint=adjoint)
     if adjoint:
         builder.x(unit[0])
     return denominator, numerator
 
 
-def _scale_by_square(builder: Any, words: list[Any], scale: Any, clear: Any,
-                     multiply: FieldProduct) -> None:
+def _scale_by_square(builder: Any, words: list[Any], scale: Any, clear: Any, multiply: FieldProduct) -> None:
     columns = _frobenius(2)
     for word in (scale, clear):
         _change_basis(builder, word, columns, undo=False)
@@ -252,12 +298,13 @@ def _scale_by_square(builder: Any, words: list[Any], scale: Any, clear: Any,
         _change_basis(builder, word, columns, undo=True)
 
 
-def _apply_prefix_tape(builder: Any, tape: list[Any], suffix: list[Any],
-                       multiply: ProjectedFieldProduct, *, adjoint: bool) -> None:
+def _apply_prefix_tape(
+    builder: Any, tape: list[Any], suffix: list[Any], multiply: ProjectedFieldProduct, *, adjoint: bool
+) -> None:
     """Use each off-diagonal continuant on the same prefix wires."""
     unit = builder.alloc_qubits(12)
-    reverse_tape = [word for pair in range(len(tape) - 2, -1, -2) for word in tape[pair:pair + 2]]
-    for complementary in ((True, False) if adjoint else (False, True)):
+    reverse_tape = [word for pair in range(len(tape) - 2, -1, -2) for word in tape[pair : pair + 2]]
+    for complementary in (True, False) if adjoint else (False, True):
         ordered_tape = reverse_tape if complementary else tape
         denominator, numerator = projective_continuant(builder, ordered_tape, unit, multiply=multiply)
         head = denominator[-1]
@@ -284,8 +331,9 @@ def _apply_prefix_tape(builder: Any, tape: list[Any], suffix: list[Any],
     builder.free(unit)
 
 
-def blocked_quotient_tape(builder: Any, words: list[Any], steps: int, *,
-                          adjoint: bool = False, multiply: ProjectedFieldProduct) -> None:
+def blocked_quotient_tape(
+    builder: Any, words: list[Any], steps: int, *, adjoint: bool = False, multiply: ProjectedFieldProduct
+) -> None:
     """Extract a regular quotient prefix and advance the remaining raw series.
 
     The forward output begins with `steps` constant/linear reciprocal pairs
@@ -300,7 +348,7 @@ def blocked_quotient_tape(builder: Any, words: list[Any], steps: int, *,
     offsets = range(0, boundary, 2)
     if adjoint:
         _apply_prefix_tape(builder, tape, suffix, multiply, adjoint=True)
-    for offset in (reversed(offsets) if adjoint else offsets):
+    for offset in reversed(offsets) if adjoint else offsets:
         _series_inverse(builder, tape[offset:], multiply)
     if not adjoint:
         _apply_prefix_tape(builder, tape, suffix, multiply, adjoint=False)
@@ -311,14 +359,22 @@ def _continuant_layout(words: list[Any]) -> list[tuple[Any, Any, list[Any], list
     denominator: list[Any] = []
     numerator: list[Any] = []
     for index in range(len(words) - 2, -1, -2):
-        a, b = words[index:index + 2]
+        a, b = words[index : index + 2]
         steps.append((a, b, denominator, numerator))
         denominator, numerator = [*numerator, b], [*denominator, a]
     return steps
 
 
-def _fold(builder: Any, a: Any, b: Any, denominator: list[Any], numerator: list[Any],
-          multiply: FieldProduct, *, adjoint: bool) -> None:
+def _fold(
+    builder: Any,
+    a: Any,
+    b: Any,
+    denominator: list[Any],
+    numerator: list[Any],
+    multiply: FieldProduct,
+    *,
+    adjoint: bool,
+) -> None:
     """Replace (D,N,a,b) by ((a*z+b)*D/a+N/a,D/a)."""
     if adjoint:
         _invert_word(builder, a)
@@ -342,8 +398,9 @@ def _fold(builder: Any, a: Any, b: Any, denominator: list[Any], numerator: list[
         _invert_word(builder, a)
 
 
-def regular_locator_evaluator(builder: Any, syndromes: list[Any], *, adjoint: bool = False,
-                              multiply: FieldProduct = multiply_xor) -> tuple[list[Any], list[Any]]:
+def regular_locator_evaluator(
+    builder: Any, syndromes: list[Any], *, adjoint: bool = False, multiply: FieldProduct = multiply_xor
+) -> tuple[list[Any], list[Any]]:
     """Use the syndrome bank for a monic locator and evaluator, or restore it.
 
     The error weight must be half the input length. The proper rational
@@ -364,7 +421,7 @@ def regular_locator_evaluator(builder: Any, syndromes: list[Any], *, adjoint: bo
     else:
         for offset in range(0, len(syndromes), 2):
             _series_inverse(builder, syndromes[offset:], multiply)
-    for a, b, d, n in (reversed(steps) if adjoint else steps):
+    for a, b, d, n in reversed(steps) if adjoint else steps:
         _fold(builder, a, b, d, n, multiply, adjoint=adjoint)
     if adjoint:
         for offset in reversed(range(0, len(syndromes), 2)):

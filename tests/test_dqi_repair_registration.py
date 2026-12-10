@@ -27,28 +27,49 @@ def test_repair_registration_binds_original_batch_offsets(project_root, tmp_path
         directory.mkdir()
         artifact = directory / "dqi.kmb"
         artifact.write_bytes(b"candidate fixture")
-        write_json(directory / "build.json", {
-            "circuit_sha256": sha256(artifact), "banked_d4_sha256": bank_sha,
-            "source_sha256": "source fixture", "backend_sha256": sha256(backend), "scan_count": 4095,
-        })
+        write_json(
+            directory / "build.json",
+            {
+                "circuit_sha256": sha256(artifact),
+                "banked_d4_sha256": bank_sha,
+                "source_sha256": "source fixture",
+                "backend_sha256": sha256(backend),
+                "scan_count": 4095,
+            },
+        )
 
     profile = tmp_path / "profile.json"
-    write_json(profile, {
-        "circuit_sha256": bank_sha, "homogeneous_ablation": [],
-        "batch_receipts": {"s2": {"batches": {f"batch-{start:06}.json": "fixture" for start in range(0, 1024, 256)}}},
-        "profiles": [
-            {"draw": "s2", "index": start + 7, "phase_error": True, "value_error": False}
-            for start in range(0, 1024, 256)
-        ],
-    })
+    write_json(
+        profile,
+        {
+            "circuit_sha256": bank_sha,
+            "homogeneous_ablation": [],
+            "batch_receipts": {
+                "s2": {"batches": {f"batch-{start:06}.json": "fixture" for start in range(0, 1024, 256)}}
+            },
+            "profiles": [
+                {"draw": "s2", "index": start + 7, "phase_error": True, "value_error": False}
+                for start in range(0, 1024, 256)
+            ],
+        },
+    )
     matched = tmp_path / "matched.json"
     replay = {
-        "banked_sha256": bank_sha, "candidate_sha256": sha256(builds[0] / "dqi.kmb"), "shots": 1024,
-        "build_sha256": sha256(builds[0] / "build.json"), "profile_sha256": sha256(profile),
+        "banked_sha256": bank_sha,
+        "candidate_sha256": sha256(builds[0] / "dqi.kmb"),
+        "shots": 1024,
+        "build_sha256": sha256(builds[0] / "build.json"),
+        "profile_sha256": sha256(profile),
         "backend_inventory_sha256": campaign.backend_pin(settings),
         "batches": [
-            {"draw": "s2", "batch_start": start, "banked": {"phase_offsets": [7], "value_offsets": []},
-             "candidate": {key: [] for key in ("phase_offsets", "value_offsets", "mask_offsets", "dirty_offsets")}}
+            {
+                "draw": "s2",
+                "batch_start": start,
+                "banked": {"phase_offsets": [7], "value_offsets": []},
+                "candidate": {
+                    key: [] for key in ("phase_offsets", "value_offsets", "mask_offsets", "dirty_offsets")
+                },
+            }
             for start in range(0, 1024, 256)
         ],
     }
@@ -88,20 +109,27 @@ def test_open_registration_requires_two_exact_builds_and_clean_fixtures(project_
     prior = tmp_path / "history.json"
     write_json(prior, {"salts": [f"{index:064x}" for index in range(8)]})
     preflight = tmp_path / "preflight.json"
-    write_json(preflight, {
-        "builds": builds,
-        "artifacts": {"banked": pin(banked), "candidate": pin(tmp_path / "a.kmb")},
-        "backend_inventory_sha256": campaign.paired.backend_pin({}),
-        "evidence": {"member_registration": pin(prior), "historical_registration": pin(prior)},
-    })
+    write_json(
+        preflight,
+        {
+            "builds": builds,
+            "artifacts": {"banked": pin(banked), "candidate": pin(tmp_path / "a.kmb")},
+            "backend_inventory_sha256": campaign.paired.backend_pin({}),
+            "evidence": {"member_registration": pin(prior), "historical_registration": pin(prior)},
+        },
+    )
     errors = ("phase_offsets", "value_offsets", "dirty_offsets", "mask_offsets")
     clean = dict.fromkeys(errors, [])
     candidate = {
-        "matched_clean": True, "panels_clear_ceiling": True,
-        "archived": [clean] * 6, "targeted": [clean] * 4, "panels": [{}, {}],
+        "matched_clean": True,
+        "panels_clear_ceiling": True,
+        "archived": [clean] * 6,
+        "targeted": [clean] * 4,
+        "panels": [{}, {}],
     }
     report = {
-        "registration_sha256": sha256(preflight), "native_gate_passed": True,
+        "registration_sha256": sha256(preflight),
+        "native_gate_passed": True,
         "roles": {"candidate": candidate},
     }
     evidence = tmp_path / "native.json"
@@ -148,17 +176,29 @@ def test_paired_evaluation_rejects_a_stale_draw_before_resuming(project_root, tm
     salts = [f"{index:064x}" for index in range(8)]
     driver = paired.__file__
     assert driver is not None
-    write_json(registration, {
-        "pins": {"driver": sha256(Path(driver)), "backend": paired.backend_pin(settings),
-                 "banked": sha256(banked), "candidate": sha256(candidate)},
-        "salts": salts,
-        "shots": paired.SHOTS,
-    })
+    write_json(
+        registration,
+        {
+            "pins": {
+                "driver": sha256(Path(driver)),
+                "backend": paired.backend_pin(settings),
+                "banked": sha256(banked),
+                "candidate": sha256(candidate),
+            },
+            "salts": salts,
+            "shots": paired.SHOTS,
+        },
+    )
     output = tmp_path / "campaign"
-    write_json(output / "banked/s1.json", {
-        "registration_sha256": sha256(registration), "salt": salts[1], "role": "banked",
-        "result": {"circuit_sha256": sha256(banked), "verified_shots": paired.SHOTS},
-    })
+    write_json(
+        output / "banked/s1.json",
+        {
+            "registration_sha256": sha256(registration),
+            "salt": salts[1],
+            "role": "banked",
+            "result": {"circuit_sha256": sha256(banked), "verified_shots": paired.SHOTS},
+        },
+    )
     with pytest.raises(ValueError, match="Unexpected verifier result identity"):
         paired.evaluate(registration, backend, banked, candidate, output, 1, "banked", draw_limit=2)
     assert not (output / "banked/s2.json").exists()

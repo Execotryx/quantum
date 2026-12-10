@@ -5,8 +5,15 @@ from typing import Any
 from .tower import multiply_xor
 
 
-def monomial_eea_step(builder: Any, left_rows: list[list[Any]], right_rows: list[list[Any]],
-                      quotient: Any, shift: int, *, adjoint: bool = False) -> None:
+def monomial_eea_step(
+    builder: Any,
+    left_rows: list[list[Any]],
+    right_rows: list[list[Any]],
+    quotient: Any,
+    shift: int,
+    *,
+    adjoint: bool = False,
+) -> None:
     """Eliminate q*z**shift across remainder/A/B rows, then exchange rows.
 
     Every row has the same fixed number of disjoint 12-bit words. Quotient is

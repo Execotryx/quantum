@@ -53,11 +53,18 @@ def test_native_forward_and_reverse_match_frozen_rounds(pinned, width):
 
     def values(row, state):
         result = {f"S{i}": value for i, value in enumerate(row["syndromes"])}
-        result.update({f"{name}_{i}": value for name in ("sigma", "template")
-                       for i, value in enumerate(row[state][name])})
+        result.update(
+            {
+                f"{name}_{i}": value
+                for name in ("sigma", "template")
+                for i, value in enumerate(row[state][name])
+            }
+        )
         result.update(counter=row[state]["counter"] % 256, branch=0, history=0)
         if state == "advanced":
-            result.update(branch=int(row["history"]["replace"]), history=row["history"]["retained_discrepancy"])
+            result.update(
+                branch=int(row["history"]["replace"]), history=row["history"]["retained_discrepancy"]
+            )
         return result
 
     forward, reverse = build(False), build(True)

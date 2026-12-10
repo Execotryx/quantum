@@ -9,7 +9,9 @@ from numpy.typing import NDArray
 from .direct import DirectFormat, Words
 
 
-def phase_accumulation(fmt: DirectFormat, table: tuple[tuple[int, ...], ...], xs: Words) -> NDArray[np.uint64]:
+def phase_accumulation(
+    fmt: DirectFormat, table: tuple[tuple[int, ...], ...], xs: Words
+) -> NDArray[np.uint64]:
     """Apply the v4 quadratic as c0 phase minus column-truncated outer rows.
 
     This is the exact proposed recurrence, not a circuit or an accuracy claim.
@@ -43,8 +45,9 @@ def phase_accumulation(fmt: DirectFormat, table: tuple[tuple[int, ...], ...], xs
     return (coefficient_phase - row_phase) << np.uint64(64 - fmt.output_fractional)
 
 
-def phase_product(builder: Any, selector: Any, left: Any, right: Any | None,
-                  scratch: Any, exponent: Fraction) -> None:
+def phase_product(
+    builder: Any, selector: Any, left: Any, right: Any | None, scratch: Any, exponent: Fraction
+) -> None:
     """Phase one selected coefficient bit or two-bit product and clean scratch."""
     if right is None:
         if len(scratch) < 1:

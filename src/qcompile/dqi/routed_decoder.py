@@ -27,7 +27,9 @@ def routed_decoder(builder: Any, field: Any, syndromes: list[Any], masks: list[A
     inplace_evaluator_and_scan(builder, field, locator, syndromes, masks)
     for r in range(n, 0, -1):
         history.pop(builder, r)
-        full_round(builder, locator, template, syndromes, r, counter, branches[r - 1], history.transfer, adjoint=True)
+        full_round(
+            builder, locator, template, syndromes, r, counter, branches[r - 1], history.transfer, adjoint=True
+        )
     builder.x(template[0][0])
     builder.x(locator[0][0])
     # Keep final ancillary state visible to the verifier, including overflow.

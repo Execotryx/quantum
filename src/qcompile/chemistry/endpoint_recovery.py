@@ -25,9 +25,14 @@ class RelationSpace:
 
 def quadratic_relations(planes: Sequence[int], rows: int, sample: Sequence[int]) -> RelationSpace:
     """Refine the entire sample nullspace with the zero kernel of its full residuals."""
-    if (rows < 1 or not planes or not sample or len(set(sample)) != len(sample)
-            or any(not 0 <= index < rows for index in sample)
-            or any(not 0 <= plane < 1 << rows for plane in planes)):
+    if (
+        rows < 1
+        or not planes
+        or not sample
+        or len(set(sample)) != len(sample)
+        or any(not 0 <= index < rows for index in sample)
+        or any(not 0 <= plane < 1 << rows for plane in planes)
+    ):
         raise ValueError("Invalid Boolean support or discovery panel")
     pairs = tuple(combinations(range(len(planes)), 2))
     affine_rank, _ = column_relations(iter(((1 << rows) - 1, *planes)))
@@ -55,11 +60,16 @@ class WordRecovery:
 
     def __post_init__(self) -> None:
         width = self.address_bits + self.word_bits
-        if (self.address_bits < 0 or self.word_bits < 1 or not 0 < self.direction < (1 << width)
-                or self.direction & ((1 << self.address_bits) - 1) or self.constant not in (0, 1)
-                or not 0 <= self.linear < 1 << width
-                or any(not 0 <= left < right < width for left, right in self.products)
-                or len(set(self.products)) != len(self.products)):
+        if (
+            self.address_bits < 0
+            or self.word_bits < 1
+            or not 0 < self.direction < (1 << width)
+            or self.direction & ((1 << self.address_bits) - 1)
+            or self.constant not in (0, 1)
+            or not 0 <= self.linear < 1 << width
+            or any(not 0 <= left < right < width for left, right in self.products)
+            or len(set(self.products)) != len(self.products)
+        ):
             raise ValueError("Invalid word-only recovery polynomial")
         derivative = self.linear & self.direction
         slope = 0
@@ -114,8 +124,13 @@ class WordRecovery:
                 builder.cx(physical[pivot], physical[other])
 
 
-def recovery(mask: int, address_bits: int, word_bits: int,
-             pairs: tuple[tuple[int, int], ...], affine: Sequence[int] = ()) -> WordRecovery | None:
+def recovery(
+    mask: int,
+    address_bits: int,
+    word_bits: int,
+    pairs: tuple[tuple[int, int], ...],
+    affine: Sequence[int] = (),
+) -> WordRecovery | None:
     """Solve for a radical direction with fixed address bits and unit derivative."""
     width = address_bits + word_bits
     linear = (mask >> 1) & ((1 << width) - 1)
@@ -135,15 +150,25 @@ def recovery(mask: int, address_bits: int, word_bits: int,
     for candidate in radical:
         direction = candidate << address_bits
         derivative = (linear & direction).bit_count() + sum(
-            (direction >> left) & (direction >> right) & 1 for left, right in products)
+            (direction >> left) & (direction >> right) & 1 for left, right in products
+        )
         if derivative & 1:
             witnesses.append(WordRecovery(address_bits, word_bits, direction, mask & 1, linear, products))
-    return min(witnesses, key=lambda item: (item.charge, item.direction.bit_count(), item.target), default=None)
+    return min(
+        witnesses, key=lambda item: (item.charge, item.direction.bit_count(), item.target), default=None
+    )
 
 
-def screen_recovery(space: RelationSpace, address_bits: int, word_bits: int, maximum: int, seconds: float,
-                    *, affine: Sequence[int] = (),
-                    admit: Callable[[WordRecovery], bool] | None = None) -> tuple[int, bool, list[WordRecovery]]:
+def screen_recovery(
+    space: RelationSpace,
+    address_bits: int,
+    word_bits: int,
+    maximum: int,
+    seconds: float,
+    *,
+    affine: Sequence[int] = (),
+    admit: Callable[[WordRecovery], bool] | None = None,
+) -> tuple[int, bool, list[WordRecovery]]:
     """Try short basis relations first, then Gray-order combinations within a frozen cap."""
     if maximum < 1 or seconds <= 0:
         raise ValueError("Recovery search requires positive caps")

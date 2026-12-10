@@ -18,18 +18,27 @@ from qcompile.errors import ValidationError
 
 def test_changed_shape_and_actual_coverage(tmp_path):
     path = tmp_path / "submission.npz"
-    deterministic_npz(path, {
-        "U": np.zeros((2, 3, 76)), "W": np.zeros((2, 3, 4)), "H2_I": np.zeros((2, 4)),
-        "H1_I": np.array(0.0), "Hsym_lower": np.zeros(2926), "tree_edges": np.zeros((75, 2), dtype=int),
-        "angle_words": np.zeros((82, 75), dtype=int),
-    })
+    deterministic_npz(
+        path,
+        {
+            "U": np.zeros((2, 3, 76)),
+            "W": np.zeros((2, 3, 4)),
+            "H2_I": np.zeros((2, 4)),
+            "H1_I": np.array(0.0),
+            "Hsym_lower": np.zeros(2926),
+            "tree_edges": np.zeros((75, 2), dtype=int),
+            "angle_words": np.zeros((82, 75), dtype=int),
+        },
+    )
     with pytest.raises(ValidationError, match="unexpected members"):
         read_factorization(path)
     expected = candidate_coverage({"dfthcsos/submission.npz": {"path": str(path)}})
     assert expected == {"invsqrt": 200_540_928, "dqi": 102_400, "dfthcsos": 5_248}
     observed = {
         "coverage_counts": {name: {"expected": n, "completed": n} for name, n in expected.items()},
-        "raw_verifier_results": {name: {"status": "PASS", "verified_shots": n} for name, n in expected.items()},
+        "raw_verifier_results": {
+            name: {"status": "PASS", "verified_shots": n} for name, n in expected.items()
+        },
     }
     assert has_full_hybrid_coverage({"official_results": observed}, expected)
     observed["raw_verifier_results"]["dfthcsos"]["verified_shots"] -= 64
@@ -79,9 +88,19 @@ def test_generic_angle_exact_xor_including_padding(native_tools, low):
 
 
 @pytest.mark.official
-@pytest.mark.parametrize("kind", [
-    "multiply", "tower-multiply", "inverse", "native-inverse", "tower-inverse", "phase", "eea", "bm",
-])
+@pytest.mark.parametrize(
+    "kind",
+    [
+        "multiply",
+        "tower-multiply",
+        "inverse",
+        "native-inverse",
+        "tower-inverse",
+        "phase",
+        "eea",
+        "bm",
+    ],
+)
 def test_native_dqi_prototype(native_tools, tmp_path, kind):
     _, (_, km, _, _, _), project_root = native_tools
     tool = import_module("dqi_prototype")
@@ -108,6 +127,7 @@ def test_native_dqi_prototype(native_tools, tmp_path, kind):
         for name in values:
             if name.startswith("saved_"):
                 values[name].fill(0)
+
     def initialize():
         sim.use_same_registers_as(circuit)
         for name, reg in registers.items():
@@ -129,19 +149,24 @@ def test_native_dqi_prototype(native_tools, tmp_path, kind):
                 parity[j] = (field.div(source, denominator) & int(values["mask"][j])).bit_count() % 2
         else:
             for i in range(1, 4):
-                expected[f"current_{i}"][j] ^= field.mul(source, int(values[f"previous_{i-1}"][j]))
+                expected[f"current_{i}"][j] ^= field.mul(source, int(values[f"previous_{i - 1}"][j]))
             if values["branch"][j]:
                 for i in range(4):
                     current, previous = f"current_{i}", f"previous_{i}"
                     if kind == "eea":
-                        expected[current][j], expected[previous][j] = expected[previous][j], expected[current][j]
+                        expected[current][j], expected[previous][j] = (
+                            expected[previous][j],
+                            expected[current][j],
+                        )
                     else:
                         expected[f"saved_{i}"][j] = values[previous][j]
                         expected[previous][j] = values[current][j]
 
     def check_outputs(outputs, phases):
         for name, reg in registers.items():
-            np.testing.assert_array_equal((1 << np.arange(len(reg))) @ sim.read_across_shots(reg), outputs[name])
+            np.testing.assert_array_equal(
+                (1 << np.arange(len(reg))) @ sim.read_across_shots(reg), outputs[name]
+            )
         np.testing.assert_array_equal(sim.read_phase_flipped_across_shots(), phases)
         live = {q.id for reg in registers.values() for q in reg if isinstance(q, km.q)}
         scratch = km.array([km.q(i) for i in range(circuit.num_qubits) if i not in live])

@@ -82,8 +82,10 @@ def quadratic_reciprocal_xor(builder: Any, locator: list[Any], reciprocal: list[
 @cache
 def _phase_columns() -> tuple[tuple[tuple[int, int], ...], ...]:
     tensor = product_tensor()
-    return tuple(tuple((i, bit) for i, row in enumerate(tensor) for bit in range(12) if row[j] >> bit & 1)
-                 for j in range(12))
+    return tuple(
+        tuple((i, bit) for i, row in enumerate(tensor) for bit in range(12) if row[j] >> bit & 1)
+        for j in range(12)
+    )
 
 
 @contextmanager
@@ -130,8 +132,9 @@ def _residue_phase(builder: Any, sigma: Any, residue: Any, mask: Any) -> None:
         builder.ccz(root, residue, mask)
 
 
-def phase_scan(builder: Any, field: Any, locator: list[Any], omega: list[Any],
-               reciprocal: list[Any], masks: list[Any]) -> None:
+def phase_scan(
+    builder: Any, field: Any, locator: list[Any], omega: list[Any], reciprocal: list[Any], masks: list[Any]
+) -> None:
     """Scan positions using root alpha**-j and restore every input coefficient.
 
     Coefficient registers are disjoint polynomial-basis words in ascending order.
@@ -149,9 +152,16 @@ def residue_scan(builder: Any, field: Any, locator: list[Any], residue: list[Any
     _scan_evaluations(builder, field, (locator, residue), masks, _residue_phase)
 
 
-def prepared_residue_scan(builder: Any, field: Any, modulus: list[Any], omega: list[Any],
-                          reciprocal: list[Any], masks: list[Any], *,
-                          multiply: FieldProduct = multiply_xor) -> None:
+def prepared_residue_scan(
+    builder: Any,
+    field: Any,
+    modulus: list[Any],
+    omega: list[Any],
+    reciprocal: list[Any],
+    masks: list[Any],
+    *,
+    multiply: FieldProduct = multiply_xor,
+) -> None:
     """Prepare the residue, phase it, and restore a supplied monic locator and reciprocal.
 
     The active degree is fixed by the register layout. The implicit leading locator
@@ -166,10 +176,19 @@ def prepared_residue_scan(builder: Any, field: Any, modulus: list[Any], omega: l
         builder.free(word)
 
 
-def two_bank_residue_scan(builder: Any, field: Any, modulus: list[Any], omega: list[Any],
-                          masks: list[Any], half_chart: tuple[int, ...], *,
-                          multiply: FieldProduct = multiply_xor, projective: bool = False,
-                          orientation: Any = None, guarded: bool = False) -> None:
+def two_bank_residue_scan(
+    builder: Any,
+    field: Any,
+    modulus: list[Any],
+    omega: list[Any],
+    masks: list[Any],
+    half_chart: tuple[int, ...],
+    *,
+    multiply: FieldProduct = multiply_xor,
+    projective: bool = False,
+    orientation: Any = None,
+    guarded: bool = False,
+) -> None:
     """Phase a fixed odd-degree chart and restore it.
 
     Guarded projective execution suppresses phase on nonregular inputs
@@ -206,18 +225,42 @@ def two_bank_residue_scan(builder: Any, field: Any, modulus: list[Any], omega: l
                 builder.free(selected)
 
         kernel = routed_phase
-    odd_forney_inplace(builder, modulus, omega, half_chart, multiply=multiply,
-                       projective=projective, validity=validity)
-    _scan_evaluations(builder, field, (modulus, omega), masks, kernel, monic=True,
-                      borrow_constants=isinstance(multiply, ProjectedFieldProduct))
-    odd_forney_inplace(builder, modulus, omega, half_chart, adjoint=True, multiply=multiply,
-                       projective=projective, validity=validity)
+    odd_forney_inplace(
+        builder, modulus, omega, half_chart, multiply=multiply, projective=projective, validity=validity
+    )
+    _scan_evaluations(
+        builder,
+        field,
+        (modulus, omega),
+        masks,
+        kernel,
+        monic=True,
+        borrow_constants=isinstance(multiply, ProjectedFieldProduct),
+    )
+    odd_forney_inplace(
+        builder,
+        modulus,
+        omega,
+        half_chart,
+        adjoint=True,
+        multiply=multiply,
+        projective=projective,
+        validity=validity,
+    )
     if validity is not None:
         builder.free(validity)
 
 
-def projective_pair_residue_scan(builder: Any, field: Any, locator: list[Any], omega: list[Any], masks: list[Any],
-                                 *, multiply: ProjectedFieldProduct, orientation: Any = None) -> None:
+def projective_pair_residue_scan(
+    builder: Any,
+    field: Any,
+    locator: list[Any],
+    omega: list[Any],
+    masks: list[Any],
+    *,
+    multiply: ProjectedFieldProduct,
+    orientation: Any = None,
+) -> None:
     """Phase an odd-degree ascending pair with the same nonzero leading scale.
 
     The locator includes its leading coefficient. The evaluator has one
@@ -229,32 +272,69 @@ def projective_pair_residue_scan(builder: Any, field: Any, locator: list[Any], o
         raise ValueError("projective scan requires 12-bit words")
     head, modulus = locator[-1], locator[:-1]
     _scale(builder, head, modulus, omega, multiply, undo=False)
-    two_bank_residue_scan(builder, field, modulus, omega, masks, tuple(range(len(modulus) // 2 - 1, -1, -1)),
-                          multiply=multiply, projective=True, orientation=orientation, guarded=True)
+    two_bank_residue_scan(
+        builder,
+        field,
+        modulus,
+        omega,
+        masks,
+        tuple(range(len(modulus) // 2 - 1, -1, -1)),
+        multiply=multiply,
+        projective=True,
+        orientation=orientation,
+        guarded=True,
+    )
     _scale(builder, head, modulus, omega, multiply, undo=True)
 
 
-def degree_padded_chart_xor(builder: Any, locator: list[Any], degree: Any, validity: Any, *,
-                             multiply: FieldProduct = multiply_xor) -> None:
+def degree_padded_chart_xor(
+    builder: Any, locator: list[Any], degree: Any, validity: Any, *, multiply: FieldProduct = multiply_xor
+) -> None:
     """Toggle padded chart validity while retaining the compact locator and degree."""
     pad_reversed_locator(builder, locator, degree)
     projective_chart_xor(builder, locator[::-1], validity, multiply=multiply)
     pad_reversed_locator(builder, locator, degree, adjoint=True)
 
 
-def degree_padded_residue_scan(builder: Any, field: Any, locator: list[Any], omega: list[Any],
-                               masks: list[Any], degree: Any, *, multiply: FieldProduct = multiply_xor,
-                               orientation: Any = None, guarded: bool = False) -> None:
+def degree_padded_residue_scan(
+    builder: Any,
+    field: Any,
+    locator: list[Any],
+    omega: list[Any],
+    masks: list[Any],
+    degree: Any,
+    *,
+    multiply: FieldProduct = multiply_xor,
+    orientation: Any = None,
+    guarded: bool = False,
+) -> None:
     """Phase from regular padded banks with an optional live reciprocal-orientation bit."""
     pad_reversed_banks(builder, locator, omega, degree)
-    two_bank_residue_scan(builder, field, locator[::-1], omega[::-1], masks, tuple(range(16, -1, -1)),
-                          multiply=multiply, projective=True, orientation=orientation, guarded=guarded)
+    two_bank_residue_scan(
+        builder,
+        field,
+        locator[::-1],
+        omega[::-1],
+        masks,
+        tuple(range(16, -1, -1)),
+        multiply=multiply,
+        projective=True,
+        orientation=orientation,
+        guarded=guarded,
+    )
     pad_reversed_banks(builder, locator, omega, degree, adjoint=True)
 
 
-def two_bank_syndrome_scan(builder: Any, field: Any, modulus: list[Any], syndromes: list[Any],
-                            masks: list[Any], half_chart: tuple[int, ...], *,
-                            multiply: FieldProduct = multiply_xor) -> None:
+def two_bank_syndrome_scan(
+    builder: Any,
+    field: Any,
+    modulus: list[Any],
+    syndromes: list[Any],
+    masks: list[Any],
+    half_chart: tuple[int, ...],
+    *,
+    multiply: FieldProduct = multiply_xor,
+) -> None:
     """Phase a supplied fixed-chart locator and syndrome prefix with nonzero locator constant."""
     if len(modulus) != len(syndromes):
         raise ValueError("locator and syndrome banks must have the same degree")
@@ -263,18 +343,27 @@ def two_bank_syndrome_scan(builder: Any, field: Any, modulus: list[Any], syndrom
     inplace_evaluator(builder, modulus, syndromes, adjoint=True, multiply=multiply)
 
 
-def _scan_evaluations(builder: Any, field: Any, groups: tuple[list[Any], ...],
-                      masks: list[Any], kernel: Callable[..., None], *, monic: bool = False,
-                      borrow_constants: bool = False) -> None:
+def _scan_evaluations(
+    builder: Any,
+    field: Any,
+    groups: tuple[list[Any], ...],
+    masks: list[Any],
+    kernel: Callable[..., None],
+    *,
+    monic: bool = False,
+    borrow_constants: bool = False,
+) -> None:
     if not 1 <= len(masks) <= 4095:
         raise ValueError("phase scan requires between 1 and 4095 positions")
     if any(len(word) != 12 for group in (*groups, masks) for word in group):
         raise ValueError("phase scan requires 12-bit words")
     # Chien shifts leave each constant coefficient fixed. Use it as the
     # evaluation target and XOR the other terms away after the phase.
-    evaluations = [coefficients[0] for coefficients in groups] if borrow_constants else [
-        builder.alloc_qubits(12) for _ in groups
-    ]
+    evaluations = (
+        [coefficients[0] for coefficients in groups]
+        if borrow_constants
+        else [builder.alloc_qubits(12) for _ in groups]
+    )
     sources = [coefficients[1:] for coefficients in groups] if borrow_constants else groups
     powers = GF4096().exp
 

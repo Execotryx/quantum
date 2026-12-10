@@ -17,7 +17,7 @@ def padding_factors() -> tuple[tuple[int, int], ...]:
     """Choose 17 distinct dilations of one monic irreducible quadratic."""
     image = {_FIELD.mul(value, value) ^ value for value in range(4096)}
     constant = next(value for value in range(4096) if value not in image)
-    slopes = _FIELD.exp[:17 * _DILATION:_DILATION]
+    slopes = _FIELD.exp[: 17 * _DILATION : _DILATION]
     return tuple((slope, _FIELD.mul(constant, _FIELD.mul(slope, slope))) for slope in slopes)
 
 
@@ -37,10 +37,20 @@ def _coordinates(scale: int) -> tuple[int, ...]:
     return tuple(_FIELD.fixed_map(scale))
 
 
-def _controlled_block(builder: Any, bank: list[Any], prefix: tuple[int, ...], shift: int,
-                      source_count: int, control: Any, work: Any, *,
-                      leading_one: bool, adjoint: bool) -> None:
+def _controlled_block(
+    builder: Any,
+    bank: list[Any],
+    prefix: tuple[int, ...],
+    shift: int,
+    source_count: int,
+    control: Any,
+    work: Any,
+    *,
+    leading_one: bool,
+    adjoint: bool,
+) -> None:
     """Apply F(z) g(alpha**shift z), with a possibly implicit leading unit."""
+
     def add_lead() -> None:
         for word, coefficient in zip(bank, prefix[1:]):
             for bit, target in enumerate(word):
@@ -59,7 +69,7 @@ def _controlled_block(builder: Any, bank: list[Any], prefix: tuple[int, ...], sh
         source = bank[index]
         for bit, helper in zip(source, work, strict=True):
             builder.init_and(control, bit, helper)
-        for target, coefficient in zip(bank[index + 1:], prefix[1:]):
+        for target, coefficient in zip(bank[index + 1 :], prefix[1:]):
             _scaled_xor(builder, work, target, coefficient if adjoint else _FIELD.mul(scale, coefficient))
         if diagonal != 1:
             _scaled_xor(builder, work, source, diagonal ^ 1)
@@ -86,7 +96,9 @@ def _toggle_count(builder: Any, degree: Any, count: Any) -> None:
     builder.flip_if_equal(half[1:4], 0, target=count[4])
 
 
-def _pad_reversed(builder: Any, banks: tuple[tuple[list[Any], bool], ...], degree: Any, *, adjoint: bool) -> None:
+def _pad_reversed(
+    builder: Any, banks: tuple[tuple[list[Any], bool], ...], degree: Any, *, adjoint: bool
+) -> None:
     if len(degree) != 6 or any(len(bank) != 35 for bank, _ in banks):
         raise ValueError("fixed-width padding requires 35-word banks and six degree bits")
     if any(len(word) != 12 for bank, _ in banks for word in bank):
@@ -97,7 +109,9 @@ def _pad_reversed(builder: Any, banks: tuple[tuple[list[Any], bool], ...], degre
     count = builder.alloc_qubits(5)
     _toggle_count(builder, degree, count)
     work = builder.alloc_qubits(12)
-    powers = [(flag, 1 << bit, prefix) for bit, (flag, prefix) in enumerate(zip(count, _blocks(), strict=True))]
+    powers = [
+        (flag, 1 << bit, prefix) for bit, (flag, prefix) in enumerate(zip(count, _blocks(), strict=True))
+    ]
     stages: list[tuple[Any, int, tuple[int, ...], int]] = [
         (flag, size, (1,), -size * _DILATION) for flag, size, _ in powers[1:]
     ]
@@ -110,8 +124,9 @@ def _pad_reversed(builder: Any, banks: tuple[tuple[list[Any], bool], ...], degre
         # block. The preceding reversed prefix has at most 35-2*size words.
         capacity = 35 - 2 * size
         for bank, leading_one in banks:
-            _controlled_block(builder, bank, prefix, shift, capacity, flag, work,
-                              leading_one=leading_one, adjoint=adjoint)
+            _controlled_block(
+                builder, bank, prefix, shift, capacity, flag, work, leading_one=leading_one, adjoint=adjoint
+            )
     builder.free(work)
     _toggle_count(builder, degree, count)
     builder.free(count)
@@ -122,8 +137,9 @@ def pad_reversed_locator(builder: Any, locator: list[Any], degree: Any, *, adjoi
     _pad_reversed(builder, ((locator, True),), degree, adjoint=adjoint)
 
 
-def pad_reversed_banks(builder: Any, locator: list[Any], evaluator: list[Any], degree: Any,
-                       *, adjoint: bool = False) -> None:
+def pad_reversed_banks(
+    builder: Any, locator: list[Any], evaluator: list[Any], degree: Any, *, adjoint: bool = False
+) -> None:
     """Lift a degree-0..35 pair to degree 35 and undo it on the same wires.
 
     Locator words start below the implicit monic head, and evaluator words

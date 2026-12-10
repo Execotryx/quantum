@@ -101,13 +101,23 @@ def test_changed_backend_requires_both_bound_requests(tmp_path, project_root):
         "verification_request": str(successor_dir / "request.json"),
     }
     review = _compare_candidate_parent(
-        parent, candidate, successor, requests, baselines, comparison["successor_score"],
+        parent,
+        candidate,
+        successor,
+        requests,
+        baselines,
+        comparison["successor_score"],
     )
     assert review is not None and list(review["path_changes"]) == ["project_root"]
     requests["verification_request"] = requests["parent_verification_request"]
     with pytest.raises(ValidationError, match="request changed"):
         _compare_candidate_parent(
-            parent, candidate, successor, requests, baselines, comparison["successor_score"],
+            parent,
+            candidate,
+            successor,
+            requests,
+            baselines,
+            comparison["successor_score"],
         )
 
 
@@ -130,17 +140,30 @@ def test_release_confirmation_backend_relocation_requires_frozen_inventory(tmp_p
         },
     }
     supporting: dict[str, object] = dict.fromkeys(
-        ("cost_breakdown", "numerical_margins", "mutation_diagnostics", "primitive_scope",
-         "representation_stability", "opportunity_decision"), {"test": "backend binding"},
+        (
+            "cost_breakdown",
+            "numerical_margins",
+            "mutation_diagnostics",
+            "primitive_scope",
+            "representation_stability",
+            "opportunity_decision",
+        ),
+        {"test": "backend binding"},
     )
     supporting.update(
         coverage_counts=verification["official_results"]["coverage_counts"],
-        accepted_reference_costs=read_json(evidence / "invsqrt-chemistry-20261107/combined-result.json")["reference"],
+        accepted_reference_costs=read_json(evidence / "invsqrt-chemistry-20261107/combined-result.json")[
+            "reference"
+        ],
         verification_request=str(archive / "request.json"),
-        benchmark_evidence={"invsqrt": {
-            "component_hashes": {"invsqrt.kmb": hashes_["invsqrt.kmb"]},
-            **dict.fromkeys(("opportunity", "numerical", "mutation", "primitive", "stability"), "fixture"),
-        }},
+        benchmark_evidence={
+            "invsqrt": {
+                "component_hashes": {"invsqrt.kmb": hashes_["invsqrt.kmb"]},
+                **dict.fromkeys(
+                    ("opportunity", "numerical", "mutation", "primitive", "stability"), "fixture"
+                ),
+            }
+        },
     )
     with pytest.raises(BlockedError, match="lacks matching backend evidence"):
         certify_release(release, verification, contract, supporting_evidence=supporting)
@@ -156,7 +179,10 @@ def test_legacy_hybrid_certificate_keeps_its_parent_schema(project_root):
     contract = load_contract(project_root / "contracts/contract.json")
     certificate = read_json(project_root / "docs/evidence/invsqrt-direct-hybrid-20261107/certificate.json")
     replay = certify_release(
-        certificate, certificate["verification"], contract, supporting_evidence=certificate["supporting_evidence"],
+        certificate,
+        certificate["verification"],
+        contract,
+        supporting_evidence=certificate["supporting_evidence"],
     )
     assert replay == certificate
 

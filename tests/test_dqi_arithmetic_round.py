@@ -26,21 +26,21 @@ def test_native_arithmetic_round_and_reverse(project_root, monkeypatch, tmp_path
     assert reverse.operation_statistics().num_toffoli_like == 948
     shots = 256
     rng = np.random.default_rng(4557)
-    values = {name: rng.integers(0, 1 << len(reg), size=shots)
-              for name, reg in forward.register_data.items()}
+    values = {name: rng.integers(0, 1 << len(reg), size=shots) for name, reg in forward.register_data.items()}
     values["sigma_0"] = rng.integers(1, 4096, size=shots)
     values["shifted_0"].fill(0)
     values["history"].fill(0)
     field = GF4096()
     for shot in range(0, shots, 8):
         tail = field.mul(int(values["sigma_1"][shot]), int(values["S1"][shot])) ^ field.mul(
-            int(values["sigma_2"][shot]), int(values["S0"][shot]))
+            int(values["sigma_2"][shot]), int(values["S0"][shot])
+        )
         values["S2"][shot] = field.div(tail, int(values["sigma_0"][shot]))
     deltas = []
     for shot in range(shots):
         delta = 0
         for i in range(3):
-            delta ^= field.mul(int(values[f"sigma_{i}"][shot]), int(values[f"S{2-i}"][shot]))
+            delta ^= field.mul(int(values[f"sigma_{i}"][shot]), int(values[f"S{2 - i}"][shot]))
         deltas.append(delta)
     values["replace"] = (np.arange(shots) % 2).astype(np.int64)
     values["replace"][np.array(deltas) == 0] = 0

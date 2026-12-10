@@ -36,8 +36,9 @@ def _interpolation(length: int) -> tuple[tuple[int, tuple[int, ...]], ...]:
 
 @cache
 def _linear_pairs(scale: int) -> tuple[tuple[int, int], ...]:
-    return tuple((i, j) for i, column in enumerate(_FIELD.fixed_map(scale))
-                 for j in range(12) if column >> j & 1)
+    return tuple(
+        (i, j) for i, column in enumerate(_FIELD.fixed_map(scale)) for j in range(12) if column >> j & 1
+    )
 
 
 def _scaled_xor(builder: Any, source: Any, target: Any, scale: int) -> None:
@@ -46,15 +47,24 @@ def _scaled_xor(builder: Any, source: Any, target: Any, scale: int) -> None:
         builder.cx([source[i] for i, _ in pairs], [target[j] for _, j in pairs])
 
 
-def _product_range(builder: Any, left: Sequence[Any], right: Sequence[Any],
-                   target: Sequence[Any], first: int, multiply: FieldProduct) -> None:
+def _product_range(
+    builder: Any,
+    left: Sequence[Any],
+    right: Sequence[Any],
+    target: Sequence[Any],
+    first: int,
+    multiply: FieldProduct,
+) -> None:
     """XOR only the requested coefficients of an ordinary polynomial product."""
     if not target:
         return
     stop = first + len(target)
-    pairs = [(i, j) for i in range(len(left))
-             for j in range(max(0, first - i), min(len(right), stop - i))
-             if left[i] is not None and right[j] is not None]
+    pairs = [
+        (i, j)
+        for i in range(len(left))
+        for j in range(max(0, first - i), min(len(right), stop - i))
+        if left[i] is not None and right[j] is not None
+    ]
     length = _interpolation_width(len(left), len(right), len(target))
     if len(pairs) <= length or length > _FIELD.order:
         for i, j in pairs:
@@ -75,8 +85,9 @@ def _interpolation_width(left: int, right: int, target: int) -> int:
 
 
 @cache
-def _product_weights(left: int, right: int, target: int, first: int
-                     ) -> tuple[tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]], ...]:
+def _product_weights(
+    left: int, right: int, target: int, first: int
+) -> tuple[tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]], ...]:
     width = _interpolation_width(left, right, target)
     rows = []
     for point, column in _interpolation(width):
@@ -99,9 +110,17 @@ def _product_weights(left: int, right: int, target: int, first: int
     return tuple(rows)
 
 
-def _interpolated_product_range(builder: Any, left: Sequence[Any], right: Sequence[Any],
-                                target: Sequence[Any], first: int, multiply: FieldProduct,
-                                *, right_columns: tuple[int, ...] = (), borrow_left_constant: bool = False) -> None:
+def _interpolated_product_range(
+    builder: Any,
+    left: Sequence[Any],
+    right: Sequence[Any],
+    target: Sequence[Any],
+    first: int,
+    multiply: FieldProduct,
+    *,
+    right_columns: tuple[int, ...] = (),
+    borrow_left_constant: bool = False,
+) -> None:
     """Evaluate a product with an optional disjoint, unit-weight left coefficient."""
     rows = _product_weights(len(left), len(right), len(target), first)
     if borrow_left_constant and (left[0] is None or any(weights[0] != 1 for weights, _, _ in rows)):
@@ -113,9 +132,12 @@ def _interpolated_product_range(builder: Any, left: Sequence[Any], right: Sequen
     left_start = int(borrow_left_constant)
     product = None if isinstance(multiply, ProjectedFieldProduct) else builder.alloc_qubits(12)
     for left_weights, right_weights, output_weights in rows:
+
         def evaluate() -> None:
-            for words, destination, weights in ((left, a, left_weights[left_start:]),
-                                                 (right, b, right_weights)):
+            for words, destination, weights in (
+                (left, a, left_weights[left_start:]),
+                (right, b, right_weights),
+            ):
                 for word, scale in zip(words, weights, strict=True):
                     if word is not None and scale:
                         if destination is b and right_columns:
@@ -131,8 +153,12 @@ def _interpolated_product_range(builder: Any, left: Sequence[Any], right: Sequen
             erase_product(builder, a, b, product)
         else:
             assert isinstance(multiply, ProjectedFieldProduct)
-            multiply.project(builder, a, b, [(word, scale) for word, scale in
-                                             zip(target, output_weights, strict=True) if scale])
+            multiply.project(
+                builder,
+                a,
+                b,
+                [(word, scale) for word, scale in zip(target, output_weights, strict=True) if scale],
+            )
         evaluate()
     if not borrow_left_constant:
         builder.free(a)
@@ -152,8 +178,9 @@ def _reduction_split(size: int) -> tuple[int, int]:
     return result
 
 
-def _high_reduce(builder: Any, high: Sequence[Any], modulus: Sequence[Any], multiply: FieldProduct,
-                 *, adjoint: bool) -> None:
+def _high_reduce(
+    builder: Any, high: Sequence[Any], modulus: Sequence[Any], multiply: FieldProduct, *, adjoint: bool
+) -> None:
     """Turn the high product words into the quotient in-place, or undo it."""
     size, degree = len(high), len(modulus)
     mid = _reduction_split(size)[1] if size <= min(34, degree + 1) else 0
@@ -168,7 +195,7 @@ def _high_reduce(builder: Any, high: Sequence[Any], modulus: Sequence[Any], mult
     first, last = (low, upper) if adjoint else (upper, low)
     _high_reduce(builder, first, modulus, multiply, adjoint=adjoint)
     # Coefficient j in the lower block receives upper[u] * modulus[d+j-mid-u].
-    _product_range(builder, upper, modulus[degree - size + 1:], low, len(upper) - 1, multiply)
+    _product_range(builder, upper, modulus[degree - size + 1 :], low, len(upper) - 1, multiply)
     _high_reduce(builder, last, modulus, multiply, adjoint=adjoint)
 
 
@@ -181,9 +208,15 @@ def _check_words(left: list[Any], right: list[Any], modulus: list[Any], target: 
     return degree
 
 
-def quotient_multiply_xor(builder: Any, left: list[Any], right: list[Any],
-                          modulus: list[Any], target: list[Any], *,
-                          multiply: FieldProduct = multiply_xor) -> None:
+def quotient_multiply_xor(
+    builder: Any,
+    left: list[Any],
+    right: list[Any],
+    modulus: list[Any],
+    target: list[Any],
+    *,
+    multiply: FieldProduct = multiply_xor,
+) -> None:
     """XOR (left*right mod (z**d + modulus)) into a disjoint target.
 
     Coefficients are ascending, every list has d disjoint 12-bit registers, and
@@ -203,10 +236,18 @@ def quotient_multiply_xor(builder: Any, left: list[Any], right: list[Any],
         builder.free(word)
 
 
-def _series_inplace(builder: Any, words: list[Any], tail: Sequence[Any], multiply: FieldProduct,
-                    *, adjoint: bool, scales: tuple[Any, Any] | None = None,
-                    deferred_constant: Any = None) -> None:
+def _series_inplace(
+    builder: Any,
+    words: list[Any],
+    tail: Sequence[Any],
+    multiply: FieldProduct,
+    *,
+    adjoint: bool,
+    scales: tuple[Any, Any] | None = None,
+    deferred_constant: Any = None,
+) -> None:
     """Multiply by a truncated series or invert it, borrowing inverse space only at leaves."""
+
     def apply(bank: list[Any]) -> None:
         size = len(bank)
         split = _reduction_split(size)[1] if size <= 35 else size // 2
@@ -247,14 +288,21 @@ def _series_inplace(builder: Any, words: list[Any], tail: Sequence[Any], multipl
         first, last = (low, upper) if adjoint else (upper, low)
         apply(first)
         # Only the lower coefficients of the replicated cross product fit the bank.
-        _product_range(builder, low, tail[:size - 1], upper[:len(tail)], mid - 1, multiply)
+        _product_range(builder, low, tail[: size - 1], upper[: len(tail)], mid - 1, multiply)
         apply(last)
 
     apply(words)
 
 
-def _truncate_inplace(builder: Any, words: list[Any], modulus: list[Any], multiply: FieldProduct,
-                      *, adjoint: bool, compact: bool = False) -> None:
+def _truncate_inplace(
+    builder: Any,
+    words: list[Any],
+    modulus: list[Any],
+    multiply: FieldProduct,
+    *,
+    adjoint: bool,
+    compact: bool = False,
+) -> None:
     if compact:
         _series_inplace(builder, words, modulus[1:], multiply, adjoint=adjoint, deferred_constant=modulus[0])
         return
@@ -266,9 +314,16 @@ def _truncate_inplace(builder: Any, words: list[Any], modulus: list[Any], multip
     builder.free(inverse)
 
 
-def quotient_prepare(builder: Any, left: list[Any], right: list[Any], modulus: list[Any],
-                     target: list[Any], *, adjoint: bool = False,
-                     multiply: FieldProduct = multiply_xor) -> None:
+def quotient_prepare(
+    builder: Any,
+    left: list[Any],
+    right: list[Any],
+    modulus: list[Any],
+    target: list[Any],
+    *,
+    adjoint: bool = False,
+    multiply: FieldProduct = multiply_xor,
+) -> None:
     """Prepare a monic quotient-ring product in a zero output, or unprepare it.
 
     The constant modulus coefficient must be nonzero. In the adjoint the

@@ -34,8 +34,9 @@ def test_complete_angle_grid_matches_direct_decoded_gains() -> None:
     dual /= np.linalg.norm(dual)
     theta = 2 * np.pi * np.arange(128) / 128
     orientation = np.linalg.qr(rng.normal(size=(5, 5)))[0]
-    vectors = 0.6 * orientation[:, 0] + 0.8 * (np.outer(np.cos(theta), orientation[:, 1])
-                                                + np.outer(np.sin(theta), orientation[:, 2]))
+    vectors = 0.6 * orientation[:, 0] + 0.8 * (
+        np.outer(np.cos(theta), orientation[:, 1]) + np.outer(np.sin(theta), orientation[:, 2])
+    )
     decoded = features(vectors)
     direct = rank_one_span_gains(target, basis, dual, decoded)
     compressed = angular_span_gains(target, basis, dual, decoded[None, ::16])[0]

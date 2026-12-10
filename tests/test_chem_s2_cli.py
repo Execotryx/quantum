@@ -30,14 +30,30 @@ def registration(tmp_path: Path):
     decision = tmp_path / "decision.json"
     write_json(decision, {"status": "go", "evaluations": 3, "best_continuous_residual": 0.018})
     receipt = tmp_path / "checkpoint.json"
-    write_json(receipt, {"evaluations": 3, "continuous_residual": 0.018,
-                         "continuous_sha256": sha256(checkpoint)})
-    paths = {"factorization": factor, "s1_registration": reg, "s1_decision": decision,
-             "s1_checkpoint_receipt": receipt, "s1_checkpoint": checkpoint}
-    return {**{key: {"path": str(path), "sha256": sha256(path)} for key, path in paths.items()},
-            "target_sha256": "0" * 64, "brot": 12,
-            "limits": {"evaluations": 2, "restore_evaluations": 2, "wall_seconds": 10,
-                       "checkpoint_interval": 1, "outer_iterations": 2, "offset_bound": 5, "penalty": 1}}
+    write_json(
+        receipt, {"evaluations": 3, "continuous_residual": 0.018, "continuous_sha256": sha256(checkpoint)}
+    )
+    paths = {
+        "factorization": factor,
+        "s1_registration": reg,
+        "s1_decision": decision,
+        "s1_checkpoint_receipt": receipt,
+        "s1_checkpoint": checkpoint,
+    }
+    return {
+        **{key: {"path": str(path), "sha256": sha256(path)} for key, path in paths.items()},
+        "target_sha256": "0" * 64,
+        "brot": 12,
+        "limits": {
+            "evaluations": 2,
+            "restore_evaluations": 2,
+            "wall_seconds": 10,
+            "checkpoint_interval": 1,
+            "outer_iterations": 2,
+            "offset_bound": 5,
+            "penalty": 1,
+        },
+    }
 
 
 def test_registration_rejects_hash_and_receipt_mutations(tool, tmp_path):
@@ -62,8 +78,14 @@ def test_registration_rejects_mismatched_terminal_receipt(tool, tmp_path):
     plan = registration(tmp_path)
     receipt = Path(plan["s1_checkpoint_receipt"]["path"])
     receipt.unlink()
-    write_json(receipt, {"evaluations": 2, "continuous_residual": 0.018,
-                         "continuous_sha256": plan["s1_checkpoint"]["sha256"]})
+    write_json(
+        receipt,
+        {
+            "evaluations": 2,
+            "continuous_residual": 0.018,
+            "continuous_sha256": plan["s1_checkpoint"]["sha256"],
+        },
+    )
     plan["s1_checkpoint_receipt"]["sha256"] = sha256(receipt)
     with pytest.raises(ValueError, match="terminal decision"):
         tool.validate_registration(plan)
@@ -111,25 +133,41 @@ def test_worker_runs_gated_synthetic_with_hashed_exact_outputs(tool, tmp_path, m
     plan["s1_decision"]["sha256"] = sha256(decision_path)
     receipt_path = Path(plan["s1_checkpoint_receipt"]["path"])
     receipt_path.unlink()
-    write_json(receipt_path, {"evaluations": 3, "continuous_residual": 0.0,
-                              "continuous_sha256": sha256(checkpoint)})
+    write_json(
+        receipt_path, {"evaluations": 3, "continuous_residual": 0.0, "continuous_sha256": sha256(checkpoint)}
+    )
     plan["s1_checkpoint_receipt"]["sha256"] = sha256(receipt_path)
     target = np.diag([100.0, 0.0, 0.0])
     plan["target_sha256"] = hashlib.sha256(memoryview(target).cast("B")).hexdigest()
     plan_path = tmp_path / "synthetic-plan.json"
     write_json(plan_path, plan)
-    fixture_spec = {"U": ("f", ("R", "B", 2)), "W": ("f", ("R", "B", "C")),
-                    "H2_I": ("f", ("R", "C")), "H1_I": ("f", ()),
-                    "Hsym_lower": ("f", (3,)), "tree_edges": ("iu", (1, 2))}
+    fixture_spec = {
+        "U": ("f", ("R", "B", 2)),
+        "W": ("f", ("R", "B", "C")),
+        "H2_I": ("f", ("R", "C")),
+        "H1_I": ("f", ()),
+        "Hsym_lower": ("f", (3,)),
+        "tree_edges": ("iu", (1, 2)),
+    }
     monkeypatch.setattr(tool, "SPEC", fixture_spec)
-    monkeypatch.setattr(tool, "read_factorization", lambda path, spec=None: read_factorization(
-        path, spec=spec if spec is not None else fixture_spec))
+    monkeypatch.setattr(
+        tool,
+        "read_factorization",
+        lambda path, spec=None: read_factorization(path, spec=spec if spec is not None else fixture_spec),
+    )
     monkeypatch.setattr(tool, "backend", lambda: ({"fixture": True}, None, None, None, None))
     monkeypatch.setattr(tool, "import_module", lambda _: None)
-    monkeypatch.setattr(tool, "fixed_inputs", lambda *_: SimpleNamespace(
-        num_orbitals=2, ref={"oei": np.zeros((2, 2)), "tei": np.zeros((2, 2, 2, 2)),
-                             "electrons": 0, "ecore": 0.0},
-        S=np.zeros((2, 2)), beta_1=0.0, energy_upper=4.0))
+    monkeypatch.setattr(
+        tool,
+        "fixed_inputs",
+        lambda *_: SimpleNamespace(
+            num_orbitals=2,
+            ref={"oei": np.zeros((2, 2)), "tei": np.zeros((2, 2, 2, 2)), "electrons": 0, "ecore": 0.0},
+            S=np.zeros((2, 2)),
+            beta_1=0.0,
+            energy_upper=4.0,
+        ),
+    )
     monkeypatch.setattr(tool, "shifted_target", lambda *_: target)
 
     def evaluate(_api, _math, _inputs, v, w, offsets, _brot):
@@ -138,11 +176,22 @@ def test_worker_runs_gated_synthetic_with_hashed_exact_outputs(tool, tmp_path, m
         lam = abs(h1) + (abs(weight) + abs(offset + weight)) ** 2 / 4
         gap = 4 + abs(h1) - h1 + offset**2 / 2
         valid = 0 < gap < 2 * lam
-        metrics = {"Lambda": lam, "E_gap": gap, "gap_in_domain": valid,
-                   "lambda_eff": float(np.sqrt(gap * (2 * lam - gap))) if valid else float("nan"),
-                   "error_1": 0.0, "error_2": abs(weight**2 - 100)}
-        params = {"U": v, "W": w, "H2_I": offsets + w.sum(axis=1), "H1_I": np.array(0.0),
-                  "Hsym_lower": np.zeros(3), "tree_edges": np.array([[0, 1]], dtype=np.int64)}
+        metrics = {
+            "Lambda": lam,
+            "E_gap": gap,
+            "gap_in_domain": valid,
+            "lambda_eff": float(np.sqrt(gap * (2 * lam - gap))) if valid else float("nan"),
+            "error_1": 0.0,
+            "error_2": abs(weight**2 - 100),
+        }
+        params = {
+            "U": v,
+            "W": w,
+            "H2_I": offsets + w.sum(axis=1),
+            "H1_I": np.array(0.0),
+            "Hsym_lower": np.zeros(3),
+            "tree_edges": np.array([[0, 1]], dtype=np.int64),
+        }
         return params, np.zeros((3, 1), dtype=np.int64), metrics
 
     monkeypatch.setattr(tool, "pinned_checkpoint", evaluate)

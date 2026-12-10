@@ -6,9 +6,17 @@ from .subtower import inverse_xor
 from .tower import multiply_xor
 
 
-def quotient_division(builder: Any, left_rows: list[list[Any]], right_rows: list[list[Any]],
-                      numerator_degree: int, denominator_degree: int, quotients: list[Any], zero: Any,
-                      *, adjoint: bool = False) -> None:
+def quotient_division(
+    builder: Any,
+    left_rows: list[list[Any]],
+    right_rows: list[list[Any]],
+    numerator_degree: int,
+    denominator_degree: int,
+    quotients: list[Any],
+    zero: Any,
+    *,
+    adjoint: bool = False,
+) -> None:
     """Divide using all fixed quotient digits, then exchange the three row pairs.
 
     All registers are disjoint. Forward quotient words and zero flag start at
@@ -19,8 +27,11 @@ def quotient_division(builder: Any, left_rows: list[list[Any]], right_rows: list
     if len(left_rows) != 3 or len(right_rows) != 3:
         raise ValueError("division needs remainder, A and B row pairs")
     width = len(left_rows[0])
-    if (width < 1 or not 0 <= denominator_degree <= numerator_degree < width
-            or any(len(row) != width for row in (*left_rows, *right_rows))):
+    if (
+        width < 1
+        or not 0 <= denominator_degree <= numerator_degree < width
+        or any(len(row) != width for row in (*left_rows, *right_rows))
+    ):
         raise ValueError("invalid row shape or selected degrees")
     max_shift = numerator_degree - denominator_degree
     if len(quotients) != max_shift + 1:

@@ -43,12 +43,15 @@ def _case(support):
         locator = _multiply(locator, [FIELD.exp[-position % 4095], 1], FIELD)
     omega = evaluator(syndrome(support, FIELD), locator, FIELD) if weight else []
     factor = [1] if weight % 2 else [0, 1]
-    for linear, constant in padding_factors()[:(35 - weight) // 2]:
+    for linear, constant in padding_factors()[: (35 - weight) // 2]:
         factor = _multiply(factor, [constant, linear, 1], FIELD)
     modulus = _multiply(locator, factor, FIELD)
     padded_omega = _multiply(omega, factor, FIELD) if omega else []
-    return (_reverse(locator[:-1], weight) + _reverse(omega, weight) + [weight],
-            _reverse(modulus[:-1], 35) + _reverse(padded_omega, 35) + [weight], support)
+    return (
+        _reverse(locator[:-1], weight) + _reverse(omega, weight) + [weight],
+        _reverse(modulus[:-1], 35) + _reverse(padded_omega, 35) + [weight],
+        support,
+    )
 
 
 def _regular_chart(padded: list[int]) -> bool:
@@ -174,7 +177,7 @@ class _PhaseBuilder(_BasisBuilder):
     def alloc_qubits(self, size: int):
         reused = self.available[-size:]
         if reused:
-            del self.available[-len(reused):]
+            del self.available[-len(reused) :]
         return [*reused, *super().alloc_qubits(size - len(reused))]
 
     def alloc_bits(self, size: int):
@@ -257,8 +260,10 @@ def _field_product(project_root: Path, monkeypatch, tmp_path: Path, *, projected
 def _original_support(support: dict[int, int], reciprocal: bool) -> dict[int, int]:
     if not reciprocal:
         return support
-    recovered = {-position % 4095: FIELD.mul(value, FIELD.exp[71 * position % 4095])
-                 for position, value in support.items()}
+    recovered = {
+        -position % 4095: FIELD.mul(value, FIELD.exp[71 * position % 4095])
+        for position, value in support.items()
+    }
     assert syndrome(recovered, FIELD) == syndrome(support, FIELD)[::-1]
     return recovered
 
@@ -287,13 +292,13 @@ def _blocked_case(series: list[int], steps: int):
     b, c, d, residual = prefix
     combined = _add(_multiply(d, series, FIELD), b)
     combined += [0] * max(0, len(series) - len(combined))
-    assert not any(combined[:2 * steps])
+    assert not any(combined[: 2 * steps])
     lead = d[0]
     previous = [FIELD.div(value, lead) for value in c[2:]]
     current = [FIELD.div(value, lead) for value in d[1:]]
     previous += [0] * (steps - len(previous))
     current += [0] * (steps - len(current))
-    prefolded = [FIELD.mul(value, lead) for value in combined[2 * steps:len(series)]]
+    prefolded = [FIELD.mul(value, lead) for value in combined[2 * steps : len(series)]]
     return [*previous, *current, *prefolded], [*previous, *current, *residual]
 
 
@@ -354,8 +359,10 @@ def test_projected_interpolation_xors_dirty_outputs(project_root, monkeypatch, t
     widths = [12] * 29
     size = sum(widths)
     rows = [[rng.randrange(4096) for _ in widths] for _ in range(12)]
-    expected = [row[:18] + [a ^ b for a, b in zip(row[18:], _multiply(row[:7], row[7:18], FIELD)[3:14], strict=True)]
-                for row in rows]
+    expected = [
+        row[:18] + [a ^ b for a, b in zip(row[18:], _multiply(row[:7], row[7:18], FIELD)[3:14], strict=True)]
+        for row in rows
+    ]
     words = [range(i * 12, (i + 1) * 12) for i in range(len(widths))]
     measured = []
     for emit in (multiply, multiply.__call__):
@@ -375,8 +382,10 @@ def test_projective_locator_continuant(project_root, monkeypatch, tmp_path, degr
     multiply, tensor_hash = _field_product(project_root, monkeypatch, tmp_path, projected=True)
     assert isinstance(multiply, ProjectedFieldProduct)
     rng = Random(36527)
-    tapes = [[value for _ in range(degree) for value in (rng.randrange(1, 4096), rng.randrange(4096))]
-             for _ in range(12)]
+    tapes = [
+        [value for _ in range(degree) for value in (rng.randrange(1, 4096), rng.randrange(4096))]
+        for _ in range(12)
+    ]
     references = []
     for _ in range(24):
         support = {j: rng.randrange(1, 4096) for j in rng.sample(range(4095), degree)}
@@ -384,7 +393,7 @@ def test_projective_locator_continuant(project_root, monkeypatch, tmp_path, degr
         locator = bm_locator(values, FIELD)
         omega = evaluator(values, locator, FIELD)
         reference = locator[::-1] + (omega + [0] * (degree - len(omega)))[::-1]
-        denominator, numerator = reference[:degree + 1], reference[degree + 1:]
+        denominator, numerator = reference[: degree + 1], reference[degree + 1 :]
         tape = _regular_quotients(denominator, numerator)
         if len(tape) == 2 * degree:
             tapes.append(tape)
@@ -398,11 +407,11 @@ def test_projective_locator_continuant(project_root, monkeypatch, tmp_path, degr
     for tape in tapes:
         denominator, numerator = [1], [0]
         for i in range(len(tape) - 2, -1, -2):
-            a, b = tape[i:i + 2]
+            a, b = tape[i : i + 2]
             next_denominator = _add(_multiply([b, a], denominator, FIELD), numerator)
             numerator, denominator = denominator, next_denominator
         expected_pairs.append([*denominator, *numerator])
-    for pair, reference in zip(expected_pairs[-len(references):], references, strict=True):
+    for pair, reference in zip(expected_pairs[-len(references) :], references, strict=True):
         assert [FIELD.div(value, pair[-degree - 1]) for value in pair] == reference
     builder = _PhaseBuilder([tape + [0] for tape in tapes], 36529, widths)
     initial = builder.data.copy()
@@ -417,11 +426,18 @@ def test_projective_locator_continuant(project_root, monkeypatch, tmp_path, degr
     assert not any(builder.data[size:]) and builder.phase == 0 and not builder.bits
     assert builder.charged_ands == 2 * forward
     assert len(builder.data) <= size + 33
-    write_json(tmp_path / "projective-locator-continuant.json", {
-        "scope": "software continuant on a supplied regular quotient tape with an extra unit word",
-        "degree": degree, "shots": len(tapes), "syndrome_derived_tapes": len(references), "tensor_sha256": tensor_hash,
-        "qubits": len(builder.data), "controlled_products_per_direction": forward,
-    })
+    write_json(
+        tmp_path / "projective-locator-continuant.json",
+        {
+            "scope": "software continuant on a supplied regular quotient tape with an extra unit word",
+            "degree": degree,
+            "shots": len(tapes),
+            "syndrome_derived_tapes": len(references),
+            "tensor_sha256": tensor_hash,
+            "qubits": len(builder.data),
+            "controlled_products_per_direction": forward,
+        },
+    )
 
 
 def _projective_phase_fixture():
@@ -435,7 +451,7 @@ def _projective_phase_fixture():
         regular = _regular_chart(padded)
         if not quotas[regular]:
             continue
-        tape = _regular_quotients([1, *compact[:degree]], compact[degree:2 * degree])
+        tape = _regular_quotients([1, *compact[:degree]], compact[degree : 2 * degree])
         if len(tape) != 2 * degree:
             continue
         orientation = quotas[regular] % 2
@@ -445,8 +461,12 @@ def _projective_phase_fixture():
             break
     assert not any(quotas.values())
     masks = np.random.default_rng(36563).integers(0, 4096, size=(len(cases), 4095))
-    phases = [sum((int(mask[position]) & value).bit_count() for position, value in support.items()) % 2
-              if regular else 0 for (_, regular, support, _), mask in zip(cases, masks, strict=True)]
+    phases = [
+        sum((int(mask[position]) & value).bit_count() for position, value in support.items()) % 2
+        if regular
+        else 0
+        for (_, regular, support, _), mask in zip(cases, masks, strict=True)
+    ]
     rows = [tape + [0, orientation] for tape, _, _, orientation in cases]
     return rows, [regular for _, regular, _, _ in cases], masks, phases
 
@@ -464,7 +484,7 @@ def test_shared_reciprocals_match_forney_residues(project_root, monkeypatch, tmp
     chart = tuple(range(degree // 2 - 1, -1, -1))
     for _ in range(8):
         compact, _, _ = _case({j: rng.randrange(1, 4096) for j in rng.sample(range(4095), degree)})
-        locator, omega = compact[:degree][::-1], compact[35:35 + degree][::-1]
+        locator, omega = compact[:degree][::-1], compact[35 : 35 + degree][::-1]
         modulus = locator + [1]
         _, residue = _divide(_multiply(omega, derivative_reciprocal(modulus, FIELD), FIELD), modulus, FIELD)
         inputs.append(locator + omega)
@@ -477,14 +497,23 @@ def test_shared_reciprocals_match_forney_residues(project_root, monkeypatch, tmp
         builder = _PhaseBuilder(inputs, 36671, widths)
         valid = builder.alloc_qubits(1)[0]
         initial = builder.data[:size]
-        odd_forney_inplace(builder, words[:degree], words[degree:], chart, multiply=emit,
-                           projective=True, validity=valid)
+        odd_forney_inplace(
+            builder, words[:degree], words[degree:], chart, multiply=emit, projective=True, validity=valid
+        )
         assert builder.data[valid] == regular_bits
         assert [plane & regular_bits for plane in builder.data[:size]] == _BasisBuilder(expected, widths).data
         assert builder.phase == 0
         charges.append(builder.charged_ands)
-        odd_forney_inplace(builder, words[:degree], words[degree:], chart, multiply=emit,
-                           projective=True, validity=valid, adjoint=True)
+        odd_forney_inplace(
+            builder,
+            words[:degree],
+            words[degree:],
+            chart,
+            multiply=emit,
+            projective=True,
+            validity=valid,
+            adjoint=True,
+        )
         assert builder.data[:size] == initial and not any(builder.data[size:])
         assert builder.phase == 0 and not builder.bits
     # Each shared boundary removes four XOR inversions in the 75-gate subtower schedule.
@@ -511,8 +540,9 @@ def test_full_degree_projective_continuant_phase(project_root, monkeypatch, tmp_
     initial = builder.data.copy()
     denominator, numerator = projective_continuant(builder, words[:-1], words[-1], multiply=multiply)
     fold_charge = builder.charged_ands
-    projective_pair_residue_scan(builder, None, denominator[::-1], numerator[::-1], registers,
-                                 multiply=multiply, orientation=size - 1)
+    projective_pair_residue_scan(
+        builder, None, denominator[::-1], numerator[::-1], registers, multiply=multiply, orientation=size - 1
+    )
     handoff_phase_charge = builder.charged_ands - fold_charge
     projective_continuant(builder, words[:-1], words[-1], adjoint=True, multiply=multiply)
 
@@ -521,14 +551,24 @@ def test_full_degree_projective_continuant_phase(project_root, monkeypatch, tmp_
     assert builder.bits == mask_input and builder.controls == [builder.full]
     assert builder.chart_flags == [sum(int(regular) << i for i, regular in enumerate(charts))] * 2
     assert len(builder.data) <= 888
-    write_json(tmp_path / "projective-continuant-phase.json", {
-        "scope": "software fold, normalized projective handoff, guarded phase, and inverse from supplied degree-35 tape",
-        "tensor_sha256": tensor_hash, "qubits": len(builder.data), "positions": 4095, "shots": len(rows),
-        "fixture_seed": 36541, "mask_seed": 36563, "replay_seed": 36571,
-        "regular": sum(charts), "fold_init_and_calls_per_direction": fold_charge,
-        "handoff_phase_init_and_calls": handoff_phase_charge, "total_init_and_calls": builder.charged_ands,
-        "equality_calls": builder.equality_calls,
-    })
+    write_json(
+        tmp_path / "projective-continuant-phase.json",
+        {
+            "scope": "software fold, normalized projective handoff, guarded phase, and inverse from supplied degree-35 tape",
+            "tensor_sha256": tensor_hash,
+            "qubits": len(builder.data),
+            "positions": 4095,
+            "shots": len(rows),
+            "fixture_seed": 36541,
+            "mask_seed": 36563,
+            "replay_seed": 36571,
+            "regular": sum(charts),
+            "fold_init_and_calls_per_direction": fold_charge,
+            "handoff_phase_init_and_calls": handoff_phase_charge,
+            "total_init_and_calls": builder.charged_ands,
+            "equality_calls": builder.equality_calls,
+        },
+    )
 
 
 @pytest.mark.official
@@ -550,8 +590,15 @@ def test_native_projective_continuant_phase(project_root, monkeypatch, tmp_path)
     orientation = builder.create_quantum_register(1, "orientation")
     mask_registers = [builder.create_classical_register(12, f"E{i}") for i in range(4095)]
     denominator, numerator = projective_continuant(builder, tape, unit, multiply=multiply)
-    projective_pair_residue_scan(builder, km.GF2Field(12), denominator[::-1], numerator[::-1], mask_registers,
-                                 multiply=multiply, orientation=orientation[0])
+    projective_pair_residue_scan(
+        builder,
+        km.GF2Field(12),
+        denominator[::-1],
+        numerator[::-1],
+        mask_registers,
+        multiply=multiply,
+        orientation=orientation[0],
+    )
     projective_continuant(builder, tape, unit, adjoint=True, multiply=multiply)
     artifact = tmp_path / "projective-continuant-phase.kmb"
     builder.finish_circuit().to_file(artifact, format="kmb")
@@ -559,8 +606,10 @@ def test_native_projective_continuant_phase(project_root, monkeypatch, tmp_path)
     sim = km.Simulator(batch_size=len(rows), seed=36571, counting_operations=True)
     sim.use_same_registers_as(circuit)
     registers = [*tape, unit, orientation, *mask_registers]
-    values = [((column[None, :] >> np.arange(len(wires))[:, None]) & 1).astype(bool)
-              for wires, column in zip(registers, np.concatenate((rows, masks), axis=1).T, strict=True)]
+    values = [
+        ((column[None, :] >> np.arange(len(wires))[:, None]) & 1).astype(bool)
+        for wires, column in zip(registers, np.concatenate((rows, masks), axis=1).T, strict=True)
+    ]
     for wires, column in zip(registers, values, strict=True):
         sim.write_across_shots(wires, column)
     sim.do(circuit)
@@ -573,12 +622,23 @@ def test_native_projective_continuant_phase(project_root, monkeypatch, tmp_path)
     charge = circuit.operation_statistics().num_toffoli_like
     assert sim.operation_statistics().num_toffoli_like == charge * len(rows)
     assert circuit.num_qubits <= 888
-    write_json(tmp_path / "projective-continuant-phase-native.json", {
-        "scope": "native supplied degree-35 tape through guarded phase and full restoration",
-        "backend_sha256": sha256(backend), "tensor_sha256": tensor_hash, "circuit_sha256": sha256(artifact),
-        "qubits": circuit.num_qubits, "toffoli_like": charge, "positions": 4095, "shots": len(rows),
-        "regular": sum(charts), "fixture_seed": 36541, "mask_seed": 36563, "native_seed": 36571,
-    })
+    write_json(
+        tmp_path / "projective-continuant-phase-native.json",
+        {
+            "scope": "native supplied degree-35 tape through guarded phase and full restoration",
+            "backend_sha256": sha256(backend),
+            "tensor_sha256": tensor_hash,
+            "circuit_sha256": sha256(artifact),
+            "qubits": circuit.num_qubits,
+            "toffoli_like": charge,
+            "positions": 4095,
+            "shots": len(rows),
+            "regular": sum(charts),
+            "fixture_seed": 36541,
+            "mask_seed": 36563,
+            "native_seed": 36571,
+        },
+    )
 
 
 @pytest.mark.slow
@@ -590,7 +650,7 @@ def test_prefold_raw_syndrome_suffix(project_root, monkeypatch, tmp_path, degree
     inputs, outputs = [], []
     for _ in range(24):
         support = {j: rng.randrange(1, 4096) for j in rng.sample(range(4095), degree)}
-        series = syndrome(support, FIELD)[:2 * degree]
+        series = syndrome(support, FIELD)[: 2 * degree]
         prefix = _prefix_fraction(series, steps)
         if prefix is None:
             continue
@@ -601,20 +661,20 @@ def test_prefold_raw_syndrome_suffix(project_root, monkeypatch, tmp_path, degree
         b = [FIELD.div(value, lead) for value in b] + [0] * (steps - len(b))
         d = [FIELD.div(value, lead) for value in d]
         combined = _add(_multiply(d, series, FIELD), b)
-        assert not any(combined[:2 * steps])
+        assert not any(combined[: 2 * steps])
         combined += [0] * max(0, len(series) - len(combined))
         # The complementary transfer row can overwrite this numerator
         # once its prefold contribution has been applied.
         e = [FIELD.mul(lead, coefficient) for coefficient in c[2:]]
         _, determinant = _divide(_add(_multiply(b, e, FIELD), [0] * (2 * steps - 2) + [1]), d, FIELD)
         assert determinant == [0]
-        g = combined[2 * steps:len(series)]
+        g = combined[2 * steps : len(series)]
         factor = _multiply([0, 0, *e], g, FIELD)
         factor[0] ^= 1
         normalized = [FIELD.div(value, FIELD.mul(lead, lead)) for value in residual]
         difference = _add(_multiply(d, g, FIELD), _multiply(factor, normalized, FIELD))
-        assert not any(difference[:len(g)])
-        inputs.append([*b, *d[1:], *series[2 * steps:]])
+        assert not any(difference[: len(g)])
+        inputs.append([*b, *d[1:], *series[2 * steps :]])
         outputs.append([*b, *d[1:], *g])
         if len(inputs) == 12:
             break
@@ -626,18 +686,33 @@ def test_prefold_raw_syndrome_suffix(project_root, monkeypatch, tmp_path, degree
     for adjoint in (False, True):
         builder = _PhaseBuilder(outputs if adjoint else inputs, 36709, widths)
         expected = _BasisBuilder(inputs if adjoint else outputs, widths).data
-        prefold_raw_suffix(builder, words[2 * steps:], words[:steps], words[steps:2 * steps],
-                           adjoint=adjoint, multiply=multiply)
+        prefold_raw_suffix(
+            builder,
+            words[2 * steps :],
+            words[:steps],
+            words[steps : 2 * steps],
+            adjoint=adjoint,
+            multiply=multiply,
+        )
         assert builder.data[:size] == expected and not any(builder.data[size:])
         assert builder.phase == 0 and not builder.bits
         observations["inverse" if adjoint else "forward"] = {
-            "qubits": len(builder.data), "explicit_ands": builder.charged_ands,
+            "qubits": len(builder.data),
+            "explicit_ands": builder.charged_ands,
         }
-    write_json(tmp_path / "raw-syndrome-prefold.json", {
-        "scope": "software rational prefold from supplied prefix numerator/denominator and untouched syndrome suffix",
-        "degree": degree, "steps": steps, "shots": len(inputs), "tensor_sha256": tensor_hash,
-        "fixture_seed": 36707, "replay_seed": 36709, "observations": observations,
-    })
+    write_json(
+        tmp_path / "raw-syndrome-prefold.json",
+        {
+            "scope": "software rational prefold from supplied prefix numerator/denominator and untouched syndrome suffix",
+            "degree": degree,
+            "steps": steps,
+            "shots": len(inputs),
+            "tensor_sha256": tensor_hash,
+            "fixture_seed": 36707,
+            "replay_seed": 36709,
+            "observations": observations,
+        },
+    )
 
 
 @pytest.mark.slow
@@ -648,7 +723,7 @@ def test_blocked_locator_suffix(project_root, monkeypatch, tmp_path, degree, ste
     cases = []
     for _ in range(24):
         support = {j: rng.randrange(1, 4096) for j in rng.sample(range(4095), degree)}
-        case = _blocked_case(syndrome(support, FIELD)[:2 * degree], steps)
+        case = _blocked_case(syndrome(support, FIELD)[: 2 * degree], steps)
         if case is not None:
             cases.append(case)
         if len(cases) == 12:
@@ -660,17 +735,31 @@ def test_blocked_locator_suffix(project_root, monkeypatch, tmp_path, degree, ste
     for adjoint in (False, True):
         builder = _PhaseBuilder([case[int(adjoint)] for case in cases], 36439, widths)
         expected = _BasisBuilder([case[int(not adjoint)] for case in cases], widths).data
-        blocked_suffix_inplace(builder, words[2 * steps:], words[:steps], words[steps:2 * steps],
-                               adjoint=adjoint, multiply=multiply)
-        assert builder.data[:len(expected)] == expected and not any(builder.data[len(expected):])
+        blocked_suffix_inplace(
+            builder,
+            words[2 * steps :],
+            words[:steps],
+            words[steps : 2 * steps],
+            adjoint=adjoint,
+            multiply=multiply,
+        )
+        assert builder.data[: len(expected)] == expected and not any(builder.data[len(expected) :])
         assert builder.phase == 0 and not builder.bits
         observed["inverse" if adjoint else "forward"] = {
-            "qubits": len(builder.data), "controlled_products": builder.charged_ands,
+            "qubits": len(builder.data),
+            "controlled_products": builder.charged_ands,
         }
-    write_json(tmp_path / "blocked-locator-suffix.json", {
-        "scope": "software suffix transformation with supplied normalized denominator summary and prefolded suffix",
-        "degree": degree, "steps": steps, "shots": len(cases), "tensor_sha256": tensor_hash, "observed": observed,
-    })
+    write_json(
+        tmp_path / "blocked-locator-suffix.json",
+        {
+            "scope": "software suffix transformation with supplied normalized denominator summary and prefolded suffix",
+            "degree": degree,
+            "steps": steps,
+            "shots": len(cases),
+            "tensor_sha256": tensor_hash,
+            "observed": observed,
+        },
+    )
 
 
 @pytest.mark.slow
@@ -686,19 +775,27 @@ def test_chart_decision_without_evaluator(project_root, monkeypatch, tmp_path):
     expected = sum(int(_regular_chart(row[1])) << i for i, row in enumerate(cases))
     degree_padded_chart_xor(builder, words, degree, target, multiply=multiply)
     assert builder.data[target] == original[target] ^ expected
-    assert builder.data[:target] == original[:target] and not any(builder.data[target + 1:])
+    assert builder.data[:target] == original[:target] and not any(builder.data[target + 1 :])
     assert builder.phase == 0 and not builder.bits
-    one_probe = {"explicit_products": builder.charged_ands, "equality_calls": builder.equality_calls,
-                 "software_allocated_qubits": len(builder.data)}
+    one_probe = {
+        "explicit_products": builder.charged_ands,
+        "equality_calls": builder.equality_calls,
+        "software_allocated_qubits": len(builder.data),
+    }
     degree_padded_chart_xor(builder, words, degree, target, multiply=multiply)
-    assert builder.data[:target + 1] == original and not any(builder.data[target + 1:])
+    assert builder.data[: target + 1] == original and not any(builder.data[target + 1 :])
     assert builder.phase == 0 and not builder.bits
     assert builder.chart_flags == [expected, expected]
-    write_json(tmp_path / "padded-chart-only.json", {
-        "scope": "coherent chart XOR from compact locator and live degree",
-        "tensor_sha256": tensor_hash, "checked_shots": len(cases), "regular_shots": expected.bit_count(),
-        "probe": one_probe,
-    })
+    write_json(
+        tmp_path / "padded-chart-only.json",
+        {
+            "scope": "coherent chart XOR from compact locator and live degree",
+            "tensor_sha256": tensor_hash,
+            "checked_shots": len(cases),
+            "regular_shots": expected.bit_count(),
+            "probe": one_probe,
+        },
+    )
 
 
 @pytest.mark.slow
@@ -722,29 +819,55 @@ def test_padded_phase_software_replay(project_root, monkeypatch, tmp_path, recip
             for bit, wire in enumerate(register):
                 builder.bits[wire] = sum(((word >> bit) & 1) << i for i, word in enumerate(column))
         mask_input = builder.bits.copy()
-        degree_padded_residue_scan(builder, None, words[:35], words[35:], wires, degree,
-                                   multiply=multiply, orientation=846 if reciprocal else None, guarded=guarded)
+        degree_padded_residue_scan(
+            builder,
+            None,
+            words[:35],
+            words[35:],
+            wires,
+            degree,
+            multiply=multiply,
+            orientation=846 if reciprocal else None,
+            guarded=guarded,
+        )
         expected = 0
         for i, (_, _, support) in enumerate(cases):
             if guarded and not regular[i]:
                 continue
             support = _original_support(support, bool(orientations[i]))
-            parity = sum((int(masks[i, position]) & value).bit_count() for position, value in support.items()) % 2
+            parity = (
+                sum((int(masks[i, position]) & value).bit_count() for position, value in support.items()) % 2
+            )
             expected |= parity << i
         assert builder.phase == expected
         assert builder.data[:live] == values and not any(builder.data[live:])
         assert builder.bits == mask_input and builder.controls == [builder.full]
-        assert builder.chart_flags == [sum(int(ok) << i for i, ok in enumerate(regular))] * (2 if guarded else 0)
+        assert builder.chart_flags == [sum(int(ok) << i for i, ok in enumerate(regular))] * (
+            2 if guarded else 0
+        )
         assert len(builder.data) <= 888
-        results.append({"seed": seed, "software_allocated_qubits": len(builder.data),
-                        "init_and_calls": builder.charged_ands, "equality_calls": builder.equality_calls})
-    write_json(tmp_path / "degree-padding-software.json", {
-        "scope": "phase replay with supplied locator, evaluator and degree on regular padded charts",
-        "tensor_sha256": tensor_hash, "tested_weights": list(range(36)), "positions": 4095,
-        "mask_seed": 36323, "reciprocal_orientation": reciprocal, "guarded": guarded,
-        "irregular_weights": [row[0][-1] for row in cases if not _regular_chart(row[1])],
-        "observations": results,
-    })
+        results.append(
+            {
+                "seed": seed,
+                "software_allocated_qubits": len(builder.data),
+                "init_and_calls": builder.charged_ands,
+                "equality_calls": builder.equality_calls,
+            }
+        )
+    write_json(
+        tmp_path / "degree-padding-software.json",
+        {
+            "scope": "phase replay with supplied locator, evaluator and degree on regular padded charts",
+            "tensor_sha256": tensor_hash,
+            "tested_weights": list(range(36)),
+            "positions": 4095,
+            "mask_seed": 36323,
+            "reciprocal_orientation": reciprocal,
+            "guarded": guarded,
+            "irregular_weights": [row[0][-1] for row in cases if not _regular_chart(row[1])],
+            "observations": results,
+        },
+    )
 
 
 @pytest.mark.official
@@ -761,13 +884,23 @@ def test_native_degree_padding_and_phase(project_root, monkeypatch, tmp_path, re
     cases = _phase_cases(guarded)
 
     builder = km.CircuitBuilder()
-    loc, omega = [[builder.create_quantum_register(12, f"{name}{i}") for i in range(35)]
-                  for name in ("P", "O")]
+    loc, omega = [
+        [builder.create_quantum_register(12, f"{name}{i}") for i in range(35)] for name in ("P", "O")
+    ]
     deg = builder.create_quantum_register(6, "degree")
     flip = builder.create_quantum_register(1, "orientation") if reciprocal else []
     masks = [builder.create_classical_register(12, f"E{i}") for i in range(4095)]
-    degree_padded_residue_scan(builder, km.GF2Field(12), loc, omega, masks, deg, multiply=multiply,
-                               orientation=flip[0] if reciprocal else None, guarded=guarded)
+    degree_padded_residue_scan(
+        builder,
+        km.GF2Field(12),
+        loc,
+        omega,
+        masks,
+        deg,
+        multiply=multiply,
+        orientation=flip[0] if reciprocal else None,
+        guarded=guarded,
+    )
     artifact = tmp_path / "padded-scan.kmb"
     builder.finish_circuit().to_file(artifact, format="kmb")
     circuit = km.Circuit.from_file(artifact, format="kmb")
@@ -782,12 +915,19 @@ def test_native_degree_padding_and_phase(project_root, monkeypatch, tmp_path, re
         sim.write_across_shots(wires, ((column[None, :] >> np.arange(len(wires))[:, None]) & 1).astype(bool))
     sim.do(circuit)
     for wires, column in zip(registers, inputs.T, strict=True):
-        np.testing.assert_array_equal(sim.read_across_shots(wires),
-                                      (column[None, :] >> np.arange(len(wires))[:, None]) & 1)
-    phase = [sum((value & int(masks_array[i, pos])).bit_count()
-                 for pos, value in _original_support(row[2], bool(orientations[i])).items()) % 2
-             if not guarded or _regular_chart(row[1]) else 0
-             for i, row in enumerate(cases)]
+        np.testing.assert_array_equal(
+            sim.read_across_shots(wires), (column[None, :] >> np.arange(len(wires))[:, None]) & 1
+        )
+    phase = [
+        sum(
+            (value & int(masks_array[i, pos])).bit_count()
+            for pos, value in _original_support(row[2], bool(orientations[i])).items()
+        )
+        % 2
+        if not guarded or _regular_chart(row[1])
+        else 0
+        for i, row in enumerate(cases)
+    ]
     np.testing.assert_array_equal(sim.read_phase_flipped_across_shots(), phase)
     live = {q.id for wires in [*loc, *omega, deg, *([flip] if reciprocal else [])] for q in wires}
     scratch = km.array([km.q(i) for i in range(circuit.num_qubits) if i not in live])
@@ -795,9 +935,17 @@ def test_native_degree_padding_and_phase(project_root, monkeypatch, tmp_path, re
     charge = circuit.operation_statistics().num_toffoli_like
     assert sim.operation_statistics().num_toffoli_like == charge * len(cases)
     assert circuit.num_qubits <= 888
-    write_json(tmp_path / "degree-padding.json", {
-        "scope": "supplied compact locator, evaluator and live degree on regular padded chart",
-        "tested_weights": [row[0][-1] for row in cases],
-        "backend_sha256": sha256(backend), "tensor_sha256": tensor_hash, "circuit_sha256": sha256(artifact),
-        "qubits": circuit.num_qubits, "toffoli_like": charge, "reciprocal_orientation": reciprocal, "guarded": guarded,
-    })
+    write_json(
+        tmp_path / "degree-padding.json",
+        {
+            "scope": "supplied compact locator, evaluator and live degree on regular padded chart",
+            "tested_weights": [row[0][-1] for row in cases],
+            "backend_sha256": sha256(backend),
+            "tensor_sha256": tensor_hash,
+            "circuit_sha256": sha256(artifact),
+            "qubits": circuit.num_qubits,
+            "toffoli_like": charge,
+            "reciprocal_orientation": reciprocal,
+            "guarded": guarded,
+        },
+    )

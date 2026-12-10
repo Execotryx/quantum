@@ -11,9 +11,10 @@ from qcompile.dqi.field import GF4096
 
 
 @pytest.mark.official
-@pytest.mark.parametrize("m,n,mutation", [(63, 4, None), (127, 12, None), *[
-    (127, 12, name) for name in ("branch", "tag", "history", "mask")
-]])
+@pytest.mark.parametrize(
+    "m,n,mutation",
+    [(63, 4, None), (127, 12, None), *[(127, 12, name) for name in ("branch", "tag", "history", "mask")]],
+)
 def test_reduced_routed_coverage_and_mutations(project_root, monkeypatch, m, n, mutation):
     monkeypatch.syspath_prepend(str(project_root / "tools"))
     runtime = import_module("dqi_history_depth").runtime
@@ -39,8 +40,9 @@ def test_reduced_routed_coverage_and_mutations(project_root, monkeypatch, m, n, 
         if mutation in ("tag", "history"):
             assert any(entry.retained_discrepancy for entry in forward(row, field)[1])
         states[i] = row
-        phases[i] = bool(sum((symbol & int(masks[position])).bit_count()
-                             for position, symbol in errors.items()) & 1)
+        phases[i] = bool(
+            sum((symbol & int(masks[position])).bit_count() for position, symbol in errors.items()) & 1
+        )
 
     if mutation == "branch":
         original = routed.full_round
@@ -70,8 +72,15 @@ def test_reduced_routed_coverage_and_mutations(project_root, monkeypatch, m, n, 
     circuit = builder.finish_circuit()
     spec = api.ProblemSpecDQI.benchmark_instance(m=m, n=n, degree=12, num_shots=count)
     try:
-        result = api.verify(circuit, spec, seed=9201, shots=(states, mask_words, phases), batch_size=64,
-                            log2_delta=-8, max_workers=1)
+        result = api.verify(
+            circuit,
+            spec,
+            seed=9201,
+            shots=(states, mask_words, phases),
+            batch_size=64,
+            log2_delta=-8,
+            max_workers=1,
+        )
     except AssertionError as error:
         if mutation is None or "Effective error rate" not in str(error):
             raise

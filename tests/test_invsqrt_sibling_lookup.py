@@ -14,10 +14,16 @@ def bits(words, width):
 
 
 @pytest.mark.official
-@pytest.mark.parametrize("repair,shared,mutation", [
-    (False, False, False), (False, True, False), (False, True, True),
-    (True, False, False), (True, True, False),
-])
+@pytest.mark.parametrize(
+    "repair,shared,mutation",
+    [
+        (False, False, False),
+        (False, True, False),
+        (False, True, True),
+        (True, False, False),
+        (True, True, False),
+    ],
+)
 def test_lookup_siblings_all_addresses(project_root, monkeypatch, repair, shared, mutation):
     monkeypatch.syspath_prepend(str(project_root / "tools"))
     km, _, _ = import_module("invsqrt_direct").backend()
@@ -55,7 +61,7 @@ def test_lookup_siblings_all_addresses(project_root, monkeypatch, repair, shared
     circuit = builder.finish_circuit()
     live = {q.id for register in circuit.register_data.values() for q in register}
     scratch = km.array([km.q(i) for i in range(circuit.num_qubits) if i not in live])
-    for seed in ((7, 97, 299, 701) if repair else (7,)):
+    for seed in (7, 97, 299, 701) if repair else (7,):
         sim = km.Simulator(batch_size=512, seed=seed)
         sim.use_same_registers_as(circuit)
         sim.write_across_shots(address, bits(addresses, 9))
@@ -63,8 +69,12 @@ def test_lookup_siblings_all_addresses(project_root, monkeypatch, repair, shared
             sim.write_across_shots(word, bits(values[:, i], 7))
         sim.do(circuit)
         np.testing.assert_array_equal(sim.read_across_shots(address), bits(addresses, 9))
-        failed = (any(not np.array_equal(sim.read_across_shots(word), bits(expected[:, i], 7))
-                      for i, word in enumerate(words))
-                  or bool(sim.read_phase_flipped_across_shots().any())
-                  or bool(len(scratch) and sim.read_across_shots(scratch).any()))
+        failed = (
+            any(
+                not np.array_equal(sim.read_across_shots(word), bits(expected[:, i], 7))
+                for i, word in enumerate(words)
+            )
+            or bool(sim.read_phase_flipped_across_shots().any())
+            or bool(len(scratch) and sim.read_across_shots(scratch).any())
+        )
         assert failed == mutation

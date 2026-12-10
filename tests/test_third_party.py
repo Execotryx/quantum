@@ -8,7 +8,11 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "third_party"
 ADMISSION = {
-    "explicit_license", "generating_source", "pinned_bytes", "no_competition_data", "not_denylisted",
+    "explicit_license",
+    "generating_source",
+    "pinned_bytes",
+    "no_competition_data",
+    "not_denylisted",
 }
 DENIED_HASH_PREFIX = "993c70386a3d"
 
@@ -87,6 +91,8 @@ def test_vendored_tree_excludes_competition_assets() -> None:
         if not path.is_file() or path.name in {"LICENSE", "LICENSE.origin", "NOTICE"}:
             continue
         relative = PurePosixPath(path.relative_to(VENDOR).as_posix().casefold())
-        assert not any(PurePosixPath(*relative.parts[i:]).as_posix() in official_names
-                       for i in range(len(relative.parts))), path
+        assert not any(
+            PurePosixPath(*relative.parts[i:]).as_posix() in official_names
+            for i in range(len(relative.parts))
+        ), path
         assert digest(path) not in hashes, path

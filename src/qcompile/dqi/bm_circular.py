@@ -25,14 +25,20 @@ def template_indices(round_number: int, width: int) -> list[int]:
 
 
 def _layout(state: CircularState, syndromes: list[int], r: int) -> tuple[int, list[int]]:
-    if (len(state.sigma) != WIDTH or len(state.template) != WIDTH or not state.sigma[0]
-            or not 1 <= r <= min(len(syndromes), 70)):
+    if (
+        len(state.sigma) != WIDTH
+        or len(state.template) != WIDTH
+        or not state.sigma[0]
+        or not 1 <= r <= min(len(syndromes), 70)
+    ):
         raise ValueError("invalid circular BM state or round")
     active = min(r + 1, WIDTH)
     return active, template_indices(r, WIDTH)[:active]
 
 
-def step_circular(state: CircularState, syndromes: list[int], r: int, field: Any) -> tuple[CircularState, History]:
+def step_circular(
+    state: CircularState, syndromes: list[int], r: int, field: Any
+) -> tuple[CircularState, History]:
     active, indices = _layout(state, syndromes, r)
     delta = discrepancy(list(state.sigma[:active]), syndromes, r - 1, field)
     if not delta:
@@ -54,8 +60,9 @@ def step_circular(state: CircularState, syndromes: list[int], r: int, field: Any
     return CircularState(tuple(sigma), tuple(template), counter), History(replace, 0 if replace else delta)
 
 
-def reverse_circular(state: CircularState, history: History, syndromes: list[int], r: int,
-                     field: Any) -> CircularState:
+def reverse_circular(
+    state: CircularState, history: History, syndromes: list[int], r: int, field: Any
+) -> CircularState:
     active, indices = _layout(state, syndromes, r)
     template = list(state.template)
     sigma = list(state.sigma)
@@ -76,7 +83,8 @@ def reverse_circular(state: CircularState, history: History, syndromes: list[int
         counter = state.counter - 1
     if delta and template[indices[0]]:
         raise UnsupportedRound("nonzero wrapped template on active update")
-    if ((delta != discrepancy(sigma[:active], syndromes, r - 1, field))
-            or history.replace != bool(delta and counter >= 0)):
+    if (delta != discrepancy(sigma[:active], syndromes, r - 1, field)) or history.replace != bool(
+        delta and counter >= 0
+    ):
         raise ValueError("circular BM output does not match its round history")
     return CircularState(tuple(sigma), tuple(template), counter)

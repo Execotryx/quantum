@@ -11,8 +11,9 @@ from .factorization import joint_residual
 Floats = NDArray[np.float64]
 
 
-def smooth_terms(vectors: Floats, weights: Floats, offsets: Floats, h1_base: Floats,
-                 gap_base: float, epsilon: float = 1e-8) -> tuple[Floats, Floats, Floats, Floats]:
+def smooth_terms(
+    vectors: Floats, weights: Floats, offsets: Floats, h1_base: Floats, gap_base: float, epsilon: float = 1e-8
+) -> tuple[Floats, Floats, Floats, Floats]:
     """Return (Lambda, gap) and Jacobians wrt vectors, weights, and offsets.
 
     ``h1_base`` is h1_thc - electrons*S/2 + beta*I; ``gap_base`` is
@@ -34,8 +35,9 @@ def smooth_terms(vectors: Floats, weights: Floats, offsets: Floats, h1_base: Flo
     smooth_b = np.sqrt(w_b * w_b + epsilon * epsilon)
     a = smooth_w.sum(axis=1) + smooth_b
     one_norm = float(smooth_eig.sum())
-    terms = np.array([one_norm + 0.25 * np.sum(a * a),
-                      gap_base + one_norm - eig.sum() + 0.5 * np.sum(offsets * offsets)])
+    terms = np.array(
+        [one_norm + 0.25 * np.sum(a * a), gap_base + one_norm - eig.sum() + 0.5 * np.sum(offsets * offsets)]
+    )
     matrix_grads = np.stack((signed, signed - np.eye(len(eig))))
     grad_x = -matrix_grads[:, None, None, :, :] * offsets[None, :, :, None, None]
     grad_w = np.einsum("trcij,rbi,rbj->trbc", grad_x, u, u, optimize=True)
@@ -48,11 +50,21 @@ def smooth_terms(vectors: Floats, weights: Floats, offsets: Floats, h1_base: Flo
     return terms, grad_v, grad_w, grad_offsets
 
 
-def augmented_objective(target: Floats, vectors: Floats, weights: Floats, offsets: Floats,
-                        h1_base: Floats, gap_base: float, multipliers: Floats, penalty: float,
-                        *, residual_limit: float = 0.019, lambda_floor: float = 49.05,
-                        gap_floor: float = 3.916, epsilon: float = 1e-8
-                        ) -> tuple[float, Floats, Floats, Floats]:
+def augmented_objective(
+    target: Floats,
+    vectors: Floats,
+    weights: Floats,
+    offsets: Floats,
+    h1_base: Floats,
+    gap_base: float,
+    multipliers: Floats,
+    penalty: float,
+    *,
+    residual_limit: float = 0.019,
+    lambda_floor: float = 49.05,
+    gap_floor: float = 3.916,
+    epsilon: float = 1e-8,
+) -> tuple[float, Floats, Floats, Floats]:
     """One smooth augmented-Lagrangian objective with fixed multipliers.
 
     Inequalities are squared residual minus its limit, Lambda floor minus
@@ -75,4 +87,9 @@ def augmented_objective(target: Floats, vectors: Floats, weights: Floats, offset
     grad_v = np.tensordot(term_coefficients, term_v, axes=1) + active[0] * residual_v
     grad_w = np.tensordot(term_coefficients, term_w, axes=1) + active[0] * residual_w
     grad_offsets = np.tensordot(term_coefficients, term_offsets, axes=1)
-    return float(value), np.asarray(grad_v, dtype=np.float64), np.asarray(grad_w, dtype=np.float64), np.asarray(grad_offsets, dtype=np.float64)
+    return (
+        float(value),
+        np.asarray(grad_v, dtype=np.float64),
+        np.asarray(grad_w, dtype=np.float64),
+        np.asarray(grad_offsets, dtype=np.float64),
+    )

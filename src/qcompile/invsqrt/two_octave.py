@@ -22,8 +22,10 @@ def two_octave_table(fmt: DirectFormat) -> tuple[tuple[int, ...], ...]:
             for address in range(segments, 2 * segments):
                 roots = [((address + x) / scale).sqrt() for x in mesh]
                 coefficients = _fit(mesh, roots, 2)
-                words = tuple(round(value * (-scale)**i * (1 << frac))
-                              for i, (value, frac) in enumerate(zip(coefficients, fmt.fractional, strict=True)))
+                words = tuple(
+                    round(value * (-scale) ** i * (1 << frac))
+                    for i, (value, frac) in enumerate(zip(coefficients, fmt.fractional, strict=True))
+                )
                 if any(not 0 <= word < 1 << width for word, width in zip(words, fmt.widths, strict=True)):
                     raise ValueError("two-octave coefficient does not fit")
                 rows.append(words)
@@ -41,8 +43,7 @@ def normalized_indices(fmt: DirectFormat, xs: Words) -> tuple[Words, Words, Word
         raise ValueError("two-octave geometry needs a spare fractional bit")
     upper = (normalized >> (2 * fmt.n_p + 1)) & 1
     segments = 1 << fmt.segment_bits
-    indices = np.where(upper == 0, (normalized >> low) - segments,
-                       normalized >> (low + 1))
+    indices = np.where(upper == 0, (normalized >> low) - segments, normalized >> (low + 1))
     if np.any(indices < 0) or np.any(indices >= 2 * segments):
         raise ValueError("input outside two-octave domain")
     return normalized, left_shift, indices
@@ -71,9 +72,13 @@ def phase64(fmt: DirectFormat, table: tuple[tuple[int, ...], ...], xs: Words) ->
     return (value << left_shift).astype(np.uint64) << np.uint64(64 - fmt.output_fractional)
 
 
-def search_table(fmt: DirectFormat, table: tuple[tuple[int, ...], ...], last: int,
-                 targets: Callable[[Words], tuple[NDArray[np.uint64], NDArray[np.uint64]]],
-                 radius: int = 2) -> tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ...]]:
+def search_table(
+    fmt: DirectFormat,
+    table: tuple[tuple[int, ...], ...],
+    last: int,
+    targets: Callable[[Words], tuple[NDArray[np.uint64], NDArray[np.uint64]]],
+    radius: int = 2,
+) -> tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ...]]:
     if len(table) != 2 * (1 << fmt.segment_bits) or radius < 0 or last < 1:
         raise ValueError("invalid two-octave search domain")
     xs = np.arange(1, last + 1, dtype=np.int64)
@@ -83,7 +88,7 @@ def search_table(fmt: DirectFormat, table: tuple[tuple[int, ...], ...], last: in
     selected = list(table)
     offsets = []
     for segment, row in enumerate(table):
-        group = xs[order[boundaries[segment]:boundaries[segment + 1]]]
+        group = xs[order[boundaries[segment] : boundaries[segment + 1]]]
         if not len(group):
             offsets.append((0, 0, 0))
             continue
@@ -104,8 +109,11 @@ def search_table(fmt: DirectFormat, table: tuple[tuple[int, ...], ...], last: in
             worst = int(np.argmax(used / allowed))
             numerator, denominator = int(used[worst]), int(allowed[worst])
             margin = int(np.min((allowed - used).view(np.int64)))
-            if (best is None or numerator * best[1] < best[0] * denominator
-                    or (numerator * best[1] == best[0] * denominator and margin > best[2])):
+            if (
+                best is None
+                or numerator * best[1] < best[0] * denominator
+                or (numerator * best[1] == best[0] * denominator and margin > best[2])
+            ):
                 best, chosen = (numerator, denominator, margin), delta
         if best is None:
             raise ValueError(f"no valid table candidate at segment {segment}")

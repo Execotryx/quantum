@@ -21,13 +21,18 @@ from qcompile.official import validate_backend
 
 
 @pytest.mark.official
-@pytest.mark.parametrize(("positions", "degree", "mode", "projective"), [
-    (63, 3, "supplied", False), (63, 3, "residue", False), (63, 7, "syndrome", False),
-    pytest.param(4095, 35, "supplied", False, marks=pytest.mark.slow),
-    pytest.param(4095, 35, "residue", False, marks=pytest.mark.slow),
-    pytest.param(4095, 35, "residue", True, marks=pytest.mark.slow),
-    pytest.param(4095, 35, "syndrome", False, marks=pytest.mark.slow),
-])
+@pytest.mark.parametrize(
+    ("positions", "degree", "mode", "projective"),
+    [
+        (63, 3, "supplied", False),
+        (63, 3, "residue", False),
+        (63, 7, "syndrome", False),
+        pytest.param(4095, 35, "supplied", False, marks=pytest.mark.slow),
+        pytest.param(4095, 35, "residue", False, marks=pytest.mark.slow),
+        pytest.param(4095, 35, "residue", True, marks=pytest.mark.slow),
+        pytest.param(4095, 35, "syndrome", False, marks=pytest.mark.slow),
+    ],
+)
 def test_coherent_residue_scan(project_root, monkeypatch, tmp_path, positions, degree, mode, projective):
     backend = project_root / "vendor/backend.json"
     if not sys.platform.startswith("linux") or not backend.is_file():
@@ -41,18 +46,33 @@ def test_coherent_residue_scan(project_root, monkeypatch, tmp_path, positions, d
     subprocess.run([sys.executable, "-B", str(generator), str(tensor)], check=True)
     multiply, tensor_hash = import_module("dqi_quotient").load_field_product(tensor)
     builder = km.CircuitBuilder()
-    names = {"supplied": ("sigma", "omega", "psi"), "residue": ("sigma", "omega"),
-             "syndrome": ("sigma", "S")}[mode]
+    names = {
+        "supplied": ("sigma", "omega", "psi"),
+        "residue": ("sigma", "omega"),
+        "syndrome": ("sigma", "S"),
+    }[mode]
     groups = [[builder.create_quantum_register(12, f"{name}_{i}") for i in range(degree)] for name in names]
     masks = [builder.create_classical_register(12, f"mask_{i}") for i in range(positions)]
     half_chart = tuple(range(degree // 2 - 1, -1, -1))
     if mode == "syndrome":
-        two_bank_syndrome_scan(builder, km.GF2Field(12), groups[0], groups[1], masks, half_chart, multiply=multiply)
+        two_bank_syndrome_scan(
+            builder, km.GF2Field(12), groups[0], groups[1], masks, half_chart, multiply=multiply
+        )
     elif mode == "residue":
-        two_bank_residue_scan(builder, km.GF2Field(12), groups[0], groups[1], masks, half_chart,
-                              multiply=multiply, projective=projective)
+        two_bank_residue_scan(
+            builder,
+            km.GF2Field(12),
+            groups[0],
+            groups[1],
+            masks,
+            half_chart,
+            multiply=multiply,
+            projective=projective,
+        )
     else:
-        prepared_residue_scan(builder, km.GF2Field(12), groups[0], groups[1], groups[2], masks, multiply=multiply)
+        prepared_residue_scan(
+            builder, km.GF2Field(12), groups[0], groups[1], groups[2], masks, multiply=multiply
+        )
     artifact = tmp_path / "prep-scan.kmb"
     builder.finish_circuit().to_file(artifact, format="kmb")
     circuit = km.Circuit.from_file(artifact, format="kmb")
@@ -75,7 +95,11 @@ def test_coherent_residue_scan(project_root, monkeypatch, tmp_path, positions, d
         locator = [field.div(v, locator[-1]) for v in locator]
         if weight < degree:
             locator = [0, *locator]  # The zero root is outside the scan.
-        payload = ("S", syndromes[:degree]) if mode == "syndrome" else ("omega", evaluator(syndromes, locator, field))
+        payload = (
+            ("S", syndromes[:degree])
+            if mode == "syndrome"
+            else ("omega", evaluator(syndromes, locator, field))
+        )
         coefficients_by_register = [("sigma", locator[:-1]), payload]
         if mode != "supplied":
             a, d = locator, [locator[i + 1] if i % 2 == 0 else 0 for i in range(degree)]
@@ -118,14 +142,29 @@ def test_coherent_residue_scan(project_root, monkeypatch, tmp_path, positions, d
     if degree == 35:
         assert charged < {"supplied": 23 * positions, "residue": 280_000, "syndrome": 225_000}[mode]
         assert circuit.num_qubits <= (1_731 if mode == "supplied" else 888)
-    write_json(tmp_path / "composition.json", {
-        "scope": {"supplied": "lower monic locator coefficients and derivative reciprocal supplied",
-                  "residue": "two-bank fixed chart", "syndrome": "two-bank fixed chart with syndrome prefix"}[mode],
-        "circuit_sha256": sha256(artifact), "backend_sha256": sha256(backend), "tensor_sha256": tensor_hash,
-        "positions": positions, "degree": degree, "support_weight_counts": {str(k): v for k, v in weights.items()},
-        "projective": projective,
-        "checked_shots": shots, "half_chart": half_chart if mode != "supplied" else None, "attempts": attempts,
-        "seed": seed, "panel_seed": seed + degree, "qubits": circuit.num_qubits,
-        "toffoli_like": charged, "operations": dict(circuit.operation_statistics()),
-        "phase_restoration_and_cleanup": "pass",
-    })
+    write_json(
+        tmp_path / "composition.json",
+        {
+            "scope": {
+                "supplied": "lower monic locator coefficients and derivative reciprocal supplied",
+                "residue": "two-bank fixed chart",
+                "syndrome": "two-bank fixed chart with syndrome prefix",
+            }[mode],
+            "circuit_sha256": sha256(artifact),
+            "backend_sha256": sha256(backend),
+            "tensor_sha256": tensor_hash,
+            "positions": positions,
+            "degree": degree,
+            "support_weight_counts": {str(k): v for k, v in weights.items()},
+            "projective": projective,
+            "checked_shots": shots,
+            "half_chart": half_chart if mode != "supplied" else None,
+            "attempts": attempts,
+            "seed": seed,
+            "panel_seed": seed + degree,
+            "qubits": circuit.num_qubits,
+            "toffoli_like": charged,
+            "operations": dict(circuit.operation_statistics()),
+            "phase_restoration_and_cleanup": "pass",
+        },
+    )

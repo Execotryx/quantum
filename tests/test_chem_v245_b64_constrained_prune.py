@@ -14,15 +14,17 @@ def test_sibling_compensation_preserves_contraction_and_predicts_objective() -> 
     initial = factor_rows(features, weights)
     error = initial.T @ initial - target
     change = np.outer(weights[0] @ offsets[0], offsets[1] / (offsets[1] @ offsets[1]))
-    losses, _, _ = compensated_loss(error, basis, weights[0], change,
-                                     weights[0].T @ basis, weights[1].T @ basis)
+    losses, _, _ = compensated_loss(
+        error, basis, weights[0], change, weights[0].T @ basis, weights[1].T @ basis
+    )
     for row in range(len(basis)):
         updated = weights.copy()
         updated[0, row] = 0.0
         updated[1, row] += change[row]
-        np.testing.assert_allclose(np.einsum("rbc,rc->b", updated, offsets),
-                                   np.einsum("rbc,rc->b", weights, offsets), atol=1e-14)
-        actual = direct_residual(target, factor_rows(features, updated))**2
+        np.testing.assert_allclose(
+            np.einsum("rbc,rc->b", updated, offsets), np.einsum("rbc,rc->b", weights, offsets), atol=1e-14
+        )
+        actual = direct_residual(target, factor_rows(features, updated)) ** 2
         np.testing.assert_allclose(actual - np.vdot(error, error), losses[row], atol=1e-10)
 
 

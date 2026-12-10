@@ -81,7 +81,7 @@ def xor_invalid_rational(builder, reference, quotient, banks, geometry, invalid)
             residue.insert(0, last)
 
     def multiply(reverse=False):
-        for coefficient in d[:limit + 1] if reverse else reversed(d[:limit + 1]):
+        for coefficient in d[: limit + 1] if reverse else reversed(d[: limit + 1]):
             if not reverse:
                 rotate()
             for source, word in zip(quotient[:-2], residue, strict=True):
@@ -100,15 +100,15 @@ def xor_invalid_rational(builder, reference, quotient, banks, geometry, invalid)
 
     multiply()
     add_low_and_numerator()
-    checks = residue + low + n[limit:] + d[limit + 1:]
+    checks = residue + low + n[limit:] + d[limit + 1 :]
     within_bounds = zero_words(builder, reference, checks)
-    zero_denominator = zero_words(builder, reference, d[:limit + 1])
+    zero_denominator = zero_words(builder, reference, d[: limit + 1])
     builder.x(zero_denominator)
     builder.x(invalid)
     builder.ccx(within_bounds, zero_denominator, invalid)
     builder.x(zero_denominator)
 
-    zero_words(builder, reference, d[:limit + 1], zero_denominator)
+    zero_words(builder, reference, d[: limit + 1], zero_denominator)
     zero_words(builder, reference, checks, within_bounds)
     add_low_and_numerator()
     multiply(reverse=True)
