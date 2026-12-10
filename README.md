@@ -540,6 +540,14 @@ chemistry product-sharing strategy has a **3,867** gate floor per pass against
 the shipped **3,223**.
 [Nonlinear recovery and alternate component screens](docs/degree35-nonlinear-cut-and-folded-dqi-10-12-2026-08-00-30.md)
 
+The Q36 sign-frame audit found **100** matched add/subtract-style windows
+covering **747** mean charged gates. Replacing their positive excess over a
+plain-adder proxy could account for only **27** mean gates, below the **85.63**
+minimum needed at ideal phase margin. The Q36 member published by
+**Ertuğrul Özer** carries work from **maoxin123**, **Elias T.-H. Shieh**,
+**goodpjw2008**, and **Aaron Flouro**, including Flouro's return-phase fold.
+[Research and native Q36 audit](docs/degree35-q36-creative-review-10-12-2026-08-12-00.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

@@ -1,5 +1,8 @@
 # Project instructions
 
+- Use native sign-complement windows as accounting boundaries only. Before
+  pricing an adder substitution, confirm the operation, data owners and
+  measurement repayment inside each matched window.
 - Derive the full-domain quadratic relation space by replaying the sample
   basis on every legal input before pricing an omitted wire. Joint recovery
   requires both target bits to be recoverable from the same remaining wires.

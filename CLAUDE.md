@@ -1,5 +1,8 @@
 # Project guidance
 
+Price Q36 sign-complement windows with the exact guard counter. Bind the
+arithmetic interface and measurement repayment before claiming a row splice.
+
 Replay the sampled basis of quadratic wire relations over the entire legal
 domain before using a decoder at a Q36 cut. Check joint recovery before
 pricing two omitted wires.

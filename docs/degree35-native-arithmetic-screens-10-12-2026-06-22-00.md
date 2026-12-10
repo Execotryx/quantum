@@ -49,13 +49,14 @@ windows. [Cube and quotient experiments](https://github.com/jday96314/QuantumAI-
 
 ## Fine-rotation count in the public Q36 inverse square root
 
-The v245 catalog supplies **Ertuğrul Özer**'s original `19ac00a3612d`
+The v245 catalog supplies `19ac00a3612d` as published by **Ertuğrul Özer**
 and **Márcio Santos**'s retuned `1e3077c34b08`. Their native text differs
 at **29** rotation angles. Both have **33** unconditional fine rotations,
 five Clifford powers and eight T-like powers. The value operations,
 wire targets and guards are identical.
 [Pinned circuit catalog](https://www.kaggle.com/datasets/manwithacat/vqcc-apache-public-circuits/versions/245)
 · [Original publication](https://www.kaggle.com/code/ozertuu/google-quantum-ai-vqcc-33-62172-sota-apex)
+· [Q36 lineage and sign-frame audit](degree35-q36-creative-review-10-12-2026-08-12-00.md)
 
 The exact verifier target intervals for all **3,133,452** legal inputs
 are pairwise disjoint modulo one turn. Their smallest consecutive gap
