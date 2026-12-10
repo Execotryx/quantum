@@ -665,6 +665,15 @@ reduced the scoped six-cache loader bound to **1,300 gates per pass**. The
 measured companion costs allow **1,250**, leaving that model 50 gates per
 pass above budget. [ANGLE implementation and evidence](docs/angle-research/angle-openspec-implementation-10-12-2026-14-58-30.md)
 
+The post-implementation review has a new [ANGLE implementation plan and Codex
+handoff](docs/angle-research/post-review-implementation-plan-10-12-2026.md).
+It covers semantic evidence repairs, factor-aware recovery and common wire maps,
+the selected 560-charge encoding, explicit eight-cache ownership, and complete
+native/portfolio gates. The [OpenSpec change](openspec/changes/implement-angle-post-review-findings/proposal.md)
+keeps conditional lower bounds separate from emitted candidates; its tasks are
+open. The [final report and audit inputs](docs/evidence/angle-post-review-20261210/README.md)
+are retained for implementation.
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

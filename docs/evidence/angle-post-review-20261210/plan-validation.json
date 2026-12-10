@@ -1,0 +1,233 @@
+{
+  "schema": "angle-post-review-plan-validation-v1",
+  "artifact_kind": "planning_validation_not_implementation_or_native_evidence",
+  "date": "2026-12-10",
+  "timezone": "Asia/Almaty",
+  "branch": "codex/angle-research-foundation",
+  "base_commit": "7036b8fb57c495807b6c766a41fb0a8f03201a38",
+  "openspec": {
+    "version": "2.3.0",
+    "command": "openspec validate implement-angle-post-review-findings --strict --json --no-interactive",
+    "exit_code": 0,
+    "result": {
+      "items": [
+        {
+          "id": "implement-angle-post-review-findings",
+          "type": "change",
+          "valid": true,
+          "issues": [],
+          "durationMs": 44
+        }
+      ],
+      "summary": {
+        "totals": {
+          "items": 1,
+          "passed": 1,
+          "failed": 0
+        },
+        "byType": {
+          "change": {
+            "items": 1,
+            "passed": 1,
+            "failed": 0
+          }
+        }
+      },
+      "version": "1.0"
+    }
+  },
+  "coverage": {
+    "implementation_tasks": 67,
+    "checked_tasks": 0,
+    "capabilities": 6,
+    "requirements": 25,
+    "scenarios": 43,
+    "investigator_updates": 9
+  },
+  "input_identities": [
+    {
+      "path": "docs/evidence/angle-post-review-20261210/final-synthesis.md",
+      "sha256": "7ee35254256228a130c85c98b4484b83fb5964a2d3d5d5d67673fba4857c5283",
+      "matches": true
+    },
+    {
+      "path": "docs/evidence/angle-post-review-20261210/research-audit.zip",
+      "sha256": "19a8e6470e68fa260fbeb03e6d7d98ec392ff8932803e1a5ed9a10a5fac29541",
+      "matches": true
+    },
+    {
+      "path": "docs/evidence/angle-post-review-20261210/research-audit.manifest.json",
+      "sha256": "57c05d2f7dc882741b077c90147eb0b1bd1f344b38ad125f34a1557a33fe0930",
+      "matches": true
+    }
+  ],
+  "audit_check": {
+    "zip_crc": "pass",
+    "payload_hashes_verified": 176,
+    "zip_entries": 177,
+    "when": "initial planning validation; archive hash unchanged in final validation"
+  },
+  "relative_links": [
+    {
+      "file": "openspec/changes/implement-angle-post-review-findings/design.md",
+      "target": "../../../docs/evidence/angle-post-review-20261210/final-synthesis.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/implement-angle-post-review-findings/design.md",
+      "target": "../../../docs/evidence/angle-post-review-20261210/review-inputs.json",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/implement-angle-post-review-findings/design.md",
+      "target": "../../../docs/evidence/angle-post-review-20261210/README.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/implement-angle-post-review-findings/proposal.md",
+      "target": "design.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/implement-angle-post-review-findings/proposal.md",
+      "target": "tasks.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/implement-angle-post-review-findings/proposal.md",
+      "target": "../../../docs/angle-research/post-review-implementation-plan-10-12-2026.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/implement-angle-post-review-findings/tasks.md",
+      "target": "design.md",
+      "exists": true
+    },
+    {
+      "file": "docs/angle-research/post-review-implementation-plan-10-12-2026.md",
+      "target": "../../openspec/changes/implement-angle-post-review-findings/proposal.md",
+      "exists": true
+    },
+    {
+      "file": "docs/angle-research/post-review-implementation-plan-10-12-2026.md",
+      "target": "../../openspec/changes/implement-angle-post-review-findings/design.md",
+      "exists": true
+    },
+    {
+      "file": "docs/angle-research/post-review-implementation-plan-10-12-2026.md",
+      "target": "../../openspec/changes/implement-angle-post-review-findings/tasks.md",
+      "exists": true
+    },
+    {
+      "file": "docs/angle-research/post-review-implementation-plan-10-12-2026.md",
+      "target": "../evidence/angle-post-review-20261210/final-synthesis.md",
+      "exists": true
+    },
+    {
+      "file": "docs/angle-research/post-review-implementation-plan-10-12-2026.md",
+      "target": "../evidence/angle-post-review-20261210/README.md",
+      "exists": true
+    },
+    {
+      "file": "docs/angle-research/post-review-implementation-plan-10-12-2026.md",
+      "target": "../evidence/angle-post-review-20261210/review-inputs.json",
+      "exists": true
+    },
+    {
+      "file": "docs/evidence/angle-post-review-20261210/README.md",
+      "target": "final-synthesis.md",
+      "exists": true
+    },
+    {
+      "file": "docs/evidence/angle-post-review-20261210/README.md",
+      "target": "review-inputs.json",
+      "exists": true
+    },
+    {
+      "file": "docs/evidence/angle-post-review-20261210/README.md",
+      "target": "research-audit.zip",
+      "exists": true
+    },
+    {
+      "file": "docs/evidence/angle-post-review-20261210/README.md",
+      "target": "research-audit.manifest.json",
+      "exists": true
+    }
+  ],
+  "editorial_review": {
+    "evidence_provenance_qualification": "passed; script-entry command and spacing corrected",
+    "recovery_compilation_composition": "passed; intermediate packet boundaries distinguished from final zero return"
+  },
+  "files": [
+    {
+      "path": "openspec/changes/implement-angle-post-review-findings/design.md",
+      "bytes": 35393,
+      "sha256": "5684e379935c05c51f5d42deb5379efd41a938edbaff8695e0a2fea0829f59b9"
+    },
+    {
+      "path": "openspec/changes/implement-angle-post-review-findings/proposal.md",
+      "bytes": 4374,
+      "sha256": "68e6e9606d2da8acd20b651e91ba117918f4d701183b023fdd13100f3958bf96"
+    },
+    {
+      "path": "openspec/changes/implement-angle-post-review-findings/specs/angle-common-recovery-map/spec.md",
+      "bytes": 3000,
+      "sha256": "3668b2ac63e6af77c2f3e1d3c3a5f31d0f95359e980c7cb0a8257fc34eca7495"
+    },
+    {
+      "path": "openspec/changes/implement-angle-post-review-findings/specs/angle-eight-cache-composition/spec.md",
+      "bytes": 3481,
+      "sha256": "1a823a3297b9d6aabcb6b9e5a8eb6bac2d550978d6ac546cc8001370eaef272a"
+    },
+    {
+      "path": "openspec/changes/implement-angle-post-review-findings/specs/angle-factored-recovery-search/spec.md",
+      "bytes": 3995,
+      "sha256": "e1ac14df3c59488e3f702e1f9ef486088df6be1df3dc61c8a72853896b0aa316"
+    },
+    {
+      "path": "openspec/changes/implement-angle-post-review-findings/specs/angle-post-review-admission/spec.md",
+      "bytes": 3812,
+      "sha256": "4cae0c5c817f59ada2d5f77634daea1ab4ea9a33c3c2a7b8caae1d66ccf9dd97"
+    },
+    {
+      "path": "openspec/changes/implement-angle-post-review-findings/specs/angle-post-review-provenance/spec.md",
+      "bytes": 2986,
+      "sha256": "0b5b50ba6e913970391fbd58cdddb2bb02683e99cb708d06118dbd2b4f8ad06a"
+    },
+    {
+      "path": "openspec/changes/implement-angle-post-review-findings/specs/angle-post-review-qualification/spec.md",
+      "bytes": 3415,
+      "sha256": "d9a3c056a07d0c9a588fff8eb7a7b8ab97615c272b5b443e2bcaf8a8efe52a02"
+    },
+    {
+      "path": "openspec/changes/implement-angle-post-review-findings/tasks.md",
+      "bytes": 16226,
+      "sha256": "5334abe2d4625eb95aaffaa20920dd9151adaa8ba5a5f879bd3c984cb0385827"
+    },
+    {
+      "path": "docs/angle-research/post-review-implementation-plan-10-12-2026.md",
+      "bytes": 9546,
+      "sha256": "58bb882af3a4fbb2b5c5a4fda85628fbdb332a7ae302b8c2cb5d0f2593d2c995"
+    },
+    {
+      "path": "docs/evidence/angle-post-review-20261210/README.md",
+      "bytes": 4841,
+      "sha256": "445e63860fc34a7641116de6989a2abc07cbf68ee767bc836ec6ac6498350f28"
+    },
+    {
+      "path": "docs/evidence/angle-post-review-20261210/review-inputs.json",
+      "bytes": 12451,
+      "sha256": "ab2a316232d460aacc080664a7e1281aa92ff7f4c71baed5413d36374fb66b51"
+    }
+  ],
+  "changed_python_modules": [],
+  "scientific_tests_executed_for_plan": false,
+  "native_runs_executed_for_plan": false,
+  "implementation_tasks_executed": false,
+  "report_rendering_check": {
+    "original_report_sha256": "272b4e3eb096d22cbe045fdbf22de00c7db8d3c01b2a429486397f4d83aa117c",
+    "repository_report_sha256": "7ee35254256228a130c85c98b4484b83fb5964a2d3d5d5d67673fba4857c5283",
+    "exact_declared_formatting_transform": "pass",
+    "original_bytes_preserved_in_archive": true
+  }
+}
