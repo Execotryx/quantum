@@ -396,6 +396,190 @@ def verify_execution(
     return plan
 
 
+FOLLOWUP_REVIEWED = "03de09aed31f3dd36a59a452f921d82a1eafb1b1"
+FOLLOWUP_REVIEW = Path("docs/evidence/angle-writer-followup-review-20261211")
+FOLLOWUP_INPUT_SHA = "51fc36c0dd9b81a325e2c26f02761138d91ae65280621320a925c983116cc42a"
+FOLLOWUP_CAMPAIGN = Path("docs/evidence/angle-writer-block-20261211/campaign.zip")
+FOLLOWUP_MANIFEST_SHA = "89f6ad7b4e5865257e157e7c8d0b8f74e68ee847f837c98c86394a4f55e4e274"
+FOLLOWUP_SCHEMA = "angle-writer-followup-execution-v1"
+FOLLOWUP_LIMITS = {
+    key: LIMITS[key]
+    for key in (
+        "workers",
+        "seconds_per_member",
+        "campaign_wall_seconds",
+        "worker_memory_bytes",
+        "retained_output_bytes",
+        "reserved_finalization_bytes",
+    )
+} | {"attempts_per_member": 256}
+FOLLOWUP_OUTCOMES = (
+    "engineering_done",
+    "portable_functional",
+    "cost_response",
+    "recovered_coordinate_advantage",
+    "strongest_control_improvement",
+    "budget_admitted",
+    "native_verified",
+    "source_qualified",
+    "release_verified",
+)
+
+
+def _verified_payloads(
+    source: Path,
+    entries: dict[str, dict],
+    embedded: tuple[str, bytes] | None = None,
+) -> None:
+    expected = set(entries)
+    if embedded is not None:
+        expected.add(embedded[0])
+    check_input_paths(source.parent, {name: row["sha256"] for name, row in entries.items()})
+    with ZipFile(source) as archive:
+        members = archive.infolist()
+        if len(members) != len(expected) or {member.filename for member in members} != expected:
+            raise ValueError(f"Payload inventory differs from manifest: {source.name}")
+        for member in members:
+            mode = stat.S_IFMT(member.external_attr >> 16)
+            if member.is_dir() or mode not in (0, stat.S_IFREG) or member.flag_bits & 1:
+                raise ValueError(f"Archive payload must be an unencrypted regular file: {member.filename}")
+            if embedded is not None and member.filename == embedded[0]:
+                if member.file_size != len(embedded[1]) or archive.read(member) != embedded[1]:
+                    raise ValueError(f"Embedded manifest differs: {source.name}")
+                continue
+            row = entries[member.filename]
+            if (
+                member.file_size != row["bytes"]
+                or sha_bytes(archive.read(member)).hexdigest() != row["sha256"]
+            ):
+                raise ValueError(f"Payload bytes differ: {member.filename}")
+
+
+def verified_followup_inputs(root: Path) -> dict:
+    """Verify both review ZIPs, original readable copies, and the complete primary campaign."""
+    directory = root / FOLLOWUP_REVIEW
+    plan = trusted_registration(directory / "review-inputs.json", FOLLOWUP_INPUT_SHA)
+    if plan["reviewed_commit"] != FOLLOWUP_REVIEWED:
+        raise ValueError("Unexpected follow-up review provenance")
+    rows = [*plan["readable_copies"], *plan["archives"]]
+    pinned_inputs(directory, {row["path"]: row["sha256"] for row in rows})
+    for row in rows:
+        if (directory / row["path"]).stat().st_size != row["bytes"]:
+            raise ValueError(f"Unexpected follow-up input length: {row['path']}")
+
+    payloads: dict[str, str] = {}
+    source_digests: dict[str, str] = {}
+    for row in plan["archives"]:
+        manifest_bytes = (directory / row["manifest"]).read_bytes()
+        manifest = json.loads(manifest_bytes, object_pairs_hook=unique_object)
+        entries = {row["prefix"] + item["path"]: item for item in manifest["files"]}
+        if (
+            manifest["repository_head"] != FOLLOWUP_REVIEWED
+            or manifest["payload_count"] != row["payload_files"]
+            or len(entries) != len(manifest["files"])
+            or len(entries) != row["payload_files"]
+            or set(entries) & set(payloads)
+        ):
+            raise ValueError("Unexpected follow-up audit manifest inventory")
+        name = row["prefix"] + row["internal_manifest"]
+        _verified_payloads(directory / row["path"], entries, (name, manifest_bytes))
+        payloads.update({name: item["sha256"] for name, item in entries.items()})
+        source_digests[name] = sha_bytes(manifest_bytes).hexdigest()
+
+    sources = payloads | source_digests
+    for row in plan["readable_copies"]:
+        # The independent plan review is shipped and pinned separately from the scientific payloads.
+        if row["transformation"] == "none; exact source bytes" and row["path"] != "astra-plan-review.md":
+            name = row["source_relative_path"]
+            if sources.get(name) != row["sha256"]:
+                raise ValueError(f"Readable review copy differs from its source: {row['path']}")
+
+    primary = plan["primary_inputs"][0]
+    if primary["path"] != FOLLOWUP_CAMPAIGN.as_posix() or primary["repository_commit"] != FOLLOWUP_REVIEWED:
+        raise ValueError("Unexpected follow-up campaign provenance")
+    pinned_inputs(root, {primary["path"]: primary["sha256"]})
+    campaign_manifest = trusted_registration(
+        root / FOLLOWUP_CAMPAIGN.with_name("campaign-manifest.json"),
+        FOLLOWUP_MANIFEST_SHA,
+    )
+    _verified_payloads(root / FOLLOWUP_CAMPAIGN, campaign_manifest)
+    return {
+        "schema": "angle-writer-followup-intake-v1",
+        "reviewed_commit": FOLLOWUP_REVIEWED,
+        "intake_sha256": FOLLOWUP_INPUT_SHA,
+        "campaign": {
+            "path": primary["path"],
+            "sha256": primary["sha256"],
+            "manifest_sha256": FOLLOWUP_MANIFEST_SHA,
+            "verified_payloads": len(campaign_manifest),
+        },
+        "payloads": payloads,
+        "numerical_contracts": plan["numerical_contracts"],
+        "held_allowance": plan["held_combined_allowance_exact"],
+    }
+
+
+def extract_followup_fixtures(root: Path, destination: Path, members: tuple[str, ...]) -> dict[str, str]:
+    """Extract explicitly selected, verified payloads without replacing existing bytes."""
+    intake = verified_followup_inputs(root)
+    pins = {name: intake["payloads"][name] for name in members}
+    if len(pins) != len(members):
+        raise ValueError("Duplicate requested follow-up fixtures")
+    check_input_paths(destination, pins)
+    directory = root / FOLLOWUP_REVIEW
+    plan = trusted_registration(directory / "review-inputs.json", FOLLOWUP_INPUT_SHA)
+    for row in plan["archives"]:
+        with ZipFile(directory / row["path"]) as archive:
+            for name in (name for name in pins if name.startswith(row["prefix"])):
+                data = archive.read(name)
+                if sha_bytes(data).hexdigest() != pins[name]:
+                    raise ValueError(f"Follow-up fixture changed during extraction: {name}")
+                path = destination / name
+                if not path.exists():
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    with path.open("xb") as stream:
+                        stream.write(data)
+    pinned_inputs(destination, pins)
+    return pins
+
+
+def freeze_followup(root: Path, fixture_root: Path, asset_root: Path) -> dict:
+    """Bind the actual working source closure and assets to a finite reproduction."""
+    intake = verified_followup_inputs(root)
+    if revision(root, "merge-base", FOLLOWUP_REVIEWED, "HEAD") != FOLLOWUP_REVIEWED:
+        raise ValueError("Follow-up execution does not descend from the reviewed implementation")
+    sources = source_closure(root)
+    return {
+        "schema": FOLLOWUP_SCHEMA,
+        "review": intake,
+        "source": {
+            "head": revision(root, "rev-parse", "HEAD"),
+            "working_tree": revision(root, "status", "--short"),
+            "files": sources,
+            "closure_sha256": identity(sources),
+        },
+        "parent_inputs": _parent_inputs(root),
+        "predecessor_fixtures": audit_intake(root, fixture_root, verify_only=True),
+        **_inventory(root, asset_root, fixture_root),
+        "held_budget": _held_budget(root, intake["held_allowance"]),
+        "limits": FOLLOWUP_LIMITS,
+        "policy": "finite frozen attribution, dictionary and structural certificates",
+        "environment": {"system": platform.system(), "python": platform.python_version()},
+        "outcomes": dict.fromkeys(FOLLOWUP_OUTCOMES, False),
+    }
+
+
+def verify_followup(root: Path, path: Path, digest: str, fixture_root: Path, asset_root: Path) -> dict:
+    registered = trusted_registration(path, digest)
+    replay = freeze_followup(root, fixture_root, asset_root)
+    if registered != replay:
+        changed = sorted(
+            key for key in registered.keys() | replay.keys() if registered.get(key) != replay.get(key)
+        )
+        raise ValueError(f"Follow-up execution inputs changed: {', '.join(changed)}")
+    return registered
+
+
 class CampaignOutput:
     """The one retained-output allowance shared by all campaign lanes and slots."""
 
