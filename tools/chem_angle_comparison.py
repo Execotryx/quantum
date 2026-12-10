@@ -407,7 +407,10 @@ class PilotSession:
                 selected[index]["charge"] if index in selected else None for index in reversed(range(5))
             ],
             "competitive": complete and charge < CONTROL_CHARGE,
-            "budget_admitted": complete and charge <= allowance,
+            "cost_within_allowance": complete and charge <= allowance,
+            "budget_admitted": complete
+            and charge <= allowance
+            and all(report["phase_proved"] for report in selected.values()),
         }
         if complete:
             self._screens[lane] = result
