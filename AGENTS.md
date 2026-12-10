@@ -508,3 +508,6 @@
   coordinate to the original cuts. Transport the `b535` diagonal phase
   before losing the second measured bit and keep the `b536` repayment
   until the original omitted value is available.
+- At a Q35 return cut, validate any fitted phase polynomial over the
+  complete registered domain and keep later classical readers intact.
+  An affine ANGLE address fold binds its exact row order and legal range.

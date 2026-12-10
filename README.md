@@ -596,6 +596,17 @@ compared with **3,223** in the verified v245 loader. The 64-projector
 price is a projection pending a decoded fit and a native loader.
 [Constrained pruning and resource comparison](docs/degree35-b64-constrained-pruning-10-12-2026-09-35-48.md)
 
+Both tested 35-wire encodings retain the two measurement phases, but every
+tested cubic repayment fails. A separate 35-wire circuit preserves all
+three resets at **42 extra gates**, and a native suffix slice adds **one
+mean gate** with `q22` omitted. In chemistry, the best new 125-projector
+refit reaches **0.02028692 Ha** two-body error against the **0.020 Ha**
+limit. Exact affine address folding leaves at least **285** shared B126
+row pairs unmatched, and exact six-bit Givens encoding cannot preserve
+the measured projectors. These results narrow the return and loader
+designs that can reach the combined budget.
+[Guard, loader and constrained refit comparisons](docs/degree35-guard-and-angle-layout-10-12-2026-09-53-57.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

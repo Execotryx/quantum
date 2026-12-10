@@ -1,0 +1,100 @@
+{
+  "input_sha256": "d4c7ca106618eadd314e0a3eb6718b9bb1912ce75ed74e5c51e819752c8619d9",
+  "driver_sha256": "2907e5453215c9965963bae4e8e96424f0ce5675a934d70693b3d68bf526328c",
+  "output_sha256": "81807d52234b310c26496d70ec77cfae1dac927234b675bc3084d2b1d431d45e",
+  "initial": {
+    "error_1": 0.019999990000000533,
+    "error_2": 0.020314134390771017,
+    "Lambda": 290.2001870680733,
+    "E_SOS": -22144.188248005,
+    "E_gap": 3.914898005001305,
+    "lambda_eff": 47.50665048620086,
+    "gap_in_domain": true
+  },
+  "final": {
+    "error_1": 0.019993823697433844,
+    "error_2": 0.020308000189931633,
+    "Lambda": 290.20080045212546,
+    "E_SOS": -22144.18886138905,
+    "E_gap": 3.9155113890519715,
+    "lambda_eff": 47.51039727393148,
+    "gap_in_domain": true
+  },
+  "passes_accuracy": false,
+  "trace": [
+    {
+      "sweep": 1,
+      "group": 6,
+      "row": 96,
+      "compensated": false,
+      "changed_angle_words": 61,
+      "error_2": 0.020313459206167995,
+      "error_1": 0.019999000721203395,
+      "gap": 3.9150031648920276,
+      "lambda_eff": 47.50729286403338
+    },
+    {
+      "sweep": 2,
+      "group": 8,
+      "row": 111,
+      "compensated": false,
+      "changed_angle_words": 67,
+      "error_2": 0.02031210517697251,
+      "error_1": 0.019999701432381257,
+      "gap": 3.9149901757429006,
+      "lambda_eff": 47.507213519206346
+    },
+    {
+      "sweep": 3,
+      "group": 16,
+      "row": 43,
+      "compensated": false,
+      "changed_angle_words": 65,
+      "error_2": 0.020311419318580767,
+      "error_1": 0.019995140101305195,
+      "gap": 3.915066365257303,
+      "lambda_eff": 47.50767892459045
+    },
+    {
+      "sweep": 4,
+      "group": 4,
+      "row": 119,
+      "compensated": false,
+      "changed_angle_words": 60,
+      "error_2": 0.020310178743790094,
+      "error_1": 0.0199956552154914,
+      "gap": 3.9151426452754094,
+      "lambda_eff": 47.508144878373514
+    },
+    {
+      "sweep": 5,
+      "group": 17,
+      "row": 3,
+      "compensated": false,
+      "changed_angle_words": 68,
+      "error_2": 0.020309067699961,
+      "error_1": 0.019999819761652868,
+      "gap": 3.915223617456263,
+      "lambda_eff": 47.5086394891999
+    },
+    {
+      "sweep": 6,
+      "group": 4,
+      "row": 67,
+      "compensated": false,
+      "changed_angle_words": 66,
+      "error_2": 0.02030800018993161,
+      "error_1": 0.019993823697433754,
+      "gap": 3.9155113890519715,
+      "lambda_eff": 47.51039727393148
+    }
+  ],
+  "counts": {
+    "source_rows": 378,
+    "exact_tested": 2894,
+    "compensated_better": 0,
+    "free_better": 32
+  },
+  "elapsed_seconds": 34.97236994999912,
+  "scope": "B125 physical decoded two-body angular moves. Per sweep up to 64 gradient-ranked rows; +/-1 words and seven geodesic proposals. Up to eight lower-bound-ranked trials exact per row and transfer type. Sibling transfer fixes one-body contribution when used, otherwise exact rematched error and gap tested. Lambda cap 47.92. No loader or archive."
+}
