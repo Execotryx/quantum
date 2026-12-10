@@ -1,5 +1,8 @@
 # Project instructions
 
+- Derive the full-domain quadratic relation space by replaying the sample
+  basis on every legal input before pricing an omitted wire. Joint recovery
+  requires both target bits to be recoverable from the same remaining wires.
 - Keep the v2 score-35 development registration pinned separately from v1.
   Derive prices from the bound receipts and distinguish portable budget replay
   from native asset checks and paired release verification.

@@ -1,0 +1,63 @@
+{
+  "affine_rank_including_constant": 37,
+  "full_domain_joint_two_wire_pairs": [],
+  "full_domain_quadratic_nullity": 4,
+  "full_domain_recovery_relations": [
+    {
+      "minimum_products": 1,
+      "relation": "0x8800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000",
+      "wire": "q22"
+    }
+  ],
+  "joint_two_wire_pairs": [],
+  "nonzero_relations_checked": 15,
+  "quadratic_column_rank": 663,
+  "quadratic_nullity": 4,
+  "recovery_relations": [
+    {
+      "full_domain_failures": 0,
+      "relation": "0x8800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000",
+      "sample_minimum_products": 1,
+      "wire": "q22"
+    }
+  ],
+  "registration_sha256": "a3feeaa5edf640d0379a61bd97d29cab859dbfb7a73668672f69c420ccefa218",
+  "wires": [
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "q8",
+    "q9",
+    "q10",
+    "q11",
+    "q12",
+    "q13",
+    "q14",
+    "q15",
+    "q16",
+    "q17",
+    "q18",
+    "q19",
+    "q20",
+    "q21",
+    "q22",
+    "q23",
+    "q24",
+    "q25",
+    "q26",
+    "q27",
+    "q28",
+    "q29",
+    "q30",
+    "q31",
+    "q32",
+    "q33",
+    "q34",
+    "q35"
+  ]
+}

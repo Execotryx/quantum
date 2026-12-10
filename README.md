@@ -532,6 +532,14 @@ chemistry and public Q36 price. Its 96-draw expected DQI cost is **305.794B**,
 compared with a **270.514B** allowance at those companion prices.
 [Reproducible frontier and endpoint screens](docs/degree35-evidence-frontier-v2-10-12-2026-07-44-00.md)
 
+A full-domain Q36 wire-recovery screen found a one-product decoder for
+`q22` in the prefix and two-product decoders for `q18` and `q19` individually
+at the last rotation. No single wire can be omitted at both cuts using a
+quadratic decoder. Cloud Shell reproduced both receipts. A separate v245
+chemistry product-sharing strategy has a **3,867** gate floor per pass against
+the shipped **3,223**.
+[Nonlinear recovery and alternate component screens](docs/degree35-nonlinear-cut-and-folded-dqi-10-12-2026-08-00-30.md)
+
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
 The v8.0 archive scored **2.6228156034** in both the full metric and fresh

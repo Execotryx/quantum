@@ -1,0 +1,11 @@
+{
+  "assembly_sha256": "d2b2322d6499ba2ff77d94581c5336a66f946eda66e65ba73c87436b42d449af",
+  "driver_sha256": "3472f1f12ef6fc14c4a09def116b245f8289bd9928f48aa3ae46c455f716aeef",
+  "legal_inputs": 3133452,
+  "max_nullity": 18,
+  "native_line": 11643,
+  "sample_inputs": 8240,
+  "scope": "all HMR outcomes zero",
+  "seed": 35882,
+  "simulator_sha256": "4ab84ece02dd83ae4fa19054e5506f81924b47f5abee55f58d5de51528d8bb1c"
+}

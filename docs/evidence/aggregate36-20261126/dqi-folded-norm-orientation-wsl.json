@@ -1,0 +1,62 @@
+{
+  "admission": "Show a coherent chart for both orientations and double occupancy with independent masks and exact inverse. Then show folded state prep, algebraic handoff, phase cleanup and restoration within Q900 and the 5051 remaining charge under this 35-point norm program. Independently identify actual Tony replaced instructions before transferring any projection. No candidate emission.",
+  "affine_ladder_model": {
+    "assumptions": "One 11-AND group zero flag plus CZ(p0,flag) and CCZ(flag,j,p0 XOR p1); p0,p1 are the original independently masked K parities. The orientations j, singleton, eligibility, and controller ports are free in the gross estimate. Two 1470 scheduled norm convolutions are a projection for a separate-output tensor construction, not a universal lower bound. Original zero masks and gauge exceptions can shrink the attainable gross.",
+    "development_gate_gap_assumed": 12479,
+    "direct_cost_per_doubleton": 22,
+    "doubletons": 2047,
+    "field_nonzero_points": 4095,
+    "gross_ceiling_on_this_schedule": 20470,
+    "norm_out_of_place_gates_per_direction_35_evaluations_times_rank42": 1470,
+    "optimistic_folded_single_root_cost": 12,
+    "remaining_extra_cost_under_two_norm_convolutions_and_12479_gap": 5051,
+    "singleton": 1
+  },
+  "classification": "Finite field identities and architecture-specific development budget; no emitted candidate or official verifier.",
+  "collision": {
+    "distribution": "uniform weight-35 support on the 4095 nonzero coordinates only",
+    "no_collision_fraction_formula": "(C(2047,35)*2^35 + C(2047,34)*2^34) / C(4095,35)",
+    "probability_at_least_one": 0.1362737136890736
+  },
+  "comparators": "Tony ships pinned native phase fragments. The 11-gate nonzero cell and 32-way Clifford additive FFT are the related Syed source comparator. No byte attribution of that cell or prospective savings to the complete Tony member.",
+  "driver_sha256": "b39ad991ab5cd73adf8d35143f406107937d10596a508e7b14dfd57db61747a6",
+  "fft32_empty_flag": "For k<=35 arbitrary distinct points a monic degree-35 polynomial can assign any k values by Vandermonde interpolation. The Boolean no-root decision is the product over k independent 12-bit words of (1 XOR zero_test). Degree 12k needs at least 12k-1 binary ANDs on a fixed measurement trajectory in an AND/XOR materialized value model. At k=32 this is 383 versus 352 direct charged point phases. This excludes blockwise early-decision work on unrestricted coefficients; linear Gray/FFT address changes cost no Toffolis.",
+  "file_sha256": {
+    "docs/evidence/aggregate36-20261126/dqi-source-stage-execution.json": "b2ede1d57fe9e2200190b44dafd3bcb14aa879035344fc69c3b13f06e406cbb7",
+    "src/qcompile/dqi/field.py": "8669c691af4649eb58fba39d55842f2dd9cbdd2bbe6eb32bdc6321cf6836beaa",
+    "third_party/dqi-syed-v12/src/src/controller_work/after_v3/scan/zero_mask_scan.py": "cacf6f97a639ff6b89d500e9cb9e2d427819ba461635cd6407a573d1668b53f1",
+    "third_party/dqi-syed-v12/src/src/controller_work/night_c27/synthesis/additive_fft_phase_scan.py": "cfbbfd64870a09e0cdd9ec15cccc5f07b0b0267d16fd404451282a8df6c1376a",
+    "third_party/dqi-syed-v12/src/src/controller_work/night_schedule/scan10.py": "14a4e8e90dcc3b5f4b0dc3cc4ad5e306ebe55c87ca4185bc583f1ed9311f8b21"
+  },
+  "fixture": {
+    "collision_phase_counterexample": "Set p0=p1=1. The two-error phase parity is 0, while either single-root orientation emits 1.",
+    "collision_witness_locator": [
+      18,
+      1,
+      1
+    ],
+    "collision_witness_roots": [
+      6,
+      7
+    ],
+    "distinct_full_field_fibers": 2048,
+    "norm_identity_cases": 8192,
+    "one_root_truth_table_cases": 8,
+    "polynomial_families": 4
+  },
+  "norm": "Y=X^2+X. D=A(Y)+XB(Y); G(Y)=D(X)D(X+1)=A(Y)^2+A(Y)B(Y)+Y B(Y)^2. A and B have degree at most 17 at degree 35. D evaluation splitting, coefficient squaring, and field interpolation at classical points are linear.",
+  "ordinal_lookup": {
+    "adaptive_amortized_minimum_three_per_scanned_point": "unknown",
+    "proof": "Given 35 independent orientation bits and a supplied binary ordinal i with all 35 values attainable independently, m two-input ANDs can expose at most 2m linear forms on the original dictionary plus one final output form, by writing each AND input as an affine function of inputs and earlier products. Any invisible dictionary vector must vanish at every ordinal, so 2m+1>=35. HMR outcomes can be fixed and CSWAP is a single multiplication. Erasure is granted free.",
+    "scope": "The standalone bound cannot be multiplied by physical points without disjoint fresh lookup assumptions. Ordered streaming can expose a head bit; advancing it still needs a native price. A G-dependent ordinal, precomputed selectors, cell eligibility and direct phase emission fall outside this lookup model.",
+    "standalone_materialized_minimum_charged_gates": 17
+  },
+  "orientation_lower_bound": {
+    "plus_ten_existing_point_helpers": 989,
+    "r_min": 139,
+    "scope": "For an exact fixed binary linear orientation dictionary, any 35 distinct doubletons must accept every orientation assignment. Its 2047 columns define a binary parity-check matrix with distance >=36. Hence 2^r >= sum(C(2047,j),j=0..17). This is conditional on a stand-alone fixed linear selector representation and an unrestricted single-root handoff for those positions.",
+    "width_two_monic_35_word_banks_plus_dictionary": 979
+  },
+  "tony_kmb_sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+  "tony_kmx_sha256": "1d5e4bfbedd0f33859331765b1cb293ef374da206184e4d2c4cc6d7fc8e3da8e"
+}

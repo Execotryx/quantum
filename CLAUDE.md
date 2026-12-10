@@ -1,5 +1,9 @@
 # Project guidance
 
+Replay the sampled basis of quadratic wire relations over the entire legal
+domain before using a decoder at a Q36 cut. Check joint recovery before
+pricing two omitted wires.
+
 The v2 score-35 budget reads prices from pinned receipts. Its portable replay
 and explicit native inventory check are development evidence. Use the existing
 paired portfolio workflow for release qualification.
