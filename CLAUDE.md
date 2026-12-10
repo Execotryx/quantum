@@ -460,3 +460,7 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   legal-projection certificates and full schedule applicability separately.
   Charge a shared high-row predicate once per live block and repay each
   temporary AND before changing either factor.
+- Price global ANGLE completions by their exact recipe and ordered visits.
+  Keep the centered pure components and charge primitive preparation and
+  cleanup. A counted subset may reject a completion above the exact family
+  allowance. A passing subset leaves the complete-family gate open.

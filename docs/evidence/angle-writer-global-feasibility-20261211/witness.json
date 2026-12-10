@@ -1,0 +1,90 @@
+{
+  "addresses_reconstructed": 2048,
+  "affected_ranks_after": [
+    62,
+    62
+  ],
+  "affected_ranks_before": [
+    63,
+    63
+  ],
+  "banks": [
+    1,
+    3
+  ],
+  "canonical_triples": {
+    "after": 1259,
+    "before": 1260,
+    "sha256": "89b4d140b53a6328ef411b38ecbdcd4a637dd8c83bbf99e602b472572c503d4d"
+  },
+  "coalesced_slices": {
+    "after": 1259,
+    "before": 1260,
+    "sha256": "f0d5b4091d8e0f2907d75203eba4e6bb63c4390562f402bf4f2c89c4c35670ed"
+  },
+  "count_gate": {
+    "budget_admitted": false,
+    "complete_family": false,
+    "exact_allowance": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+    "optimistic_charge": 2550,
+    "outcome": "rejected_constructive_completion",
+    "remaining_room": "-11482550454763134913566179776431101747943711493066202/233029415298307618550116011457479067038719762966125",
+    "visits": [
+      {
+        "direction": "forward",
+        "member": 0,
+        "mixed_products": 1259,
+        "unavoidable_preparation": 0,
+        "wrapper_charge": 16
+      },
+      {
+        "direction": "return",
+        "member": 0,
+        "mixed_products": 1259,
+        "unavoidable_preparation": 0,
+        "wrapper_charge": 16
+      }
+    ]
+  },
+  "directions_examined": 1,
+  "independent_slices": {
+    "after": 1952,
+    "before": 1953,
+    "sha256": "580fcca87da943c1b2aeb96e73021432332555988d899f2c6ced9d8d50fe445b"
+  },
+  "low_masks": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9
+  ],
+  "old_blocks": {
+    "7-degree": [
+      0,
+      1
+    ],
+    "7-mask": [
+      0,
+      1
+    ],
+    "8-degree": [
+      0,
+      1
+    ],
+    "8-mask": [
+      0,
+      1
+    ]
+  },
+  "output_direction": "0x4eaa5610cd75d9e5",
+  "pairs_examined": 1,
+  "physical_tape_sha256": "73592d933f0b3cee9cefe225a38c5cf89b4768c95c8b5d815b266e1ad8e3c4fd",
+  "probe_disposition": "first_verified_witness",
+  "probe_seconds": 0.7707524290000123,
+  "tensor_evidence_sha256": "f6e98efb97823179805d6cf7476ace88e56f1f1a264cd529225d8b3e17952dfc",
+  "wrapper_per_visit": 16,
+  "wrapper_sha256": "517c212af9c4bf6801d98f07f5c2536e4694ae9e45568aad4a7dab3e3820dc53"
+}

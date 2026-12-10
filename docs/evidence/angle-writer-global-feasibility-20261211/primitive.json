@@ -1,0 +1,111 @@
+{
+  "allocated_width": 128,
+  "charged": 8,
+  "counts": {
+    "CCX": 5,
+    "CX": 78,
+    "DEL_AND": 3,
+    "INIT_AND": 3,
+    "X": 6,
+    "charged": 8
+  },
+  "folded_addresses": 2048,
+  "folded_cases_with_child_and_dirty_output": 8192,
+  "high_banks": [
+    1,
+    3
+  ],
+  "low_masks": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9
+  ],
+  "matching_wrapper_sha256": "517c212af9c4bf6801d98f07f5c2536e4694ae9e45568aad4a7dab3e3820dc53",
+  "maximum_wire_touched": 120,
+  "native_verified": false,
+  "output_direction": "0x4eaa5610cd75d9e5",
+  "output_wires": [
+    22,
+    24,
+    27,
+    28,
+    29,
+    30,
+    33,
+    34,
+    36,
+    37,
+    38,
+    40,
+    42,
+    43,
+    44,
+    46,
+    48,
+    49,
+    52,
+    53,
+    58,
+    63,
+    64,
+    66,
+    68,
+    71,
+    73,
+    75,
+    77,
+    79,
+    80,
+    81,
+    84
+  ],
+  "physical_addresses_per_endpoint": 2380,
+  "physical_endpoints": 2,
+  "portable_live_factor_repayment": true,
+  "raw_child_wire_preserved": 7,
+  "repeated_visit_restored": true,
+  "schema": "angle-writer-global-primitive-v1",
+  "scope": "isolated encoder-local witness, excludes residual and wrapper cost",
+  "source_map_sha256": "ec882fe0747b46e036839eda9b97d0dd26acc80d3da36e5079af67f129926be1",
+  "source_member_binding_sha256": "e2eeac208c3db026f209593850417089f5ce367c32b2ca5fa4a5e07143ccf8d4",
+  "source_member_tape_sha256": "73592d933f0b3cee9cefe225a38c5cf89b4768c95c8b5d815b266e1ad8e3c4fd",
+  "stage_counts": {
+    "high_prepare": {
+      "INIT_AND": 3,
+      "X": 3,
+      "charged": 3
+    },
+    "high_repay": {
+      "DEL_AND": 3,
+      "X": 3,
+      "charged": 0
+    },
+    "low_prepare": {
+      "CCX": 2,
+      "CX": 7,
+      "charged": 2
+    },
+    "low_uncompute": {
+      "CCX": 2,
+      "CX": 7,
+      "charged": 2
+    },
+    "output_xor": {
+      "CCX": 1,
+      "CX": 64,
+      "charged": 1
+    }
+  },
+  "tape_sha256": "ff93963000df776798280843540d18ccb62b7fd94b0d3354f95007c832257441",
+  "touched_work_wires": [
+    117,
+    118,
+    119,
+    120
+  ],
+  "wrapper_charge_excluded": 16
+}
