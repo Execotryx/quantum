@@ -766,39 +766,93 @@ def _phase(path: Path, phase: str) -> None:
         raise ValueError(f"Unknown BASE phase {phase}")
 
 
+def _partial_best(output: Path, index: dict) -> dict | None:
+    verified = []
+    for path, entry in index.items():
+        name = Path(path)
+        if name.parent.as_posix() != "verification" or not name.stem.startswith("verification-"):
+            continue
+        row = trusted_registration(output / name, entry["sha256"])
+        if row["status"] == "verified_complete":
+            verified.append(
+                {
+                    key: row[key]
+                    for key in ("complete_body_cost", "peak_work", "cx", "tape_sha256", "candidate_sha256")
+                }
+                | {"epoch": int(name.stem.removeprefix("verification-"))}
+            )
+    return (
+        min(
+            verified,
+            key=lambda row: (
+                row["complete_body_cost"],
+                row["peak_work"],
+                row["cx"],
+                row["tape_sha256"],
+            ),
+        )
+        if verified
+        else None
+    )
+
+
 def _compare(args: argparse.Namespace) -> str:
     entries, records = _frozen_pair(args.pair, args.pair_sha256)
+    policy = load_policy()
     outcomes = {}
+    premises_path = "tensor/physical-premises.json"
+    expected_floors = policy["economics"]["general"]["later_body_floors"]
     for completion in COMPLETIONS:
         registered = records[completion]
         output = external(Path(registered["output"]))
-        final = trusted_registration(output / "final.json", getattr(args, f"{completion}_final"))
+        final_sha = getattr(args, f"{completion}_final")
+        final = trusted_registration(output / "final.json", final_sha)
         if final["registration_sha256"] != entries[completion]["sha256"]:
             raise ValueError("BASE final receipt differs from the original pair freeze")
         index = trusted_registration(output / "manifest.json", final["manifest_sha256"])
         result = trusted_registration(output / PROOF, index[PROOF]["sha256"]) if PROOF in index else None
+        premises_sha = None
+        if premises_path in index:
+            digest = index[premises_path]["sha256"]
+            premises = trusted_registration(output / premises_path, digest)
+            actual_floors = [
+                row["general_scalar_output_delta_rank"] for row in premises["lanes"]["original"][1:]
+            ]
+            if premises["policy_sha256"] == POLICY_SHA256 and actual_floors == expected_floors:
+                premises_sha = digest
         outcomes[completion] = {
+            "final_sha256": final_sha,
             "supervisor_status": final["status"],
+            "physical_premises_sha256": premises_sha,
             "result": result,
+            "observed_best": result["arm"]["observed_best"]
+            if result is not None
+            else _partial_best(output, index),
             "complete_coverage": final["status"] == "completed"
             and result is not None
-            and result["status"] == "complete_arm",
+            and result["status"] == "complete_arm"
+            and result["arm"]["verified_snapshots"] == policy["base"]["retained_checkpoint_cap"],
         }
     pair_complete = all(row["complete_coverage"] for row in outcomes.values())
+    premises = {row["physical_premises_sha256"] for row in outcomes.values()}
+    gate_applicable = len(premises) == 1 and None not in premises
+    gate = pilot_gate(policy, "base", body=None, premises=gate_applicable, matched_arms=pair_complete)
+    if gate_applicable and not pair_complete:
+        gate["status"] = "blocked_incomplete_matched_pair"
     result = {
         "schema": "angle-base-matched-comparison-v2",
+        "reporting_source_sha256": sha256(Path(__file__)),
+        "pair_sha256": args.pair_sha256,
         "arms": outcomes,
         "matched_arms_complete": pair_complete,
         "status": "complete_matched_pair" if pair_complete else "incomplete_matched_pair",
         "alternate_minus_zero": None,
         "ccx_tie": None,
         "selected_completion": None,
-        "pilot_gate": pilot_gate(
-            load_policy(), "base", body=None, premises=pair_complete, matched_arms=pair_complete
-        ),
+        "pilot_gate": gate,
     }
     if pair_complete:
-        candidates = {name: row["result"]["arm"]["observed_best"] for name, row in outcomes.items()}
+        candidates = {name: row["observed_best"] for name, row in outcomes.items()}
         selected = min(
             COMPLETIONS,
             key=lambda name: (
@@ -814,10 +868,10 @@ def _compare(args: argparse.Namespace) -> str:
             ccx_tie=change == 0,
             selected_completion=selected,
             pilot_gate=pilot_gate(
-                load_policy(),
+                policy,
                 "base",
                 body=candidates[selected]["complete_body_cost"],
-                premises=True,
+                premises=gate_applicable,
                 matched_arms=True,
             ),
         )

@@ -1,0 +1,121 @@
+{
+  "alternate_minus_zero": null,
+  "arms": {
+    "alternate": {
+      "complete_coverage": false,
+      "final_sha256": "5870901755cb7ec03bba83dc550ffc3cae5a12c629d70f6267b88c90159fe476",
+      "observed_best": {
+        "candidate_sha256": "554ebdecb5d1c8eac4b002941ec563e9fe595b03a05fda1517623260de0f4289",
+        "complete_body_cost": 7335,
+        "cx": 190250,
+        "epoch": 0,
+        "peak_work": 18,
+        "tape_sha256": "e0e4a3f6f73f79184157196f5a56d088a3b62d268c586ac931f88e5195f22d55"
+      },
+      "physical_premises_sha256": "1ae2afc8a12f18b59b37600b03e189d96d045781001cefa3f6432fd98931a248",
+      "result": {
+        "arm": {
+          "complete_coverage": false,
+          "completion": "alternate",
+          "distinct_verified_bodies": 1,
+          "expected_snapshots": 64,
+          "observed_best": {
+            "candidate_sha256": "554ebdecb5d1c8eac4b002941ec563e9fe595b03a05fda1517623260de0f4289",
+            "complete_body_cost": 7335,
+            "cx": 190250,
+            "epoch": 0,
+            "peak_work": 18,
+            "tape_sha256": "e0e4a3f6f73f79184157196f5a56d088a3b62d268c586ac931f88e5195f22d55"
+          },
+          "scheduler_states": 128088,
+          "table_sha256": "162d4a194a236585300991226f84eb819d985bd6325dfec8ccaf3f7329164066",
+          "verification_ledger_sha256": "f355bc570febe795238373b3f7a4b3930f09b851948a5fbbe8f3eb4ec2d520c8",
+          "verified_snapshots": 1
+        },
+        "coherent_phase_proved": false,
+        "complete_family_verified": false,
+        "cost_within_allowance": false,
+        "lane": "original",
+        "native_verified": false,
+        "portable_boolean_verified": false,
+        "portfolio_certified": false,
+        "release_verified": false,
+        "schema": "angle-base-run-result-v2",
+        "slot": 0,
+        "source_qualified": true,
+        "status": "incomplete_arm",
+        "trajectory": {
+          "moves": 100000,
+          "snapshots": 64,
+          "verified_decompositions": 10
+        }
+      },
+      "supervisor_status": "completed"
+    },
+    "zero": {
+      "complete_coverage": true,
+      "final_sha256": "45180f2e538e046b9346d5d9c80ed62b6c8ee4e487c6a10ec480732e6bc09318",
+      "observed_best": {
+        "candidate_sha256": "bbb9526c1ccdf06863c2bfa413cab4fa165caf147a24d69c3ee8f13c2cd13aa5",
+        "complete_body_cost": 5578,
+        "cx": 125416,
+        "epoch": 0,
+        "peak_work": 18,
+        "tape_sha256": "12dfe84abcd1cb17f86285152eb5a969c17a271a7dc0bc27fd8876aea5f89450"
+      },
+      "physical_premises_sha256": "1ae2afc8a12f18b59b37600b03e189d96d045781001cefa3f6432fd98931a248",
+      "result": {
+        "arm": {
+          "complete_coverage": true,
+          "completion": "zero",
+          "distinct_verified_bodies": 3,
+          "expected_snapshots": 64,
+          "observed_best": {
+            "candidate_sha256": "bbb9526c1ccdf06863c2bfa413cab4fa165caf147a24d69c3ee8f13c2cd13aa5",
+            "complete_body_cost": 5578,
+            "cx": 125416,
+            "epoch": 0,
+            "peak_work": 18,
+            "tape_sha256": "12dfe84abcd1cb17f86285152eb5a969c17a271a7dc0bc27fd8876aea5f89450"
+          },
+          "scheduler_states": 22996,
+          "table_sha256": "9ce051679daa9b969c8147d3e1828bab87276bd61b60c00496150466c0651ea9",
+          "verification_ledger_sha256": "5d5995ab8bbb3af41983598adb03f2dbf759a05fe3892a872f485e98607216d8",
+          "verified_snapshots": 64
+        },
+        "coherent_phase_proved": true,
+        "complete_family_verified": false,
+        "cost_within_allowance": false,
+        "lane": "original",
+        "native_verified": false,
+        "portable_boolean_verified": true,
+        "portfolio_certified": false,
+        "release_verified": false,
+        "schema": "angle-base-run-result-v2",
+        "slot": 0,
+        "source_qualified": true,
+        "status": "complete_arm",
+        "trajectory": {
+          "moves": 100000,
+          "snapshots": 64,
+          "verified_decompositions": 3
+        }
+      },
+      "supervisor_status": "completed"
+    }
+  },
+  "ccx_tie": null,
+  "matched_arms_complete": false,
+  "pair_sha256": "6ce0459e90ff1f17fa5e8da81e6638243293d345447c610a70951c60d14b4971",
+  "pilot_gate": {
+    "body_ceiling": 810,
+    "complete_body_cost": null,
+    "encoder_cost": null,
+    "family_entry": false,
+    "status": "blocked_incomplete_matched_pair"
+  },
+  "reporting_source_sha256": "9ff30ced1bc41a22050092f72408ace1b4e264d5f8ad2ad5861d3842e7da564e",
+  "schema": "angle-base-matched-comparison-v2",
+  "selected_completion": null,
+  "status": "incomplete_matched_pair"
+}

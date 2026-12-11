@@ -965,6 +965,16 @@ The two independent BASE binaries matched byte-for-byte, and both
 synthetic completions covered all 64 scheduled snapshots.
 [BASE admission and exact receipts](docs/angle-research/endpoint-base-admission-12-12-2026-01-54-57.md)
 
+**2026-12-12 02:04:31 +05:00 — ANGLE BASE original pilot.**
+
+The zero completion verified 64 of 64 snapshots and its lowest complete
+body used **5,578 CCX**. The alternate completion verified 1 of 64 at
+**7,335 CCX**. Nine distinct alternate schedules exceeded the 250,000-event
+cap. Both observed body costs exceed the 810-CCX ceiling. The incomplete
+alternate coverage leaves the matched comparison and family gate closed.
+[BASE comparison, proof and attribution](docs/angle-research/endpoint-base-comparison-12-12-2026-02-04-31.md)
+
+
 
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
