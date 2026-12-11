@@ -1,0 +1,125 @@
+{
+  "schema": "angle-low-cost-final-plan-arithmetic-review-v2",
+  "review_date": "2026-12-12",
+  "timezone": "Asia/Qyzylorda",
+  "reviewed_main_sha": "d49b08eded5525617a9c60f618658c23468110a2",
+  "scope": "final document consistency and exact arithmetic; no new actual-data prefix or circuit run",
+  "reviewed_files": [
+    {
+      "path": "docs/angle-research/angle-next-optimization-path-12-12-2026.md",
+      "sha256": "37f7907bab314adfe582f882a86cdf53fab6798a58a3dd4ebe38d0ab8818f411",
+      "bytes": 17094
+    },
+    {
+      "path": "docs/angle-research/low-cost-payload-policy-v3.json",
+      "sha256": "ccb3d9f5912f88f72ed443af770f6a928c81aee743935752cf837d60068002f0",
+      "bytes": 14661
+    },
+    {
+      "path": "docs/angle-research/low-cost-payload-algebra-12-12-2026.md",
+      "sha256": "7d1f8aef38d5e974e9d61b03bc720669269ac75d1de55aaa66dc65c02c54df77",
+      "bytes": 17005
+    },
+    {
+      "path": "openspec/changes/probe-angle-low-cost-payload-v3/.openspec.yaml",
+      "sha256": "92e312c9197c66b302d28ed46dda8e80b3df1948e73cd8b3308a12744baced4f",
+      "bytes": 40
+    },
+    {
+      "path": "openspec/changes/probe-angle-low-cost-payload-v3/design.md",
+      "sha256": "438768fce23a85bc2a273d38eb77ea0715e203a58adca6a7d131d3c67314c504",
+      "bytes": 23853
+    },
+    {
+      "path": "openspec/changes/probe-angle-low-cost-payload-v3/proposal.md",
+      "sha256": "6e4d234fb1e48dca0c25afa499e5e415ff3238bb78f100ee94e2871e4f561de8",
+      "bytes": 3310
+    },
+    {
+      "path": "openspec/changes/probe-angle-low-cost-payload-v3/specs/angle-low-cost-payload-v3/spec.md",
+      "sha256": "b48678b479a9f6bc09b1dfe5f0aa24461cee30aba5aa26d2ddaea8364a9c45ed",
+      "bytes": 10291
+    },
+    {
+      "path": "openspec/changes/probe-angle-low-cost-payload-v3/tasks.md",
+      "sha256": "4b35420da81cee9bbb44359c6aea6b663bcc597caa28ae5600cac9edfb61f9bf",
+      "bytes": 6011
+    }
+  ],
+  "exact_allowance": {
+    "numerator": "582742458555921292389229649440140519200791684070552548",
+    "denominator": "233029415298307618550116011457479067038719762966125"
+  },
+  "general_body_sum": 1170,
+  "canonical_encoder_sum": 585,
+  "canonical_slot0_decoder_floor_only": 225,
+  "canonical_excess": 130,
+  "fixed_original_prefix_encoder_floor": 107,
+  "fixed_original_prefix_family_floor": 2028,
+  "two_ccx_pilot_decoder_floor_only": 201,
+  "later_surplus_after_201_decoder_floor_only": 24,
+  "fixed_prefix_boundary_arithmetic": [
+    {
+      "scope": "illustrative arithmetic only, not measured prefix costs",
+      "ell": [
+        107,
+        119,
+        119,
+        120,
+        120
+      ],
+      "sum": 585,
+      "C0": 107,
+      "floor_gate": true,
+      "one_ccx_seed_bound": 107,
+      "two_ccx_seed_bound": 108,
+      "one_ccx_seed_admitted": true,
+      "two_ccx_seed_admitted": false
+    },
+    {
+      "scope": "illustrative arithmetic only, not measured prefix costs",
+      "ell": [
+        107,
+        119,
+        119,
+        120,
+        121
+      ],
+      "sum": 586,
+      "C0": 106,
+      "floor_gate": false,
+      "one_ccx_seed_bound": 107,
+      "two_ccx_seed_bound": 108,
+      "one_ccx_seed_admitted": false,
+      "two_ccx_seed_admitted": false
+    }
+  ],
+  "G1_initial": 5565,
+  "G2_initial": 43680,
+  "G2_formal_coefficients": 315,
+  "G2_unique_boolean_monomials": 312,
+  "G1_continuation": 5671,
+  "expanded_state_upper_bound": 187,
+  "binary_beam_retained_bound_before_dedup": 375,
+  "stored_state_policy_cap": 377,
+  "transient_proposals_excluded_from_retained_state_cap_but_otherwise_charged": true,
+  "directional_construction_CX_upper_bound_for_94_reductions": 52311,
+  "phase_seconds": {
+    "capability": 1620,
+    "witness_screen": 4140,
+    "member": 6720,
+    "family_verification": 720
+  },
+  "phase_sums_checked": true,
+  "original_campaign": {
+    "capability_reservations": 1,
+    "witness_screen_reservations": 1,
+    "member_reservations_including_pilot": 5,
+    "family_verification_reservations": 1,
+    "total_seconds": 40080,
+    "artifact_bytes": 6106906624,
+    "closeout_reserve_bytes": 201326592
+  },
+  "passed": true,
+  "final_spec_structure_recheck": "Shortened fixed-prefix requirement retains numeric gates and blocking statuses; exact tape reuse remains in canonical requirement/design/policy. Candidate verification ownership split into its own requirement/scenario without semantic loss."
+}

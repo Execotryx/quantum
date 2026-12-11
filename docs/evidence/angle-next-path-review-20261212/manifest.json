@@ -1,0 +1,103 @@
+{
+  "schema": "angle-next-path-publication-manifest-v1",
+  "reviewed_main_sha": "d49b08eded5525617a9c60f618658c23468110a2",
+  "self_excluded": true,
+  "files": {
+    "README.md": {
+      "bytes": 97734,
+      "sha256": "225dc8b3536dac95cef4089bfc9c7c34fa8c074e2dc575d0f855a231d808c60d"
+    },
+    "docs/angle-research/angle-next-optimization-path-12-12-2026.md": {
+      "bytes": 17094,
+      "sha256": "37f7907bab314adfe582f882a86cdf53fab6798a58a3dd4ebe38d0ab8818f411"
+    },
+    "docs/angle-research/low-cost-payload-algebra-12-12-2026.md": {
+      "bytes": 17005,
+      "sha256": "7d1f8aef38d5e974e9d61b03bc720669269ac75d1de55aaa66dc65c02c54df77"
+    },
+    "docs/angle-research/low-cost-payload-policy-v3.json": {
+      "bytes": 14661,
+      "sha256": "ccb3d9f5912f88f72ed443af770f6a928c81aee743935752cf837d60068002f0"
+    },
+    "docs/evidence/angle-next-path-review-20261212/audit-inputs.zip": {
+      "bytes": 540962,
+      "sha256": "b8c48db6152ea0af9805349fa6c329de18855d2b76236a3e5112faab1ce8e57b"
+    },
+    "docs/evidence/angle-next-path-review-20261212/base-result-audit.md": {
+      "bytes": 12000,
+      "sha256": "d3b76c5112f07b55ff30563ed9328992a310b578fca089904fd976cd735c0ee4"
+    },
+    "docs/evidence/angle-next-path-review-20261212/final-base-scope-review.md": {
+      "bytes": 4341,
+      "sha256": "1d1f2c11c839cd5b7ffa6f502d045ba7aaabe03034d5703a61ff3433c76c05b8"
+    },
+    "docs/evidence/angle-next-path-review-20261212/final-implementation-checks.json": {
+      "bytes": 3056,
+      "sha256": "81c1e8117de3c6ab022ff54ddb0119c048c1e98666abeae8e599bd89af577eac"
+    },
+    "docs/evidence/angle-next-path-review-20261212/final-implementation-review.md": {
+      "bytes": 11427,
+      "sha256": "c19e67eceb07dc920849c31d0472b47b2e321d669e2770e4ce57461c091d83a7"
+    },
+    "docs/evidence/angle-next-path-review-20261212/final-plan-arithmetic.json": {
+      "bytes": 4366,
+      "sha256": "ceb57991233bd88661f40e3a204292752d429cb692b6c5ee70c4159be323b05b"
+    },
+    "docs/evidence/angle-next-path-review-20261212/final-plan-check.md": {
+      "bytes": 11840,
+      "sha256": "3bca028a3c28172e8ee674e4f9ace0ceb1afb8475871f9af489ae4a0b11ba6fc"
+    },
+    "docs/evidence/angle-next-path-review-20261212/findings.json": {
+      "bytes": 9296,
+      "sha256": "7ab63ce8621bb14d65beee5526b714c996eac3b8898513a61cd577e93cabc47a"
+    },
+    "docs/evidence/angle-next-path-review-20261212/rank-one-direction-challenge.md": {
+      "bytes": 10438,
+      "sha256": "7af212b18826c82569fc8a183a9527aff472a4abb6220204483535d21b97de84"
+    },
+    "docs/evidence/angle-next-path-review-20261212/research-investigator-next-path.md": {
+      "bytes": 20332,
+      "sha256": "3ea96ef48cb7820f329da421b84d6d8f8da99e9d857c0258ec002d0dc4163cf1"
+    },
+    "docs/evidence/angle-next-path-review-20261212/review.md": {
+      "bytes": 11795,
+      "sha256": "99928f6758ab7eff24cc54ad7c321224d60582ef5115d1cd7a69cf8a2a05ebbc"
+    },
+    "docs/evidence/angle-next-path-review-20261212/selector-audit.md": {
+      "bytes": 12556,
+      "sha256": "b55bdc74f8df704c8cae81b5a210ab8735b8a7f81ba59eca38723445957051c4"
+    },
+    "docs/evidence/angle-next-path-review-20261212/validation.json": {
+      "bytes": 7204,
+      "sha256": "931d80b570cc43da85888edf6197a964911e5f24d4f1adbb598a6f209eb2c00a"
+    },
+    "openspec/changes/probe-angle-low-cost-payload-v3/.openspec.yaml": {
+      "bytes": 40,
+      "sha256": "92e312c9197c66b302d28ed46dda8e80b3df1948e73cd8b3308a12744baced4f"
+    },
+    "openspec/changes/probe-angle-low-cost-payload-v3/design.md": {
+      "bytes": 23853,
+      "sha256": "438768fce23a85bc2a273d38eb77ea0715e203a58adca6a7d131d3c67314c504"
+    },
+    "openspec/changes/probe-angle-low-cost-payload-v3/proposal.md": {
+      "bytes": 3310,
+      "sha256": "6e4d234fb1e48dca0c25afa499e5e415ff3238bb78f100ee94e2871e4f561de8"
+    },
+    "openspec/changes/probe-angle-low-cost-payload-v3/specs/angle-low-cost-payload-v3/spec.md": {
+      "bytes": 10291,
+      "sha256": "b48678b479a9f6bc09b1dfe5f0aa24461cee30aba5aa26d2ddaea8364a9c45ed"
+    },
+    "openspec/changes/probe-angle-low-cost-payload-v3/tasks.md": {
+      "bytes": 6011,
+      "sha256": "4b35420da81cee9bbb44359c6aea6b663bcc597caa28ae5600cac9edfb61f9bf"
+    },
+    "openspec/changes/qualify-angle-base-completion-v2/proposal.md": {
+      "bytes": 2460,
+      "sha256": "934a6fbf15f73de18eefd820af25666b427a2b8f7947f3037a9f2603b354158b"
+    },
+    "openspec/changes/synthesize-angle-selector-family-v2/proposal.md": {
+      "bytes": 3479,
+      "sha256": "028d7be7484a85c2e918aac621932a7fdb2f37add2a6526d828715ca76394b01"
+    }
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "schema": "angle-low-cost-payload-policy-v3",
+  "date": "2026-12-12",
+  "timezone": "Asia/Qyzylorda",
+  "status": "reviewed_plan_not_executed",
+  "reviewed_main_sha": "d49b08eded5525617a9c60f618658c23468110a2",
+  "selector_execution_sha": "90ee7c5a44de78efec553679c57f08fd83fa2768",
+  "base_execution_sha": "3873fab4267800bedd08c9694acf1f4a03726dac",
+  "selector_archive_sha256": "50ad219767c19bf0c52597bef3d42121295896e84cce99b6d9f4b915810f61b0",
+  "primary_cut_record": "accepted/layer-000/state-0.json",
+  "primary_cut_support_sha256": "7e854e617d3506eb786d578ba7835df779d3a6edb876b59ffd943bbdded44731",
+  "change_id": "probe-angle-low-cost-payload-v3",
+  "branches": {
+    "implementation": "codex/angle-low-cost-payload-v3",
+    "witness_screen": "codex/angle-low-cost-witness-v3",
+    "original_pilot": "codex/angle-low-cost-pilot-v3",
+    "original_family": "codex/angle-low-cost-family-v3",
+    "completed_slot_zero": "codex/angle-low-cost-robustness-v3"
+  },
+  "base_requirement": "Freeze post-plan current main as V3_BASE_SHA. Freeze implemented source as V3_IMPLEMENTATION_SHA before any new capability or actual-input registration. Result branches use clean worktrees with immutable source/evidence imports. Record each clean result branch actual execution HEAD and dependency closure separately from approved implementation, registration digest and later evidence commit; changed code requires requalification.",
+  "physical": {
+    "lanes": [
+      "original",
+      "completed"
+    ],
+    "members_per_lane": 5,
+    "visits_per_member": 2,
+    "active_word_bits": 95,
+    "address_bits": 11,
+    "legal_folded_addresses": 1228,
+    "full_table_addresses": 2048,
+    "physical_addresses": 2380,
+    "endpoint_states_per_member": 4760,
+    "allocated_width": 128,
+    "work_bits": 21,
+    "external_clean_work": 11,
+    "affine_leases": 10,
+    "raw_child_wire": 7,
+    "raw_child_targeting_allowed": false,
+    "allowed_parity_coordinates": 106,
+    "fixed_target_controls": 105,
+    "selector_wire": 22,
+    "body_grammar": [
+      "X",
+      "CX",
+      "CCX"
+    ],
+    "new_raw_q7_use_allowed": false,
+    "literal_unitary_inverse_required": true
+  },
+  "economics": {
+    "allowance_numerator": "582742458555921292389229649440140519200791684070552548",
+    "allowance_denominator": "233029415298307618550116011457479067038719762966125",
+    "wrapper_family_charge": 160,
+    "canonical_decoder_floors": [
+      95,
+      90,
+      90,
+      90,
+      90
+    ],
+    "encoder_sum_ceiling": 585,
+    "slot_zero_encoder_ceiling": 225,
+    "slot_zero_body_ceiling": 450,
+    "encoder_excess_family_ceiling": 130,
+    "retained_selector_charge": 13,
+    "post_selector_rank": 94,
+    "post_selector_encoder_floor": 107,
+    "post_selector_remaining_charge_ceiling": 212,
+    "two_ccx_every_drop_pilot_encoder": 201,
+    "later_floor_surplus_after_201_pilot": 24,
+    "general_base_body_ceiling_for_comparison_only": 810,
+    "pruning": "paid_prefix_CCX + exact_current_rank_mod_constant <= applicable_total_member_encoder_ceiling",
+    "cross_component_ccx_rewriting_allowed": false,
+    "slot_zero_encoder_ceiling_scope": "225 is the decoder-floor-only upper bound; use the tighter measured fixed-prefix C0 for this registration.",
+    "fixed_prefix_floor": "ell_i=max(canonical_decoder_floor_i, c_i+r_i), with actual fixed prefix CCX c_i and post-prefix quotient rank r_i",
+    "operative_slot_zero_encoder_ceiling": "C0=min(225,585-sum(ell_i for i=1..4))",
+    "fixed_prefix_admission": "all five independently verified original prefixes, sum(ell_i)<=585 and unchanged fixed-prefix/literal-inverse premises; missing or censored evidence blocks this registration",
+    "seed_admission": "c0 + actual_block_CCX + exact_post_block_rank <= C0; count q22 once and preserve valid but budget-ineligible components",
+    "later_member_ceiling": "585 - sum(actual fixed earlier encoder costs) - sum(ell_j for unbuilt later members)",
+    "two_ccx_example_scope": "201 and 24 use only the weaker historical decoder floors; the fixed-prefix C0 can reject 201 or leave less than 24."
+  },
+  "solver": {
+    "field": "GF(2)",
+    "constant_quotient": "pi(v)=v XOR v[0]*ones on ordered complete physical pair rows",
+    "deterministic_seed": 20261212,
+    "elimination_order": "registered variable order, highest remaining physical pair row pivot, canonical nullspace basis by increasing free column",
+    "negative_certificate_required": true,
+    "constant_correction_policy": "freeze zero polynomial constant; selector CX handles quotient lifting; no optimum claim over absolute gauges",
+    "deterministic_frames": {
+      "affine_closure": "scan mutable physical columns ascending with highest physical pair-row pivots; gather each dependent column relation on that dependent physical target, then selector-correct its constant discrepancy",
+      "g1_invariant_pivot": "largest physical mutable wire with nonzero z coefficient; ascending physical-wire gathers",
+      "direction_basis": "scan physical pair rows ascending and retain rowspace basis with highest mutable physical-wire pivots",
+      "direction_solution": "solve ell-dot-d=0, r-dot-d=0, z-dot-d=1 in that rowspace basis in this order; all free coefficients zero",
+      "direction_pivot": "lowest physical set bit of d",
+      "parity_pivots": "lowest eligible physical wire for L; transform R through that gather then lowest eligible distinct physical wire for R; ascending gathers and literal reverse cleanup",
+      "joint_kernel_variables": "106 R coefficients in frozen control order, then z coefficients in ascending mutable physical-wire order; nullspace basis by increasing free column",
+      "serialization": "pin existing qcompile.io.identity serialization and dependency closure before registration"
+    }
+  },
+  "initial_screen": {
+    "lane": "original",
+    "slot": 0,
+    "input": "G1/G2 use frozen original slot-zero post-selector cut only; before those searches, collect fixed q22 components for all five original members. Depth nine remains a historical diagnostic control.",
+    "literal_control_replay": {
+      "anchors": 106,
+      "right_space": "all homogeneous linear parities; complements have identical immediate feasibility",
+      "expected_positive_anchors": 0
+    },
+    "g1": {
+      "name": "one-product directional weight-two-left",
+      "left_weight": 2,
+      "left_anchor_count": 5565,
+      "left_order": "lexicographic pairs in the frozen 106-wire control order",
+      "right_space": "all homogeneous linear parities in all 106 allowed coordinates",
+      "oracle": "complete joint homogeneous kernel with two nonzero-map witnesses; at most two basis witnesses XORed",
+      "max_charge": 1,
+      "required_rank_drop": 1,
+      "stop": "two distinct local-pass candidates, complete dictionary exhaustion, or reserved resource limit",
+      "max_local_pass_candidates": 2
+    },
+    "g2": {
+      "name": "two-product fixed-target literal-left pair",
+      "target_window": 8,
+      "target_order": "first eight increasing unprotected mutable physical wires",
+      "left_pairs_per_target": 5460,
+      "max_systems": 43680,
+      "variables_per_system": 315,
+      "variable_order": [
+        "R1 coefficients in target-excluded control order",
+        "R2 coefficients in target-excluded control order",
+        "affine correction coefficients in target-excluded control order"
+      ],
+      "constant_coefficient": 0,
+      "enumeration_order": "pair index first, then target order; each target owns its own target-excluded pair list",
+      "solution": "canonical exact particular with free variables zero; no extra unregistered coset samples",
+      "max_charge": 2,
+      "required_rank_drop": 1,
+      "stop": "two distinct local-pass candidates, complete registered census, or reserved resource limit",
+      "max_local_pass_candidates": 2,
+      "structural_dependencies": 3,
+      "unique_boolean_monomials_before_care_set_dependencies": 312
+    },
+    "independent_phase_reservations": true,
+    "matched_comparison_claim_allowed": false,
+    "candidate_key": [
+      "actual_CCX",
+      "actual_CX",
+      "actual_X",
+      "canonical_transition_digest"
+    ],
+    "admission": "All five fixed-prefix proofs and sum(ell_i)<=585, plus at least one independently proved restored rank-reducing transition with actual CCX in {1,2} whose c0+block_CCX+post_block_rank<=C0; incomplete complete-body price remains null.",
+    "primary_seed_limit": 2,
+    "family_prefix_intake": {
+      "members": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "policy": "freeze all five rules before observing results; v2 canonical-particular q22 initialization with free variables zero, each member own support, same pinned compiler and deterministic affine closure",
+      "required_evidence": [
+        "actual fixed prefix tape and source hashes",
+        "all physical endpoint support and alias hashes",
+        "actual CCX c_i",
+        "post-prefix quotient rank r_i",
+        "independent endpoint replay and restored-boundary proof",
+        "applicable actual-cut decoder floor"
+      ],
+      "cost_ownership": "c_i is charged once inside eventual encoder e_i; intake fitting runtime is not circuit cost",
+      "stop": "sum(ell_i)>585, exact no-prefix witness, invalid premise, missing proof or censored prefix blocks this registration; preserve distinct statuses",
+      "transfer": "later members must reuse the exact verified tape/support/frame; changed prefix or cross-component CCX rewriting invalidates these floors and requires new registration",
+      "scope": "prefix components only; no later payload search or complete-family claim during intake"
+    },
+    "verification_ownership": "Each search phase pays its own local equation/tape/endpoint/rank checks and stops after two distinct local-pass candidates. The independent phase reopens saved bytes and proofs; no refill or continuation after any local/independent disagreement. Incomplete independent proof cannot admit a pilot."
+  },
+  "continuation": {
+    "beam_width": 2,
+    "max_rank_reducing_layers": 94,
+    "max_expanded_states_per_member": 187,
+    "max_oracle_queries_per_member_including_initialization": 200000,
+    "max_gf2_eliminations_per_member": 1000000,
+    "max_complete_body_events": 250000,
+    "max_new_transitions_per_state": 2,
+    "g1_left_weights": [
+      1,
+      2
+    ],
+    "g1_anchor_count": 5671,
+    "g2_rule": "same fixed-target grammar and round-robin target ordering, using current support",
+    "node_g1_seconds": 180,
+    "node_g2_seconds": 300,
+    "node_caps_within_search_phase": true,
+    "ladder": "G1 first; use up to two locally verified budget-eligible transitions if any. If none, try G2 even if G1 censored, recording both statuses. All checks count within search; independent saved-member proof is reserved separately. No higher-cost fallback.",
+    "state_key": [
+      "paid_prefix_CCX_plus_current_rank",
+      "paid_prefix_CCX",
+      "peak_work",
+      "CX_count",
+      "canonical_prefix_digest"
+    ],
+    "reuse_original_screen_seed": true,
+    "later_members": "replay exact fixed q22 prefix from independently verified five-prefix intake, expose its own affine invariants, then run same frozen ladder under actual remaining family ceiling using ell_j for unbuilt members",
+    "family_gate_requires_all_actual_members": true,
+    "max_retained_distinct_states_per_member": 377,
+    "state_cap_scope": "377 counts retained/stored distinct search states, not all transient proposals or verifier copies; all transient work is charged to query, elimination, event, time, memory and artifact caps"
+  },
+  "reservations": {
+    "capability": {
+      "phases_seconds": {
+        "controls": 600,
+        "production_shape": 600,
+        "independent_verification": 300,
+        "closeout": 120
+      },
+      "artifact_bytes": 134217728,
+      "closeout_reserve_bytes": 8388608,
+      "total_seconds": 1620,
+      "process_tree_memory_bytes": 4294967296,
+      "workers": 1,
+      "numerical_threads": 1,
+      "phase_transfer_allowed": false
+    },
+    "witness_screen": {
+      "phases_seconds": {
+        "intake_controls": 120,
+        "family_prefix_collection": 300,
+        "family_prefix_independent_verification": 300,
+        "directional_weight_two": 900,
+        "two_product_targeted": 1800,
+        "independent_verification": 600,
+        "closeout": 120
+      },
+      "artifact_bytes": 536870912,
+      "closeout_reserve_bytes": 16777216,
+      "total_seconds": 4140,
+      "process_tree_memory_bytes": 4294967296,
+      "workers": 1,
+      "numerical_threads": 1,
+      "phase_transfer_allowed": false,
+      "prefix_phase_ownership": "Both prefix phases are included in this witness-screen process-tree, artifact and aggregate reservation and share its reserved closeout. A capped collection or verification failure still writes its status and retained partial evidence during closeout."
+    },
+    "member": {
+      "phases_seconds": {
+        "intake_initialization": 120,
+        "bounded_search": 5400,
+        "body_serialization": 480,
+        "independent_verification": 600,
+        "closeout": 120
+      },
+      "artifact_bytes": 1073741824,
+      "closeout_reserve_bytes": 33554432,
+      "total_seconds": 6720,
+      "process_tree_memory_bytes": 4294967296,
+      "workers": 1,
+      "numerical_threads": 1,
+      "phase_transfer_allowed": false
+    },
+    "family_verification": {
+      "phases_seconds": {
+        "composition_replay_ledger": 600,
+        "closeout": 120
+      },
+      "artifact_bytes": 67108864,
+      "closeout_reserve_bytes": 8388608,
+      "total_seconds": 720,
+      "process_tree_memory_bytes": 4294967296,
+      "workers": 1,
+      "numerical_threads": 1,
+      "phase_transfer_allowed": false
+    }
+  },
+  "campaign_caps": {
+    "original_route": {
+      "capability_reservations": 1,
+      "witness_screen_reservations": 1,
+      "member_reservations_including_pilot": 5,
+      "family_verification_reservations": 1,
+      "total_seconds": 40080,
+      "artifact_bytes": 6106906624,
+      "closeout_reserve_bytes": 201326592
+    },
+    "optional_completed_slot_zero": {
+      "member_reservations": 1,
+      "separate_registration": true,
+      "completed_family_included": false
+    },
+    "native_runs_included": false
+  },
+  "qualification_flags": [
+    "component_verified",
+    "complete_encoder_verified",
+    "portable_boolean_verified",
+    "coherent_phase_proved",
+    "native_verified",
+    "complete_family_verified",
+    "cost_within_allowance",
+    "source_qualified",
+    "portfolio_certified",
+    "release_verified"
+  ]
+}

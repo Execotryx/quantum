@@ -989,6 +989,22 @@ cap. Both observed body costs exceed the 810-CCX ceiling. The incomplete
 alternate coverage leaves the matched comparison and family gate closed.
 [BASE comparison, proof and attribution](docs/angle-research/endpoint-base-comparison-12-12-2026-02-04-31.md)
 
+**2026-12-12 03:06:06 +05:00 — next ANGLE optimization path.**
+Cognitive Research and independent circuit replays prioritize a bounded
+low-cost quadratic payload screen. Every retained BASE decomposition already
+exceeds the 810-body ceiling through mixed coupling alone. The selector's
+tested payload representatives cost 13–14 CCX per rank reduction, and the two
+sampled kernel gauges gave no CCX diversity. A new exact diagnostic excluded
+literal-left one-CCX reducers at two saved cuts. The next OpenSpec therefore
+tests nonliteral one-product directions and jointly solved two-product
+corrections, requiring all five fixed-prefix proofs and a budget-eligible
+verified cheap witness before continuation. The measured prefix floors can
+tighten the canonical 225/450 pilot upper bounds; the actual family encoder
+sum must still be at most 585.
+[Decision, evidence and Codex entry point](docs/angle-research/angle-next-optimization-path-12-12-2026.md) ·
+[OpenSpec](openspec/changes/probe-angle-low-cost-payload-v3/proposal.md) ·
+[Algebra and physical proof](docs/angle-research/low-cost-payload-algebra-12-12-2026.md)
+
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
 Roetteler and Giovanni De Micheli; the BASE references credit Kirill Khoruzhii,

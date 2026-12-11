@@ -1,0 +1,253 @@
+{
+  "schema": "angle-next-path-plan-publication-validation-v1",
+  "reviewed_main_sha": "d49b08eded5525617a9c60f618658c23468110a2",
+  "scope": "Document, exact arithmetic, custody and publication checks; no new implementation/scientific campaign",
+  "review_receipt_hash_bindings": {
+    "investigator/final-plan-arithmetic.json": 8,
+    "selector/final-implementation-checks.json": 7
+  },
+  "openspec": {
+    "scope": "Strict document validation only; no scientific run",
+    "environment": {
+      "OPENSPEC_TELEMETRY": "0",
+      "DO_NOT_TRACK": "1",
+      "CI": "1"
+    },
+    "initial": [
+      {
+        "change": "probe-angle-low-cost-payload-v3",
+        "exit_code": 1,
+        "result": {
+          "items": [
+            {
+              "id": "probe-angle-low-cost-payload-v3",
+              "type": "change",
+              "valid": false,
+              "issues": [
+                {
+                  "level": "WARNING",
+                  "path": "angle-low-cost-payload-v3/spec.md",
+                  "message": "ADDED \"Fixed-prefix family intake\": Requirement text is very long (>500 characters). Move examples and edge cases into scenarios, or split it into separate requirements that each state one behavior."
+                },
+                {
+                  "level": "WARNING",
+                  "path": "angle-low-cost-payload-v3/spec.md",
+                  "message": "ADDED \"Positive cheap-witness gate\": Requirement text is very long (>500 characters). Move examples and edge cases into scenarios, or split it into separate requirements that each state one behavior."
+                }
+              ],
+              "durationMs": 23
+            }
+          ],
+          "summary": {
+            "totals": {
+              "items": 1,
+              "passed": 0,
+              "failed": 1
+            },
+            "byType": {
+              "change": {
+                "items": 1,
+                "passed": 0,
+                "failed": 1
+              }
+            }
+          },
+          "version": "1.0",
+          "root": {
+            "path": "/workspace/scratch/577dbbe32337/quantum-angle-next-path-20261212",
+            "source": "nearest"
+          }
+        }
+      },
+      {
+        "change": "qualify-angle-base-completion-v2",
+        "exit_code": 0,
+        "result": {
+          "items": [
+            {
+              "id": "qualify-angle-base-completion-v2",
+              "type": "change",
+              "valid": true,
+              "issues": [],
+              "durationMs": 26
+            }
+          ],
+          "summary": {
+            "totals": {
+              "items": 1,
+              "passed": 1,
+              "failed": 0
+            },
+            "byType": {
+              "change": {
+                "items": 1,
+                "passed": 1,
+                "failed": 0
+              }
+            }
+          },
+          "version": "1.0",
+          "root": {
+            "path": "/workspace/scratch/577dbbe32337/quantum-angle-next-path-20261212",
+            "source": "nearest"
+          }
+        }
+      },
+      {
+        "change": "synthesize-angle-selector-family-v2",
+        "exit_code": 0,
+        "result": {
+          "items": [
+            {
+              "id": "synthesize-angle-selector-family-v2",
+              "type": "change",
+              "valid": true,
+              "issues": [],
+              "durationMs": 28
+            }
+          ],
+          "summary": {
+            "totals": {
+              "items": 1,
+              "passed": 1,
+              "failed": 0
+            },
+            "byType": {
+              "change": {
+                "items": 1,
+                "passed": 1,
+                "failed": 0
+              }
+            }
+          },
+          "version": "1.0",
+          "root": {
+            "path": "/workspace/scratch/577dbbe32337/quantum-angle-next-path-20261212",
+            "source": "nearest"
+          }
+        }
+      }
+    ],
+    "final": [
+      {
+        "change": "probe-angle-low-cost-payload-v3",
+        "exit_code": 0,
+        "result": {
+          "items": [
+            {
+              "id": "probe-angle-low-cost-payload-v3",
+              "type": "change",
+              "valid": true,
+              "issues": [],
+              "durationMs": 21
+            }
+          ],
+          "summary": {
+            "totals": {
+              "items": 1,
+              "passed": 1,
+              "failed": 0
+            },
+            "byType": {
+              "change": {
+                "items": 1,
+                "passed": 1,
+                "failed": 0
+              }
+            }
+          },
+          "version": "1.0",
+          "root": {
+            "path": "/workspace/scratch/577dbbe32337/quantum-angle-next-path-20261212",
+            "source": "nearest"
+          }
+        }
+      },
+      {
+        "change": "qualify-angle-base-completion-v2",
+        "exit_code": 0,
+        "result": {
+          "items": [
+            {
+              "id": "qualify-angle-base-completion-v2",
+              "type": "change",
+              "valid": true,
+              "issues": [],
+              "durationMs": 26
+            }
+          ],
+          "summary": {
+            "totals": {
+              "items": 1,
+              "passed": 1,
+              "failed": 0
+            },
+            "byType": {
+              "change": {
+                "items": 1,
+                "passed": 1,
+                "failed": 0
+              }
+            }
+          },
+          "version": "1.0",
+          "root": {
+            "path": "/workspace/scratch/577dbbe32337/quantum-angle-next-path-20261212",
+            "source": "nearest"
+          }
+        }
+      },
+      {
+        "change": "synthesize-angle-selector-family-v2",
+        "exit_code": 0,
+        "result": {
+          "items": [
+            {
+              "id": "synthesize-angle-selector-family-v2",
+              "type": "change",
+              "valid": true,
+              "issues": [],
+              "durationMs": 28
+            }
+          ],
+          "summary": {
+            "totals": {
+              "items": 1,
+              "passed": 1,
+              "failed": 0
+            },
+            "byType": {
+              "change": {
+                "items": 1,
+                "passed": 1,
+                "failed": 0
+              }
+            }
+          },
+          "version": "1.0",
+          "root": {
+            "path": "/workspace/scratch/577dbbe32337/quantum-angle-next-path-20261212",
+            "source": "nearest"
+          }
+        }
+      }
+    ],
+    "all_final_passed": true
+  },
+  "exact_policy_arithmetic_passed": true,
+  "all_future_tasks_unchecked": true,
+  "five_distinct_future_branches": true,
+  "local_markdown_links_checked": 46,
+  "archive_testzip_and_all_member_hashes_passed": true,
+  "raw_archive_entries": 37,
+  "portable_fixture_hashes_passed": true,
+  "production_code_changed": false,
+  "whitespace_check": {
+    "command": "git diff --cached --check",
+    "exit_code": 0,
+    "output": ""
+  },
+  "changed_files": 25,
+  "publication_parent_sha": "d49b08eded5525617a9c60f618658c23468110a2",
+  "remote_main_at_prepublication_intake": "d49b08eded5525617a9c60f618658c23468110a2"
+}

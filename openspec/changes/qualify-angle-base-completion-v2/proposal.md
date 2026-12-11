@@ -1,5 +1,7 @@
 ## Why
 
+**2026-12-12 execution status.** The separately identified BASE v2 backend passed admission and both original arms were run. Zero completed 64/64 checkpoint records with best body 5,578; alternate completed only its 7,335 initializer, with the remaining records censored or referencing censored schedules. The primary matched contrast and family entry remain closed. The [next-path review](../../../docs/angle-research/angle-next-optimization-path-12-12-2026.md) deprioritizes these retained decompositions under the unchanged emitter and proposes a separate low-cost payload experiment. Historical source-access observations below remain time-scoped; v2 is now admitted.
+
 Can a reproducible BASE decomposition and physically scheduled Boolean factors lower the complete static cost when the off-support completion changes? The historical mixed counts 1,259 and 1,251 lack an accessible replay chain in the reviewed checkout. The A–D factorial uses a different representation. Its cheapest body, D at 2,432 CCX per visit, is a descriptive reference.
 
 ## What Changes

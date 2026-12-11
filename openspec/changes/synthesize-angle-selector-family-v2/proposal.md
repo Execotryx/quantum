@@ -1,5 +1,7 @@
 # Synthesize a complete selector payload and conditionally expand its family
 
+**2026-12-12 execution status.** The capability and original pilot are implemented and merged. The pilot reached depth nine and then rejected every tested next candidate under the 225-encoder bound; no complete original body or family was admitted. The new [low-cost payload probe](../probe-angle-low-cost-payload-v3/proposal.md) changes the witness grammar and proof, with its own registration. This v2 contract and its saved results retain their original scope.
+
 ## Why
 
 The completed original-lane factorial's best static body costs 2,432 per visit and fails family entry. The separate q22–q25 shears each provide a verified endpoint label at 13 charged CCX, but the other 94 coordinates remain different. Applying one original-support shear after another invalidates the second label; a single target-free `S^-1 X S` only flips that target.
