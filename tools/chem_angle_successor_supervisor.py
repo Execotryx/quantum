@@ -95,7 +95,12 @@ def reservation(source_root: Path, name: str) -> dict:
 
 
 def _validate_request(
-    registration: dict, name: str, limits: dict, commands: Mapping[str, Sequence[str]]
+    registration: dict,
+    name: str,
+    limits: dict,
+    commands: Mapping[str, Sequence[str]],
+    *,
+    policy_sha256: str = POLICY_SHA256,
 ) -> dict:
     phases = tuple(phase for phase in limits["phases_seconds"] if phase != "closeout")
     if set(commands) != set(phases):
@@ -113,7 +118,7 @@ def _validate_request(
             raise ValueError(f"ANGLE phase {phase} has no executable")
         ordered[phase] = list(vector)
     if (
-        registration.get("policy_sha256") != POLICY_SHA256
+        registration.get("policy_sha256") != policy_sha256
         or registration.get("reservation_name") != name
         or registration.get("reservation") != limits
         or registration.get("phase_commands") != ordered
@@ -439,7 +444,7 @@ def _closeout(output: Path, staging: Path, limits: dict, record: dict, deadline:
         used += size
         manifest_estimate += entry_estimate
     if omitted or invalid:
-        if record["status"] == "completed":
+        if record["status"] in {"completed", "completed_with_censorship"}:
             record.update(
                 status="output_limited" if omitted else "invalid_artifact",
                 stopped_phase="closeout",
@@ -479,14 +484,44 @@ def supervise(
     *,
     environment: Mapping[str, str] | None = None,
 ) -> dict:
-    """Run ordered process groups with the registered distinct phase ceilings."""
+    """Run the unchanged v2 reservation and stop on its first censored phase."""
+    return supervise_registered_policy(
+        source_root,
+        registration_path,
+        registration_sha256,
+        reservation_name,
+        output,
+        commands,
+        limits=reservation(source_root, reservation_name),
+        policy_sha256=POLICY_SHA256,
+        environment=environment,
+    )
+
+
+def supervise_registered_policy(
+    source_root: Path,
+    registration_path: Path,
+    registration_sha256: str,
+    reservation_name: str,
+    output: Path,
+    commands: Mapping[str, Sequence[str]],
+    *,
+    limits: dict,
+    policy_sha256: str,
+    recoverable_phases: Sequence[str] = (),
+    environment: Mapping[str, str] | None = None,
+) -> dict:
+    """Run a separately validated policy using the same process-tree containment."""
+    if set(recoverable_phases) - set(commands):
+        raise ValueError("Unregistered ANGLE recoverable phases")
     if sys.platform != "linux" or not (CGROUP_ROOT / "cgroup.controllers").is_file():
         raise ValueError("ANGLE successor supervision requires Linux cgroup v2")
     source = source_root.resolve(strict=True)
     registration_file = _outside(source, registration_path)
     registered = trusted_registration(registration_file, registration_sha256)
-    limits = reservation(source, reservation_name)
-    ordered = _validate_request(registered, reservation_name, limits, commands)
+    if tuple(registered.get("recoverable_phases", ())) != tuple(recoverable_phases):
+        raise ValueError("ANGLE registration does not bind its recoverable phases")
+    ordered = _validate_request(registered, reservation_name, limits, commands, policy_sha256=policy_sha256)
     destination = _outside(source, output)
     if registered.get("output") != str(destination):
         raise ValueError("ANGLE registration does not bind this exact resolved output directory")
@@ -505,7 +540,7 @@ def supervise(
     record = {
         "schema": "angle-successor-supervisor-receipt-v1",
         "registration_sha256": registration_sha256,
-        "policy_sha256": POLICY_SHA256,
+        "policy_sha256": policy_sha256,
         "reservation_name": reservation_name,
         "reservation": limits,
         "phase_order": tuple(ordered),
@@ -542,6 +577,10 @@ def supervise(
                     )
                     record["phases"].append(report)
                     if report["status"] != "completed":
+                        if phase in recoverable_phases and report["status"] in {"timeout", "memory_limited"}:
+                            record.setdefault("censored_phases", []).append(phase)
+                            record["status"] = "completed_with_censorship"
+                            continue
                         record.update(status=report["status"], stopped_phase=phase)
                         break
         except KeyboardInterrupt:
