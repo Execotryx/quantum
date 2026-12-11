@@ -909,6 +909,16 @@ and complete-family qualification.
 [Comparison contract](docs/angle-research/completion-factorial-contract.md) ·
 [Investigator and Astra review](docs/evidence/angle-completion-factorial-review-20261211/review.md)
 
+**2026-12-11 22:32:34 +05:00 — ANGLE completion scaffold.**
+The common compiler verified a 2,048-address synthetic control in
+both root decompositions. The archived table diagnostics reproduced
+in both lanes. The scaffold now supports independently registered
+cells, exact static compute and cleanup accounting, and full-table
+and physical endpoint proofs. The real A–D comparison follows on
+isolated branches. The XAG comparison credits Giulia Meuli, Mathias
+Soeken, Earl Campbell, Martin Roetteler and Giovanni De Micheli.
+[Scaffold and execution guide](docs/angle-research/completion-scaffold-11-12-2026-22-32-34.md)
+
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
 Roetteler and Giovanni De Micheli; the BASE references credit Kirill Khoruzhii,

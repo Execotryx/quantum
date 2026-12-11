@@ -1,5 +1,10 @@
 # Project guidance
 
+Keep each ANGLE completion treatment on its own clean worktree from the
+frozen scaffold merge. Bind the full off-support table to the paid tape.
+Keep complete over-budget costs for comparison, and record incomplete
+runs with a null complete cost. Open family work only after the 810 gate.
+
 Price Q36 sign-complement windows with the exact guard counter. Bind the
 arithmetic interface and measurement repayment before claiming a row splice.
 
