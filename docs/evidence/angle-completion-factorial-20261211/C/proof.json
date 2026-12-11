@@ -1,0 +1,22 @@
+{
+  "allocated_width": 128,
+  "arbitrary_dirty_output_verified": true,
+  "arbitrary_output_bits": 95,
+  "body_tape_sha256": "760dda312a4ca70af396c3a4c5454bbe6af661aac7bd2e705d3b3b24ab42be72",
+  "full_table_rows_verified": 2048,
+  "full_table_sha256": "9ce051679daa9b969c8147d3e1828bab87276bd61b60c00496150466c0651ea9",
+  "member_tape_sha256": "8f9309b788510ce562d99d57b0ab92b12aa585b300c173237f4a4800d2df5d7f",
+  "ordered_body_event_sha256": "c4411b0d4d3819b279802fafd05292c10bfd07c5903e7d24f579dff7eb2d2428",
+  "physical_cases": 4760,
+  "scheduler_proof": {
+    "body_phase_method": "static X/CX/CCX with target-only outputs",
+    "body_phase_proved": true,
+    "clean_exit": true,
+    "dirty_xor": true,
+    "logical_actions_sha256": "e51ad38a83d1c38488b93bf072bacba0f49a1b1770d9fa710312756a2fccffde",
+    "logical_addresses_replayed": 2048
+  },
+  "schema": "angle-static-write-only-output-proof-v1",
+  "static_body_phase_proved": true,
+  "work_restored": true
+}
