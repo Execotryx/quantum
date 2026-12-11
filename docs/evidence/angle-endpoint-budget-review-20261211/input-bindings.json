@@ -1,0 +1,71 @@
+{
+  "baseline_commit": "d23a6cbecba7b76e1b0d65c6701b11d91bf9b91f",
+  "scope": "Named scientific sources and exact evidence inputs, not an asserted complete dependency closure",
+  "files": [
+    {
+      "path": "src/qcompile/chemistry/endpoint_cache.py",
+      "bytes": 16275,
+      "sha256": "65df4b497c99c83ddbf96d898b7471a5fc72beca318b8f3ab38b462958c9e3ed"
+    },
+    {
+      "path": "src/qcompile/chemistry/endpoint_composition.py",
+      "bytes": 8615,
+      "sha256": "50cea3e9508820cfd086e05d771ec85a488bc01e8e371accb9d7d4bd3f015f4a"
+    },
+    {
+      "path": "src/qcompile/chemistry/common_recovery.py",
+      "bytes": 8821,
+      "sha256": "3d01349669ea31b072b68f41b020eefeb14e03baf461180200fc2ffa88447226"
+    },
+    {
+      "path": "src/qcompile/chemistry/writer_composition.py",
+      "bytes": 18241,
+      "sha256": "c1c139ae3756544f7d8114544101f1d05c3115d9c4720732ef82ea686c52c46b"
+    },
+    {
+      "path": "src/qcompile/chemistry/quadratic_compiler.py",
+      "bytes": 6881,
+      "sha256": "574b56a7527a12fc7f48d075feed137f1496aad2d38f35c23f0ff171a8c6f09e"
+    },
+    {
+      "path": "tools/chem_angle_writer_controls.py",
+      "bytes": 13195,
+      "sha256": "d9d0bb8d98a0c074152122bf66e70d4a8b3a0ea93bd4fa8e11080d3fd7a610c4"
+    },
+    {
+      "path": "tools/chem_angle_endpoint_cache.py",
+      "bytes": 12563,
+      "sha256": "bd8cab63fa32b94329968ac5c3b3f5dce8b1268fad16d4a6ad43ffc16b568864"
+    },
+    {
+      "path": "tools/chem_angle_comparison.py",
+      "bytes": 23869,
+      "sha256": "4d607bdbfdc11a329317410a5d2dc12706e57dd0aa7207c1c44b323cdf66224b"
+    },
+    {
+      "path": "docs/angle-research/circuit-sources.json",
+      "bytes": 9587,
+      "sha256": "c8ac27088fc5396088b5cce4f48e7b4c2e77e5a7d67e4018a88cc96492951e30"
+    },
+    {
+      "path": "docs/evidence/angle-endpoint-cache-20261211/registered-pilot.zip",
+      "bytes": 2903784,
+      "sha256": "6b8b1a795f1d77f53102e9db97d0807add5ad08ec1781d60420122a7c4b56556"
+    },
+    {
+      "path": "docs/evidence/angle-endpoint-cache-20261211/manifest.json",
+      "bytes": 9595,
+      "sha256": "d0950e8099443b75fc9de5b1c3e31cc86ae6f63e4b4f3f2a46dc32b5f1a4f28c"
+    },
+    {
+      "path": "docs/evidence/angle-writer-review-20261210/research-audit.zip",
+      "bytes": 2433185,
+      "sha256": "753064d5f4528d35f3c64aa01eb219166ef8a59b89ced13a566ccaa9e977def8"
+    },
+    {
+      "path": "docs/evidence/angle-writer-review-20261210/research-audit.manifest.json",
+      "bytes": 10714,
+      "sha256": "cc9aa1c13e1ec33333b075dc697b304564019470c182d9363c1a97565a72f626"
+    }
+  ]
+}

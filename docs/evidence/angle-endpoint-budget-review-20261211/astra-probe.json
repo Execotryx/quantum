@@ -1,0 +1,190 @@
+{
+  "scope": "paired-child exact interval exposure and endpoint XOR truth ranks on both visits; static scalar-cost model",
+  "elapsed_seconds": 18.157055092999997,
+  "lanes": {
+    "original": [
+      {
+        "slot": 0,
+        "fanout_distinct_truths": 1228,
+        "fanout_truth_rank_mod_joint_affine": 1216,
+        "stable_affine_truth_dimension_incl_addr_and_one": 12,
+        "free_stable_beyond_address": 0,
+        "delta_rank_mod_joint_affine": 95,
+        "interval_count": 5,
+        "interval_distinct": 3,
+        "interval_rank_mod_joint_affine": 2,
+        "delta_and_interval_joint_rank_mod_affine": 97,
+        "interval_multiplicity_histogram": {
+          "1": 1,
+          "2": 2
+        },
+        "quadratic_input_span_dimension": 1293,
+        "delta_rank_beyond_full_one_layer_quadratics": 95
+      },
+      {
+        "slot": 1,
+        "fanout_distinct_truths": 1228,
+        "fanout_truth_rank_mod_joint_affine": 1211,
+        "stable_affine_truth_dimension_incl_addr_and_one": 17,
+        "free_stable_beyond_address": 5,
+        "delta_rank_mod_joint_affine": 90,
+        "interval_count": 5,
+        "interval_distinct": 3,
+        "interval_rank_mod_joint_affine": 2,
+        "delta_and_interval_joint_rank_mod_affine": 92,
+        "interval_multiplicity_histogram": {
+          "1": 1,
+          "2": 2
+        },
+        "quadratic_input_span_dimension": 2456,
+        "delta_rank_beyond_full_one_layer_quadratics": 0
+      },
+      {
+        "slot": 2,
+        "fanout_distinct_truths": 1228,
+        "fanout_truth_rank_mod_joint_affine": 1211,
+        "stable_affine_truth_dimension_incl_addr_and_one": 17,
+        "free_stable_beyond_address": 5,
+        "delta_rank_mod_joint_affine": 90,
+        "interval_count": 5,
+        "interval_distinct": 3,
+        "interval_rank_mod_joint_affine": 2,
+        "delta_and_interval_joint_rank_mod_affine": 92,
+        "interval_multiplicity_histogram": {
+          "1": 1,
+          "2": 2
+        },
+        "quadratic_input_span_dimension": 2456,
+        "delta_rank_beyond_full_one_layer_quadratics": 0
+      },
+      {
+        "slot": 3,
+        "fanout_distinct_truths": 1228,
+        "fanout_truth_rank_mod_joint_affine": 1211,
+        "stable_affine_truth_dimension_incl_addr_and_one": 17,
+        "free_stable_beyond_address": 5,
+        "delta_rank_mod_joint_affine": 90,
+        "interval_count": 5,
+        "interval_distinct": 3,
+        "interval_rank_mod_joint_affine": 2,
+        "delta_and_interval_joint_rank_mod_affine": 92,
+        "interval_multiplicity_histogram": {
+          "1": 1,
+          "2": 2
+        },
+        "quadratic_input_span_dimension": 2456,
+        "delta_rank_beyond_full_one_layer_quadratics": 0
+      },
+      {
+        "slot": 4,
+        "fanout_distinct_truths": 1228,
+        "fanout_truth_rank_mod_joint_affine": 1211,
+        "stable_affine_truth_dimension_incl_addr_and_one": 17,
+        "free_stable_beyond_address": 5,
+        "delta_rank_mod_joint_affine": 90,
+        "interval_count": 5,
+        "interval_distinct": 3,
+        "interval_rank_mod_joint_affine": 2,
+        "delta_and_interval_joint_rank_mod_affine": 92,
+        "interval_multiplicity_histogram": {
+          "1": 1,
+          "2": 2
+        },
+        "quadratic_input_span_dimension": 2456,
+        "delta_rank_beyond_full_one_layer_quadratics": 0
+      }
+    ],
+    "completed": [
+      {
+        "slot": 0,
+        "fanout_distinct_truths": 1228,
+        "fanout_truth_rank_mod_joint_affine": 1216,
+        "stable_affine_truth_dimension_incl_addr_and_one": 12,
+        "free_stable_beyond_address": 0,
+        "delta_rank_mod_joint_affine": 95,
+        "interval_count": 5,
+        "interval_distinct": 3,
+        "interval_rank_mod_joint_affine": 2,
+        "delta_and_interval_joint_rank_mod_affine": 97,
+        "interval_multiplicity_histogram": {
+          "1": 1,
+          "2": 2
+        },
+        "quadratic_input_span_dimension": 1293,
+        "delta_rank_beyond_full_one_layer_quadratics": 95
+      },
+      {
+        "slot": 1,
+        "fanout_distinct_truths": 1228,
+        "fanout_truth_rank_mod_joint_affine": 1211,
+        "stable_affine_truth_dimension_incl_addr_and_one": 17,
+        "free_stable_beyond_address": 5,
+        "delta_rank_mod_joint_affine": 90,
+        "interval_count": 5,
+        "interval_distinct": 3,
+        "interval_rank_mod_joint_affine": 2,
+        "delta_and_interval_joint_rank_mod_affine": 92,
+        "interval_multiplicity_histogram": {
+          "1": 1,
+          "2": 2
+        },
+        "quadratic_input_span_dimension": 2456,
+        "delta_rank_beyond_full_one_layer_quadratics": 0
+      },
+      {
+        "slot": 2,
+        "fanout_distinct_truths": 1228,
+        "fanout_truth_rank_mod_joint_affine": 1211,
+        "stable_affine_truth_dimension_incl_addr_and_one": 17,
+        "free_stable_beyond_address": 5,
+        "delta_rank_mod_joint_affine": 90,
+        "interval_count": 5,
+        "interval_distinct": 3,
+        "interval_rank_mod_joint_affine": 2,
+        "delta_and_interval_joint_rank_mod_affine": 92,
+        "interval_multiplicity_histogram": {
+          "1": 1,
+          "2": 2
+        },
+        "quadratic_input_span_dimension": 2456,
+        "delta_rank_beyond_full_one_layer_quadratics": 0
+      },
+      {
+        "slot": 3,
+        "fanout_distinct_truths": 1228,
+        "fanout_truth_rank_mod_joint_affine": 1211,
+        "stable_affine_truth_dimension_incl_addr_and_one": 17,
+        "free_stable_beyond_address": 5,
+        "delta_rank_mod_joint_affine": 90,
+        "interval_count": 5,
+        "interval_distinct": 3,
+        "interval_rank_mod_joint_affine": 2,
+        "delta_and_interval_joint_rank_mod_affine": 92,
+        "interval_multiplicity_histogram": {
+          "1": 1,
+          "2": 2
+        },
+        "quadratic_input_span_dimension": 2456,
+        "delta_rank_beyond_full_one_layer_quadratics": 0
+      },
+      {
+        "slot": 4,
+        "fanout_distinct_truths": 1228,
+        "fanout_truth_rank_mod_joint_affine": 1211,
+        "stable_affine_truth_dimension_incl_addr_and_one": 17,
+        "free_stable_beyond_address": 5,
+        "delta_rank_mod_joint_affine": 90,
+        "interval_count": 5,
+        "interval_distinct": 3,
+        "interval_rank_mod_joint_affine": 2,
+        "delta_and_interval_joint_rank_mod_affine": 92,
+        "interval_multiplicity_histogram": {
+          "1": 1,
+          "2": 2
+        },
+        "quadratic_input_span_dimension": 2456,
+        "delta_rank_beyond_full_one_layer_quadratics": 0
+      }
+    ]
+  }
+}

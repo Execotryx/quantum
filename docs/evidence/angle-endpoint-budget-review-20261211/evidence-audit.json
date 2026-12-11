@@ -1,0 +1,256 @@
+{
+  "budget": {
+    "additional_slot0_savings_per_visit_to_get_below_cap": 59,
+    "current_subset": 2618,
+    "deficit_display": 117.2751116422963,
+    "display_cap": 2500.7248883577035,
+    "exact_family_cap": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+    "fixed_wrappers": 160,
+    "integer_total_family_cap": 2500,
+    "optimistic_slot0_body_cap_later_writers_free": 1170,
+    "symmetric_sum_body_cap": 1170
+  },
+  "lanes": [
+    {
+      "affine_address_max_gross_gain_any_capacity": 2,
+      "affine_address_span_matches": [
+        {
+          "intervals": 2,
+          "net_gain": 2,
+          "terms": [
+            [
+              11
+            ]
+          ]
+        }
+      ],
+      "body_charge": 1231,
+      "body_output_matches_reconstructed_endpoints": true,
+      "distinct_product_truths": 3,
+      "fixed_interval_grammar_absolute_gross_saving_ceiling": 5,
+      "lane": "original",
+      "matching_products": 5,
+      "max_gain_retained_grammar_any_capacity": 2,
+      "oracle_free_cache_body_floor": 1226,
+      "oracle_free_cache_partial_family_floor": 2612,
+      "paired_endpoint_state_count": 2456,
+      "paired_folded_endpoint_replay": true,
+      "profitable_retained_predicates": [
+        {
+          "intervals": 2,
+          "net_gain": 2,
+          "preparation_repayment_charge": 0,
+          "terms": [
+            [
+              11
+            ]
+          ]
+        }
+      ],
+      "read_word_control_count": 0,
+      "repeated_truth_multiplicities": [
+        2,
+        2
+      ],
+      "retained_predicate_count": 64,
+      "top8_repeated_gross_reuse_after_one_setup": 2
+    },
+    {
+      "affine_address_max_gross_gain_any_capacity": 2,
+      "affine_address_span_matches": [
+        {
+          "intervals": 2,
+          "net_gain": 2,
+          "terms": [
+            [
+              11
+            ]
+          ]
+        }
+      ],
+      "body_charge": 1231,
+      "body_output_matches_reconstructed_endpoints": true,
+      "distinct_product_truths": 3,
+      "fixed_interval_grammar_absolute_gross_saving_ceiling": 5,
+      "lane": "completed",
+      "matching_products": 5,
+      "max_gain_retained_grammar_any_capacity": 2,
+      "oracle_free_cache_body_floor": 1226,
+      "oracle_free_cache_partial_family_floor": 2612,
+      "paired_endpoint_state_count": 2456,
+      "paired_folded_endpoint_replay": true,
+      "profitable_retained_predicates": [
+        {
+          "intervals": 2,
+          "net_gain": 2,
+          "preparation_repayment_charge": 0,
+          "terms": [
+            [
+              11
+            ]
+          ]
+        }
+      ],
+      "read_word_control_count": 0,
+      "repeated_truth_multiplicities": [
+        2,
+        2
+      ],
+      "retained_predicate_count": 64,
+      "top8_repeated_gross_reuse_after_one_setup": 2
+    }
+  ],
+  "literal_pair_scope": {
+    "last_tested_pair": [
+      45,
+      108
+    ],
+    "tested_address_address": 55,
+    "tested_address_word": 1045,
+    "tested_pairs": 3072,
+    "tested_word_word": 1972,
+    "total_pairs": 5565,
+    "untested_pairs": 2493
+  },
+  "orientation_first32_non_address_pairs": [
+    [
+      0,
+      22
+    ],
+    [
+      0,
+      23
+    ],
+    [
+      0,
+      24
+    ],
+    [
+      0,
+      25
+    ],
+    [
+      0,
+      26
+    ],
+    [
+      0,
+      27
+    ],
+    [
+      0,
+      28
+    ],
+    [
+      0,
+      29
+    ],
+    [
+      0,
+      30
+    ],
+    [
+      0,
+      31
+    ],
+    [
+      0,
+      32
+    ],
+    [
+      0,
+      33
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      0,
+      35
+    ],
+    [
+      0,
+      36
+    ],
+    [
+      0,
+      37
+    ],
+    [
+      0,
+      38
+    ],
+    [
+      0,
+      39
+    ],
+    [
+      0,
+      40
+    ],
+    [
+      0,
+      41
+    ],
+    [
+      0,
+      42
+    ],
+    [
+      0,
+      43
+    ],
+    [
+      0,
+      44
+    ],
+    [
+      0,
+      45
+    ],
+    [
+      0,
+      46
+    ],
+    [
+      0,
+      47
+    ],
+    [
+      0,
+      48
+    ],
+    [
+      0,
+      49
+    ],
+    [
+      0,
+      50
+    ],
+    [
+      0,
+      51
+    ],
+    [
+      0,
+      52
+    ],
+    [
+      0,
+      53
+    ]
+  ],
+  "payload_bytes": 2894734,
+  "payload_count": 68,
+  "payload_mismatches": [],
+  "registration_sha256": "9d8d8b95864fa439364a6536ecd3ff6d3d23010e56817b1fa6817e45981594e6",
+  "scope": "Product traces replayed on hash-verified reconstructed paired endpoints when --fixtures is supplied; body never reads active word controls. No native simulation.",
+  "source_closure_digest_matches": true,
+  "source_file_count": 387,
+  "source_head": "fa951e48f55fcd792f3a43ef8a51a3d9b5d93a00",
+  "source_mismatches": [],
+  "tested_commit": "d23a6cbecba7b76e1b0d65c6701b11d91bf9b91f",
+  "zip_sha256": "6b8b1a795f1d77f53102e9db97d0807add5ad08ec1781d60420122a7c4b56556"
+}

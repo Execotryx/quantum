@@ -1,0 +1,126 @@
+{
+  "schema": "angle-endpoint-budget-planning-review-v1",
+  "baseline_commit": "d23a6cbecba7b76e1b0d65c6701b11d91bf9b91f",
+  "scientific_input_baseline": "14d65c109018e299742e45580e423c5443888683",
+  "branch": "codex/angle-endpoint-family-budget",
+  "date": "2026-12-11",
+  "timezone": "Asia/Qyzylorda",
+  "scope": "Read-only planning investigation and exact portable certificates; no implementation of the proposed full writer and no new native or portfolio qualification.",
+  "budget": {
+    "exact_family_allowance": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+    "fixed_wrappers": 160,
+    "static_symmetric_body_sum_ceiling": 1170,
+    "static_general_endpoint_delta_ranks": [
+      95,
+      90,
+      90,
+      90,
+      90
+    ],
+    "static_general_floor": 1070,
+    "static_general_slot0_body_ceiling": 810
+  },
+  "old_emitter_exclusions": {
+    "matching_intervals_per_member": 5,
+    "ideal_matching_cache_family_floor": 12420,
+    "exposed_fanout_functions_per_member": 1228,
+    "physical_fanout_quotient_ranks": [
+      1216,
+      1211,
+      1211,
+      1211,
+      1211
+    ],
+    "static_same_inventory_family_floor": 12280,
+    "scope": "Same matching-interval replacement rule or same exposed scalar control inventory, respectively; neither is universal."
+  },
+  "orientation": {
+    "coincident_rows_all_slots_both_lanes": 0,
+    "slot0_OR_physical_wires": [
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "slot0_OR_unitary_CCX_per_compute": 7,
+    "slot0_OR_temporary_AND_charge_per_compute": 4,
+    "slot0_OR_helpers": 3,
+    "flag": 127,
+    "flag_conflicts_with_current_cache": true,
+    "absolute_quadratic_products_by_slot": [
+      13,
+      30,
+      30,
+      30,
+      30
+    ],
+    "difference_only_quadratic_products_by_slot": [
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "absolute_classifiers_need_no_address_offset": true,
+    "optimality_claim": false,
+    "measured_OR5_branch_cases": 512,
+    "all_phase_coefficients_zero": true
+  },
+  "canonical_unitary_model": {
+    "normal_form": "S(B)=(c,b); S(A)=(c,b XOR 1); b may depend on address",
+    "cost_formula": "4 * sum(decoder_charges) + 160",
+    "decoder_difference_ranks": [
+      95,
+      90,
+      90,
+      90,
+      90
+    ],
+    "decoder_sum_floor": 455,
+    "decoder_sum_ceiling": 585,
+    "remaining_decoder_charges_above_floor": 130,
+    "slot0_decoder_ceiling": 225,
+    "family_floor": 1980,
+    "premises": [
+      "literal equal-cost unitary inverse",
+      "static scalar gates",
+      "constant selector difference",
+      "unchanged disjoint wrappers",
+      "same schedule both directions"
+    ],
+    "not_a_constructed_candidate": true
+  },
+  "selective_erasure_construction": {
+    "orientation_charge_ten_visits": 496,
+    "orientation_plus_wrappers": 656,
+    "exact_remaining_allowance": "429875162120231494620353545924034251223391519564774548/233029415298307618550116011457479067038719762966125",
+    "unitary_OR_orientation_plus_wrappers": 668,
+    "registered_initial_erased_sizes": [
+      1,
+      2,
+      4
+    ],
+    "all_value_phase_and_reload_work_still_required": true
+  },
+  "methods": [
+    "research-investigator",
+    "bisociation",
+    "trisociation",
+    "strong-inference",
+    "structure-mapping",
+    "independent Astra algebra review",
+    "independent physical gate replay"
+  ],
+  "validation": {
+    "old_evidence_payloads": 68,
+    "declared_old_source_files": 387,
+    "focused_endpoint_tests_passed": 8,
+    "folded_cases_per_quadratic_circuit": 4912,
+    "physical_cases_per_quadratic_circuit": 9520,
+    "quadratic_circuits": 10,
+    "native_candidate_simulated": false
+  },
+  "plan": "openspec/changes/synthesize-angle-endpoint-budget",
+  "code_dependency_policy": "Existing circuit catalog and all source notices preserved; no external code imported."
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "angle-endpoint-budget-evidence-directory-v1",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3476,
+      "sha256": "89ea5265da5fe96b37b487c94ccb53cf85ac847c7616305e2a0d7f4f1f5d6ef1"
+    },
+    {
+      "path": "astra-physical.json",
+      "bytes": 2614,
+      "sha256": "0bfe2c9f52712ccf17831006d6d8a079b95f64f58475ffd83ab7bd7526c3b851"
+    },
+    {
+      "path": "astra-probe.json",
+      "bytes": 6563,
+      "sha256": "8407eedd6ed55bd4f7edb90cf09e2d5738d1cfad888bc8a5ce0af21b483b1aec"
+    },
+    {
+      "path": "evidence-audit.json",
+      "bytes": 4832,
+      "sha256": "59cd2e1e74c7eba7e7f4dc55f5a4392fced2a69f0234ef81cc06fc487a311b7d"
+    },
+    {
+      "path": "findings.json",
+      "bytes": 3896,
+      "sha256": "4e453c2eff14c61d4c03d2d0cc446d0dcaedd36d2c7c83476afcba395ab99687"
+    },
+    {
+      "path": "input-bindings.json",
+      "bytes": 2569,
+      "sha256": "929ca8dbec4bec7df3a4a4a65bef83c116e6778b0f87c8a1c75f094ea818d112"
+    },
+    {
+      "path": "investigator-factor-certificates.json.gz",
+      "bytes": 103824,
+      "sha256": "35f3db8f74313e0d7990f843c8aa24718ffedd46fe590fee56632e60fc68cfbc"
+    },
+    {
+      "path": "investigator-results.json",
+      "bytes": 24469,
+      "sha256": "2d5bd76113fb5c8ead9bc90dd6b0d39178b72e8737bc3812af494759d1455cfc"
+    },
+    {
+      "path": "orientation-independent-replay.json",
+      "bytes": 9100,
+      "sha256": "17c8bc439b3db577f63428ce7b418e1e7fae847658a62c4945098ef95bcf99da"
+    },
+    {
+      "path": "peer-review.json",
+      "bytes": 710,
+      "sha256": "c54da1d4684a7860227c8ffc65c8cca559b05c070abe3cd7d4022c80f9363abc"
+    },
+    {
+      "path": "research-audit.manifest.json",
+      "bytes": 2821,
+      "sha256": "59ddc8d1ed1bcf9e3ead5d3bcf1966965a9ccfcd19c67ee5ad8af470d3812265"
+    },
+    {
+      "path": "research-audit.zip",
+      "bytes": 135374,
+      "sha256": "7cc90cdddf26c070c88c045e05e720997ba2359927763aa47d5b813b69100715"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 1378,
+      "sha256": "d95b0298c3f7ba9b3c0c4d3eb935ac644cf5f6ed51786a6b177ae44f2432a8ec"
+    }
+  ]
+}
