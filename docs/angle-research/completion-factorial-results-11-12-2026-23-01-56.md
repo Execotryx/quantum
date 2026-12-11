@@ -39,11 +39,11 @@ wires on the completed physical lane. Its full-table and physical
 replay passed again with different table and tape bytes. The fixed
 selection and family gate stand. [Completed-lane evidence](https://github.com/Execotryx/quantum/pull/14)
 
-Advance the relative-selector diagnostic on a separate branch because
-all four static schedules exceeded the family limit. The complete
-matched costs support this scoped negative decision. The separate
-probe should test the target-excluded quadratic equation and price
-only the verified component.
+The separate relative-selector probe found four target-excluded
+quadratic solutions at q22 through q25. Each verified static shear
+cost 13 charged gates and replayed all 4,760 cases in both directions.
+Advance one fixed selector to an invariant-payload continuation and
+price the full encoder, inverse and wrappers there. [Selector evidence](https://github.com/Execotryx/quantum/pull/15)
 
 The BASE executable and old build receipts were recovered locally.
 The historical backend smoke exercised mixed factors and the earlier
@@ -51,7 +51,13 @@ physical fixture exercised pure-high terms separately. The actual-data
 proposals stopped before a BASE body was emitted. Require one priced
 capability fixture combining nonzero pure-low, pure-high and mixed
 parts with compositional dirty-output verification before registering
-the matched BASE study.
+the matched BASE study. [BASE entry record](../evidence/angle-completion-factorial-20261211/base-entry.json)
+
+The initial external freeze reached a worktree-status timeout before
+writing a registration. Running status with Windows Git against the
+same checkout resolved that metadata delay. Linux Git continued to
+read immutable source and evidence objects. All schedules used the
+same scaffold SHA and numerical runtime.
 
 ## Evidence and attribution
 

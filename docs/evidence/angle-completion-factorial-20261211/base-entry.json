@@ -1,0 +1,28 @@
+{
+  "schema": "angle-completion-base-entry-audit-v1",
+  "outcome": "deferred_missing_priced_capability",
+  "actual_data_started": false,
+  "experiment_base_sha": "867d731ea893f36a9575d066fcc8295bdcc8c127",
+  "historical_project_source": "3181580bb3825c79a1f8b9c0f981ad4eb7e8cfca",
+  "upstream_revision": "0dcac107d15adc34dc646242d222f21ae7d32699",
+  "source_classification": "External MIT research optimizer",
+  "method_authors": [
+    "Kirill Khoruzhii",
+    "Patrick Gelß",
+    "Sebastian Pokutta"
+  ],
+  "historical_build_flags": [
+    "-DBASE",
+    "-DVEC_WORDS=2"
+  ],
+  "recovered_artifact_sha256": {
+    "angle-polytof-base": "8ff49d5efd8631cb2e03aa25e99c556212bbec1d78506cc32d39fe17d7b114a2",
+    "build-receipt.json": "f40b3ddd9b7930d5d1686c541dc5d35567af4dbc4b3f6ef4579eff761cb8ccc2",
+    "serial-stop.patch": "e6514d5fe0eb3ef601f6c31f74de697804c60b9a36bd1a2b5daae78f02b8ac29",
+    "polytof.tar.gz": "130ef54a9ba3db73f3bdbe73c02746a64567e99928535c755c73179f87521e59"
+  },
+  "historical_mixed_fixture": "The prior external smoke reduced the tiny mixed-factor case from rank two to rank one.",
+  "historical_physical_fixture": "The separate physical fixture exercised nonzero pure high terms. The ten actual-data proposals stopped before emitting a BASE body.",
+  "missing_entry": "One complete priced capability receipt must combine nonzero pure low and high terms, mixed reconstruction, live factor preparation, exact reversible cleanup and compositional arbitrary dirty-output XOR.",
+  "adapter_gap": "The earlier intake fixes zero extension. The matched study needs separately bound full zero and alternate tables."
+}
