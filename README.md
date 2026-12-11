@@ -1012,6 +1012,10 @@ corrections on the current physical support. Its original pilot uses the
 ceiling derived from five independently verified fixed prefixes.
 [Implementation and proof scopes](docs/angle-research/angle-low-cost-v3-implementation-12-12-2026-04-24-39.md)
 
+The registered synthetic capability passed all 94 rank reductions and
+4,760 endpoint checks. Both actual oracles recovered planted witnesses.
+[Capability and independent replay](docs/angle-research/angle-low-cost-v3-capability-12-12-2026-04-36-55.md)
+
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
 Roetteler and Giovanni De Micheli; the BASE references credit Kirill Khoruzhii,
