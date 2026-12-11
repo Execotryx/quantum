@@ -948,6 +948,13 @@ The successor experiments are not yet executed.
 [Numeric policy](docs/angle-research/endpoint-successor-policy.json) ·
 [Review reconciliation and merge evidence](docs/evidence/angle-successor-plan-review-20261212/reconciliation.md)
 
+**2026-12-12 01:19:34 +05:00 — shared ANGLE successor scaffold.**
+The common intake verifies the exact policy, both physical lanes and
+the fixed wrapper tapes. The two experiment drivers share the same
+process tree and artifact supervision rules, with separate canonical
+encoder and BASE body gates.
+[Scaffold and verification notes](docs/angle-research/endpoint-successor-scaffold-12-12-2026-01-19-34.md)
+
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
 Roetteler and Giovanni De Micheli; the BASE references credit Kirill Khoruzhii,

@@ -1,5 +1,10 @@
 # Project instructions
 
+- Recompute successor rank gates on the actual physical cut. Apply the
+  canonical 225-encoder bound only with a restored append-only prefix
+  and literal unitary inverse. Keep BASE's complete-body gate separate.
+  Bind nontransferable phases to the external process-tree supervisor.
+
 - For a relative ANGLE selector, solve the full target-excluded
   constant-one differential in the bound frame. Replay every physical
   alias and restore borrowed operands before the inverse. Keep the

@@ -1,5 +1,9 @@
 # Project guidance
 
+Pin the ANGLE successor policy and physical cut before executing a
+registered phase. Use the external process-tree supervisor. Price a
+literal canonical encoder separately from a complete BASE body.
+
 Check a relative ANGLE selector with its bound all-alias pairs and
 target-excluded controls. Price the exact restored shear and its inverse.
 Its component receipt leaves the full payload and family cost open.
