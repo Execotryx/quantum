@@ -955,6 +955,13 @@ process tree and artifact supervision rules, with separate canonical
 encoder and BASE body gates.
 [Scaffold and verification notes](docs/angle-research/endpoint-successor-scaffold-12-12-2026-01-19-34.md)
 
+**2026-12-12 01:35:48 +05:00 — ANGLE BASE completion implementation.**
+
+The BASE runner checks two clean builds, the combined synthetic proof,
+and full zero and alternate snapshot coverage before reporting a paired cost.
+[Implementation and proof contract](docs/angle-research/endpoint-base-implementation-12-12-2026-01-35-48.md)
+
+
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
 Roetteler and Giovanni De Micheli; the BASE references credit Kirill Khoruzhii,
