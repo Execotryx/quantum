@@ -1,5 +1,9 @@
 # Project instructions
 
+- For an ANGLE payload shear, solve the exact current-support system after
+  every accepted component and restore all pivots before selection. Require
+  the saved 94-layer capability before registering original slot zero.
+
 - For the ANGLE BASE completion study, freeze both arms from the admitted
   build, verify every snapshot or its exact verified duplicate, and bill
   every factor preparation and cleanup in the dirty-output schedule.
