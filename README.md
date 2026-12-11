@@ -1025,6 +1025,14 @@ circuit hashes, and preserve applicable licenses and notices. These references
 are not claims that a new writer has been implemented or qualified.
 [Circuit-source catalog](docs/angle-research/circuit-sources.json)
 
+**2026-12-12 04:57:16 +05:00 — ANGLE v3 original witness screen.**
+
+The five independently verified q22 prefixes set the pilot ceiling at
+**177 encoder CCX**. G1 exhausted 5,565 weight-two left anchors and G2
+exhausted 43,680 fixed-target systems. Neither produced a witness on the
+registered original slot-zero cut. The pilot and family gates stayed closed.
+[Original witness results and exact receipts](docs/angle-research/angle-low-cost-v3-original-witness-12-12-2026-04-57-16.md)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
