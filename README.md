@@ -961,6 +961,10 @@ The BASE runner checks two clean builds, the combined synthetic proof,
 and full zero and alternate snapshot coverage before reporting a paired cost.
 [Implementation and proof contract](docs/angle-research/endpoint-base-implementation-12-12-2026-01-35-48.md)
 
+The two independent BASE binaries matched byte-for-byte, and both
+synthetic completions covered all 64 scheduled snapshots.
+[BASE admission and exact receipts](docs/angle-research/endpoint-base-admission-12-12-2026-01-54-57.md)
+
 
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
