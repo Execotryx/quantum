@@ -1,5 +1,9 @@
 # Project guidance
 
+Check a relative ANGLE selector with its bound all-alias pairs and
+target-excluded controls. Price the exact restored shear and its inverse.
+Its component receipt leaves the full payload and family cost open.
+
 Keep each ANGLE completion treatment on its own clean worktree from the
 frozen scaffold merge. Bind the full off-support table to the paid tape.
 Keep complete over-budget costs for comparison, and record incomplete
