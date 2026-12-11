@@ -1,5 +1,7 @@
 # Probe an actual-data relative ANGLE selector
 
+**2026-12-12 historical-plan notice.** The component probe is complete and merged. New invariant-payload and conditional family work follow [synthesize-angle-selector-family-v2](../synthesize-angle-selector-family-v2/proposal.md). Its stronger canonical gate applies to a complete encoder and literal-inverse body, not to the 13-CCX label alone.
+
 ## Why
 
 A target-free shear can create a constant-one endpoint discrepancy if its quadratic differential equals the current target discrepancy XOR one. This tests a mechanism outside the current target-stabilizing grammar. An algebraic witness would establish that one obstruction can be crossed; it would not supply the remaining invariant payload, an affordable encoder or a complete writer.

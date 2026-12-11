@@ -1,0 +1,414 @@
+{
+  "schema": "angle-successor-plan-validation-v1",
+  "date": "2026-12-12",
+  "timezone": "Asia/Qyzylorda",
+  "scope": "Documentation and deterministic numeric checks only; no successor experiment executed.",
+  "cli_privacy": {
+    "OPENSPEC_TELEMETRY": "0",
+    "DO_NOT_TRACK": "1",
+    "CI": "1",
+    "basis": "Installed OpenSpec README documents opt-out; telemetry and update-check source honor it."
+  },
+  "openspec": [
+    {
+      "change": "synthesize-angle-selector-family-v2",
+      "exit_code": 0,
+      "items": [
+        {
+          "id": "synthesize-angle-selector-family-v2",
+          "type": "change",
+          "valid": true,
+          "issues": [],
+          "durationMs": 23
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "change": "qualify-angle-base-completion-v2",
+      "exit_code": 0,
+      "items": [
+        {
+          "id": "qualify-angle-base-completion-v2",
+          "type": "change",
+          "valid": true,
+          "issues": [],
+          "durationMs": 25
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "change": "compare-angle-completion-results",
+      "exit_code": 0,
+      "items": [
+        {
+          "id": "compare-angle-completion-results",
+          "type": "change",
+          "valid": true,
+          "issues": [],
+          "durationMs": 22
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "change": "probe-angle-completion-base",
+      "exit_code": 0,
+      "items": [
+        {
+          "id": "probe-angle-completion-base",
+          "type": "change",
+          "valid": true,
+          "issues": [],
+          "durationMs": 22
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "change": "probe-angle-relative-selector",
+      "exit_code": 0,
+      "items": [
+        {
+          "id": "probe-angle-relative-selector",
+          "type": "change",
+          "valid": true,
+          "issues": [],
+          "durationMs": 24
+        }
+      ],
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    {
+      "name": "general_body_sum",
+      "passed": true,
+      "actual": 1170
+    },
+    {
+      "name": "canonical_encoder_sum",
+      "passed": true,
+      "actual": 585
+    },
+    {
+      "name": "canonical_slot_zero",
+      "passed": true,
+      "actual": 225
+    },
+    {
+      "name": "canonical_body",
+      "passed": true,
+      "actual": 450
+    },
+    {
+      "name": "general_slot_zero",
+      "passed": true,
+      "actual": 810
+    },
+    {
+      "name": "canonical_floor",
+      "passed": true,
+      "actual": 1980
+    },
+    {
+      "name": "canonical_surplus",
+      "passed": true,
+      "actual": 130
+    },
+    {
+      "name": "selector_remaining",
+      "passed": true,
+      "actual": 212
+    },
+    {
+      "name": "selector_prefix_rank_floor",
+      "passed": true,
+      "actual": 107
+    },
+    {
+      "name": "prefix_rhs_names_total_member_ceiling",
+      "passed": true,
+      "actual": "prefix_paid_CCX + current_paired_difference_rank_mod_constant <= applicable_total_member_encoder_ceiling"
+    },
+    {
+      "name": "canonical_225_226_boundary",
+      "passed": true,
+      "actual": [
+        2500,
+        2504
+      ]
+    },
+    {
+      "name": "general_810_811_boundary",
+      "passed": true,
+      "actual": [
+        2500,
+        2502
+      ]
+    },
+    {
+      "name": "payload_system_bound",
+      "passed": true,
+      "actual": 1440
+    },
+    {
+      "name": "initialization_inclusive_systems",
+      "passed": true,
+      "actual": 1441
+    },
+    {
+      "name": "initialization_inclusive_polynomials",
+      "passed": true,
+      "actual": 4321
+    },
+    {
+      "name": "base_checkpoint_schedule",
+      "passed": true,
+      "actual": [
+        0,
+        1588,
+        3175,
+        4762,
+        6350,
+        7937,
+        9524,
+        11112,
+        12699,
+        14286,
+        15874,
+        17461,
+        19048,
+        20635,
+        22223,
+        23810,
+        25397,
+        26985,
+        28572,
+        30159,
+        31747,
+        33334,
+        34921,
+        36508,
+        38096,
+        39683,
+        41270,
+        42858,
+        44445,
+        46032,
+        47620,
+        49207,
+        50794,
+        52381,
+        53969,
+        55556,
+        57143,
+        58731,
+        60318,
+        61905,
+        63493,
+        65080,
+        66667,
+        68254,
+        69842,
+        71429,
+        73016,
+        74604,
+        76191,
+        77778,
+        79366,
+        80953,
+        82540,
+        84127,
+        85715,
+        87302,
+        88889,
+        90477,
+        92064,
+        93651,
+        95239,
+        96826,
+        98413,
+        100000
+      ]
+    },
+    {
+      "name": "base_scheduler_states",
+      "passed": true,
+      "actual": 6400000
+    },
+    {
+      "name": "selector_capability_phase_sum",
+      "passed": true,
+      "actual": 1620
+    },
+    {
+      "name": "selector_capability_resource_reserve",
+      "passed": true,
+      "actual": {
+        "artifact": 134217728,
+        "closeout": 8388608,
+        "memory": 4294967296
+      }
+    },
+    {
+      "name": "selector_member_phase_sum",
+      "passed": true,
+      "actual": 3600
+    },
+    {
+      "name": "selector_member_resource_reserve",
+      "passed": true,
+      "actual": {
+        "artifact": 268435456,
+        "closeout": 8388608,
+        "memory": 4294967296
+      }
+    },
+    {
+      "name": "base_admission_phase_sum",
+      "passed": true,
+      "actual": 2820
+    },
+    {
+      "name": "base_admission_resource_reserve",
+      "passed": true,
+      "actual": {
+        "artifact": 536870912,
+        "closeout": 16777216,
+        "memory": 4294967296
+      }
+    },
+    {
+      "name": "base_member_phase_sum",
+      "passed": true,
+      "actual": 3300
+    },
+    {
+      "name": "base_member_resource_reserve",
+      "passed": true,
+      "actual": {
+        "artifact": 536870912,
+        "closeout": 16777216,
+        "memory": 4294967296
+      }
+    },
+    {
+      "name": "family_verification_phase_sum",
+      "passed": true,
+      "actual": 720
+    },
+    {
+      "name": "family_verification_resource_reserve",
+      "passed": true,
+      "actual": {
+        "artifact": 67108864,
+        "closeout": 8388608,
+        "memory": 4294967296
+      }
+    },
+    {
+      "name": "selector_campaign_total_seconds",
+      "passed": true,
+      "actual": 18720
+    },
+    {
+      "name": "base_campaign_total_seconds",
+      "passed": true,
+      "actual": 23340
+    },
+    {
+      "name": "selector_campaign_artifact_bytes",
+      "passed": true,
+      "actual": 1409286144
+    },
+    {
+      "name": "base_campaign_artifact_bytes",
+      "passed": true,
+      "actual": 3825205248
+    },
+    {
+      "name": "selector_campaign_closeout_reserve_bytes",
+      "passed": true,
+      "actual": 50331648
+    },
+    {
+      "name": "base_campaign_closeout_reserve_bytes",
+      "passed": true,
+      "actual": 125829120
+    },
+    {
+      "name": "local_markdown_links",
+      "passed": true,
+      "actual": {
+        "checked": 48
+      }
+    },
+    {
+      "name": "synthesize-angle-selector-family-v2_future_tasks_unchecked",
+      "passed": true,
+      "actual": {
+        "unchecked_tasks": 28
+      }
+    },
+    {
+      "name": "qualify-angle-base-completion-v2_future_tasks_unchecked",
+      "passed": true,
+      "actual": {
+        "unchecked_tasks": 13
+      }
+    },
+    {
+      "name": "tracked_diff_whitespace",
+      "passed": true,
+      "actual": ""
+    },
+    {
+      "name": "plan_base_matches_fetched_main",
+      "passed": true,
+      "actual": {
+        "HEAD": "f2630e7a2d2d6ef4bd717d132cd5b8aeb61b3684",
+        "origin_main": "f2630e7a2d2d6ef4bd717d132cd5b8aeb61b3684"
+      }
+    },
+    {
+      "name": "all_staged_diff_whitespace",
+      "passed": true,
+      "actual": "git diff --cached --check exit 0"
+    }
+  ],
+  "plan_source_hashes": {
+    "README.md": "82981fdd43e77ba79acb23620cafcb8ef76cf52e55ecaae011b49cb15c2e0d68",
+    "docs/angle-research/endpoint-successor-experiments-12-12-2026.md": "ce8af342788fe4240dd91299a9e627aac184d3ee93fb9f2fe63d7676738b8895",
+    "docs/angle-research/endpoint-successor-policy.json": "943bbb60afe17e7b736fbcf359ab83031d6a3b1ddcbb2eb51b018ebc69c05940",
+    "openspec/changes/compare-angle-completion-results/proposal.md": "515024f3d6dbf6791ec5e5b7ac0228359c8fd82961ab5de8c9dd472eb21b983c",
+    "openspec/changes/compare-angle-completion-results/tasks.md": "7a226dd158fe223a00addef19f6f013897365d01bd8b05b9052c83c99e2475cd",
+    "openspec/changes/probe-angle-completion-base/proposal.md": "70b9d330c76ac6b983e52e9b5908ac6face1b771e8ec95f6f78c5e1a06564cac",
+    "openspec/changes/probe-angle-completion-base/tasks.md": "96f54ef22992d58ca1a59a24b248a8933f702ae7fd004e75b4ba0a891af65d01",
+    "openspec/changes/probe-angle-relative-selector/proposal.md": "07742c60de081498f4eae006e9023e0ca3ba6ed15f27cd0756f0d154641c0c68",
+    "openspec/changes/probe-angle-relative-selector/tasks.md": "ceb0c250daae456d51a85c6eca77b4afafa6d4755cc5ba3e30a8dd40f3fd8315",
+    "openspec/changes/qualify-angle-base-completion-v2/.openspec.yaml": "92e312c9197c66b302d28ed46dda8e80b3df1948e73cd8b3308a12744baced4f",
+    "openspec/changes/qualify-angle-base-completion-v2/design.md": "e9b0ab6b285cc990919a6898c17f991889822e90e952ff96da586f5f241cee27",
+    "openspec/changes/qualify-angle-base-completion-v2/proposal.md": "757884698131e36b516466162aee8db84b37f70c31a9e70e354d4f86ea4abd46",
+    "openspec/changes/qualify-angle-base-completion-v2/specs/angle-base-completion-v2/spec.md": "87637ab29f2b5814dfbc329cb9c2e9aee873e79c2aa4e441a9ca76ddbdafc034",
+    "openspec/changes/qualify-angle-base-completion-v2/tasks.md": "aa68999fb33cb886431e84d3a5e380282bd74461da6e7b4839f0f38500b8a29c",
+    "openspec/changes/synthesize-angle-selector-family-v2/.openspec.yaml": "92e312c9197c66b302d28ed46dda8e80b3df1948e73cd8b3308a12744baced4f",
+    "openspec/changes/synthesize-angle-selector-family-v2/design.md": "7fbdaa305b90b9ee0d2f33870e9ee4f899aabe1f43dde1c1343a49bfedccccd1",
+    "openspec/changes/synthesize-angle-selector-family-v2/proposal.md": "17b349c5d0774c4d81140d607a9ea894258df1d9e11dd79de2ccd576f1d582a6",
+    "openspec/changes/synthesize-angle-selector-family-v2/specs/angle-selector-family-v2/spec.md": "f4b8cbc7717bc1b1591d2f608ef4d4cd280522283d1f5e04e9508b0fe25f2f48",
+    "openspec/changes/synthesize-angle-selector-family-v2/tasks.md": "d84d42a1c93e4602ddb87fc6c83df0d9659b2641683f5bde13f280a76b9c7798"
+  },
+  "imported_markdown_normalization": [
+    {
+      "file": "quantum-angle-completion-branch-review-2026-12-12.md",
+      "import_sha256": "564b6e32224fc82647bc6426f0837b1f4679435cfdae6c97847eedf35e9881cb",
+      "formatting": "Markdown trailing-space hard breaks normalized to backslash hard breaks; report content unchanged."
+    },
+    {
+      "file": "research-investigator-review.md",
+      "import_sha256": "89fc4194d29bb6b47df31cf861e07e3602ad17e1c43c768e5b16a077580a716a",
+      "formatting": "Markdown trailing-space hard breaks normalized to backslash hard breaks; report content unchanged."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "scope": "Bounded deterministic review checks; no new scientific optimization or actual-data synthesis campaign",
+  "source_tree": "84e3f51a0d8e5e71498bad808b98d0688d188adb",
+  "fixture_sha256": {
+    "emission/all-writer-deltas.json": "6caf19ff4c60ed5549bf4c9bb3b9739b06329d3897c0ea13c3b40cc5ba240efd",
+    "evidence/cheapest-witnesses.json": "6a84da8d40573e9ccfa2fd885d92c5bf3dbed615ffa7093c18b76c23aa94376a",
+    "focused-232/composition/composition-232-results.json": "bb85060ee8b89be91790686ccc583f8de09bd611eac73a6bb503722f8c1ba867"
+  },
+  "lane_rank_replay": {
+    "original": [
+      {
+        "slot": 0,
+        "active_outputs": 95,
+        "leases": 10,
+        "physical_pairs": 2380,
+        "difference_rank_mod_constant": 95
+      },
+      {
+        "slot": 1,
+        "active_outputs": 95,
+        "leases": 10,
+        "physical_pairs": 2380,
+        "difference_rank_mod_constant": 90
+      },
+      {
+        "slot": 2,
+        "active_outputs": 95,
+        "leases": 10,
+        "physical_pairs": 2380,
+        "difference_rank_mod_constant": 90
+      },
+      {
+        "slot": 3,
+        "active_outputs": 95,
+        "leases": 10,
+        "physical_pairs": 2380,
+        "difference_rank_mod_constant": 90
+      },
+      {
+        "slot": 4,
+        "active_outputs": 95,
+        "leases": 10,
+        "physical_pairs": 2380,
+        "difference_rank_mod_constant": 90
+      }
+    ],
+    "completed": [
+      {
+        "slot": 0,
+        "active_outputs": 95,
+        "leases": 10,
+        "physical_pairs": 2380,
+        "difference_rank_mod_constant": 95
+      },
+      {
+        "slot": 1,
+        "active_outputs": 95,
+        "leases": 10,
+        "physical_pairs": 2380,
+        "difference_rank_mod_constant": 90
+      },
+      {
+        "slot": 2,
+        "active_outputs": 95,
+        "leases": 10,
+        "physical_pairs": 2380,
+        "difference_rank_mod_constant": 90
+      },
+      {
+        "slot": 3,
+        "active_outputs": 95,
+        "leases": 10,
+        "physical_pairs": 2380,
+        "difference_rank_mod_constant": 90
+      },
+      {
+        "slot": 4,
+        "active_outputs": 95,
+        "leases": 10,
+        "physical_pairs": 2380,
+        "difference_rank_mod_constant": 90
+      }
+    ]
+  },
+  "canonical_budget": {
+    "allowance": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+    "encoder_family_sum_ceiling": 585,
+    "canonical_slot0_encoder_ceiling": 225,
+    "canonical_slot0_body_ceiling": 450,
+    "generic_body_ceiling": 810,
+    "generic_half_body_encoder_ceiling_is_weaker": 405,
+    "at_e0_225_and_later_floors": 2500,
+    "at_e0_226_and_later_floors": 2504,
+    "canonical_family_floor": 1980
+  },
+  "first_nullspace_directions": {
+    "feature0": "constant1",
+    "feature1": "first address bit",
+    "zero_differential_columns": true,
+    "synthetic_quadratic_charges_before_constant_linear_shift": [
+      1,
+      1,
+      1
+    ],
+    "scope": "First standard free-column basis vectors are affine gauges; their own polar-rank charge is unchanged."
+  },
+  "dirty_output_conjugation": {
+    "synthetic_cases": 16,
+    "passed": true,
+    "CCX": 1,
+    "CX": 2,
+    "scope": "Two-output direction with independently preserved low/high controls; toy proof check, not an actual BASE candidate."
+  },
+  "beam_system_cap": {
+    "draft_conservative_cap": 1496,
+    "exact_payload_upper_bound_at_width2_window8_depth94": 1440,
+    "exact_payload_polynomial_upper_bound_at_three_per_system": 4320,
+    "selector_refit_must_be_accounted_separately": true
+  },
+  "dynamic_prefix_bound": {
+    "formula": "prefix_encoder_CCX + rank(paired_differences modulo constant) <= 225",
+    "premises": [
+      "static scalar X/CX/CCX",
+      "restored component boundary",
+      "append-only encoder with no cross-component CCX rewriting",
+      "canonical constant-selector/invariant-payload goal",
+      "fixed-wrapper/later-decoder-floor ledger"
+    ],
+    "retained_slot0_selector_prefix": 13,
+    "post_selector_remaining_rank_from_prior_independent_replay": 94,
+    "resulting_conditional_complete_encoder_floor": 107
+  }
+}

@@ -1,12 +1,12 @@
 # Conditional BASE completion tasks
 
-The historical BASE backend has been recovered. The [entry audit](../../../docs/evidence/angle-completion-factorial-20261211/base-entry.json) records the still-open priced capability gate.
+**2026-12-12 status correction.** The historical [entry audit](../../../docs/evidence/angle-completion-factorial-20261211/base-entry.json) reports local backend recovery and a still-open priced capability gate. The successor review could not retrieve its cited project source or authenticate the source/build chain, so reproducible recovery remains unverified in the current review. The historical receipt is preserved. New admission and execution are governed by [qualify-angle-base-completion-v2](../qualify-angle-base-completion-v2/proposal.md) and the [shared successor contract](../../../docs/angle-research/endpoint-successor-experiments-12-12-2026.md); this older registration remains deferred.
 
 ## 1. Establish capability and source identity
 
-- [x] 1.1 Record the reproducible BASE backend, pinned build/patch identity, seed support and applicable source/license classification.
+- [ ] 1.1 Independently authenticate the historical source/build, seed support and source/license classification. The earlier summary reported this work complete, but the current review could not verify the cited chain; the v2 plan owns re-admission or a newly named baseline.
 - [ ] 1.2 Require a verified capability fixture with complete tensor reconstruction, nonzero pure components, factor preparation, reversible cleanup and exact price.
-- [x] 1.3 Register any future capability work before actual-data synthesis; retain a blocked entry if the backend or priced lowering is unavailable.
+- [x] 1.3 Retain the historical deferred entry. Any future capability or actual-data work requires its own frozen registration under the v2 plan; this status does not mark that future work complete.
 - [ ] 1.4 Create clean codex/angle-completion-base from EXPERIMENT_BASE_SHA and freeze the complete execution/dependency closure.
 - [ ] 1.4a Bind static X/CX/CCX with all compute/recompute/uncompute charged and separate finite conditional resources; defer measured variants to a new registration.
 - [ ] 1.5 Commit source and verify cleanliness before registration/execution; retain external output digests and separate execution/evidence SHAs.

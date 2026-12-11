@@ -1,0 +1,165 @@
+{
+  "schema": "angle-successor-plan-manifest-v1",
+  "date": "2026-12-12",
+  "results_base_sha": "f2630e7a2d2d6ef4bd717d132cd5b8aeb61b3684",
+  "tested_result_tree": "84e3f51a0d8e5e71498bad808b98d0688d188adb",
+  "publication_commit": "Resolve from the containing Git commit; excluded from its own hashed contents.",
+  "precedence": "Final common contract, numeric policy and v2 OpenSpec changes govern new execution; zipped drafts and prior reports are historical evidence.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 94299,
+      "sha256": "82981fdd43e77ba79acb23620cafcb8ef76cf52e55ecaae011b49cb15c2e0d68"
+    },
+    {
+      "path": "docs/angle-research/endpoint-successor-experiments-12-12-2026.md",
+      "bytes": 16166,
+      "sha256": "ce8af342788fe4240dd91299a9e627aac184d3ee93fb9f2fe63d7676738b8895"
+    },
+    {
+      "path": "docs/angle-research/endpoint-successor-policy.json",
+      "bytes": 9445,
+      "sha256": "943bbb60afe17e7b736fbcf359ab83031d6a3b1ddcbb2eb51b018ebc69c05940"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/astra-plan-review.md",
+      "bytes": 7251,
+      "sha256": "341cbbe6b9249ca6fc7682fce2f879fec8b0b6f974805419bedff7bb437a289f"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/final-plan-check.md",
+      "bytes": 8478,
+      "sha256": "2e6cfdf810ae227a9bd7a2d0969b28821413643db521622e73bec3b238b8caed"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/investigator-checks.json",
+      "bytes": 4155,
+      "sha256": "b29c4c1bbe5a9e7d5bde95f8903222477e3e07ea76e32c9f6a900b25993b60d3"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/merge-receipt.json",
+      "bytes": 2189,
+      "sha256": "83454f619c5a1b65864f6b93db057c0dd6ea21ae724d6549cbd02489c2022752"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/quantum-angle-completion-branch-audit-2026-12-12.zip",
+      "bytes": 141087,
+      "sha256": "295b9d8a21b2442f739130a218267ae42697749599e130141488715cc1d34dab"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/quantum-angle-completion-branch-findings-2026-12-12.json",
+      "bytes": 39455,
+      "sha256": "e42e7d775fd341e45b41ecb79e8e9a3c5a5a5590288b421ca056e0f3b562231d"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/quantum-angle-completion-branch-review-2026-12-12.md",
+      "bytes": 23365,
+      "sha256": "ad1eb9e588b9c8eaa2d8b0b656f264e224f804fdbf4a54ce6f967172b1fa963a"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/reconciliation.md",
+      "bytes": 12663,
+      "sha256": "f62e6c41924e4036728d9f14b71ad111b8751753d39bc8cd2629294b4094d9cc"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/research-investigator-review.md",
+      "bytes": 17074,
+      "sha256": "8a5388c26807d93ce58083f769840c5f10a2373c9c0d6009dba81225e73b28e0"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/review-inputs.zip",
+      "bytes": 11278,
+      "sha256": "5b4da0bbb27dd78e0ff6dc886267adc00c6c29e4b82b2f477b4e2c81e00b2fa6"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/selector-ci-followup.json",
+      "bytes": 8459,
+      "sha256": "879183339ebd14b871c89e3302e43f30a2216ab8bfcd8455f73518c7e55b783b"
+    },
+    {
+      "path": "docs/evidence/angle-successor-plan-review-20261212/validation.json",
+      "bytes": 11034,
+      "sha256": "2ddd673c0ff19649ed31339d894f6db5401481b0a5344a28cd3e6b973355b942"
+    },
+    {
+      "path": "openspec/changes/compare-angle-completion-results/proposal.md",
+      "bytes": 2880,
+      "sha256": "515024f3d6dbf6791ec5e5b7ac0228359c8fd82961ab5de8c9dd472eb21b983c"
+    },
+    {
+      "path": "openspec/changes/compare-angle-completion-results/tasks.md",
+      "bytes": 5233,
+      "sha256": "7a226dd158fe223a00addef19f6f013897365d01bd8b05b9052c83c99e2475cd"
+    },
+    {
+      "path": "openspec/changes/probe-angle-completion-base/proposal.md",
+      "bytes": 3113,
+      "sha256": "70b9d330c76ac6b983e52e9b5908ac6face1b771e8ec95f6f78c5e1a06564cac"
+    },
+    {
+      "path": "openspec/changes/probe-angle-completion-base/tasks.md",
+      "bytes": 4706,
+      "sha256": "96f54ef22992d58ca1a59a24b248a8933f702ae7fd004e75b4ba0a891af65d01"
+    },
+    {
+      "path": "openspec/changes/probe-angle-relative-selector/proposal.md",
+      "bytes": 3051,
+      "sha256": "07742c60de081498f4eae006e9023e0ca3ba6ed15f27cd0756f0d154641c0c68"
+    },
+    {
+      "path": "openspec/changes/probe-angle-relative-selector/tasks.md",
+      "bytes": 3616,
+      "sha256": "ceb0c250daae456d51a85c6eca77b4afafa6d4755cc5ba3e30a8dd40f3fd8315"
+    },
+    {
+      "path": "openspec/changes/qualify-angle-base-completion-v2/.openspec.yaml",
+      "bytes": 40,
+      "sha256": "92e312c9197c66b302d28ed46dda8e80b3df1948e73cd8b3308a12744baced4f"
+    },
+    {
+      "path": "openspec/changes/qualify-angle-base-completion-v2/design.md",
+      "bytes": 12739,
+      "sha256": "e9b0ab6b285cc990919a6898c17f991889822e90e952ff96da586f5f241cee27"
+    },
+    {
+      "path": "openspec/changes/qualify-angle-base-completion-v2/proposal.md",
+      "bytes": 1787,
+      "sha256": "757884698131e36b516466162aee8db84b37f70c31a9e70e354d4f86ea4abd46"
+    },
+    {
+      "path": "openspec/changes/qualify-angle-base-completion-v2/specs/angle-base-completion-v2/spec.md",
+      "bytes": 5856,
+      "sha256": "87637ab29f2b5814dfbc329cb9c2e9aee873e79c2aa4e441a9ca76ddbdafc034"
+    },
+    {
+      "path": "openspec/changes/qualify-angle-base-completion-v2/tasks.md",
+      "bytes": 3090,
+      "sha256": "aa68999fb33cb886431e84d3a5e380282bd74461da6e7b4839f0f38500b8a29c"
+    },
+    {
+      "path": "openspec/changes/synthesize-angle-selector-family-v2/.openspec.yaml",
+      "bytes": 40,
+      "sha256": "92e312c9197c66b302d28ed46dda8e80b3df1948e73cd8b3308a12744baced4f"
+    },
+    {
+      "path": "openspec/changes/synthesize-angle-selector-family-v2/design.md",
+      "bytes": 14240,
+      "sha256": "7fbdaa305b90b9ee0d2f33870e9ee4f899aabe1f43dde1c1343a49bfedccccd1"
+    },
+    {
+      "path": "openspec/changes/synthesize-angle-selector-family-v2/proposal.md",
+      "bytes": 3014,
+      "sha256": "17b349c5d0774c4d81140d607a9ea894258df1d9e11dd79de2ccd576f1d582a6"
+    },
+    {
+      "path": "openspec/changes/synthesize-angle-selector-family-v2/specs/angle-selector-family-v2/spec.md",
+      "bytes": 6389,
+      "sha256": "f4b8cbc7717bc1b1591d2f608ef4d4cd280522283d1f5e04e9508b0fe25f2f48"
+    },
+    {
+      "path": "openspec/changes/synthesize-angle-selector-family-v2/tasks.md",
+      "bytes": 5002,
+      "sha256": "d84d42a1c93e4602ddb87fc6c83df0d9659b2641683f5bde13f280a76b9c7798"
+    }
+  ]
+}

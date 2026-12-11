@@ -1,0 +1,280 @@
+{
+  "schema": "angle-successor-plan-policy-v2",
+  "date": "2026-12-12",
+  "timezone": "Asia/Qyzylorda",
+  "status": "planning_not_executed",
+  "results_base_sha": "f2630e7a2d2d6ef4bd717d132cd5b8aeb61b3684",
+  "historical_common_source_sha": "867d731ea893f36a9575d066fcc8295bdcc8c127",
+  "historical_selector_evidence_sha": "3937d19cace2694b15ea8e8f8ff9ca8817378f1e",
+  "historical_selector_execution_sha": "3eb5ddc01450d9abb0c683a1f2ffe5ea6798c87f",
+  "successor_base_requirement": "Freeze post-plan/post-shared-scaffold main before branching experiments; record real SHA in each execution registration.",
+  "physical_contract": {
+    "lanes": [
+      "original",
+      "completed"
+    ],
+    "members_per_lane": 5,
+    "visits_per_member": 2,
+    "active_word_bits": 95,
+    "address_bits": 11,
+    "legal_folded_addresses": 1228,
+    "full_table_addresses": 2048,
+    "physical_addresses": 2380,
+    "endpoint_states_per_member": 4760,
+    "allocated_width": 128,
+    "work_bits": 21,
+    "external_clean_work": 11,
+    "affine_leases": 10,
+    "raw_child_wire": 7,
+    "raw_child_targeting_allowed": false
+  },
+  "body_grammar": [
+    "X",
+    "CX",
+    "CCX"
+  ],
+  "body_prices": {
+    "X": 0,
+    "CX": 0,
+    "CCX": 1
+  },
+  "wrapper_charge_per_visit": 16,
+  "economics": {
+    "allowance_numerator": "582742458555921292389229649440140519200791684070552548",
+    "allowance_denominator": "233029415298307618550116011457479067038719762966125",
+    "wrapper_family_charge": 160,
+    "general": {
+      "body_sum_ceiling": 1170,
+      "later_body_floors": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "slot_zero_body_ceiling": 810,
+      "requires": "checked static scalar body, fixed wrappers, same tape both visits and actual later-body floor applicability"
+    },
+    "canonical": {
+      "decoder_floors": [
+        95,
+        90,
+        90,
+        90,
+        90
+      ],
+      "encoder_sum_floor": 455,
+      "encoder_sum_ceiling": 585,
+      "slot_zero_encoder_ceiling": 225,
+      "slot_zero_body_ceiling": 450,
+      "family_floor": 1980,
+      "encoder_excess_above_floor_ceiling": 130,
+      "retained_selector_charge": 13,
+      "slot_zero_remaining_encoder_charge_ceiling": 212,
+      "retained_selector_remaining_difference_rank": 94,
+      "retained_selector_complete_encoder_floor": 107,
+      "pruning": "prefix_paid_CCX + current_paired_difference_rank_mod_constant <= applicable_total_member_encoder_ceiling",
+      "requires": "actual invariant-payload cut, sole constant-one selector discrepancy, literal equal-cost unitary inverse, full-input rank premise and unchanged wrappers"
+    },
+    "inapplicable_gate_status": "gate_inapplicable"
+  },
+  "selector": {
+    "change_id": "synthesize-angle-selector-family-v2",
+    "branch": "codex/angle-selector-payload-v2",
+    "family_branch": "codex/angle-selector-family-v2",
+    "robustness_branch": "codex/angle-selector-robustness-v2",
+    "seed": 20261212,
+    "selector_wire": 22,
+    "selector_solution_policy": "canonical particular solution only; original slot zero must reproduce retained q22 witness",
+    "payload_goal_difference": 0,
+    "selector_goal_difference": 1,
+    "feature_degree": 2,
+    "controls_excluding_target": 105,
+    "features_per_matrix": 5566,
+    "beam_width": 2,
+    "max_payload_layers": 94,
+    "target_window": 8,
+    "target_order": "increasing unprotected non-invariant physical target wire",
+    "payload_variants_per_system": 3,
+    "kernel_policy": "canonical particular; XOR first two canonical kernel directions whose quadratic projections are nonzero and independent of earlier selected quadratic projections",
+    "max_payload_matrices": 1440,
+    "max_total_matrices_per_member": 1441,
+    "max_polynomial_candidates_per_member": 4321,
+    "rank_state_key": [
+      "paid_encoder_CCX",
+      "peak_work",
+      "CX_count",
+      "target_polynomial_tape_lexicographic_identity"
+    ],
+    "cross_component_ccx_rewriting_allowed": false,
+    "complete_body_event_cap": 250000
+  },
+  "base": {
+    "change_id": "qualify-angle-base-completion-v2",
+    "implementation_branch": "codex/angle-base-completion-v2",
+    "zero_branch": "codex/angle-base-zero-v2",
+    "alternate_branch": "codex/angle-base-alternate-v2",
+    "family_branch": "codex/angle-base-family-v2",
+    "robustness_branch": "codex/angle-base-robustness-v2",
+    "upstream_revision": "0dcac107d15adc34dc646242d222f21ae7d32699",
+    "historical_unrecovered_project_source": "3181580bb3825c79a1f8b9c0f981ad4eb7e8cfca",
+    "source_classification": "external MIT research optimizer, subject to existing explicit source policy",
+    "seeds": [
+      20261212
+    ],
+    "address_partition": {
+      "low_bits": 6,
+      "high_bits": 5,
+      "axis_order": [
+        "nonzero_low_truth_index",
+        "nonzero_high_truth_index",
+        "output_wire_index"
+      ],
+      "mixed_tensor_shape": [
+        63,
+        31,
+        95
+      ]
+    },
+    "coordinate_schema": "new centered truth-basis schema; explicit audited adapter to old low-ANF/high-truth interfaces",
+    "initializer": "per-low-row equal nonzero output-direction groups with explicit low-singleton/high-group/output factors",
+    "epoch_cap": 100000,
+    "retained_checkpoint_cap": 64,
+    "checkpoint_epochs": "0 and ceil(k*100000/63), k=1..63",
+    "incumbent_key": [
+      "mixed_term_count",
+      "canonical_factor_digest"
+    ],
+    "physical_cost_affects_retention": false,
+    "decomposition_term_cap": 4096,
+    "scheduler_states_per_candidate": 100000,
+    "scheduler_states_per_arm": 6400000,
+    "complete_body_event_cap": 250000,
+    "candidate_key": [
+      "complete_body_CCX",
+      "peak_work",
+      "CX_count",
+      "canonical_tape_digest"
+    ],
+    "arm_choice_key": [
+      "complete_body_CCX",
+      "peak_work",
+      "CX_count",
+      "completion_id_zero_before_alternate"
+    ],
+    "both_arms_complete_required_for_primary_contrast": true,
+    "both_arms_complete_required_for_family_entry": true,
+    "mixed_coupling": "proved output-basis CX conjugation with one CCX per emitted mixed term; factor preparation and cleanup separately charged",
+    "binary_reproducibility": "two clean byte-identical builds; failure blocks under this registration"
+  },
+  "reservations": {
+    "selector_capability": {
+      "phases_seconds": {
+        "build_controls": 600,
+        "production_shape_synthetic": 600,
+        "verification": 300,
+        "closeout": 120
+      },
+      "total_seconds": 1620,
+      "process_tree_memory_bytes": 4294967296,
+      "artifact_bytes": 134217728,
+      "closeout_reserve_bytes": 8388608,
+      "workers": 1,
+      "numerical_threads": 1,
+      "phase_transfer_allowed": false
+    },
+    "selector_member": {
+      "phases_seconds": {
+        "construction_search": 2400,
+        "final_schedule": 480,
+        "verification": 600,
+        "closeout": 120
+      },
+      "total_seconds": 3600,
+      "process_tree_memory_bytes": 4294967296,
+      "artifact_bytes": 268435456,
+      "closeout_reserve_bytes": 8388608,
+      "workers": 1,
+      "numerical_threads": 1,
+      "phase_transfer_allowed": false
+    },
+    "base_admission": {
+      "phases_seconds": {
+        "source_recovery_build": 1800,
+        "capability": 600,
+        "verification": 300,
+        "closeout": 120
+      },
+      "total_seconds": 2820,
+      "process_tree_memory_bytes": 4294967296,
+      "artifact_bytes": 536870912,
+      "closeout_reserve_bytes": 16777216,
+      "workers": 1,
+      "numerical_threads": 1,
+      "phase_transfer_allowed": false
+    },
+    "base_member": {
+      "phases_seconds": {
+        "tensor": 120,
+        "optimization": 900,
+        "factor_schedule": 1500,
+        "verification": 600,
+        "closeout": 180
+      },
+      "total_seconds": 3300,
+      "process_tree_memory_bytes": 4294967296,
+      "artifact_bytes": 536870912,
+      "closeout_reserve_bytes": 16777216,
+      "workers": 1,
+      "numerical_threads": 1,
+      "phase_transfer_allowed": false
+    },
+    "family_verification": {
+      "phases_seconds": {
+        "composition_replay_ledger": 600,
+        "closeout": 120
+      },
+      "total_seconds": 720,
+      "process_tree_memory_bytes": 4294967296,
+      "artifact_bytes": 67108864,
+      "closeout_reserve_bytes": 8388608,
+      "workers": 1,
+      "numerical_threads": 1,
+      "phase_transfer_allowed": false
+    }
+  },
+  "campaign_caps": {
+    "selector_original_family": {
+      "member_reservations_including_pilot": 5,
+      "family_verification_reservations": 1,
+      "total_seconds": 18720,
+      "artifact_bytes": 1409286144,
+      "closeout_reserve_bytes": 50331648,
+      "capability_separate": true
+    },
+    "base_original_campaign": {
+      "admission_reservations": 1,
+      "pilot_arm_reservations": 2,
+      "selected_later_member_reservations": 4,
+      "family_verification_reservations": 1,
+      "total_seconds": 23340,
+      "artifact_bytes": 3825205248,
+      "closeout_reserve_bytes": 125829120
+    },
+    "selected_completed_slot_zero_robustness": {
+      "selector_member_reservations": 1,
+      "base_member_reservations": 1,
+      "each_is_separately_registered": true,
+      "completed_full_family_included": false
+    },
+    "native_experiments_included": false
+  },
+  "preserved_qualification_boundaries": [
+    "portable_boolean",
+    "coherent_phase",
+    "native",
+    "complete_family",
+    "source_qualified",
+    "portfolio",
+    "release"
+  ]
+}

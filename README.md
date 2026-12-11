@@ -927,8 +927,26 @@ body exceeded the **810** family-expansion gate. The XAG comparison
 credits Giulia Meuli, Mathias Soeken, Earl Campbell, Martin Roetteler
 and Giovanni De Micheli. Independently compiling the selected
 alternate/Davio recipe on the completed lane reproduced **2,432** gates.
-The separate relative-selector probe verified four **13-gate** components.
+The separate relative-selector probe verified four alternative components,
+each costing **13 charged CCX plus 1,972–2,269 CX**; they are endpoint labels,
+not complete writers. *(Clarified 2026-12-12 00:56:00 +05:00.)*
 [Matched results and evidence](docs/angle-research/completion-factorial-results-11-12-2026-23-01-56.md)
+
+**2026-12-12 00:56:00 +05:00 — merged results and reviewed successor plans.**
+PRs #9–15 are merged, retaining the four matched pilot bodies, comparison,
+completed-lane robustness and relative-selector probe with their original
+evidence identities. The merged tree passed 40 focused integration tests.
+Two new OpenSpec plans cover selector-driven payload and canonical-family
+synthesis, and reproducible BASE admission with a matched completion study.
+Research-investigator and Astra 6.2 reviews tightened the canonical pilot gate
+to **225 encoder CCX / 450 body CCX**; the general BASE body gate remains **810**.
+The canonical **585** allowance is the sum of all five encoders. Both plans
+require new clean experiment branches, complete physical pricing and replay,
+finite resources, and circuit/software author and license attribution.
+The successor experiments are not yet executed.
+[Codex entry point and branch protocol](docs/angle-research/endpoint-successor-experiments-12-12-2026.md) ·
+[Numeric policy](docs/angle-research/endpoint-successor-policy.json) ·
+[Review reconciliation and merge evidence](docs/evidence/angle-successor-plan-review-20261212/reconciliation.md)
 
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin

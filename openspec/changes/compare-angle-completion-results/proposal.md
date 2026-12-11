@@ -1,5 +1,7 @@
 # Compare the ANGLE completion factorial and gate its continuations
 
+**2026-12-12 historical-plan notice.** The A–D comparison, robustness and separate selector evidence are merged through PRs #9–15. The unchanged best body failed family entry. The [successor plans](../../../docs/angle-research/endpoint-successor-experiments-12-12-2026.md) govern any new selector-family or BASE experiment; they do not upgrade this historical result.
+
 ## Why
 
 The proposed four-cell pilot tests two declared factors: off-support completion and top-bit decomposition. The review found opposing cofactor effects, so neither literal ANF size nor a result from one decomposition establishes an extension-wide execution benefit. A comparison needs immutable complete schedules, matched source identities and explicit treatment of unfinished cells.

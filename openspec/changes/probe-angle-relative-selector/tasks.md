@@ -2,6 +2,8 @@
 
 The separate probe was activated by the scoped negative primary comparison. [Results](../../../docs/angle-research/relative-selector-results-11-12-2026-23-12-06.md)
 
+**2026-12-12 status.** This component probe is merged and complete within its registered scope. Its four 13-CCX labels are alternative placements and do not compose unchanged into a complete writer. New payload and conditional family work is governed by [synthesize-angle-selector-family-v2](../synthesize-angle-selector-family-v2/proposal.md), with the checked canonical 225-CCX encoder / 450-CCX body gate and 585 total encoder-sum ceiling. The historical receipts retain their original semantics.
+
 ## 1. Establish entry and register actual data
 
 - [x] 1.1 Cite the reproducible XAG backend/scheduler availability gap or scoped negative primary-pilot decision.
@@ -29,6 +31,6 @@ The separate probe was activated by the scoped negative primary comparison. [Res
 
 - [x] 4.1 Publish witness, grammar-inconsistency, blocked-realization and censored outcomes with exact target/frame/grammar scope.
 - [x] 4.2 Require a new continuation registration for remaining payload synthesis and complete-family pricing.
-- [x] 4.3 Reject transfers of the 810 complete-body or 585 canonical encoder/decoder-sum threshold to a polynomial or classifier proxy.
+- [x] 4.3 Reject transfers of the 810 general complete-body threshold or 585 sum of all five canonical encoder charges to a polynomial or classifier proxy. Each canonical body includes its encoder and equal-cost literal decoder; the v2 plan applies the stronger route-specific pilot gate.
 - [x] 4.4 Keep original/completed lanes and Boolean/native/family/release states separate.
 - [x] 4.5 Validate planted witness, nonconstant baseline, alias omission, target dependence, stale control, coincident pair and resource-limit cases; run relevant quality checks and strict OpenSpec validation after implementation.

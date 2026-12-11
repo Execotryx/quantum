@@ -1,5 +1,7 @@
 # Defer a matched ANGLE completion study with a priced BASE backend
 
+**2026-12-12 historical-plan notice.** This registration remains deferred. Its entry summary reported source recovery that the current review could not independently authenticate. New capability admission and execution follow [qualify-angle-base-completion-v2](../qualify-angle-base-completion-v2/proposal.md); historical receipts and claims retain their original scope.
+
 ## Why
 
 Changing the off-support completion changes the tensor supplied to a bilinear decomposition backend while preserving the legal endpoint function. Tensor rank and mixed-product counts alone do not account for coherent factor preparation, pure components, output coupling, reversals or the available work. A useful BASE comparison therefore needs a reproducible backend connected to a complete physical price model.

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Qyzylorda",
+  "main_before": "867d731ea893f36a9575d066fcc8295bdcc8c127",
+  "main_after": "f2630e7a2d2d6ef4bd717d132cd5b8aeb61b3684",
+  "tested_tree": "84e3f51a0d8e5e71498bad808b98d0688d188adb",
+  "integration_tests": "40 passed in 10.54s",
+  "method": "merge",
+  "merges": [
+    {
+      "pr": 9,
+      "evidence_head": "b66a1422983a97ae3613da5dde86549fb3002a13",
+      "sha": "d9857fa308528741689d7c60aa8f1c6fe620c0d0",
+      "merged": true,
+      "message": "Pull Request successfully merged"
+    },
+    {
+      "pr": 10,
+      "evidence_head": "cdc7db7c3a3e2dc63fb45440a07b49230ba36ccc",
+      "sha": "82a28d82472fa1deb65806603827034595834d79",
+      "merged": true,
+      "message": "Pull Request successfully merged"
+    },
+    {
+      "pr": 11,
+      "evidence_head": "466c10ae48afc98caa03983ef122d81f600cd41a",
+      "sha": "eb761ca28691524b459470922e6b072c36b8dc4e",
+      "merged": true,
+      "message": "Pull Request successfully merged"
+    },
+    {
+      "pr": 12,
+      "evidence_head": "6d67a14d18d44734e69cee73855daa812c529720",
+      "sha": "921ba4e10085cb79d9267c0f8877bca2ff106846",
+      "merged": true,
+      "message": "Pull Request successfully merged"
+    },
+    {
+      "pr": 14,
+      "evidence_head": "8de09e0a7c31222d039c9bd6566183aabf45c25d",
+      "sha": "86146f33c358007bb22ff7f0954da50edface7a7",
+      "merged": true,
+      "message": "Pull Request successfully merged"
+    },
+    {
+      "pr": 15,
+      "evidence_head": "3937d19cace2694b15ea8e8f8ff9ca8817378f1e",
+      "sha": "dc51461bded41266bf4c6fe44cea10d63677f821",
+      "merged": true,
+      "message": "Pull Request successfully merged"
+    },
+    {
+      "pr": 13,
+      "evidence_head": "302b1de151b82ec62019d38d2eac45533a17d45f",
+      "sha": "f2630e7a2d2d6ef4bd717d132cd5b8aeb61b3684",
+      "merged": true,
+      "message": "Pull Request successfully merged"
+    }
+  ],
+  "ci_limit": "All reviewed heads have successful Ubuntu and plugin checks. Selector macOS jobs were cancelled without recorded steps; a retry was requested and was pending at merge. Main had no required branch-protection check contexts; no policy was changed or bypassed."
+}
