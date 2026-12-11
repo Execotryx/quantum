@@ -105,8 +105,10 @@ def register(
             or receipt["backend"] != inventory["backend"]
         ):
             raise ValueError("Calibration did not execute from this frozen source and native backend")
-        observed_sha = receipt.get("calibration_sha256")
         if receipt["outcome"] == "passed":
+            observed_sha = receipt.get("calibration_sha256")
+            if not isinstance(observed_sha, str):
+                raise ValueError("Passed calibration lacks an observation digest")
             observed = trusted_registration(path.parent / "calibration.json", observed_sha)
             if (
                 observed["schema"] != "angle-endpoint-budget-native-calibration-v1"
