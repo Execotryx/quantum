@@ -1,0 +1,44 @@
+{
+  "adaptation": "Project XAG static body with the existing Gidney/Jones affine wrappers",
+  "circuit_sha256": "7d75c9c8a629579e41ef2d04541d8d504c08f5c6b7ce29bfa69ce02529ba03ce",
+  "credited_authors": {
+    "temporary-and-2018": [
+      "Craig Gidney"
+    ],
+    "toffoli-jones-2013": [
+      "Cody Jones"
+    ],
+    "xag-compiler-2022": [
+      "Giulia Meuli",
+      "Mathias Soeken",
+      "Giovanni De Micheli"
+    ],
+    "xag-oracle-2019": [
+      "Giulia Meuli",
+      "Mathias Soeken",
+      "Earl Campbell",
+      "Martin Roetteler",
+      "Giovanni De Micheli"
+    ]
+  },
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "notice_sha256": "3f73bcf1d6abcdadfeb163f2a31d62f82871124df895dd88c8601dcec240afed",
+  "project_backend_sha256": "f3aaf3936b9d30f9a64b85c83ec0ad7b5ff08a03a301b0872c03902958f2f32d",
+  "project_commit": "867d731ea893f36a9575d066fcc8295bdcc8c127",
+  "research_tools": {},
+  "reused_files": [],
+  "schema": "angle-circuit-attribution-v1",
+  "source_catalog_sha256": "9fc18dc9cffa23d4b7d9f86580e634258f672d4481aeb2a295263a2552cbeb27",
+  "source_ids": [
+    "temporary-and-2018",
+    "toffoli-jones-2013",
+    "xag-compiler-2022",
+    "xag-oracle-2019"
+  ],
+  "sources": {
+    "temporary-and-2018": "method_adapted",
+    "toffoli-jones-2013": "comparison_only",
+    "xag-compiler-2022": "comparison_only",
+    "xag-oracle-2019": "comparison_only"
+  }
+}
