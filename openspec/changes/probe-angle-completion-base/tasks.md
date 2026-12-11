@@ -1,12 +1,12 @@
 # Conditional BASE completion tasks
 
-All tasks are future work. Status remains deferred until the priced reproducible backend and registration gates pass.
+The historical BASE backend has been recovered. The [entry audit](../../../docs/evidence/angle-completion-factorial-20261211/base-entry.json) records the still-open priced capability gate.
 
 ## 1. Establish capability and source identity
 
-- [ ] 1.1 Record the reproducible BASE backend, pinned build/patch identity, seed support and applicable source/license classification.
+- [x] 1.1 Record the reproducible BASE backend, pinned build/patch identity, seed support and applicable source/license classification.
 - [ ] 1.2 Require a verified capability fixture with complete tensor reconstruction, nonzero pure components, factor preparation, reversible cleanup and exact price.
-- [ ] 1.3 Register any future capability work before actual-data synthesis; retain a blocked entry if the backend or priced lowering is unavailable.
+- [x] 1.3 Register any future capability work before actual-data synthesis; retain a blocked entry if the backend or priced lowering is unavailable.
 - [ ] 1.4 Create clean codex/angle-completion-base from EXPERIMENT_BASE_SHA and freeze the complete execution/dependency closure.
 - [ ] 1.4a Bind static X/CX/CCX with all compute/recompute/uncompute charged and separate finite conditional resources; defer measured variants to a new registration.
 - [ ] 1.5 Commit source and verify cleanliness before registration/execution; retain external output digests and separate execution/evidence SHAs.

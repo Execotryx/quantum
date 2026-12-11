@@ -1,0 +1,243 @@
+{
+  "complete_body_cost": null,
+  "manifest_sha256": "17c3cab846f9fe8e5c089e9e294cb75bea6e28b7aa6bbb1e507f232e184b0b66",
+  "registration_sha256": "7883ffc118be152e1abc5b6770c54d0f39ba23cf0f27b3b7888176b2dc57da2f",
+  "resources": {
+    "body_bytes": 72109,
+    "charged_seconds": 95.98872946700004,
+    "counters": {
+      "graph_nodes": 0,
+      "retained_tape_events": 0,
+      "scheduler_states": 0
+    },
+    "elapsed_seconds": 65.98872946700004,
+    "final_reserve_bytes": 1048576,
+    "manifest_bytes": 140,
+    "peak_rss_kib": 250928,
+    "phases": {},
+    "retained_bytes": 77670
+  },
+  "round_id": "angle-completion-round-1",
+  "round_registration_sha256": "7883ffc118be152e1abc5b6770c54d0f39ba23cf0f27b3b7888176b2dc57da2f",
+  "run": "intake",
+  "scientific_diagnostics": {
+    "completed": {
+      "alternate": {
+        "cofactors": {
+          "difference": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "nonzero_rows": 1024,
+            "unique_words": 256
+          },
+          "high": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "nonzero_rows": 1024,
+            "unique_words": 1024
+          },
+          "low": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "nonzero_rows": 1024,
+            "unique_words": 1024
+          }
+        },
+        "literal_charge": 8463,
+        "table_sha256": "1dbd4f4faa2fcc995438273abf18b10f47845f3e43815ad160293e6ff8891c18"
+      },
+      "zero": {
+        "cofactors": {
+          "difference": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "nonzero_rows": 1024,
+            "unique_words": 1024
+          },
+          "high": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "nonzero_rows": 204,
+            "unique_words": 205
+          },
+          "low": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "nonzero_rows": 1024,
+            "unique_words": 1024
+          }
+        },
+        "literal_charge": 16387,
+        "table_sha256": "5fb69b7e3a6abf30dd8ff8bd1e1d45f0f242f09d596d19b4fb0f85f85268cf1a"
+      }
+    },
+    "original": {
+      "alternate": {
+        "cofactors": {
+          "difference": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "nonzero_rows": 1024,
+            "unique_words": 255
+          },
+          "high": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "nonzero_rows": 1024,
+            "unique_words": 1020
+          },
+          "low": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "nonzero_rows": 1024,
+            "unique_words": 1016
+          }
+        },
+        "literal_charge": 8474,
+        "table_sha256": "162d4a194a236585300991226f84eb819d985bd6325dfec8ccaf3f7329164066"
+      },
+      "zero": {
+        "cofactors": {
+          "difference": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "nonzero_rows": 1024,
+            "unique_words": 1017
+          },
+          "high": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "nonzero_rows": 204,
+            "unique_words": 204
+          },
+          "low": {
+            "essential_bits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "nonzero_rows": 1024,
+            "unique_words": 1016
+          }
+        },
+        "literal_charge": 16398,
+        "table_sha256": "9ce051679daa9b969c8147d3e1828bab87276bd61b60c00496150466c0651ea9"
+      }
+    }
+  },
+  "scope": "scientific custody and shared source, before A\u2013D synthesis",
+  "status": "complete_verified"
+}

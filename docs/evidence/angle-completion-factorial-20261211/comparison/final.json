@@ -1,0 +1,27 @@
+{
+  "comparison_sha256": "93b20a1187a65f8f866394d6363c894ce196091fa9036d749e4c4ecd8d31d909",
+  "evidence_index_sha256": "2e65c7c15ef38d7c9bd4aca79f8cd9805e0bec002ed728b84b6fd85192840451",
+  "family_expansion_admitted": false,
+  "manifest_sha256": "b560d960bf88bf176c3389023d2231adb150575184fae845193182859428f0f4",
+  "matched_complete_cells": 4,
+  "registration_sha256": "7883ffc118be152e1abc5b6770c54d0f39ba23cf0f27b3b7888176b2dc57da2f",
+  "resources": {
+    "body_bytes": 14792,
+    "charged_seconds": 60.061918261999836,
+    "counters": {
+      "graph_nodes": 0,
+      "retained_tape_events": 0,
+      "scheduler_states": 0
+    },
+    "elapsed_seconds": 30.061918261999836,
+    "final_reserve_bytes": 1048576,
+    "manifest_bytes": 132,
+    "peak_rss_kib": 207524,
+    "phases": {},
+    "retained_bytes": 15923
+  },
+  "round_registration_sha256": "7883ffc118be152e1abc5b6770c54d0f39ba23cf0f27b3b7888176b2dc57da2f",
+  "run": "comparison",
+  "selected_cell": "D",
+  "status": "complete_verified"
+}
