@@ -183,7 +183,9 @@ def _capability_shape(source: dict, policy: dict, output: Path) -> None:
     caps = policy["continuation"]
     with (output / "meter.bin").open("xb") as meter_file:
         meter = Meter(
-            meter_file, caps["max_oracle_queries_per_member"], caps["max_gf2_eliminations_per_member"]
+            meter_file,
+            caps["max_oracle_queries_per_member_including_initialization"],
+            caps["max_gf2_eliminations_per_member"],
         )
         cut = cut.tracked(meter.elimination)
         meter.query()
