@@ -141,7 +141,11 @@ def grammar_search(
         raise ValueError("Unregistered ANGLE v3 grammar")
     continuation = policy["continuation"]
     screen = policy["initial_screen"]
-    q_cap = continuation["max_oracle_queries_per_member"] if query_limit is None else query_limit
+    q_cap = (
+        continuation["max_oracle_queries_per_member_including_initialization"]
+        if query_limit is None
+        else query_limit
+    )
     e_cap = (
         continuation["max_gf2_eliminations_per_member"] if elimination_limit is None else elimination_limit
     )
