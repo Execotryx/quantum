@@ -1,0 +1,600 @@
+{
+  "source_commit": "d23a6cbecba7b76e1b0d65c6701b11d91bf9b91f",
+  "scope": "full recovered pinned paired-table feasibility; no native circuit emitted; no adaptive phase or reload cost claim",
+  "elapsed_seconds": 19.777849111000023,
+  "peak_rss_kib": 233184,
+  "results": [
+    {
+      "lane": "original",
+      "slot": 0,
+      "folded_rows": 1228,
+      "physical_rows": 2380,
+      "encoded_zero_offsets_nonzero": 0,
+      "unequal_rows": 1228,
+      "coincident_rows": 0,
+      "word_only_absolute_classifier_contradictions": 0,
+      "offset_centering": "address-affine X/CX correction before/after classifier",
+      "before_zero": true,
+      "general_word_only_orientation_bipartite": true,
+      "orientation_graph_vertices": 1220,
+      "noncoincidence_address_affine": true,
+      "noncoincidence_affine_mask": 1,
+      "OR_coordinate_indices": [
+        11,
+        10,
+        12,
+        14,
+        13
+      ],
+      "OR_physical_wires": [
+        23,
+        22,
+        24,
+        26,
+        25
+      ],
+      "OR_clean_scratch_excluding_flag": 3,
+      "OR_coherent_CCX_per_compute": 7,
+      "fixed_quadratic_forms": [
+        [
+          0,
+          22
+        ],
+        [
+          0,
+          23
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          26
+        ],
+        [
+          0,
+          27
+        ],
+        [
+          0,
+          28
+        ],
+        [
+          0,
+          29
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          32
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          34
+        ],
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          36
+        ],
+        [
+          0,
+          37
+        ],
+        [
+          0,
+          38
+        ],
+        [
+          0,
+          39
+        ],
+        [
+          0,
+          40
+        ],
+        [
+          0,
+          41
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          44
+        ],
+        [
+          0,
+          45
+        ],
+        [
+          0,
+          46
+        ],
+        [
+          0,
+          47
+        ],
+        [
+          0,
+          48
+        ],
+        [
+          0,
+          49
+        ],
+        [
+          0,
+          50
+        ],
+        [
+          0,
+          51
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          53
+        ]
+      ],
+      "full_word_quadratic_difference_feasible": true,
+      "full_word_quadratic_column_rank": 1219,
+      "quadratic_expanded_products": 578,
+      "quadratic_polar_rank": 26,
+      "quadratic_factored_products": 13,
+      "quadratic_linear_mask": "0x720a312e68308472f51ccaa2",
+      "quadratic_product_mask": "0x61d974ac7169654b5ea2d0a1bb0a48098b5b93eba1cc868e51a74f3c8f601ab2da7a32cba0245550b559e837cb9539ae73283c18781273baf6fad4d697c8f51f7fedf823faa0d2e882a0c73ea8eab6a7442d40b69e3d8a52be379b77e0c62d8610bcb2de28d5a8bc71ba03d95f1a3b66bad47b290db554ffd326eb37ebdbac0c4a9b1add19ec788b1c16747b24",
+      "quadratic_B_offset_nonzero_rows": 0,
+      "absolute_quadratic_classifier_feasible": true,
+      "absolute_quadratic_column_rank": 1220,
+      "absolute_quadratic_expanded_products": 578,
+      "absolute_quadratic_polar_rank": 26,
+      "absolute_quadratic_factored_products": 13,
+      "absolute_quadratic_coefficient_mask": "0x61d974ac7169654b5ea2d0a1bb0a48098b5b93eba1cc868e51a74f3c8f601ab2da7a32cba0245550b559e837cb9539ae73283c18781273baf6fad4d697c8f51f7fedf823faa0d2e882a0c73ea8eab6a7442d40b69e3d8a52be379b77e0c62d8610bcb2de28d5a8bc71ba03d95f1a3b66bad47b290db554ffd326eb37ebdbac0c4a9b1add19ec788b1c16747b24e414625cd06108e5ea399544"
+    },
+    {
+      "lane": "original",
+      "slot": 1,
+      "folded_rows": 1228,
+      "physical_rows": 2380,
+      "encoded_zero_offsets_nonzero": 0,
+      "unequal_rows": 1228,
+      "coincident_rows": 0,
+      "word_only_absolute_classifier_contradictions": 0,
+      "offset_centering": "address-affine X/CX correction before/after classifier",
+      "before_zero": false,
+      "general_word_only_orientation_bipartite": true,
+      "orientation_graph_vertices": 2438,
+      "noncoincidence_address_affine": true,
+      "noncoincidence_affine_mask": 1,
+      "full_word_quadratic_difference_feasible": true,
+      "full_word_quadratic_column_rank": 1219,
+      "quadratic_expanded_products": 562,
+      "quadratic_polar_rank": 26,
+      "quadratic_factored_products": 13,
+      "quadratic_linear_mask": "0x61664470a0bcdfb9b38c96b5",
+      "quadratic_product_mask": "0x2440d10f0937a3c00efba4ae0ad7e6e6c17a5db77f9b8ab9d9bc2d7e86666922e2ef4c5e94961f3c1c9320ff31016d11d7352b84df904700060d4b02be88ecc99e88f0e8ae34e59a164e4cedcd8585af316b24eca7c964af78ac8ea17223ae97d6ae0f35c1a2f2e04bfd76cf3403058c38bd53a0cad9e29beaf776488b4e9151066571316e5c4c1e1333c55d09e5",
+      "quadratic_B_offset_nonzero_rows": 613,
+      "absolute_quadratic_classifier_feasible": true,
+      "absolute_quadratic_column_rank": 2438,
+      "absolute_quadratic_expanded_products": 1169,
+      "absolute_quadratic_polar_rank": 60,
+      "absolute_quadratic_factored_products": 30,
+      "absolute_quadratic_coefficient_mask": "0xb4c7a73000f54630475bdfbbce03df46a79d6b90a0b559a263315234a5e7e07a382b50966c1624cd1b64dc1074962ff0c73786f70b5cbb88f83fc7ee8435afa770894e6c5daaf4da44c835ea9509031ab32b942c56e1db76aaf8b171082a5c7b82ee2ebd5652a46499fa5e03e6ef9f4088b64e35fd93d0907dfd8e4bc770e673eef80b764ec199c02b8683935a966105d92638a85e53fcc32dcbb2ef80cf3a3076bd0a644660cc0cf7a6563166cf3febed2ac8cedb86bd085bf966df9d0eedf85500fa90611b97f93d6b12023c943ec4a0dad2b97a6149d14e7ad7430e6342885d67a7020af16e5c30dc2c7bc40638444afc45a359d9d4df185655e504418bb98a2168c3f865188e078b469951fca50291b0ac37d597c6c534fb66309f738ab85a776025faabb51f57cf539416e485e9003"
+    },
+    {
+      "lane": "original",
+      "slot": 2,
+      "folded_rows": 1228,
+      "physical_rows": 2380,
+      "encoded_zero_offsets_nonzero": 0,
+      "unequal_rows": 1228,
+      "coincident_rows": 0,
+      "word_only_absolute_classifier_contradictions": 0,
+      "offset_centering": "address-affine X/CX correction before/after classifier",
+      "before_zero": false,
+      "general_word_only_orientation_bipartite": true,
+      "orientation_graph_vertices": 2438,
+      "noncoincidence_address_affine": true,
+      "noncoincidence_affine_mask": 1,
+      "full_word_quadratic_difference_feasible": true,
+      "full_word_quadratic_column_rank": 1219,
+      "quadratic_expanded_products": 565,
+      "quadratic_polar_rank": 26,
+      "quadratic_factored_products": 13,
+      "quadratic_linear_mask": "0x3277592c79a037a283af8580",
+      "quadratic_product_mask": "0x2f94f681275e603567c11d4d2a297f212a6ebba46589fe56a2ea39606ce861095059f7062fbb884c1fd152840b0221daa3cdd2a538132417dfd6fb28b355fa9d2e98745239e0e1687640c33083e47789a40da2f17efb967adb1ba307512683c6b211fa546d6a3cd481afb99c7ca68227c590576c9e352c2ea47de965c0f76b987cf8a61dacde06eb374536b3c37d",
+      "quadratic_B_offset_nonzero_rows": 605,
+      "absolute_quadratic_classifier_feasible": true,
+      "absolute_quadratic_column_rank": 2438,
+      "absolute_quadratic_expanded_products": 1169,
+      "absolute_quadratic_polar_rank": 60,
+      "absolute_quadratic_factored_products": 30,
+      "absolute_quadratic_coefficient_mask": "0x123f4ddbbe9bfab97e665244244be601d646a1c2757fb9ff7f677e8e0c6a8b2222f61eeae57f8b7cf40f4ca106c305223ee6064c37f06eb1383afc4930fa08f0c3e177702b15ee89a36db9e5f043e12c9feb8ec489b7db1fa9c8a74acb2faaa4e6645118936df2406cfa65ca339983270a020e89ba463fa968f449f46026a185ea863518e3f161e7d5bfdf01ed0e4b5688929f98e7a06bc541ebce08e7486944a52065a002280e09a47ca0e083ab4cabe2f8e8bfdbf7151eba179b6fdf3ec8b9c7aab55215c0a4f2003ce219bf1e2e39652b601bf89d218575f83d7a67c814a3379c5612aa097b904476c6060562b364f8e580c4ca6407b5deb05cf9c691b3097455da89de69ac6b79036505248caa9f7ef8e79bc8966760b18e659f0ee1b8f630f3f065a3412a1750afe65345f6f4522a2"
+    },
+    {
+      "lane": "original",
+      "slot": 3,
+      "folded_rows": 1228,
+      "physical_rows": 2380,
+      "encoded_zero_offsets_nonzero": 0,
+      "unequal_rows": 1228,
+      "coincident_rows": 0,
+      "word_only_absolute_classifier_contradictions": 0,
+      "offset_centering": "address-affine X/CX correction before/after classifier",
+      "before_zero": false,
+      "general_word_only_orientation_bipartite": true,
+      "orientation_graph_vertices": 2438,
+      "noncoincidence_address_affine": true,
+      "noncoincidence_affine_mask": 1,
+      "full_word_quadratic_difference_feasible": true,
+      "full_word_quadratic_column_rank": 1219,
+      "quadratic_expanded_products": 592,
+      "quadratic_polar_rank": 26,
+      "quadratic_factored_products": 13,
+      "quadratic_linear_mask": "0x6a2190b9a9fb0470d4855783",
+      "quadratic_product_mask": "0x4c8aa267fa648dfd9183cb3825f3e792f066efb16ca953d494e76bbfa56f63fe7b46db9f9035c8e20a284889d93631fefb16fac461bdc6ea14adb05457404f7c3334f23a492b5b00528bdb8c096986244f47445bccf464493335f7faf1e0ae1db3d76b433b305662a574b3decb38296bdbc59f53f2a141c943ba902d2fef85127f9f0f8e6e19aac359ed3af2afa",
+      "quadratic_B_offset_nonzero_rows": 635,
+      "absolute_quadratic_classifier_feasible": true,
+      "absolute_quadratic_column_rank": 2438,
+      "absolute_quadratic_expanded_products": 1131,
+      "absolute_quadratic_polar_rank": 60,
+      "absolute_quadratic_factored_products": 30,
+      "absolute_quadratic_coefficient_mask": "0x7177e32783422def3085403100efc8ab55c809185919e75cdf657f092c29a082786fb677461a7388492362398a09217b025b0cbc5cec9f86766600606cc70a25650dc2c33c91f33d2b2063fe46afd0e43cd946153c8090fafe0c7b3c326f92154f05a8d5fabf481acdd7155e1d12734f54f4234581496db2d91c51116d3c0578e35235e57e6e7804f4b0c7ebeae24dd21652e6aaef8f5ca408348845c3c775cef84827a25d5cb750ce803668f38fe9f097091b09e45de3182388339e412f3c762b3bd274201b2e89cb09da29ebc4020e732695fba2642959ba7ce0d4d82e5aa341957cb48153cb27658bff652072143b9a7c188890e36167431405540f5aeb96b374c67725d7aedc41b37f082a0d71b140bbc56d52fc786ee181d7157ef60bdc7d561134610de6fd9f7f7c40d5f0b9f1b2"
+    },
+    {
+      "lane": "original",
+      "slot": 4,
+      "folded_rows": 1228,
+      "physical_rows": 2380,
+      "encoded_zero_offsets_nonzero": 0,
+      "unequal_rows": 1228,
+      "coincident_rows": 0,
+      "word_only_absolute_classifier_contradictions": 0,
+      "offset_centering": "address-affine X/CX correction before/after classifier",
+      "before_zero": false,
+      "general_word_only_orientation_bipartite": true,
+      "orientation_graph_vertices": 2438,
+      "noncoincidence_address_affine": true,
+      "noncoincidence_affine_mask": 1,
+      "full_word_quadratic_difference_feasible": true,
+      "full_word_quadratic_column_rank": 1219,
+      "quadratic_expanded_products": 584,
+      "quadratic_polar_rank": 26,
+      "quadratic_factored_products": 13,
+      "quadratic_linear_mask": "0x3670517ccab3e32131684291",
+      "quadratic_product_mask": "0x8186f2d215fa7ef699bc375d3b1b0362a2ee78c769fea60e0865465ddfcf04c1cfd06531c11ee939a4b056091b547b056282dd0d9227d85150aa3db5758a5c0be0635879f8af1f2f21ac23fcc7409932751fc3af3af2ce5fc468b0a4e6075517af29657f32676c7b570dc1cb5d5b1a47ea9ebe6c7133e31fac681dd655b26eed53e2eb8a8b94417ea083efc55ee",
+      "quadratic_B_offset_nonzero_rows": 596,
+      "absolute_quadratic_classifier_feasible": true,
+      "absolute_quadratic_column_rank": 2438,
+      "absolute_quadratic_expanded_products": 1170,
+      "absolute_quadratic_polar_rank": 60,
+      "absolute_quadratic_factored_products": 30,
+      "absolute_quadratic_coefficient_mask": "0x5c456f554d6c996c723e69890a43309fda68ce889b13f80666a20bd602d7e4671671ec3fb8173fadd41a3f59a306089545cc632e04773d41fc461645f736912f79a905d85e05006319404509f7da3538370d6d106139c43a78d6a9e7f08d4d5f7837fbc7f1f3d009716f98d771cc311c19bd9d079fa4a365be7265d8cf43566950ba807ef4dcc0aa69a91b98ee248b1c704f10093ee92e0647e8338ff346fcddbc77a23cc62a1b750ee5ec4e408a7fbd0e7f661affdb31b16f12d79b12c2c7122f1dc25abb8a4651819d025fd7e764a1d723f45eb64a7fb021c08f3fb3c1acba0ff3aa1180d8c67e7090821d4d3009334e108e6c760aea80645e57b2431453db0f58d92aa6233dedbd38d6a209078c0ea1491f76f3d44e7f9ddd572421a56f7f1f58294bc26323b65c1745def6a98bb0e35"
+    },
+    {
+      "lane": "completed",
+      "slot": 0,
+      "folded_rows": 1228,
+      "physical_rows": 2380,
+      "encoded_zero_offsets_nonzero": 0,
+      "unequal_rows": 1228,
+      "coincident_rows": 0,
+      "word_only_absolute_classifier_contradictions": 0,
+      "offset_centering": "address-affine X/CX correction before/after classifier",
+      "before_zero": true,
+      "general_word_only_orientation_bipartite": true,
+      "orientation_graph_vertices": 1229,
+      "noncoincidence_address_affine": true,
+      "noncoincidence_affine_mask": 1,
+      "OR_coordinate_indices": [
+        11,
+        10,
+        12,
+        14,
+        13
+      ],
+      "OR_physical_wires": [
+        23,
+        22,
+        24,
+        26,
+        25
+      ],
+      "OR_clean_scratch_excluding_flag": 3,
+      "OR_coherent_CCX_per_compute": 7,
+      "fixed_quadratic_forms": [
+        [
+          0,
+          22
+        ],
+        [
+          0,
+          23
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          26
+        ],
+        [
+          0,
+          27
+        ],
+        [
+          0,
+          28
+        ],
+        [
+          0,
+          29
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          32
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          34
+        ],
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          36
+        ],
+        [
+          0,
+          37
+        ],
+        [
+          0,
+          38
+        ],
+        [
+          0,
+          39
+        ],
+        [
+          0,
+          40
+        ],
+        [
+          0,
+          41
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          44
+        ],
+        [
+          0,
+          45
+        ],
+        [
+          0,
+          46
+        ],
+        [
+          0,
+          47
+        ],
+        [
+          0,
+          48
+        ],
+        [
+          0,
+          49
+        ],
+        [
+          0,
+          50
+        ],
+        [
+          0,
+          51
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          53
+        ]
+      ],
+      "full_word_quadratic_difference_feasible": true,
+      "full_word_quadratic_column_rank": 1228,
+      "quadratic_expanded_products": 571,
+      "quadratic_polar_rank": 26,
+      "quadratic_factored_products": 13,
+      "quadratic_linear_mask": "0x583d9b24c690408455270f50",
+      "quadratic_product_mask": "0xe23d3f92ec0e9bb21fc1fb09a83cb4500e02da633b8aac43e3249a0fe6b68ae2c5150e0e5c25d9437b08fab8c3c1ba0720cabb397ce05b5aa136ff4b5101aa9ef67b38869c975e2c0407e9d24b23baaba496a6e89a138bad77b76f192d157550f8bdb42bc5f6c05e01572c17a085ed3eb0af2be90f8e1f8df853f00ffb41a04d1e987bd0893784a9fb179fdad63",
+      "quadratic_B_offset_nonzero_rows": 0,
+      "absolute_quadratic_classifier_feasible": true,
+      "absolute_quadratic_column_rank": 1229,
+      "absolute_quadratic_expanded_products": 571,
+      "absolute_quadratic_polar_rank": 26,
+      "absolute_quadratic_factored_products": 13,
+      "absolute_quadratic_coefficient_mask": "0xe23d3f92ec0e9bb21fc1fb09a83cb4500e02da633b8aac43e3249a0fe6b68ae2c5150e0e5c25d9437b08fab8c3c1ba0720cabb397ce05b5aa136ff4b5101aa9ef67b38869c975e2c0407e9d24b23baaba496a6e89a138bad77b76f192d157550f8bdb42bc5f6c05e01572c17a085ed3eb0af2be90f8e1f8df853f00ffb41a04d1e987bd0893784a9fb179fdad63b07b36498d208108aa4e1ea0"
+    },
+    {
+      "lane": "completed",
+      "slot": 1,
+      "folded_rows": 1228,
+      "physical_rows": 2380,
+      "encoded_zero_offsets_nonzero": 0,
+      "unequal_rows": 1228,
+      "coincident_rows": 0,
+      "word_only_absolute_classifier_contradictions": 0,
+      "offset_centering": "address-affine X/CX correction before/after classifier",
+      "before_zero": false,
+      "general_word_only_orientation_bipartite": true,
+      "orientation_graph_vertices": 2456,
+      "noncoincidence_address_affine": true,
+      "noncoincidence_affine_mask": 1,
+      "full_word_quadratic_difference_feasible": true,
+      "full_word_quadratic_column_rank": 1228,
+      "quadratic_expanded_products": 581,
+      "quadratic_polar_rank": 26,
+      "quadratic_factored_products": 13,
+      "quadratic_linear_mask": "0x6a0b40dc1ee7c9ba5481178f",
+      "quadratic_product_mask": "0x36d91c9a039501cd7d6ca5f5e1b019ff6d61ec36c8695838d59bb79fcc73f4c5d9792c7f8e4cf39686dd0522a8910e363556dc73ee8d4e7091dde03def2dd731d3a96f542c02b2197b87feeb63eb8615befa859fa036b976355dc9e95770b1f50dd1e113ca4d6c4187ad198c176b95b215874a12f01dcf981af0bca9c0c2ac0c8024b6bf475e9c9a865054500c4aee",
+      "quadratic_B_offset_nonzero_rows": 611,
+      "absolute_quadratic_classifier_feasible": true,
+      "absolute_quadratic_column_rank": 2456,
+      "absolute_quadratic_expanded_products": 1188,
+      "absolute_quadratic_polar_rank": 60,
+      "absolute_quadratic_factored_products": 30,
+      "absolute_quadratic_coefficient_mask": "0x23bdc8176da9e4f0a383d2566ec9d6d7d1cbeaf57c1bf548bd00a927a59253785cd559c53b33b73e2d445f99974de6d22ec4790cec02d4be9778b8d130644b2f4b584afd726f9250e7ff1a7e32c3f24ed02de2869e937adea1c505b57494f12c8c930da009c70cdddce3b11405d24dc9b8acd58c741e5145a1eb814455ba33141f0e7d3d607dc4eaf7a1333702b342d8ec32e9748d8fd25f06cfae689b06a9127bf733c9b1c58f56b507bfba5e6baa3c43b0cff1c79a04718b064c69d66c276305d0e5171f6defc34c22576a39cb9d6ca4a12f0c2a19920efb75a0269f539a5cd2e616e5ed73d9d6e2936712981d11d0f8480061bfe675ab5496a1d976358162ff1fc8ec5f81be095b20d20a5ef094902c5ef819ab03c40130c30c23f54fb9007bf7e49af8b2692b9e1f8e3cc4b2c40a1003fdb"
+    },
+    {
+      "lane": "completed",
+      "slot": 2,
+      "folded_rows": 1228,
+      "physical_rows": 2380,
+      "encoded_zero_offsets_nonzero": 0,
+      "unequal_rows": 1228,
+      "coincident_rows": 0,
+      "word_only_absolute_classifier_contradictions": 0,
+      "offset_centering": "address-affine X/CX correction before/after classifier",
+      "before_zero": false,
+      "general_word_only_orientation_bipartite": true,
+      "orientation_graph_vertices": 2456,
+      "noncoincidence_address_affine": true,
+      "noncoincidence_affine_mask": 1,
+      "full_word_quadratic_difference_feasible": true,
+      "full_word_quadratic_column_rank": 1228,
+      "quadratic_expanded_products": 563,
+      "quadratic_polar_rank": 26,
+      "quadratic_factored_products": 13,
+      "quadratic_linear_mask": "0x73fce11fd52d1a09f48a53b7",
+      "quadratic_product_mask": "0x8e8adc4083cbc1e550898489be34f5e55987012ce823f7af78bfc7436b74a8bcd89fdd144ab1a4e22a739c20cc362d3dc3ac9c2d5f1077ad0b881d8ca61f2170e03bd866a408f848534059b3dab3f169c62d501f98b052917a26552bb13ad41c45e88f71137d4192cd6c7939d8c3c9af16064df1506a6e9dafe6045db7cf5707f8151a1d6fa850759c3a919f9bb2f3",
+      "quadratic_B_offset_nonzero_rows": 637,
+      "absolute_quadratic_classifier_feasible": true,
+      "absolute_quadratic_column_rank": 2456,
+      "absolute_quadratic_expanded_products": 1165,
+      "absolute_quadratic_polar_rank": 60,
+      "absolute_quadratic_factored_products": 30,
+      "absolute_quadratic_coefficient_mask": "0x192dc9ad72fda122634805c8f51f982ab323c82ad78961210a426b1b0d3008c5e6fd936d111477cb957f67679a8546bad481943b1095ced87252f8630293b2bad446b0c811db201251b06c4996a4cc2e6dbe7aa7685e2017fb7bc5b4ecb18258ed6db7ac0b5baad5d8994e7f4dd0b88956cff2490538219f65528b8fb62ff01a6b09c6bd87aa4515d4af51cd66bb4d28e7792a132c0ec35e48b9bb0b249a53a65ccc45d86f7e4aeb5a76505051068133820e862641ef0515e8bc05f7926d170f641f0d8dcad535c971914570fbb566b245613479d1d55a4c81d39e1114ce22ab418f8be95a312af5c28e96ddf6769e89791b37fe56a5fca0e7cf8a954f5060da1218c91a9eb45d307196f6a717fc072635c6cd7b6b56ee563ff3959f34a002ffac4ce29448293e4cb181534fc618c9469d671f6"
+    },
+    {
+      "lane": "completed",
+      "slot": 3,
+      "folded_rows": 1228,
+      "physical_rows": 2380,
+      "encoded_zero_offsets_nonzero": 0,
+      "unequal_rows": 1228,
+      "coincident_rows": 0,
+      "word_only_absolute_classifier_contradictions": 0,
+      "offset_centering": "address-affine X/CX correction before/after classifier",
+      "before_zero": false,
+      "general_word_only_orientation_bipartite": true,
+      "orientation_graph_vertices": 2456,
+      "noncoincidence_address_affine": true,
+      "noncoincidence_affine_mask": 1,
+      "full_word_quadratic_difference_feasible": true,
+      "full_word_quadratic_column_rank": 1228,
+      "quadratic_expanded_products": 548,
+      "quadratic_polar_rank": 26,
+      "quadratic_factored_products": 13,
+      "quadratic_linear_mask": "0x32a0985ee90d16d8272f8417",
+      "quadratic_product_mask": "0x31f0f2f9bdd5ad2b638321e0f5e42947af5c7aa27bcc74a431c8e6aaa136bf6c51c40c58e73e910e82e68520acf1584b80562923b1b76aac417a67979eea033b91411651831850f08097a273492602fd70025030cf52f906beaf022760eb3ba3f78ac1226673701d01db55c279bb537ba8d1354f760afe8f303a681940a397b1ab9e3ea50e320fe0981a9efb7300d4",
+      "quadratic_B_offset_nonzero_rows": 576,
+      "absolute_quadratic_classifier_feasible": true,
+      "absolute_quadratic_column_rank": 2456,
+      "absolute_quadratic_expanded_products": 1174,
+      "absolute_quadratic_polar_rank": 60,
+      "absolute_quadratic_factored_products": 30,
+      "absolute_quadratic_coefficient_mask": "0x25952995646f877a256e1c47d0aff4d30490ead5a381e48c4c784d4011a2aebc697e747ce7bbe737c99acc09167e81b2c43c251d71eb6053f4027dbc0c13ee59deb000a6e5344d16fa04553e3336d03c5c8c1208377219338c90fc23147853e267fd68808b1d931f9993dbb36152caeed00d4ef2e5bd0215c26966d2f17a4b32f713178e8bace490619ca8085cd59052a203aac0bb59c9e4045479f02c08e6d43bfacbcdb9c2d813079269a3312fedade50edc3e88c044f5ba2657548ae6268a64bf5e170e9d298fc909a3c37757c0b35ad67ecbf2e7a38afd094bbc5208b510065c3a87c5eb2a8c5aad9cfe75ecb7769ca9faa6d370ebde9faf71f2fae05b4fa505830736da1d6e8e5778595b262a5a1fbb00e92ecfb683e834a4ddd7251f8b03c7657a7ac1110952e6f444e6984a82f4cfaf"
+    },
+    {
+      "lane": "completed",
+      "slot": 4,
+      "folded_rows": 1228,
+      "physical_rows": 2380,
+      "encoded_zero_offsets_nonzero": 0,
+      "unequal_rows": 1228,
+      "coincident_rows": 0,
+      "word_only_absolute_classifier_contradictions": 0,
+      "offset_centering": "address-affine X/CX correction before/after classifier",
+      "before_zero": false,
+      "general_word_only_orientation_bipartite": true,
+      "orientation_graph_vertices": 2456,
+      "noncoincidence_address_affine": true,
+      "noncoincidence_affine_mask": 1,
+      "full_word_quadratic_difference_feasible": true,
+      "full_word_quadratic_column_rank": 1228,
+      "quadratic_expanded_products": 579,
+      "quadratic_polar_rank": 26,
+      "quadratic_factored_products": 13,
+      "quadratic_linear_mask": "0x46870b6c45dfe04873ec9e98",
+      "quadratic_product_mask": "0x3c9b674c3948f63672796e2537af334fb7f6c7a8e210e9c638a2de1eac7cddf6685cf278c0fab6d96e26f71495d7ed0716b68e6ce01a0c006c2fcbfbd7aac114e1ccda62ed55cce1e8036af149be829ce6908d8a561a3e3bc119900aca5f42901b205f0e9bfc05dc82a86c7219bf337c22c2e51f5ac2f4d9c6c00b88c66e7fb49554b57cb23eb098e3b7e21e990e56",
+      "quadratic_B_offset_nonzero_rows": 624,
+      "absolute_quadratic_classifier_feasible": true,
+      "absolute_quadratic_column_rank": 2456,
+      "absolute_quadratic_expanded_products": 1181,
+      "absolute_quadratic_polar_rank": 60,
+      "absolute_quadratic_factored_products": 30,
+      "absolute_quadratic_coefficient_mask": "0x40cff5dfb3880cae1d6afed6e6d13a242e18a3f86658a28a4690964145f7508a8fc86ce9dcb99636c44f2c7878c3ca8b5ce6c3e03399114b12543f97b035423d279d50aa26b2b0c3a80aac64df979d4c230d6ba53a5f05617c643883a390778d15e777091876dc6f3ee1ea159619db92da814da16c45aeba0437d15a6537ade59490a5f53175ad873fe555073b9739821382176a60f29e388be56d50658633e2c5707ee4e6ef4aa44788b72c6ccb56024e311de0de1fec4089a51b9241dcf17c5f4efb9c03cb6da381148cf2731a53c229da5076ccd97a638ad3b8677981ca7db6f6169061abfe596aa4a754eefd990540824332ed1bfa91b5cfa19c1078259bcefab2f5a2518f6bd81e33beb2a9eebe2e58d7d75c2e1a98c7173643b8804e76f0dd19d1b93986cf691d0a45b357b5c5e4b636b"
+    }
+  ]
+}

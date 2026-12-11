@@ -1,0 +1,91 @@
+{
+  "schema": "angle-endpoint-budget-planning-audit-v1",
+  "baseline_commit": "d23a6cbecba7b76e1b0d65c6701b11d91bf9b91f",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5099,
+      "sha256": "d8bfb6b71642d58bcdc7b631cbc5ec885325290610acc785bbd5ab7bdf9d2f35"
+    },
+    {
+      "path": "astra-physical.json",
+      "bytes": 2614,
+      "sha256": "0bfe2c9f52712ccf17831006d6d8a079b95f64f58475ffd83ab7bd7526c3b851"
+    },
+    {
+      "path": "astra-physical.py",
+      "bytes": 2131,
+      "sha256": "6d9027466d4622a244c71cc3679be7c73c11b6b0b6daa503a9983094892af2d2"
+    },
+    {
+      "path": "astra-probe.json",
+      "bytes": 6563,
+      "sha256": "8407eedd6ed55bd4f7edb90cf09e2d5738d1cfad888bc8a5ce0af21b483b1aec"
+    },
+    {
+      "path": "astra-probe.py",
+      "bytes": 2902,
+      "sha256": "077fa6c46307fb23ac09a5db7a2760b7e65605c041f12854f13c6f34b3d6a6e7"
+    },
+    {
+      "path": "evidence-audit-probe.py",
+      "bytes": 7045,
+      "sha256": "0a960c652533655d56e4bdbe9acc0cc34efed2a7c21aee2b4126ab210c28a480"
+    },
+    {
+      "path": "evidence-audit.json",
+      "bytes": 4832,
+      "sha256": "59cd2e1e74c7eba7e7f4dc55f5a4392fced2a69f0234ef81cc06fc487a311b7d"
+    },
+    {
+      "path": "fixture-bindings.json",
+      "bytes": 604,
+      "sha256": "19f77bc85d55fa16983bac31b9c2ff5d31ebf958199cc81ec21cbbfa9fbace5d"
+    },
+    {
+      "path": "input-bindings.json",
+      "bytes": 2569,
+      "sha256": "929ca8dbec4bec7df3a4a4a65bef83c116e6778b0f87c8a1c75f094ea818d112"
+    },
+    {
+      "path": "investigator-factor-certificate.py",
+      "bytes": 4769,
+      "sha256": "52a14bbf8f19326321be78f89dff0c4d6af5379a7f0f30df2debed15f70441a2"
+    },
+    {
+      "path": "investigator-factor-certificates.json",
+      "bytes": 3335045,
+      "sha256": "e9275f6227da9b1ffba910f044d928fc364e772491c38e6152e4918a882ccd19"
+    },
+    {
+      "path": "investigator-probe.py",
+      "bytes": 9020,
+      "sha256": "3a8a7fe9d74954d916dcf96deac217fd704773ba5dc260e51bd64f72cf9bec4d"
+    },
+    {
+      "path": "investigator-results.json",
+      "bytes": 24469,
+      "sha256": "2d5bd76113fb5c8ead9bc90dd6b0d39178b72e8737bc3812af494759d1455cfc"
+    },
+    {
+      "path": "orientation-independent-replay.json",
+      "bytes": 9100,
+      "sha256": "17c8bc439b3db577f63428ce7b418e1e7fae847658a62c4945098ef95bcf99da"
+    },
+    {
+      "path": "orientation-independent-replay.py",
+      "bytes": 6113,
+      "sha256": "ea62265dd4af0e5f6b2900fb13216494c4d9117f42a84619f421ae50b172a09f"
+    },
+    {
+      "path": "prepare-fixtures.py",
+      "bytes": 2118,
+      "sha256": "6754d46eccadca0116c38e8c2a9594f801e62037829421ec102b7e8a4f1fe893"
+    },
+    {
+      "path": "script-provenance.json",
+      "bytes": 1771,
+      "sha256": "f1c224061ace657abae5e150596d1a327fb88109e3318d650d3a49abd20d1f70"
+    }
+  ]
+}

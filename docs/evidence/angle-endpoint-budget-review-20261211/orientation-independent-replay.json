@@ -1,0 +1,386 @@
+{
+  "factor_certificate_sha256": "e9275f6227da9b1ffba910f044d928fc364e772491c38e6152e4918a882ccd19",
+  "source_result_binding_matches": true,
+  "scope": "Independent exact gate replay; no native simulator. Centering is inherited address-affine preprocessing. Clear test assumes an ideal endpoint exchange; it is not an implemented reload.",
+  "quadratic_replays": [
+    {
+      "lane": "original",
+      "slot": 0,
+      "domain": "folded",
+      "cases": 4912,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 13
+    },
+    {
+      "lane": "original",
+      "slot": 0,
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 13
+    },
+    {
+      "lane": "original",
+      "slot": 1,
+      "domain": "folded",
+      "cases": 4912,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "original",
+      "slot": 1,
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "original",
+      "slot": 2,
+      "domain": "folded",
+      "cases": 4912,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "original",
+      "slot": 2,
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "original",
+      "slot": 3,
+      "domain": "folded",
+      "cases": 4912,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "original",
+      "slot": 3,
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "original",
+      "slot": 4,
+      "domain": "folded",
+      "cases": 4912,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "original",
+      "slot": 4,
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "completed",
+      "slot": 0,
+      "domain": "folded",
+      "cases": 4912,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 13
+    },
+    {
+      "lane": "completed",
+      "slot": 0,
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 13
+    },
+    {
+      "lane": "completed",
+      "slot": 1,
+      "domain": "folded",
+      "cases": 4912,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "completed",
+      "slot": 1,
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "completed",
+      "slot": 2,
+      "domain": "folded",
+      "cases": 4912,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "completed",
+      "slot": 2,
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "completed",
+      "slot": 3,
+      "domain": "folded",
+      "cases": 4912,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "completed",
+      "slot": 3,
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "completed",
+      "slot": 4,
+      "domain": "folded",
+      "cases": 4912,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    },
+    {
+      "lane": "completed",
+      "slot": 4,
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "flag_values": [
+        0,
+        1
+      ],
+      "all_95_words_restored": true,
+      "all_other_wires_preserved": true,
+      "classifier_correct": true,
+      "involution": true,
+      "clear_after_ideal_exchange": true,
+      "charged_per_compute": 30
+    }
+  ],
+  "OR5_actual_endpoint_replays": [
+    {
+      "lane": "original",
+      "domain": "folded",
+      "cases": 4912,
+      "physical_controls": [
+        23,
+        22,
+        24,
+        26,
+        25
+      ],
+      "actual_endpoint_classification": true
+    },
+    {
+      "lane": "original",
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "physical_controls": [
+        23,
+        22,
+        24,
+        26,
+        25
+      ],
+      "actual_endpoint_classification": true
+    },
+    {
+      "lane": "completed",
+      "domain": "folded",
+      "cases": 4912,
+      "physical_controls": [
+        23,
+        22,
+        24,
+        26,
+        25
+      ],
+      "actual_endpoint_classification": true
+    },
+    {
+      "lane": "completed",
+      "domain": "physical_aliases",
+      "cases": 9520,
+      "physical_controls": [
+        23,
+        22,
+        24,
+        26,
+        25
+      ],
+      "actual_endpoint_classification": true
+    }
+  ],
+  "OR5_measured_branch_cases": 512,
+  "OR5_all_phase_coefficients_zero": true,
+  "OR5_equal_branch_amplitudes": "Each of3Xmeasurement branches has input-independent magnitude2^(-3/2) in the ideal temporary-AND model.",
+  "elapsed_seconds": 12.852314188000037,
+  "peak_rss_kib": 237856
+}

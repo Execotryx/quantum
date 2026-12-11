@@ -582,3 +582,7 @@
   modified read. Use only its proved interior workspace and repay it
   before the public boundary. Verify coherent orientation and each
   outcome's phase separately for a measured endpoint.
+- An endpoint normal form can use a relative label. Require the exact
+  literal unitary inverse before transferring the decoder ceilings, and
+  verify every fitted predicate on its current transformed support.
+  Keep the native counter calibration separate from candidate verification.

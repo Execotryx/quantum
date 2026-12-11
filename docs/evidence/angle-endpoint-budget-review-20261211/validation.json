@@ -1,0 +1,38 @@
+{
+  "schema": "angle-endpoint-budget-plan-validation-v1",
+  "baseline": "d23a6cbecba7b76e1b0d65c6701b11d91bf9b91f",
+  "date": "2026-12-11",
+  "timezone": "Asia/Qyzylorda",
+  "openspec": {
+    "version": "2.3.0",
+    "change": "synthesize-angle-endpoint-budget",
+    "strict": true,
+    "valid": true,
+    "issues": []
+  },
+  "focused_test": {
+    "command": "python -m pytest -q tests/test_angle_endpoint_cache.py",
+    "python": "3.13",
+    "passed": 8,
+    "failed": 0,
+    "observed_pytest_seconds": 0.21
+  },
+  "research_certificates": {
+    "archive_payload_files": 17,
+    "all_payload_hashes_and_sizes_verified": true,
+    "python_probe_sources_parsed": 7,
+    "fixture_extractor_smoke": "three exact archived fixture hashes verified",
+    "factor_certificate_smoke": "byte-identical regeneration from stored investigator-results.json",
+    "gzip_certificate_matches_archive": true,
+    "factor_certificate_binds_exact_results": true
+  },
+  "review": {
+    "independent_astra_review": "passed; no material blockers",
+    "implementation_tasks_unchecked": 36,
+    "new_local_markdown_links_checked": 61,
+    "broken_local_links": []
+  },
+  "production_sources_and_historical_receipts_changed": false,
+  "scope": "Documentation and read-only planning probes only. No new full writer, native candidate simulation or portfolio qualification.",
+  "git_diff_check": "passed"
+}

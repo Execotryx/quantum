@@ -1,0 +1,21 @@
+{
+  "reviewer": "independent Astra subagent",
+  "reviewed": [
+    "investigation",
+    "proposal",
+    "design",
+    "tasks",
+    "normative specification"
+  ],
+  "verdict": "approved for publication as a planning checkpoint",
+  "material_blockers": [],
+  "specific_checks": [
+    "relative selector baseline is allowed in the static model",
+    "absolute orientation and both phase coefficients are required in the adaptive recipe",
+    "585/225 and 810 ceilings retain distinct premises",
+    "old-cache and old-fanout exclusions remain scoped",
+    "selective erasure subset sizes 1/2/4 are normative",
+    "all implementation task checkboxes remain open"
+  ],
+  "repository_mutations_by_reviewer": false
+}

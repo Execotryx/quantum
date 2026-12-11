@@ -859,6 +859,42 @@ Berry, Craig Gidney, Mario Motta, Jarrod R. McClean and Ryan Babbush, and
 the QROM lifetime analysis of Danial Motlagh and Matthew Pocrnic.
 [Circuit-source catalog](docs/angle-research/circuit-sources.json)
 
+**2026-12-11 05:20:08 +05:00 — endpoint family-budget successor plan.**
+The merged cache emitter can replace at most five matching intervals per
+writer, so even free predicates leave a **12,420** family floor. A static
+rewrite retaining all old unary fanout controls has a separate **12,280**
+floor. The new investigation found exact endpoint labels: a five-bit OR
+for slot zero and factored absolute quadratic classifiers for later slots.
+Independent full-physical replay passed; these are primitives, not an
+admitted family. The OpenSpec tests reversible endpoint coordinates with
+a new residual and a separately costed selective-erasure path. The exact
+family allowance remains approximately **2,500.725**.
+[Investigation and evidence](docs/angle-research/endpoint-family-budget-investigation-11-12-2026.md) ·
+[OpenSpec proposal](openspec/changes/synthesize-angle-endpoint-budget/proposal.md) ·
+[Implementation tasks](openspec/changes/synthesize-angle-endpoint-budget/tasks.md)
+
+**2026-12-11 05:20:08 +05:00 — circuit and author acknowledgments.**
+The successor retains Craig Gidney's temporary-AND credit and Cody Jones's
+Toffoli lineage; the unlookup comparison credits Dominic W. Berry, Craig
+Gidney, Mario Motta, Jarrod R. McClean and Ryan Babbush, and the SelectCopy
+comparison credits Danial Motlagh and Matthew Pocrnic. The new ANGLE
+classifier witnesses are project-specific work. Every implemented
+candidate must carry its own source roles and circuit-hash attribution.
+
+**2026-12-11 06:36:13 +05:00 — endpoint-aware ANGLE synthesis.**
+The merged cache uses **1,229 charged gates** for the slot-zero body per
+visit. The successor needed **810 or fewer** to extend within the
+**2,500.725** ten-visit allowance. The bounded searches priced their
+lowest observed body plans at **16,398** in the original lane and
+**16,387** in the completed lane. All four recipes reached their
+proposal clock before finding a passing writer. The pinned native
+calibration passed for guarded CCX, temporary AND, measurement phase
+repayment and reset. All six selective-erasure sketches still needed
+nonlinear phase repair or reload. Certification stopped at slot zero.
+The temporary AND uses Craig Gidney's construction and Cody Jones's
+Toffoli lineage.
+[Endpoint-budget comparison and verification](docs/angle-research/endpoint-family-budget-results-11-12-2026-06-27-18.md)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
