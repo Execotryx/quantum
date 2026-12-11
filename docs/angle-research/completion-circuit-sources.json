@@ -1,0 +1,316 @@
+{
+  "schema": "angle-completion-source-catalog-v1",
+  "date": "2026-12-11",
+  "timezone": "Asia/Qyzylorda",
+  "baseline_commit": "74737ba1e21901b5962027ae0874d3895abeb107",
+  "scope": "Provenance for the ANGLE factorial. The in-tree guarded XAG and prefix traversal implement the registered treatments. The broader literature and software entries retain their source credit.",
+  "acceptance": {
+    "full_author_names_required": true,
+    "readable_acknowledgment_required": true,
+    "circuit_sha256_binding_required": true,
+    "source_catalog_sha256_binding_required": true,
+    "retain_applicable_licenses_and_notices": true,
+    "existing_causal_cost_attribution_is_not_scholarly_attribution": true,
+    "source_policy": "Preserve current explicit Apache-2.0 origin requirement for vendored public circuit components. MIT research-tool use needs an applicable classification; no silent relabeling or policy change.",
+    "no_endorsement_claim": true
+  },
+  "sources": [
+    {
+      "id": "xag-oracle-2019",
+      "authors": [
+        "Giulia Meuli",
+        "Mathias Soeken",
+        "Earl Campbell",
+        "Martin Roetteler",
+        "Giovanni De Micheli"
+      ],
+      "title": "The Role of Multiplicative Complexity in Compiling Low T-count Oracle Circuits",
+      "url": "https://arxiv.org/abs/1908.01609v1",
+      "year": 2019,
+      "planned_roles": [
+        "method_adapted"
+      ],
+      "status": "reference_reviewed_not_a_claim_of_new_implementation",
+      "plans": [
+        1
+      ],
+      "venue": "ICCAD 2019",
+      "method": "Shared XAG dirty-target XOR oracle and space/time tradeoff"
+    },
+    {
+      "id": "xag-compiler-2022",
+      "authors": [
+        "Giulia Meuli",
+        "Mathias Soeken",
+        "Giovanni De Micheli"
+      ],
+      "title": "Xor-And-Inverter Graphs for Quantum Compilation",
+      "url": "https://doi.org/10.1038/s41534-021-00514-y",
+      "year": 2022,
+      "planned_roles": [
+        "method_adapted"
+      ],
+      "status": "reference_reviewed_not_a_claim_of_new_implementation",
+      "plans": [
+        1
+      ],
+      "venue": "npj Quantum Information 8, 7"
+    },
+    {
+      "id": "temporary-and-2018",
+      "authors": [
+        "Craig Gidney"
+      ],
+      "title": "Halving the cost of quantum addition",
+      "url": "https://doi.org/10.22331/q-2018-06-18-74",
+      "year": 2018,
+      "planned_roles": [
+        "method_adapted"
+      ],
+      "status": "reference_reviewed_not_a_claim_of_new_implementation",
+      "plans": [
+        1,
+        2,
+        3
+      ],
+      "venue": "Quantum 2, 74",
+      "paper_license": "CC-BY-4.0",
+      "method": "Temporary logical-AND and measured repayment; preserve precise existing primitive lineage"
+    },
+    {
+      "id": "toffoli-jones-2013",
+      "authors": [
+        "Cody Jones"
+      ],
+      "title": "Novel constructions for the fault-tolerant Toffoli gate",
+      "url": "https://doi.org/10.1103/PhysRevA.87.022328",
+      "year": 2013,
+      "planned_roles": [
+        "lineage_reference"
+      ],
+      "status": "reference_reviewed_not_a_claim_of_new_implementation",
+      "plans": [
+        1,
+        2,
+        3
+      ],
+      "arxiv": "https://arxiv.org/abs/1212.5069",
+      "condition": "Preserve the primitive's actual ancestry and Gidney's acknowledgment where relevant"
+    },
+    {
+      "id": "small-mc-sat-2020",
+      "authors": [
+        "Mathias Soeken"
+      ],
+      "title": "Determining the Multiplicative Complexity of Boolean Functions using SAT",
+      "url": "https://arxiv.org/abs/2005.01778",
+      "year": 2020,
+      "planned_roles": [
+        "optional_method_adapted"
+      ],
+      "status": "reference_reviewed_not_a_claim_of_new_implementation",
+      "plans": [
+        1
+      ],
+      "condition": "Only if actual small-cut exact synthesis/database use is admitted; no global 11-input optimum claim"
+    },
+    {
+      "id": "polytof-tensor-2026",
+      "authors": [
+        "Kirill Khoruzhii",
+        "Patrick Gelß",
+        "Sebastian Pokutta"
+      ],
+      "title": "Tensor Decomposition for Non-Clifford Gate Minimization",
+      "url": "https://arxiv.org/abs/2602.15285v2",
+      "year": 2026,
+      "planned_roles": [
+        "method_adapted"
+      ],
+      "status": "reference_reviewed_not_a_claim_of_new_implementation",
+      "plans": [
+        2
+      ],
+      "version": "v2, 26 October 2026",
+      "method": "General bilinear GF(2) BASE decomposition/reduce/flip/plus; not automatic physical factor preparation"
+    },
+    {
+      "id": "qroam-unlookup-2019",
+      "authors": [
+        "Dominic W. Berry",
+        "Craig Gidney",
+        "Mario Motta",
+        "Jarrod R. McClean",
+        "Ryan Babbush"
+      ],
+      "title": "Qubitization of Arbitrary Basis Quantum Chemistry Leveraging Sparsity and Low Rank Factorization",
+      "url": "https://arxiv.org/abs/1902.02134v4",
+      "year": 2019,
+      "planned_roles": [
+        "comparison_only",
+        "optional_method_adapted"
+      ],
+      "status": "reference_reviewed_not_a_claim_of_new_implementation",
+      "plans": [
+        3
+      ],
+      "doi": "10.22331/q-2019-12-02-208",
+      "paper_license": "CC-BY-4.0",
+      "method": "Clean QROAM and known-function measurement unlookup",
+      "location": "Appendices A-C, Eqs. 65-67; verify exact chosen convention"
+    },
+    {
+      "id": "selectcopy-2026",
+      "authors": [
+        "Danial Motlagh",
+        "Matthew Pocrnic"
+      ],
+      "title": "Halving the cost of QROM",
+      "url": "https://arxiv.org/abs/2605.20334v1",
+      "year": 2026,
+      "planned_roles": [
+        "comparison_only"
+      ],
+      "status": "reference_reviewed_not_a_claim_of_new_implementation",
+      "plans": [
+        3
+      ],
+      "paper_license": "CC-BY-4.0",
+      "method": "SelectCopy; same-target/fresh-output and dirty-state repayment distinctions"
+    },
+    {
+      "id": "dense-qrom-2026",
+      "authors": [
+        "Danial Motlagh"
+      ],
+      "title": "Halving the cost of QROM again via dense encoding",
+      "url": "https://arxiv.org/abs/2610.02321v1",
+      "year": 2026,
+      "planned_roles": [
+        "comparison_only"
+      ],
+      "status": "reference_reviewed_not_a_claim_of_new_implementation",
+      "plans": [
+        3
+      ],
+      "condition": "Outside initial plan; separately register any implemented extension",
+      "paper_license": "arXiv perpetual non-exclusive license; not a software license"
+    }
+  ],
+  "software": [
+    {
+      "id": "caterpillar",
+      "url": "https://github.com/gmeuli/caterpillar",
+      "revision": "4c6f766cd0ffc62d37ab45edfe80c9f1eae44764",
+      "spdx": "MIT",
+      "license_blob": "f9912c915d1a541188d82515c1499880feed5810",
+      "source_authors": [
+        "Giulia Meuli"
+      ],
+      "copyright": "2019 gmeuli",
+      "plans": [
+        1
+      ],
+      "role": "optional external research scheduling tool",
+      "citation_file_at_pin": "No CITATION-named file in inspected recursive tree"
+    },
+    {
+      "id": "mockturtle",
+      "url": "https://github.com/lsils/mockturtle",
+      "revision": "a113aa4491ffa6eac8ca99a93d81c365a45358d7",
+      "spdx": "MIT",
+      "license_blob": "4b575c201a2c7ae50a2e050615e87a6f127567fd",
+      "source_authors_by_file": {
+        "xag_resub.hpp": [
+          "Alessandro Tempia Calvino"
+        ],
+        "resubstitution.hpp": [
+          "Eleonora Testa",
+          "Heinz Riener",
+          "Mathias Soeken",
+          "Shubham Rai",
+          "Siang-Yun (Sonia) Lee"
+        ],
+        "node_resynthesis/xag_minmc.hpp": [
+          "Eleonora Testa",
+          "Heinz Riener",
+          "Mathias Soeken",
+          "Siang-Yun (Sonia) Lee"
+        ],
+        "node_resynthesis/xag_minmc2.hpp": [
+          "Heinz Riener",
+          "Mathias Soeken"
+        ],
+        "node_resynthesis/detail/minmc_xags.hpp": [
+          "Heinz Riener",
+          "Mathias Soeken"
+        ]
+      },
+      "plans": [
+        1
+      ],
+      "role": "optional external research optimizer; databases separately admitted",
+      "citation_file_at_pin": "No CITATION-named file in inspected recursive tree"
+    },
+    {
+      "id": "polytof-software",
+      "url": "https://github.com/ZIB-IOL/polytof",
+      "revision": "0dcac107d15adc34dc646242d222f21ae7d32699",
+      "spdx": "MIT",
+      "copyright": "2026 Kirill Khoruzhii",
+      "citation_source_id": "polytof-tensor-2026",
+      "plans": [
+        2
+      ],
+      "role": "external research optimizer",
+      "required_adaptations": [
+        "BASE build target",
+        "VEC_WORDS=2 for 95-bit factors",
+        "recorded seed injection",
+        "total epoch/attempt cap"
+      ]
+    },
+    {
+      "id": "qualtran-qroam",
+      "url": "https://github.com/quantumlib/Qualtran",
+      "revision": "f559b12af459e7e97e6c6c382434431c03b903c9",
+      "spdx": "Apache-2.0",
+      "source_path": "qualtran/bloqs/data_loading/qroam_clean.py",
+      "plans": [
+        3
+      ],
+      "role": "comparison or separately admitted circuit adaptation",
+      "requirement": "Preserve actual source headers/NOTICE and fresh-output/junk-register assumptions"
+    },
+    {
+      "id": "pennylane-selectcopy-estimator",
+      "url": "https://github.com/PennyLaneAI/pennylane",
+      "revision": "fa17f3f4159ddab8f206372b8d772a819d4e754e",
+      "spdx": "Apache-2.0",
+      "source_path": "pennylane2/labs/estimator_beta/templates/subroutines.py",
+      "plans": [
+        3
+      ],
+      "role": "comparison resource estimator",
+      "requirement": "Do not describe estimator as an emitted table-specific circuit"
+    }
+  ],
+  "catalog_parent": {
+    "sha256": "c8ac27088fc5396088b5cce4f48e7b4c2e77e5a7d67e4018a88cc96492951e30",
+    "path": "docs/angle-research/circuit-sources.json"
+  },
+  "project_implementation": {
+    "spdx": "Apache-2.0",
+    "license": "LICENSE",
+    "comparison_only": [
+      "xag-oracle-2019",
+      "xag-compiler-2022"
+    ],
+    "wrapper_lineage": "toffoli-jones-2013",
+    "scheduler": "src/qcompile/chemistry/xag_schedule.py",
+    "notice": "NOTICE",
+    "compiler": "src/qcompile/chemistry/xag_writer.py",
+    "external_implementations": [],
+    "wrapper_method": "temporary-and-2018"
+  }
+}

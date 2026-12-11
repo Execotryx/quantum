@@ -1,5 +1,10 @@
 # Project instructions
 
+- Freeze the merged ANGLE completion scaffold before branching A–D.
+  Bind the full off-support table separately from legal endpoints. Count
+  every owned static compute and cleanup before comparing complete bodies.
+  Keep the 810 gate for family expansion and retain incomplete receipts.
+
 - Use native sign-complement windows as accounting boundaries only. Before
   pricing an adder substitution, confirm the operation, data owners and
   measurement repayment inside each matched window.
