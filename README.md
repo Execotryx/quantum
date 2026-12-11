@@ -919,6 +919,15 @@ isolated branches. The XAG comparison credits Giulia Meuli, Mathias
 Soeken, Earl Campbell, Martin Roetteler and Giovanni De Micheli.
 [Scaffold and execution guide](docs/angle-research/completion-scaffold-11-12-2026-22-32-34.md)
 
+**2026-12-11 23:01:56 +05:00 — ANGLE completion factorial results.**
+Alternate completion tied at **6,118** charged gates in Shannon and
+reduced positive Davio from **4,072 to 2,432**. All four original-lane
+tapes passed the full-table and physical endpoint checks. The best
+body exceeded the **810** family-expansion gate. The XAG comparison
+credits Giulia Meuli, Mathias Soeken, Earl Campbell, Martin Roetteler
+and Giovanni De Micheli.
+[Matched results and evidence](docs/angle-research/completion-factorial-results-11-12-2026-23-01-56.md)
+
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
 Roetteler and Giovanni De Micheli; the BASE references credit Kirill Khoruzhii,

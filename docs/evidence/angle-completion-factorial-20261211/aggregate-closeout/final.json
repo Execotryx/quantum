@@ -1,0 +1,25 @@
+{
+  "charged_seconds_before_closeout": 452.47552642099987,
+  "manifest_sha256": "3302401f1aa3fad98afdffa4b56a21acdeacfc2ad0362c0fc9282104950b65da",
+  "registration_sha256": "7883ffc118be152e1abc5b6770c54d0f39ba23cf0f27b3b7888176b2dc57da2f",
+  "resources": {
+    "body_bytes": 4940,
+    "charged_seconds": 30.370352884000113,
+    "counters": {
+      "graph_nodes": 0,
+      "retained_tape_events": 0,
+      "scheduler_states": 0
+    },
+    "elapsed_seconds": 0.3703528840001127,
+    "final_reserve_bytes": 1048576,
+    "manifest_bytes": 137,
+    "peak_rss_kib": 105516,
+    "phases": {},
+    "retained_bytes": 5968
+  },
+  "round_id": "angle-completion-round-1",
+  "round_registration_sha256": "7883ffc118be152e1abc5b6770c54d0f39ba23cf0f27b3b7888176b2dc57da2f",
+  "run": "aggregate-closeout",
+  "scope": "primary bookkeeping, not a family or release result",
+  "status": "complete_verified"
+}

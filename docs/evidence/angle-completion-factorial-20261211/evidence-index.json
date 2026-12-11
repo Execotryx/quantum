@@ -1,0 +1,33 @@
+{
+  "schema": "angle-completion-factorial-evidence-index-v1",
+  "cells": {
+    "A": {
+      "evidence_commit_sha": "b66a1422983a97ae3613da5dde86549fb3002a13",
+      "path": "docs/evidence/angle-completion-factorial-20261211/A",
+      "receipt_sha256": "7e805f64c2577c07ab6592a73406369214b345d36ed7efbde54bc3bda1991859",
+      "manifest_sha256": "8b920700f890c3d727ac55c768aa704a3432c0c79f511009f5d4bcfc4f09d2b6",
+      "pr_url": "https://github.com/Execotryx/quantum/pull/9"
+    },
+    "B": {
+      "evidence_commit_sha": "cdc7db7c3a3e2dc63fb45440a07b49230ba36ccc",
+      "path": "docs/evidence/angle-completion-factorial-20261211/B",
+      "receipt_sha256": "f6ce1f7907e14cacf0d42b53f89a333285c03e090ac93598d38a4c37a12912a1",
+      "manifest_sha256": "1fe24d7c9e2c7c0a9f805949b46711af438f225a261eb68a27642724781312c8",
+      "pr_url": "https://github.com/Execotryx/quantum/pull/10"
+    },
+    "C": {
+      "evidence_commit_sha": "466c10ae48afc98caa03983ef122d81f600cd41a",
+      "path": "docs/evidence/angle-completion-factorial-20261211/C",
+      "receipt_sha256": "8244df4b906415d446350410f52f47b1a222ea27c7b387285b3c5bec88a4ab53",
+      "manifest_sha256": "4caf701a89d5b59ad9813e9029459fd61fa8da394297200f1f485fdef8cae07b",
+      "pr_url": "https://github.com/Execotryx/quantum/pull/11"
+    },
+    "D": {
+      "evidence_commit_sha": "6d67a14d18d44734e69cee73855daa812c529720",
+      "path": "docs/evidence/angle-completion-factorial-20261211/D",
+      "receipt_sha256": "2e2fe649e6497569883752f6350d5796ff603828cbd08a88def457a02620512a",
+      "manifest_sha256": "097211e83d2c9cc3fc57294e46645344c7280f9d1605468e87807b48d9df6e35",
+      "pr_url": "https://github.com/Execotryx/quantum/pull/12"
+    }
+  }
+}
