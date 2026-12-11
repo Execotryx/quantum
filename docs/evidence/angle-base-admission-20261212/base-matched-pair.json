@@ -1,0 +1,13 @@
+{
+  "registrations": {
+    "alternate": {
+      "path": "/mnt/e/sources/python/quantum/runs/angle-endpoint-successors-20261212/registrations/base-alternate.json",
+      "sha256": "a1b524923fdf708bef09d919712d29d59b2a0db56cb4c7b6e8bace88d86263c9"
+    },
+    "zero": {
+      "path": "/mnt/e/sources/python/quantum/runs/angle-endpoint-successors-20261212/registrations/base-zero.json",
+      "sha256": "48dc6f216a0574e7e2caa8721063f627c5ee7799996e8595a40e12a1910dac7a"
+    }
+  },
+  "schema": "angle-base-matched-freeze-v2"
+}

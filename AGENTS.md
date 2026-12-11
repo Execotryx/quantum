@@ -4,6 +4,10 @@
   every accepted component and restore all pivots before selection. Require
   the saved 94-layer capability before registering original slot zero.
 
+- For the ANGLE BASE completion study, freeze both arms from the admitted
+  build, verify every snapshot or its exact verified duplicate, and bill
+  every factor preparation and cleanup in the dirty-output schedule.
+
 - Recompute successor rank gates on the actual physical cut. Apply the
   canonical 225-encoder bound only with a restored append-only prefix
   and literal unitary inverse. Keep BASE's complete-body gate separate.

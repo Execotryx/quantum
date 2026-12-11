@@ -4,6 +4,10 @@ Keep the ANGLE payload selector and prior invariant coordinates out of
 later net nonlinear targets. Price and replay the literal reversed encoder
 from the saved complete body.
 
+Check the entire 6+5 centered truth tensor before optimizer admission.
+Require two byte-identical builds and complete snapshot coverage in both
+BASE arms before reporting a paired comparison.
+
 Pin the ANGLE successor policy and physical cut before executing a
 registered phase. Use the external process-tree supervisor. Price a
 literal canonical encoder separately from a complete BASE body.
