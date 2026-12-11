@@ -1,5 +1,9 @@
 # Project guidance
 
+Keep the ANGLE payload selector and prior invariant coordinates out of
+later net nonlinear targets. Price and replay the literal reversed encoder
+from the saved complete body.
+
 Pin the ANGLE successor policy and physical cut before executing a
 registered phase. Use the external process-tree supervisor. Price a
 literal canonical encoder separately from a complete BASE body.

@@ -955,6 +955,13 @@ process tree and artifact supervision rules, with separate canonical
 encoder and BASE body gates.
 [Scaffold and verification notes](docs/angle-research/endpoint-successor-scaffold-12-12-2026-01-19-34.md)
 
+**2026-12-12 01:35:48 +05:00 — ANGLE endpoint selector implementation.**
+
+The selector runner ties the original pilot to its 94-layer capability
+and retains the exact emitted tape and verification scope.
+[Implementation and proof contract](docs/angle-research/endpoint-selector-implementation-12-12-2026-01-35-48.md)
+
+
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
 Roetteler and Giovanni De Micheli; the BASE references credit Kirill Khoruzhii,
