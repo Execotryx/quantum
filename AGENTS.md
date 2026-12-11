@@ -586,3 +586,10 @@
   literal unitary inverse before transferring the decoder ceilings, and
   verify every fitted predicate on its current transformed support.
   Keep the native counter calibration separate from candidate verification.
+- Run the ANGLE completion/factoring cells in separate new clean branches and
+  worktrees from one frozen post-scaffold main SHA; never execute experiments
+  on main or inherit one cell from another. Preserve source, registration and
+  evidence identities separately, with generated run data outside source.
+- Keep completion identity separate from legal endpoint identity. Compare the
+  complete scheduled costs under equal phase-specific limits, preserve confluence
+  and censored outcomes, and bind actual circuit/backend authors to every tape.

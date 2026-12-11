@@ -1,0 +1,21 @@
+{
+  "schema": "angle-completion-factorial-review-import-v1",
+  "reviewed_source_commit": "bfd82080a7404b5183b2a9109f23818353364ce8",
+  "planning_main_commit": "2e29752ad93772c6edcab675107f1004a489b264",
+  "planning_tree_matches_reviewed_tree": true,
+  "role": "immutable research input; no new candidate execution",
+  "files": {
+    "review.md": {
+      "bytes": 21906,
+      "sha256": "ac39e56dbed29fc1b3fb2928fb1e382a99d29859995c89afa73befad2a56dce4"
+    },
+    "findings.json": {
+      "bytes": 6711,
+      "sha256": "23cd48070c40926296f68c96d8c5ac60cf039be3e0034edf3e811fd62be48cf1"
+    },
+    "audit.zip": {
+      "bytes": 61971,
+      "sha256": "7fc0362cad89988070c161072df115462c8873f9a708b986f750d87ffd65f832"
+    }
+  }
+}

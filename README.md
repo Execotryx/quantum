@@ -895,6 +895,29 @@ The temporary AND uses Craig Gidney's construction and Cody Jones's
 Toffoli lineage.
 [Endpoint-budget comparison and verification](docs/angle-research/endpoint-family-budget-results-11-12-2026-06-27-18.md)
 
+**2026-12-11 21:58:39 +05:00 — ANGLE completion/factoring implementation plans.**
+Eight new OpenSpec changes prepare a shared compiler/scheduler, run the four
+zero/alternate-completion by Shannon/positive-Davio cells, compare complete
+scheduled costs, and define conditional relative-selector and BASE follow-ups.
+Every experiment must use a separate new clean branch and worktree from a frozen
+common source revision; the plans are on main, and experimental execution is
+kept on those branches. Completed-lane robustness and five-member expansion have
+separate branch and evidence gates. These are unimplemented plans, with the
+reviewed 810 slot-zero and 1,170 body-sum conditions kept distinct from native
+and complete-family qualification.
+[Codex entry point and branch map](docs/angle-research/completion-factorial-implementation-plan-11-12-2026.md) ·
+[Comparison contract](docs/angle-research/completion-factorial-contract.md) ·
+[Investigator and Astra review](docs/evidence/angle-completion-factorial-review-20261211/review.md)
+
+**2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
+The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
+Roetteler and Giovanni De Micheli; the BASE references credit Kirill Khoruzhii,
+Patrick Gelß and Sebastian Pokutta. Each actual implementation must identify its
+adopted methods and software, full author/source roles, exact versions and
+circuit hashes, and preserve applicable licenses and notices. These references
+are not claims that a new writer has been implemented or qualified.
+[Circuit-source catalog](docs/angle-research/circuit-sources.json)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 

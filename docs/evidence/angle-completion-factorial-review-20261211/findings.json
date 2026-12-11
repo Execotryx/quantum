@@ -1,0 +1,301 @@
+{
+  "schema": "angle-feasibility-priority-review-v1",
+  "date": "2026-12-11",
+  "timezone": "Asia/Almaty",
+  "repository": "Execotryx/quantum",
+  "source_commit": "bfd82080a7404b5183b2a9109f23818353364ce8",
+  "review_pipeline": [
+    {
+      "stage": 1,
+      "role": "research-investigator",
+      "methods": [
+        "bisociation",
+        "trisociation",
+        "multiple-working-hypotheses",
+        "strong-inference"
+      ]
+    },
+    {
+      "stage": 2,
+      "model": "gpt-6.2-astra",
+      "task": "feasibility scope",
+      "independent_of_other_astra": true
+    },
+    {
+      "stage": 2,
+      "model": "gpt-6.2-astra",
+      "task": "experiment priority",
+      "independent_of_other_astra": true
+    }
+  ],
+  "point1": {
+    "verdict": "Valid as non-exclusion; no existence or probability inference",
+    "family_floor": 1070,
+    "body_sum_ceiling": 1170,
+    "sum_rank_floors": 455,
+    "maximum_body_excess_over_rank_floors": 715,
+    "symmetric_slot_zero_ceiling": 810,
+    "distinct_unitary_direction_slot_zero_pair_ceiling": 1620,
+    "inverse_argument_scope": "deterministic X/CX/CCX tapes; identical specified boundary states; equal inverse charge; fixed wrappers"
+  },
+  "point2": {
+    "verdict": "Priority qualification corrected: altered completion itself changes old frozen input",
+    "old_full_domain_entries": 2048,
+    "new_legal_values_match": true,
+    "literal_prices_by_lane": {
+      "original": [
+        16398,
+        8474
+      ],
+      "completed": [
+        16387,
+        8463
+      ]
+    },
+    "historical_raw_xag_base_receipts_recovered": false,
+    "selector_superiority_demonstrated": false,
+    "new_controlled_experiment": "same XAG compiler/scheduler; zero vs alternate completion crossed with Shannon vs positiveDavio top-bit split"
+  },
+  "structure_observations": {
+    "original": {
+      "old": {
+        "low": {
+          "unique_words": 1016,
+          "nonzero_rows": 1024,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "high": {
+          "unique_words": 204,
+          "nonzero_rows": 204,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "difference": {
+          "unique_words": 1017,
+          "nonzero_rows": 1024,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      },
+      "alternate": {
+        "low": {
+          "unique_words": 1016,
+          "nonzero_rows": 1024,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "high": {
+          "unique_words": 1020,
+          "nonzero_rows": 1024,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "difference": {
+          "unique_words": 255,
+          "nonzero_rows": 1024,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    },
+    "completed": {
+      "old": {
+        "low": {
+          "unique_words": 1024,
+          "nonzero_rows": 1024,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "high": {
+          "unique_words": 205,
+          "nonzero_rows": 204,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "difference": {
+          "unique_words": 1024,
+          "nonzero_rows": 1024,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      },
+      "alternate": {
+        "low": {
+          "unique_words": 1024,
+          "nonzero_rows": 1024,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "high": {
+          "unique_words": 1024,
+          "nonzero_rows": 1024,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "difference": {
+          "unique_words": 256,
+          "nonzero_rows": 1024,
+          "essential_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    }
+  },
+  "recommended_cells": [
+    {
+      "extension": "zero",
+      "top_decomposition": "Shannon"
+    },
+    {
+      "extension": "zero",
+      "top_decomposition": "positive_Davio"
+    },
+    {
+      "extension": "alternate",
+      "top_decomposition": "Shannon"
+    },
+    {
+      "extension": "alternate",
+      "top_decomposition": "positive_Davio"
+    }
+  ],
+  "backend_availability_rule": "If reproducible XAG compiler/scheduler unavailable, cheap actual-data selector diagnostic may precede this pilot; no invented old-run reproduction",
+  "robustness_rule": "Same configuration/seed/resource policy; separately compile and verify each lane own table/frame; no pooling lane winners",
+  "verification": {
+    "primary_reviewer_reran_astra_direction_check": true,
+    "primary_reviewer_reran_astra_structure_check": true,
+    "new_synthesis_campaign_run": false,
+    "new_native_candidate_run": false,
+    "under_budget_complete_family_found": false,
+    "repository_modified": false
+  },
+  "evidence_files": [
+    "stage1-investigator.md",
+    "stage1-evidence-summary.json",
+    "stage1-degree-recheck.json",
+    "astra62-feasibility-review.md",
+    "astra62-direction-check.py",
+    "astra62-direction-ranks.json",
+    "astra62-priority-review.md",
+    "astra62-priority-structure.py",
+    "astra62-priority-structure.json",
+    "historical-provenance.json"
+  ]
+}

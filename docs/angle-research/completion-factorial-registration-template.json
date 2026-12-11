@@ -1,0 +1,151 @@
+{
+  "schema": "angle-completion-factorial-plan-v1",
+  "status": "planning_template_not_execution_registration",
+  "execution_ready": false,
+  "date": "2026-12-11",
+  "timezone": "Asia/Qyzylorda",
+  "repository": "Execotryx/quantum",
+  "planning_main_commit": "2e29752ad93772c6edcab675107f1004a489b264",
+  "reviewed_source_commit": "bfd82080a7404b5183b2a9109f23818353364ce8",
+  "research_manifest_path": "docs/evidence/angle-completion-factorial-review-20261211/manifest.json",
+  "research_manifest_sha256": "1e61df1c8ff8692600318c2ff183eb1bd45964bd5e4f67127ec8866b8093421a",
+  "shared_contract_path": "docs/angle-research/completion-factorial-contract.md",
+  "round_id": null,
+  "experiment_base_sha": null,
+  "execution_source_sha": null,
+  "execution_source_closure_sha256": null,
+  "compiler": {
+    "identity": null,
+    "source_sha": null,
+    "build_sha256": null,
+    "patch_sha256": null
+  },
+  "scheduler": {
+    "identity": null,
+    "version": null,
+    "config_sha256": null
+  },
+  "source_catalog_path": "docs/angle-research/circuit-sources.json",
+  "source_catalog_sha256": "c8ac27088fc5396088b5cce4f48e7b4c2e77e5a7d67e4018a88cc96492951e30",
+  "input_registration": {
+    "scientific_inputs_sha256": null,
+    "prepared_slot_binding_sha256": null,
+    "physical_map_sha256": null,
+    "encoding_sha256": null,
+    "active_output_order_sha256": null
+  },
+  "primary_lane": "original",
+  "primary_member": 0,
+  "oracle": {
+    "folded_address_bits": 11,
+    "full_table_entries": 2048,
+    "legal_folded_entries": 1228,
+    "physical_addresses": 2380,
+    "paired_endpoint_cases": 4760,
+    "active_output_bits": 95,
+    "semantics": "arbitrary_output_XOR_with_restored_address_and_clean_work"
+  },
+  "body_gate_set": [
+    "X",
+    "CX",
+    "CCX"
+  ],
+  "work": {
+    "clean_work_limit": 21,
+    "external_work": 11,
+    "proved_leased_word_wires": 10,
+    "raw_child_excluded": true,
+    "dirty_outputs_are_not_clean_work": true,
+    "physical_width": 128
+  },
+  "seed": 20261211,
+  "threads": 1,
+  "concurrent_heavy_cells": 1,
+  "limits": {
+    "construction_rewrite_seconds": 300,
+    "scheduling_seconds": 450,
+    "verification_seconds": 120,
+    "cell_closeout_seconds": 30,
+    "per_cell_wall_seconds": 900,
+    "four_cell_wall_seconds": 3600,
+    "shared_coordination_seconds": 600,
+    "campaign_wall_seconds": 4200,
+    "worker_process_tree_memory_bytes": 4294967296,
+    "graph_nodes": 262144,
+    "scheduler_states": 1000000,
+    "retained_tape_events": 250000,
+    "retained_bytes_per_cell": 134217728,
+    "aggregate_retained_bytes": 1073741824,
+    "aggregate_closeout_reserve_bytes": 33554432
+  },
+  "exact_budget": {
+    "numerator": "582742458555921292389229649440140519200791684070552548",
+    "denominator": "233029415298307618550116011457479067038719762966125",
+    "fixed_wrappers": 160,
+    "symmetric_body_sum_ceiling": 1170,
+    "symmetric_slot_zero_ceiling": 810,
+    "body_rank_floors": [
+      95,
+      90,
+      90,
+      90,
+      90
+    ],
+    "require_applicability_recheck_if_premises_change": true
+  },
+  "cells": [
+    {
+      "id": "A",
+      "extension": "zero",
+      "top_decomposition": "Shannon",
+      "branch": "codex/angle-completion-a-zero-shannon",
+      "change": "run-angle-completion-a-zero-shannon",
+      "full_table_sha256": null
+    },
+    {
+      "id": "B",
+      "extension": "alternate",
+      "top_decomposition": "Shannon",
+      "branch": "codex/angle-completion-b-alternate-shannon",
+      "change": "run-angle-completion-b-alternate-shannon",
+      "full_table_sha256": null
+    },
+    {
+      "id": "C",
+      "extension": "zero",
+      "top_decomposition": "positive_Davio",
+      "branch": "codex/angle-completion-c-zero-davio",
+      "change": "run-angle-completion-c-zero-davio",
+      "full_table_sha256": null
+    },
+    {
+      "id": "D",
+      "extension": "alternate",
+      "top_decomposition": "positive_Davio",
+      "branch": "codex/angle-completion-d-alternate-davio",
+      "change": "run-angle-completion-d-alternate-davio",
+      "full_table_sha256": null
+    }
+  ],
+  "contrasts": {
+    "shannon": "B-A",
+    "davio": "D-C",
+    "interaction": "(D-C)-(B-A)",
+    "eligibility": "complete verified matched costs only; shared execution disclosed"
+  },
+  "registration_digest": "stored externally; do not insert self-digest here",
+  "execution_rule": "implementation must resolve every required identity, commit clean source, generate separate immutable execution registration outside source, and bind an independent digest before a run",
+  "followups": {
+    "robustness": "separate clean branch; same selected original configuration; independently compile completed lane",
+    "family": "separate clean branch; complete verified original slot-zero body <=810 before expansion",
+    "selector": "conditional; recorded backend gap or primary bounded closeout",
+    "BASE": "deferred; reproducible priced backend and independent registration required"
+  },
+  "primary_backend_status": "unresolved",
+  "continuation_tie_break": [
+    "lowest_verified_complete_body_cost",
+    "lowest_peak_work",
+    "lexicographic_cell_id_A_B_C_D"
+  ],
+  "availability_only_scaffold_rule": "A reviewed partial base with primary_backend_status=unavailable may support a separately registered selector probe; A-D remain blocked; working XAG requires a new frozen primary round."
+}
