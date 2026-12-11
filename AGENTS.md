@@ -1,5 +1,9 @@
 # Project instructions
 
+- For an ANGLE payload shear, solve the exact current-support system after
+  every accepted component and restore all pivots before selection. Require
+  the saved 94-layer capability before registering original slot zero.
+
 - Recompute successor rank gates on the actual physical cut. Apply the
   canonical 225-encoder bound only with a restored append-only prefix
   and literal unitary inverse. Keep BASE's complete-body gate separate.
