@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "e49dff6385ab3531a8d94233cae2e1f328414444e59ed478aacfd7f421f03ab9",
+  "manifest_sha256": "9d59dd9f809ad819f815c980381548fe02ff5239995467463001283f8aae728d",
+  "member_count": 118,
+  "registration_sha256": "823be4fbd4cbee3312f5881deed4513cdd53dda19ddcc5cc22110e92c9e1f88c",
+  "schema": "angle-successor-evidence-archive-v1",
+  "supervisor_final_sha256": "adb6128017c04ed4e60a031546f2409be95294f35acbac15a3a0f37170314d2f"
+}

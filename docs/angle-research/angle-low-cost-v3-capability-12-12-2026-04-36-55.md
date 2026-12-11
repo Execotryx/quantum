@@ -17,3 +17,15 @@ receipts and their exact original artifacts are retained.
 
 - [Initial registration and stopped receipt](../evidence/angle-v3-capability-20261212/initial/capability.zip)
 - [Requalified source, exact tapes and independent replay](../evidence/angle-v3-capability-20261212/requalification/capability.zip)
+
+## Capability after the original-screen query-meter correction
+
+2026-12-12 04:45:22 +05:00
+
+The subsequent approved implementation `4b81c7a91277af00e4f6b942b7c7f4f8b827894c` repeated
+the capability with the same rank 94, all 94 reductions and the same
+94 encoder / 188 body CCX. Both grammar recoveries passed. This
+registration supplies the capability prerequisite for the final
+original witness screen.
+
+[Screen requalification and exact independent receipts](../evidence/angle-v3-capability-20261212/screen-requalification/capability.zip)
