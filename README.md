@@ -925,7 +925,8 @@ reduced positive Davio from **4,072 to 2,432**. All four original-lane
 tapes passed the full-table and physical endpoint checks. The best
 body exceeded the **810** family-expansion gate. The XAG comparison
 credits Giulia Meuli, Mathias Soeken, Earl Campbell, Martin Roetteler
-and Giovanni De Micheli.
+and Giovanni De Micheli. Independently compiling the selected
+alternate/Davio recipe on the completed lane reproduced **2,432** gates.
 [Matched results and evidence](docs/angle-research/completion-factorial-results-11-12-2026-23-01-56.md)
 
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**

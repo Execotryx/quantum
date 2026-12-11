@@ -34,8 +34,10 @@ and release acceptance remain separate gates.
 
 ## Follow-on decisions
 
-Recompile only D on the completed physical lane with its own bound table
-and frame. Keep the original ranking frozen.
+D also completed at **2,432** charged gates and nine peak clean work
+wires on the completed physical lane. Its full-table and physical
+replay passed again with different table and tape bytes. The fixed
+selection and family gate stand. [Completed-lane evidence](https://github.com/Execotryx/quantum/pull/14)
 
 Advance the relative-selector diagnostic on a separate branch because
 all four static schedules exceeded the family limit. The complete

@@ -24,10 +24,10 @@ The matched comparison and its follow-on gates are recorded in [the results](../
 
 ## 3. Gate completed-lane robustness
 
-- [ ] 3.1 Freeze the chosen original-lane configuration, seed and resource policy before reading any robustness outcome.
-- [ ] 3.2 Create clean codex/angle-completion-robustness from EXPERIMENT_BASE_SHA and import selected source/configuration by hash.
-- [ ] 3.3 Bind the completed lane's own table/frame, emit its own circuit and repeat its complete semantic and resource checks.
-- [ ] 3.4 Report the lane separately without retuning, pooling winners or mixing family members.
+- [x] 3.1 Freeze the chosen original-lane configuration, seed and resource policy before reading any robustness outcome.
+- [x] 3.2 Create clean codex/angle-completion-robustness from EXPERIMENT_BASE_SHA and import selected source/configuration by hash.
+- [x] 3.3 Bind the completed lane's own table/frame, emit its own circuit and repeat its complete semantic and resource checks.
+- [x] 3.4 Report the lane separately without retuning, pooling winners or mixing family members.
 
 ## 4. Gate a selected family
 
