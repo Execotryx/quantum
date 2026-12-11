@@ -105,6 +105,20 @@ def register(
             or receipt["backend"] != inventory["backend"]
         ):
             raise ValueError("Calibration did not execute from this frozen source and native backend")
+        observed_sha = receipt.get("calibration_sha256")
+        if receipt["outcome"] == "passed":
+            observed = trusted_registration(path.parent / "calibration.json", observed_sha)
+            if (
+                observed["schema"] != "angle-endpoint-budget-native-calibration-v1"
+                or not observed["passed"]
+                or observed["configuration_sha256"] != inventory["backend"]["configuration_sha256"]
+                or {row["operation"] for row in observed["circuits"]} != {"ccx", "init_and", "dirty_reset"}
+            ):
+                raise ValueError("Native capability receipt lacks the complete executed calibration")
+            pinned_inputs(
+                path.parent,
+                {row["artifact"]: row["kmb_sha256"] for row in observed["circuits"]},
+            )
         prior = {"path": str(path.resolve()), "sha256": digest, "outcome": receipt["outcome"]}
     sources = source_closure(ROOT)
     return {
@@ -348,7 +362,10 @@ def _static_proposal(
         nonlocal attempted
         prefix = f"{name}/trace/{attempted:04d}.json"
         attempted += 1
-        _retain(records, prefix, record)
+        if not records.write_json(
+            prefix, record, lane=lane, member=index, attempts=int(record["kind"] == "target_trial")
+        ):
+            raise CampaignStop("recording_limit")
 
     work = _work(prepared)
     search = search_normal_form(

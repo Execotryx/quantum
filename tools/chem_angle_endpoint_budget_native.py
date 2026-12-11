@@ -19,6 +19,54 @@ GUARDS = (("false", 0), ("true", MASK_ALL), ("alternating", MASK_ALTERNATING))
 OPERATIONS = ("ccx", "init_and")
 
 
+def _serialize(km: Any, circuit: Any, operation: str) -> tuple[Any, dict]:
+    packed = BytesIO()
+    circuit.to_file(packed, format="kmb")
+    data = packed.getvalue()
+    reopened = km.Circuit.from_file(BytesIO(data), format="kmb")
+    if reopened != circuit:
+        raise ValueError(f"Native {operation} calibration changed during serialization")
+    text = BytesIO()
+    reopened.to_file(text, format="kmx")
+    return reopened, {
+        "operation": operation,
+        "kmb_sha256": sha_bytes(data).hexdigest(),
+        "kmb_base64": b64encode(data).decode("ascii"),
+        "kmb_bytes": len(data),
+        "reopened_kmx": text.getvalue().decode(),
+        "exact_round_trip": True,
+    }
+
+
+def _reset_calibration(km: Any) -> dict:
+    # Reset of this isolated |1> can contribute a branch-global phase in Kickmix.
+    # Keep it separate from the guarded phase checks, which must be exactly zero.
+    builder = km.CircuitBuilder()
+    target, spectator = builder.alloc_qubits(2)
+    builder.x((target, spectator))
+    builder.reset(target)
+    circuit, artifact = _serialize(km, builder.finish_circuit(), "dirty_reset")
+    sim = km.Simulator(batch_size=BATCH_SIZE, seed=SEED, counting_operations=True)
+    sim.do(circuit)
+    if (
+        sim.read_across_shots((target, spectator), out=int) != [0, MASK_ALL]
+        or sim.operation_statistics().num_toffoli_like != 0
+    ):
+        raise ValueError("Dirty reset did not clear its target and preserve the spectator")
+    phases = tuple(sim.read_shot_phase(shot) for shot in range(BATCH_SIZE))
+    if set(phases) != {0, 1}:
+        raise ValueError("Dirty reset did not reproduce both branch-global phases for the isolated input")
+    return {
+        **artifact,
+        "shots": BATCH_SIZE,
+        "target_clean": True,
+        "spectator_preserved": True,
+        "observed_charge": 0,
+        "phase_half_turn_counts": (phases.count(0), phases.count(1)),
+        "phase_scope": "branch-global on the fixed, unentangled reset probe",
+    }
+
+
 def _counter_calibration(km: Any, operation: str) -> dict:
     if operation not in OPERATIONS:
         raise ValueError(f"Unknown calibration operation: {operation}")
@@ -26,7 +74,7 @@ def _counter_calibration(km: Any, operation: str) -> dict:
     left, right, target, scratch, measured, spectator, reset_probe = builder.alloc_qubits(7)
     guard, sign, reader = builder.alloc_bits(3)
 
-    builder.x((left, right, measured, spectator, reset_probe))
+    builder.x((left, right, measured, spectator))
     # Measure |1> so the two X outcomes have opposite phases on this basis path.
     # A separate copied classical reader conditions the independent Z repayment.
     builder.hmr(measured, sign)
@@ -44,14 +92,7 @@ def _counter_calibration(km: Any, operation: str) -> dict:
     else:
         builder.ccx(left, right, target)
     builder.pop_condition()
-    circuit = builder.finish_circuit()
-    packed = BytesIO()
-    circuit.to_file(packed, format="kmb")
-    reopened = km.Circuit.from_file(BytesIO(packed.getvalue()), format="kmb")
-    if reopened != circuit:
-        raise ValueError(f"Native {operation} calibration changed during serialization")
-    text = BytesIO()
-    reopened.to_file(text, format="kmx")
+    reopened, artifact = _serialize(km, builder.finish_circuit(), operation)
 
     cases = []
     for label, mask in GUARDS:
@@ -92,15 +133,7 @@ def _counter_calibration(km: Any, operation: str) -> dict:
                 "zero_phase_all_shots": True,
             }
         )
-    return {
-        "operation": operation,
-        "kmb_sha256": sha_bytes(packed.getvalue()).hexdigest(),
-        "kmb_base64": b64encode(packed.getvalue()).decode("ascii"),
-        "kmb_bytes": len(packed.getvalue()),
-        "reopened_kmx": text.getvalue().decode(),
-        "exact_round_trip": True,
-        "cases": cases,
-    }
+    return {**artifact, "cases": cases}
 
 
 def calibrate(config: Path) -> dict:
@@ -116,7 +149,10 @@ def calibrate(config: Path) -> dict:
         "official_counter": "Simulator.operation_statistics().num_toffoli_like",
         "official_mean": "total executed Toffoli-like operations divided by trajectory count",
         "seed": SEED,
-        "circuits": [_counter_calibration(km, operation) for operation in OPERATIONS],
+        "circuits": [
+            *(_counter_calibration(km, operation) for operation in OPERATIONS),
+            _reset_calibration(km),
+        ],
         "source_ids": ["temporary-and-2018", "toffoli-jones-2013"],
         "scope": "native guard, reset, HMR, classical reader, phase repayment and counter calibration",
         "candidate_simulated": False,
