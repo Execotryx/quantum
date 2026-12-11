@@ -1,5 +1,11 @@
 # Project instructions
 
+- In ANGLE v3, independently reopen all five fixed q22 prefixes before
+  measuring the operative pilot ceiling. Debit each prefix once and
+  use the same proved tape at the later member cut.
+- Count G1 and G2 local checks within their own phase. Reopen saved
+  candidates in the independent phase before admitting any pilot seed.
+
 - For an ANGLE payload shear, solve the exact current-support system after
   every accepted component and restore all pivots before selection. Require
   the saved 94-layer capability before registering original slot zero.
