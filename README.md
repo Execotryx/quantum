@@ -961,6 +961,16 @@ The selector runner ties the original pilot to its 94-layer capability
 and retains the exact emitted tape and verification scope.
 [Implementation and proof contract](docs/angle-research/endpoint-selector-implementation-12-12-2026-01-35-48.md)
 
+**2026-12-12 01:54:57 +05:00 — ANGLE selector pilot.**
+
+The planted 94-layer case passed all 4,760 endpoint checks. The original
+q22 selector reproduced at 13 CCX. The best accepted payload prefix
+reached depth 9, then all 48 candidates in the next window exceeded the
+225 encoder CCX bound. The complete original body cost is unavailable
+and family entry is closed.
+[Selector results and complete receipts](docs/angle-research/endpoint-selector-results-12-12-2026-01-54-57.md)
+
+
 
 **2026-12-11 21:58:39 +05:00 — planned circuit and author attribution.**
 The XAG references credit Giulia Meuli, Mathias Soeken, Earl Campbell, Martin
