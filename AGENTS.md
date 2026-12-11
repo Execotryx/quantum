@@ -1,5 +1,10 @@
 # Project instructions
 
+- For a relative ANGLE selector, solve the full target-excluded
+  constant-one differential in the bound frame. Replay every physical
+  alias and restore borrowed operands before the inverse. Keep the
+  measured component charge separate from the complete body budget.
+
 - Freeze the merged ANGLE completion scaffold before branching A–D.
   Bind the full off-support table separately from legal endpoints. Count
   every owned static compute and cleanup before comparing complete bodies.
