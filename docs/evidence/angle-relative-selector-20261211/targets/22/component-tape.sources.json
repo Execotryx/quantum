@@ -1,0 +1,48 @@
+{
+  "adaptation": "Project target-excluded quadratic shear and restored-polar-pivot static lowering",
+  "circuit_sha256": "e6a0391d43dbda4ed9e64764cde39cfe617026a3af725c52f184e6aec23f20ef",
+  "compiler_sha256": "574b56a7527a12fc7f48d075feed137f1496aad2d38f35c23f0ff171a8c6f09e",
+  "credited_authors": {
+    "temporary-and-2018": [
+      "Craig Gidney"
+    ],
+    "toffoli-jones-2013": [
+      "Cody Jones"
+    ],
+    "xag-compiler-2022": [
+      "Giulia Meuli",
+      "Mathias Soeken",
+      "Giovanni De Micheli"
+    ],
+    "xag-oracle-2019": [
+      "Giulia Meuli",
+      "Mathias Soeken",
+      "Earl Campbell",
+      "Martin Roetteler",
+      "Giovanni De Micheli"
+    ]
+  },
+  "dependency_lock_sha256": "4f06a31150b1944e0818a5260aedee16c28cbfd233dd0baa4f7d0ce03b657ea8",
+  "execution_closure_sha256": "71ee4578a25e2fa09698e4999869a2592387cd89149bb303db42ac599ce0aa6a",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "notice_sha256": "3f73bcf1d6abcdadfeb163f2a31d62f82871124df895dd88c8601dcec240afed",
+  "project_commit": "3eb5ddc01450d9abb0c683a1f2ffe5ea6798c87f",
+  "project_implementation": "Execotryx/quantum",
+  "research_tools": {},
+  "reused_files": [],
+  "schema": "angle-circuit-attribution-v1",
+  "solver_sha256": "993402661ef3bba81e7f8dd2b4dbda7540942eed6786f10ad247f5cbb09b5433",
+  "source_catalog_sha256": "9fc18dc9cffa23d4b7d9f86580e634258f672d4481aeb2a295263a2552cbeb27",
+  "source_ids": [
+    "temporary-and-2018",
+    "toffoli-jones-2013",
+    "xag-compiler-2022",
+    "xag-oracle-2019"
+  ],
+  "sources": {
+    "temporary-and-2018": "comparison_only",
+    "toffoli-jones-2013": "comparison_only",
+    "xag-compiler-2022": "comparison_only",
+    "xag-oracle-2019": "comparison_only"
+  }
+}

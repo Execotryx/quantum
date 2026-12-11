@@ -1,0 +1,98 @@
+{
+  "complete_body_cost": null,
+  "complete_body_verified": false,
+  "complete_family_verified": false,
+  "cost_within_allowance": false,
+  "entry": {
+    "comparison_commit": "e076f826a58eb5774638497bd992d0eb9407b297",
+    "comparison_path": "docs/evidence/angle-completion-factorial-20261211/comparison/comparison.json",
+    "comparison_sha256": "93b20a1187a65f8f866394d6363c894ce196091fa9036d749e4c4ecd8d31d909",
+    "kind": "scoped_negative_primary_comparison",
+    "primary_complete_body_costs": {
+      "A": 6118,
+      "B": 6118,
+      "C": 4072,
+      "D": 2432
+    },
+    "primary_round_sha256": "7883ffc118be152e1abc5b6770c54d0f39ba23cf0f27b3b7888176b2dc57da2f",
+    "primary_slot_zero_body_ceiling": 810,
+    "scope": "The primary tested schedules exceed their family gate. This supplies no selector cost bound."
+  },
+  "execution_source_sha": "3eb5ddc01450d9abb0c683a1f2ffe5ea6798c87f",
+  "lane": "original",
+  "manifest_sha256": "d0c8926fb8cfcf02589066ebf67afbc85759967bd30d331ac2a5a6321d7aded8",
+  "member": 0,
+  "native_verified": false,
+  "portfolio_certified": false,
+  "probe_complete": true,
+  "registered_targets": [
+    22,
+    23,
+    24,
+    25
+  ],
+  "registration_sha256": "60871d41cb6a73c20e5833cfb0409574e3b1b4b794fed97080bb49f6d0990850",
+  "release_verified": false,
+  "resources": {
+    "body_bytes": 266395,
+    "charged_seconds": 65.79708704200002,
+    "counters": {
+      "graph_nodes": 0,
+      "retained_tape_events": 8534,
+      "scheduler_states": 0
+    },
+    "elapsed_seconds": 35.797087042000015,
+    "final_reserve_bytes": 1048576,
+    "manifest_bytes": 2809,
+    "peak_rss_kib": 250980,
+    "phases": {
+      "construction": {
+        "elapsed_seconds": 3.3586681390000024,
+        "status": "completed"
+      }
+    },
+    "retained_bytes": 272539
+  },
+  "round_registration_sha256": "60871d41cb6a73c20e5833cfb0409574e3b1b4b794fed97080bb49f6d0990850",
+  "run": "relative-selector",
+  "schema": "angle-relative-selector-receipt-v1",
+  "scope": "relative-selector component diagnostic",
+  "source_qualified": false,
+  "started_targets": [
+    22,
+    23,
+    24,
+    25
+  ],
+  "status": "complete_verified",
+  "target_outcomes": [
+    {
+      "component_charge": 13,
+      "component_tape_sha256": "e6a0391d43dbda4ed9e64764cde39cfe617026a3af725c52f184e6aec23f20ef",
+      "result_sha256": "c71172be145bb09eafa151752e3be24750eff8b6fe106b8ccbc0d6b5cde94a50",
+      "status": "verified_component",
+      "target": 22
+    },
+    {
+      "component_charge": 13,
+      "component_tape_sha256": "3fd32f483d96441a8947d8d177f914f4ae8df056645175c3e75472becd31605d",
+      "result_sha256": "e2449f773275948f917cc8743d94db263dcbc5b9b25a8b72ab9c1200110e68a6",
+      "status": "verified_component",
+      "target": 23
+    },
+    {
+      "component_charge": 13,
+      "component_tape_sha256": "207a0aa45fee3d6cbe2bbdd4f33cadbcbad2ebfbf0b91a3520cc68ea5f80ce25",
+      "result_sha256": "66e82a3b5841fe7436e09dffdfdce2600c2d0cb426011c7ccd5be35c0bbdd83f",
+      "status": "verified_component",
+      "target": 24
+    },
+    {
+      "component_charge": 13,
+      "component_tape_sha256": "966a7917bb642c2864cfe433eb112207625f539e10f6111f76ef0a420d996e44",
+      "result_sha256": "760dce4b4e9840dd2eef8d5fcab538e04a2c8e3d59f2122148a35fb470feca99",
+      "status": "verified_component",
+      "target": 25
+    }
+  ]
+}

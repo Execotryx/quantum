@@ -1,0 +1,416 @@
+{
+  "analyzer": {
+    "analyzer_sha256": "e8f935ce0903f7d8618709514c97f6e62e65c16b676c26eaecc652aec94bb5d0",
+    "head": "867d731ea893f36a9575d066fcc8295bdcc8c127",
+    "source_closure_sha256": "e77bf22e363e36f076c541fa51889de0df5dbfa603a165e59d2229591ef172de"
+  },
+  "best_observed_by_extension": {
+    "alternate": {
+      "cell": "D",
+      "complete_cells": 2,
+      "cost": 2432,
+      "expected_cells": 2
+    },
+    "zero": {
+      "cell": "C",
+      "complete_cells": 2,
+      "cost": 4072,
+      "expected_cells": 2
+    }
+  },
+  "cells": {
+    "A": {
+      "body_gate_counts": {
+        "CCX": 6118,
+        "CX": 97020,
+        "X": 46,
+        "charged": 6118
+      },
+      "body_phase_proved": true,
+      "canonical_graph_sha256": "a4fa7b1ec60242087a2c9b37405f2c9d6d88942d7fc1f66f4fde820740e1599c",
+      "cell": "A",
+      "complete_body_cost": 6118,
+      "complete_family_verified": false,
+      "evidence": {
+        "evidence_commit_sha": "b66a1422983a97ae3613da5dde86549fb3002a13",
+        "manifest_sha256": "8b920700f890c3d727ac55c768aa704a3432c0c79f511009f5d4bcfc4f09d2b6",
+        "path": "docs/evidence/angle-completion-factorial-20261211/A",
+        "pr_url": "https://github.com/Execotryx/quantum/pull/9",
+        "receipt_sha256": "7e805f64c2577c07ab6592a73406369214b345d36ed7efbde54bc3bda1991859"
+      },
+      "execution_source_sha": "867d731ea893f36a9575d066fcc8295bdcc8c127",
+      "extension": "zero",
+      "factoring": "shannon",
+      "matched": true,
+      "native_verified": false,
+      "peak_work": 11,
+      "physical_width": 128,
+      "reported_complete_body_cost": 6118,
+      "resources": {
+        "body_bytes": 608049,
+        "charged_seconds": 65.70090772499998,
+        "counters": {
+          "graph_nodes": 99800,
+          "retained_tape_events": 103184,
+          "scheduler_states": 3070
+        },
+        "elapsed_seconds": 35.70090772499998,
+        "final_reserve_bytes": 1048576,
+        "manifest_bytes": 1855,
+        "peak_rss_kib": 250824,
+        "phases": {
+          "construction": {
+            "elapsed_seconds": 25.363929777000067,
+            "status": "completed"
+          },
+          "scheduling": {
+            "elapsed_seconds": 0.4780349779999824,
+            "status": "completed"
+          },
+          "verification": {
+            "elapsed_seconds": 9.730203227999937,
+            "status": "completed"
+          }
+        },
+        "retained_bytes": 617790
+      },
+      "scheduler_context_sha256": "9d0798b28b4b5c80f37430e23c9079114a2008ec207e9020c761b43a1a7d0b8b",
+      "shared_execution": null,
+      "status": "complete_over_budget",
+      "stop_reason": null,
+      "underlying_status": "complete_over_budget",
+      "verified_schedule_metrics": {
+        "body_event_sha256": "d91ac86cc321967c26a568c86aeab7c2445f570b73a0c6c5a9405c6840f8839f",
+        "counts": {
+          "CCX": 6118,
+          "CX": 97020,
+          "X": 46,
+          "charged": 6118
+        },
+        "event_count": 103184,
+        "event_owners_sha256": "1469aec728600b1ec76f728059f8d5ddf70d5230a046edbbdd10e1ec94d965ba",
+        "executed_and_evaluations": 3059,
+        "first_and_computations": 3059,
+        "lifetimes_sha256": "2def44e4484aabcddb4b3e5c8dafb53faf8e7f6180fa4b2f3b66127c298f92ea",
+        "paid_ccx_by_owner": {
+          "lower_cleanup": 1013,
+          "lower_compute": 1013,
+          "root_cleanup": 2046,
+          "root_compute": 2046
+        },
+        "peak_clean_work": 11,
+        "peak_dirty_work": 0,
+        "peak_wire_touched": 117,
+        "policy": "shared-lower-prefix-guarded-root-v1",
+        "preparation_cliffords": 2,
+        "repeated_and_computations": 0,
+        "root_cliffords": 97018,
+        "schedule_disposition": "complete",
+        "scheduler_states": 3070,
+        "unique_and_nodes": 3059,
+        "unitary_cleanup_ccx": 3059
+      }
+    },
+    "B": {
+      "body_gate_counts": {
+        "CCX": 6118,
+        "CX": 96937,
+        "X": 46,
+        "charged": 6118
+      },
+      "body_phase_proved": true,
+      "canonical_graph_sha256": "c54073f2fcc9dbe995c4f98c955acafb2ffa3c0519c7377b373b3c8b521b313a",
+      "cell": "B",
+      "complete_body_cost": 6118,
+      "complete_family_verified": false,
+      "evidence": {
+        "evidence_commit_sha": "cdc7db7c3a3e2dc63fb45440a07b49230ba36ccc",
+        "manifest_sha256": "1fe24d7c9e2c7c0a9f805949b46711af438f225a261eb68a27642724781312c8",
+        "path": "docs/evidence/angle-completion-factorial-20261211/B",
+        "pr_url": "https://github.com/Execotryx/quantum/pull/10",
+        "receipt_sha256": "f6ce1f7907e14cacf0d42b53f89a333285c03e090ac93598d38a4c37a12912a1"
+      },
+      "execution_source_sha": "867d731ea893f36a9575d066fcc8295bdcc8c127",
+      "extension": "alternate",
+      "factoring": "shannon",
+      "matched": true,
+      "native_verified": false,
+      "peak_work": 11,
+      "physical_width": 128,
+      "reported_complete_body_cost": 6118,
+      "resources": {
+        "body_bytes": 586268,
+        "charged_seconds": 85.83364570299989,
+        "counters": {
+          "graph_nodes": 99717,
+          "retained_tape_events": 103101,
+          "scheduler_states": 3070
+        },
+        "elapsed_seconds": 55.83364570299989,
+        "final_reserve_bytes": 1048576,
+        "manifest_bytes": 1855,
+        "peak_rss_kib": 250460,
+        "phases": {
+          "construction": {
+            "elapsed_seconds": 31.955006642999933,
+            "status": "completed"
+          },
+          "scheduling": {
+            "elapsed_seconds": 1.4966124479999507,
+            "status": "completed"
+          },
+          "verification": {
+            "elapsed_seconds": 22.128339761000007,
+            "status": "completed"
+          }
+        },
+        "retained_bytes": 596020
+      },
+      "scheduler_context_sha256": "bafc4cf188d146726199734bf5fb708dbfb275d69b51ef72574fd6d380a6cf83",
+      "shared_execution": null,
+      "status": "complete_over_budget",
+      "stop_reason": null,
+      "underlying_status": "complete_over_budget",
+      "verified_schedule_metrics": {
+        "body_event_sha256": "62dcf1c76388d8e2f8dc96d552ca5614db2b3112e4f2c610abc1c333652f49d5",
+        "counts": {
+          "CCX": 6118,
+          "CX": 96937,
+          "X": 46,
+          "charged": 6118
+        },
+        "event_count": 103101,
+        "event_owners_sha256": "d4e1435eb706c5526727c1abcc86c669e0efa062856fa0490e9abbe7b295f800",
+        "executed_and_evaluations": 3059,
+        "first_and_computations": 3059,
+        "lifetimes_sha256": "35545e2691eb0f976fbe174f32f4b531f67c63d6ab4a2b4000511d85d1d81646",
+        "paid_ccx_by_owner": {
+          "lower_cleanup": 1013,
+          "lower_compute": 1013,
+          "root_cleanup": 2046,
+          "root_compute": 2046
+        },
+        "peak_clean_work": 11,
+        "peak_dirty_work": 0,
+        "peak_wire_touched": 117,
+        "policy": "shared-lower-prefix-guarded-root-v1",
+        "preparation_cliffords": 2,
+        "repeated_and_computations": 0,
+        "root_cliffords": 96935,
+        "schedule_disposition": "complete",
+        "scheduler_states": 3070,
+        "unique_and_nodes": 3059,
+        "unitary_cleanup_ccx": 3059
+      }
+    },
+    "C": {
+      "body_gate_counts": {
+        "CCX": 4072,
+        "CX": 96948,
+        "X": 44,
+        "charged": 4072
+      },
+      "body_phase_proved": true,
+      "canonical_graph_sha256": "b1d40a37a727e1b20a3df275024691c3ec85e473ae2171c42afb8a789e991fb0",
+      "cell": "C",
+      "complete_body_cost": 4072,
+      "complete_family_verified": false,
+      "evidence": {
+        "evidence_commit_sha": "466c10ae48afc98caa03983ef122d81f600cd41a",
+        "manifest_sha256": "4caf701a89d5b59ad9813e9029459fd61fa8da394297200f1f485fdef8cae07b",
+        "path": "docs/evidence/angle-completion-factorial-20261211/C",
+        "pr_url": "https://github.com/Execotryx/quantum/pull/11",
+        "receipt_sha256": "8244df4b906415d446350410f52f47b1a222ea27c7b387285b3c5bec88a4ab53"
+      },
+      "execution_source_sha": "867d731ea893f36a9575d066fcc8295bdcc8c127",
+      "extension": "zero",
+      "factoring": "positive-davio",
+      "matched": true,
+      "native_verified": false,
+      "peak_work": 10,
+      "physical_width": 128,
+      "reported_complete_body_cost": 4072,
+      "resources": {
+        "body_bytes": 615791,
+        "charged_seconds": 69.54576527100005,
+        "counters": {
+          "graph_nodes": 98699,
+          "retained_tape_events": 101064,
+          "scheduler_states": 2047
+        },
+        "elapsed_seconds": 39.54576527100005,
+        "final_reserve_bytes": 1048576,
+        "manifest_bytes": 1855,
+        "peak_rss_kib": 251212,
+        "phases": {
+          "construction": {
+            "elapsed_seconds": 28.203843135000056,
+            "status": "completed"
+          },
+          "scheduling": {
+            "elapsed_seconds": 0.4899908969999842,
+            "status": "completed"
+          },
+          "verification": {
+            "elapsed_seconds": 10.668776815000001,
+            "status": "completed"
+          }
+        },
+        "retained_bytes": 625538
+      },
+      "scheduler_context_sha256": "7e8674f441d5275f71a251afdd701644c1483501de95037fe44503af892db67f",
+      "shared_execution": null,
+      "status": "complete_over_budget",
+      "stop_reason": null,
+      "underlying_status": "complete_over_budget",
+      "verified_schedule_metrics": {
+        "body_event_sha256": "c4411b0d4d3819b279802fafd05292c10bfd07c5903e7d24f579dff7eb2d2428",
+        "counts": {
+          "CCX": 4072,
+          "CX": 96948,
+          "X": 44,
+          "charged": 4072
+        },
+        "event_count": 101064,
+        "event_owners_sha256": "b82d19bf997bd4cac40ea20686afc2e3e7dfe8e161544107f22fd20c705e720e",
+        "executed_and_evaluations": 2036,
+        "first_and_computations": 2036,
+        "lifetimes_sha256": "a85fe66c5c78eb76b0d5b0bd6a54ff98bdb320d2f64ba45805084f1388063b0f",
+        "paid_ccx_by_owner": {
+          "lower_cleanup": 1013,
+          "lower_compute": 1013,
+          "root_cleanup": 1023,
+          "root_compute": 1023
+        },
+        "peak_clean_work": 10,
+        "peak_dirty_work": 0,
+        "peak_wire_touched": 116,
+        "policy": "shared-lower-prefix-guarded-root-v1",
+        "preparation_cliffords": 0,
+        "repeated_and_computations": 0,
+        "root_cliffords": 48448,
+        "schedule_disposition": "complete",
+        "scheduler_states": 2047,
+        "unique_and_nodes": 2036,
+        "unitary_cleanup_ccx": 2036
+      }
+    },
+    "D": {
+      "body_gate_counts": {
+        "CCX": 2432,
+        "CX": 58297,
+        "X": 44,
+        "charged": 2432
+      },
+      "body_phase_proved": true,
+      "canonical_graph_sha256": "250126c587ad3d6956e28da0817dd65de97193bd823762409406f473bfa7c17a",
+      "cell": "D",
+      "complete_body_cost": 2432,
+      "complete_family_verified": false,
+      "evidence": {
+        "evidence_commit_sha": "6d67a14d18d44734e69cee73855daa812c529720",
+        "manifest_sha256": "097211e83d2c9cc3fc57294e46645344c7280f9d1605468e87807b48d9df6e35",
+        "path": "docs/evidence/angle-completion-factorial-20261211/D",
+        "pr_url": "https://github.com/Execotryx/quantum/pull/12",
+        "receipt_sha256": "2e2fe649e6497569883752f6350d5796ff603828cbd08a88def457a02620512a"
+      },
+      "execution_source_sha": "867d731ea893f36a9575d066fcc8295bdcc8c127",
+      "extension": "alternate",
+      "factoring": "positive-davio",
+      "matched": true,
+      "native_verified": false,
+      "peak_work": 9,
+      "physical_width": 128,
+      "reported_complete_body_cost": 2432,
+      "resources": {
+        "body_bytes": 421381,
+        "charged_seconds": 75.34455999300008,
+        "counters": {
+          "graph_nodes": 59228,
+          "retained_tape_events": 60773,
+          "scheduler_states": 1227
+        },
+        "elapsed_seconds": 45.344559993000075,
+        "final_reserve_bytes": 1048576,
+        "manifest_bytes": 1855,
+        "peak_rss_kib": 250664,
+        "phases": {
+          "construction": {
+            "elapsed_seconds": 34.82629628899997,
+            "status": "completed"
+          },
+          "scheduling": {
+            "elapsed_seconds": 0.3741921310000862,
+            "status": "completed"
+          },
+          "verification": {
+            "elapsed_seconds": 8.680507911000063,
+            "status": "completed"
+          }
+        },
+        "retained_bytes": 431135
+      },
+      "scheduler_context_sha256": "b1ab7270bee3c7eb8b869d42df6a854ea5eedacd64f49a3eb5b59d2502453621",
+      "shared_execution": null,
+      "status": "complete_over_budget",
+      "stop_reason": null,
+      "underlying_status": "complete_over_budget",
+      "verified_schedule_metrics": {
+        "body_event_sha256": "0a20fe4efcaa1507e191ece45e406b0680c318d65bda05bd36444e2d344726d8",
+        "counts": {
+          "CCX": 2432,
+          "CX": 58297,
+          "X": 44,
+          "charged": 2432
+        },
+        "event_count": 60773,
+        "event_owners_sha256": "545ea4ab6d4f1953ce4156ec994e665c04ad5592bc40de299af1d079e6714cae",
+        "executed_and_evaluations": 1216,
+        "first_and_computations": 1216,
+        "lifetimes_sha256": "3366b318aef6cc3eda6f55f2ef51c9c77bb9537bbaff6d35b4a91128d67b751f",
+        "paid_ccx_by_owner": {
+          "lower_cleanup": 1013,
+          "lower_compute": 1013,
+          "root_cleanup": 203,
+          "root_compute": 203
+        },
+        "peak_clean_work": 9,
+        "peak_dirty_work": 0,
+        "peak_wire_touched": 116,
+        "policy": "shared-lower-prefix-guarded-root-v1",
+        "preparation_cliffords": 0,
+        "repeated_and_computations": 0,
+        "root_cliffords": 9797,
+        "schedule_disposition": "complete",
+        "scheduler_states": 1227,
+        "unique_and_nodes": 1216,
+        "unitary_cleanup_ccx": 1216
+      }
+    }
+  },
+  "contrasts": {
+    "B-A": 0,
+    "D-C": -1640,
+    "interaction": -1640
+  },
+  "evidence_index_sha256": "2e65c7c15ef38d7c9bd4aca79f8cd9805e0bec002ed728b84b6fd85192840451",
+  "exact_family_allowance": "582742458555921292389229649440140519200791684070552548/233029415298307618550116011457479067038719762966125",
+  "exact_graph_and_schedule_context_confluence": [],
+  "experiment_base_sha": "867d731ea893f36a9575d066fcc8295bdcc8c127",
+  "family_expansion_admitted": false,
+  "independent_complete_executions": 4,
+  "matched_complete_cells": 4,
+  "round_registration_sha256": "7883ffc118be152e1abc5b6770c54d0f39ba23cf0f27b3b7888176b2dc57da2f",
+  "schema": "angle-completion-factorial-comparison-v1",
+  "selected_body_cost": 2432,
+  "selected_cell": "D",
+  "selection_rule": [
+    "lowest_verified_complete_body_cost",
+    "lowest_peak_work",
+    "lexicographic_cell"
+  ],
+  "symmetric_slot_zero_body_ceiling": 810,
+  "tied_best_body_charge_cells": [
+    "D"
+  ]
+}
