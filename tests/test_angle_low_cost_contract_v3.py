@@ -93,3 +93,29 @@ def test_v3_keeps_grammar_censor_and_runs_independent_phase(tmp_path: Path, monk
     assert report["status"] == "completed_with_censorship"
     assert report["censored_phases"] == [first]
     assert invoked == [(name, limits["phases_seconds"][name]) for name in commands]
+
+
+def test_screen_default_meter_recovers_a_reduced_g2_witness(tmp_path: Path, monkeypatch) -> None:
+    from tools.chem_angle_low_cost_affine_v3 import reduced_two_product_fixture
+    from tools.chem_angle_low_cost_g2_v3 import G2Oracle
+    from tools.chem_angle_low_cost_search_v3 import grammar_search, metered
+    from tools.chem_angle_selector_run import CATALOG
+    from tools.chem_angle_writer_execution import ROOT
+
+    policy = load_v3_policy()
+    cut, target, pair = reduced_two_product_fixture()
+    monkeypatch.setattr(G2Oracle, "queries", lambda self, window: iter(((target, *pair),)))
+    policy["initial_screen"]["g2"].update(target_window=1, left_pairs_per_target=1)
+    source = {
+        "catalog_sha256": sha256(ROOT / CATALOG),
+        "execution_source_sha": "a" * 40,
+        "closure_sha256": "b" * 64,
+        "uv_lock_sha256": sha256(ROOT / "uv.lock"),
+        "license_sha256": sha256(ROOT / "LICENSE"),
+        "notice_sha256": sha256(ROOT / "NOTICE"),
+    }
+    observed = grammar_search(cut, "g2", source, policy, tmp_path, initial=True)
+    assert observed["status"] == "complete_with_witness"
+    assert observed["queries_started"] == 1
+    assert observed["local_pass_candidates"] == 1
+    assert metered(tmp_path / "meter.bin") == (1, observed["gf2_eliminations"])
