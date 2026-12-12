@@ -529,3 +529,7 @@ For Q900 scan diagnostics, infer position labels and word maps on separate
 calibration lanes before checking the witnesses. Preserve the native guards
 and compare the instrumented execution with the complete KMB. Distinguish
 extrapolated roots, measured mask responses and restoration failures.
+
+For a Q36 carry loan, check the borrowed sign and all recovery operands
+for outcome dependence. Include low inputs, intermediate measurement
+repayments and the delayed sign. Price reconstruction with the rows.
