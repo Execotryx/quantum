@@ -1,0 +1,27 @@
+{
+  "certification_qualified": false,
+  "complete_candidate_width": 900,
+  "complete_component_pass": true,
+  "dqi_score35_ceiling": 266841238623.96683,
+  "failure_replay_sha256": "961b7cb3ef203b711611a4ebf1bea7ade992096511fa90cb37b1ae3cf567eb87",
+  "matched_cost_gate": false,
+  "matched_zero_errors": true,
+  "measured_companion_costs": {
+    "dfthcsos": 244220532.91585553,
+    "invsqrt": 60955.34519389772
+  },
+  "observed_cost_improvement": -0.0086650154206247,
+  "projected_portfolio_scores": {
+    "candidate": 33.37709460380066,
+    "control": 33.47322183462457
+  },
+  "projected_score35_gate": false,
+  "receipts": {
+    "candidate": "c958aeb4dd9118cfec3de44a96997f64856e507833a1bc3969c7b11b3f7915e4",
+    "control": "fb04c98c532bce09cc8ee9d99263d774378798442c80552e7dbc224ec693fe84"
+  },
+  "registration_sha256": "ab62a0751af639bf22d251a5c65c2578ea26f1999abcb7392abb9415195f12ec",
+  "replayed_value_failures_also_on_original": 2,
+  "scope": "component verification and projected portfolio admission",
+  "width_gate": false
+}

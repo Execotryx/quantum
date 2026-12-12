@@ -1,0 +1,16 @@
+{
+  "backend_sha256": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+  "batch_size": 256,
+  "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "log2_delta": -128,
+  "members": {
+    "candidate": "93304813b0a455f6ee1a5df97eafe7955d100a05a4cafc9194d534507cef94c2",
+    "control": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52"
+  },
+  "min_matched_fractional_improvement": 0.01,
+  "salt": "dqi-field3-bridge-20261212-3c58a2245e1fe872a392d3848128f2fa",
+  "scope": "paired_independently_seeded_dqi_component_development",
+  "verified_shots_per_member": 102400,
+  "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+  "width_gate": 895
+}

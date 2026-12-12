@@ -1,0 +1,83 @@
+{
+  "batches": [
+    {
+      "agrees_with_aligned_control": true,
+      "batch_start": 67584,
+      "candidate": {
+        "dirty_offsets": [],
+        "disjoint_phase_offsets": [],
+        "raw_phase_offsets": [
+          236
+        ],
+        "syndrome_offsets": [
+          236
+        ]
+      },
+      "global_value_errors": [
+        67820
+      ],
+      "input_seed": "6901040695855676417317812308937861761416445505127024662902462285512124409437",
+      "inputs_sha256": "36589a52c1b8d97a860d4e76eb60e7a7db37447239fa1fd9c7071416019027a5",
+      "original": {
+        "dirty_offsets": [],
+        "disjoint_phase_offsets": [],
+        "raw_phase_offsets": [],
+        "syndrome_offsets": [
+          236
+        ]
+      },
+      "outcome_aligned_control": {
+        "dirty_offsets": [],
+        "disjoint_phase_offsets": [],
+        "raw_phase_offsets": [
+          236
+        ],
+        "syndrome_offsets": [
+          236
+        ]
+      },
+      "simulator_seed": "3980291818843966280209684122518480958450546091483467978764382206050327527103"
+    },
+    {
+      "agrees_with_aligned_control": true,
+      "batch_start": 74496,
+      "candidate": {
+        "dirty_offsets": [],
+        "disjoint_phase_offsets": [],
+        "raw_phase_offsets": [],
+        "syndrome_offsets": [
+          143
+        ]
+      },
+      "global_value_errors": [
+        74639
+      ],
+      "input_seed": "70414883701054018257714501154908893848118312729184668522775359456565144451024",
+      "inputs_sha256": "5ad2682ac983f226767928555ca43a68af79cc88391357996ac11f59fe8ac511",
+      "original": {
+        "dirty_offsets": [],
+        "disjoint_phase_offsets": [],
+        "raw_phase_offsets": [],
+        "syndrome_offsets": [
+          143
+        ]
+      },
+      "outcome_aligned_control": {
+        "dirty_offsets": [],
+        "disjoint_phase_offsets": [],
+        "raw_phase_offsets": [],
+        "syndrome_offsets": [
+          143
+        ]
+      },
+      "simulator_seed": "50138714494998452467773457791778688559902035506062978722893833479048933790280"
+    }
+  ],
+  "candidate_sha256": "93304813b0a455f6ee1a5df97eafe7955d100a05a4cafc9194d534507cef94c2",
+  "control_sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+  "full_phase_errors": 0,
+  "full_value_errors": 2,
+  "native_summary_reproduced": true,
+  "registration_sha256": "ab62a0751af639bf22d251a5c65c2578ea26f1999abcb7392abb9415195f12ec",
+  "scope": "exact replay of failing native full-draw batches"
+}
