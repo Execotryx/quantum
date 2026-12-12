@@ -513,3 +513,8 @@ both zero-loan cuts, and preserve the ordered syndrome endpoints through
 the entry and exit placements. Align original measurement draws when
 pricing the rewrite. Keep local packed width, complete declared width,
 and full DQI verification separate in the comparison.
+
+For DQI forward triple rewrites, preserve each reset expression and the
+ordered outcome destinations. Count CX changes separately from charged gates.
+A paired score comparison with public Q36 and v245 members does not establish
+source qualification or an improvement to DQI.

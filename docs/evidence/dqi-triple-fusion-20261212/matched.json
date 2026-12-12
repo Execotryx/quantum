@@ -1,0 +1,47 @@
+{
+  "candidate_sha256": "ed4acd2f02b136dcc762cd7ab0f3c905e64139ca7c7979135c086b203c63c30f",
+  "cost_gate": false,
+  "panels": [
+    {
+      "added_mean_toffoli_like": 0.0,
+      "aligned_control": {
+        "dirty_offsets": [],
+        "mask_offsets": [],
+        "mean_toffoli_like": 316123.48291015625,
+        "phase_offsets": [],
+        "value_offsets": []
+      },
+      "candidate": {
+        "dirty_offsets": [],
+        "mask_offsets": [],
+        "mean_toffoli_like": 316123.48291015625,
+        "phase_offsets": [],
+        "value_offsets": []
+      },
+      "fractional_improvement": 0.0,
+      "seed": 36071
+    },
+    {
+      "added_mean_toffoli_like": 0.0,
+      "aligned_control": {
+        "dirty_offsets": [],
+        "mask_offsets": [],
+        "mean_toffoli_like": 316114.6550292969,
+        "phase_offsets": [],
+        "value_offsets": []
+      },
+      "candidate": {
+        "dirty_offsets": [],
+        "mask_offsets": [],
+        "mean_toffoli_like": 316114.6550292969,
+        "phase_offsets": [],
+        "value_offsets": []
+      },
+      "fractional_improvement": 0.0,
+      "seed": 36073
+    }
+  ],
+  "scope": "same inputs and measurement order, complete circuits",
+  "shots_per_panel": 4096,
+  "zero_errors": true
+}

@@ -1,0 +1,105 @@
+{
+  "shots": 3072,
+  "stage": "262ee99535b384ae472b72624ba810033f16a84c094279c2d511e1c8a638ba15",
+  "windows": [
+    {
+      "endpoint_gain": 228,
+      "first": 9893603,
+      "floor_if_controls_retained": 27,
+      "last": 9920580,
+      "left_gain": 0,
+      "max_right_per_call": 12,
+      "minimum_after_one_omission": 96,
+      "products": 27,
+      "right_gain": 96
+    },
+    {
+      "endpoint_gain": 300,
+      "first": 9921078,
+      "floor_if_controls_retained": 36,
+      "last": 9963155,
+      "left_gain": 0,
+      "max_right_per_call": 12,
+      "minimum_after_one_omission": 132,
+      "products": 36,
+      "right_gain": 132
+    },
+    {
+      "endpoint_gain": 372,
+      "first": 9963754,
+      "floor_if_controls_retained": 45,
+      "last": 10019224,
+      "left_gain": 0,
+      "max_right_per_call": 12,
+      "minimum_after_one_omission": 168,
+      "products": 45,
+      "right_gain": 168
+    },
+    {
+      "endpoint_gain": 444,
+      "first": 10020367,
+      "floor_if_controls_retained": 54,
+      "last": 10089687,
+      "left_gain": 0,
+      "max_right_per_call": 12,
+      "minimum_after_one_omission": 204,
+      "products": 54,
+      "right_gain": 204
+    },
+    {
+      "endpoint_gain": 516,
+      "first": 10090190,
+      "floor_if_controls_retained": 63,
+      "last": 10166592,
+      "left_gain": 0,
+      "max_right_per_call": 12,
+      "minimum_after_one_omission": 240,
+      "products": 63,
+      "right_gain": 240
+    },
+    {
+      "endpoint_gain": 588,
+      "first": 10168537,
+      "floor_if_controls_retained": 72,
+      "last": 10269546,
+      "left_gain": 0,
+      "max_right_per_call": 12,
+      "minimum_after_one_omission": 276,
+      "products": 72,
+      "right_gain": 276
+    },
+    {
+      "endpoint_gain": 660,
+      "first": 10270308,
+      "floor_if_controls_retained": 81,
+      "last": 10375192,
+      "left_gain": 0,
+      "max_right_per_call": 12,
+      "minimum_after_one_omission": 312,
+      "products": 81,
+      "right_gain": 312
+    },
+    {
+      "endpoint_gain": 732,
+      "first": 10375601,
+      "floor_if_controls_retained": 90,
+      "last": 10491517,
+      "left_gain": 0,
+      "max_right_per_call": 12,
+      "minimum_after_one_omission": 348,
+      "products": 90,
+      "right_gain": 348
+    },
+    {
+      "endpoint_gain": 804,
+      "first": 10493828,
+      "floor_if_controls_retained": 99,
+      "last": 10639611,
+      "left_gain": 0,
+      "max_right_per_call": 12,
+      "minimum_after_one_omission": 384,
+      "products": 99,
+      "right_gain": 384
+    }
+  ]
+}
