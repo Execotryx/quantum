@@ -1,5 +1,9 @@
 # Project guidance
 
+For v3 low-cost ANGLE synthesis, evaluate products on full endpoint
+values before projecting their paired discrepancy. Verify the exact
+fixed-prefix budgets and reopen each saved candidate before continuation.
+
 Keep the ANGLE payload selector and prior invariant coordinates out of
 later net nonlinear targets. Price and replay the literal reversed encoder
 from the saved complete body.
