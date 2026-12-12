@@ -1,0 +1,295 @@
+{
+  "artifact_hashes": {
+    "dfthcsos/angle_k_0.kmb": "49c4e5da3a94f771e4162be133f3d86f78864d890453dbb75673cba31cec1b4c",
+    "dfthcsos/angle_k_1.kmb": "a5b72e806e25a4d412fb01f9e5b16a030adc3c082ad2aebd2c743cec02fdb137",
+    "dfthcsos/angle_k_10.kmb": "4ad6d88632e14af9146c3e895b52f54646a4b89c02567b4a5e1e26dd4ca0e4a2",
+    "dfthcsos/angle_k_11.kmb": "ef41ba87b74f0d36c92337fea2702d90bcdacc5bc660fcbe9d322f612d79ccb6",
+    "dfthcsos/angle_k_12.kmb": "21c479b4f8dbd4cd1fac4c8bc67b1b600207e06eefe6947eef06b76bd1b7445e",
+    "dfthcsos/angle_k_13.kmb": "88502ccdbb2195003a6440a5f906e8293270a0875954212d7469362086060e15",
+    "dfthcsos/angle_k_14.kmb": "0c795ad2435783b5279f2bbc912b6a6b58358a8067d9738f11fed8b6ad8866c4",
+    "dfthcsos/angle_k_2.kmb": "2273bfebe81d52c20016b2a86d12456c8bdd941c540e0b24b769fdbc090eaef6",
+    "dfthcsos/angle_k_3.kmb": "6621eac21cddfff6b4e86e788a9e8feef1c59b2760df5e3a7b14a4f5aa3f10c1",
+    "dfthcsos/angle_k_4.kmb": "15a2330bf1c0cc04a708c3f01c909ff63eb5841fed7e73b83d59163052b155a2",
+    "dfthcsos/angle_k_5.kmb": "a5ad530b119af73a87d468ad9dbc69da3f9cb286055faca326ace794026084f4",
+    "dfthcsos/angle_k_6.kmb": "29bf1b51036385e7d99ed81113912c29630f2aff7c8afeefec4fdf1a93f5ed9a",
+    "dfthcsos/angle_k_7.kmb": "cdcf4aef0c745b9f1d84693d6dbefd30985dbade7616b4cf0c977f3569922e6d",
+    "dfthcsos/angle_k_8.kmb": "7d534d5933291ba6d32cc2972b9f50f45d8b6b590f6ee0498781b9879812a03b",
+    "dfthcsos/angle_k_9.kmb": "9d40a82c915fffaefa8ea27ec80958451f560897d5f9a389d5da268add4ce176",
+    "dfthcsos/submission.npz": "284ab474740818c1f0e0aa11437de66d06cf9b3b2f2f709732056661de13520d",
+    "dqi.kmb": "ed4acd2f02b136dcc762cd7ab0f3c905e64139ca7c7979135c086b203c63c30f",
+    "invsqrt.kmb": "1e3077c34b0888390dbaeff60eda4748d7e47a14359cff04137bda3495743019"
+  },
+  "backend_hash": "bd00cccac6c43e8385b0f152db4b2719108aa51fb8d0c93eba870c087f9b8067",
+  "complete": true,
+  "contract_hash": "8c94e0139e19f60b2141c11861e5576c23e38e374f7c11f530e71da2b09aee79",
+  "coverage": "unmodified official verifier completed",
+  "diagnostic": "worker exit code 0",
+  "elapsed_seconds": 1023.003084722,
+  "environment": {
+    "cpu_count": 2,
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0"
+    },
+    "dependency_lock_sha256": "4f06a31150b1944e0818a5260aedee16c28cbfd233dd0baa4f7d0ce03b657ea8",
+    "dirty": true,
+    "numpy_backend": {
+      "Build Dependencies": {
+        "blas": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/_internal/cpython-3.13.8/lib/python3.13/site-packages/scipy_openblas64/include",
+          "lib directory": "/opt/_internal/cpython-3.13.8/lib/python3.13/site-packages/scipy_openblas64/lib",
+          "name": "scipy-openblas",
+          "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+          "pc file directory": "/project/.openblas",
+          "version": "0.3.30"
+        },
+        "lapack": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/_internal/cpython-3.13.8/lib/python3.13/site-packages/scipy_openblas64/include",
+          "lib directory": "/opt/_internal/cpython-3.13.8/lib/python3.13/site-packages/scipy_openblas64/lib",
+          "name": "scipy-openblas",
+          "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+          "pc file directory": "/project/.openblas",
+          "version": "0.3.30"
+        }
+      },
+      "Compilers": {
+        "c": {
+          "commands": "cc",
+          "linker": "ld.bfd",
+          "name": "gcc",
+          "version": "14.2.1"
+        },
+        "c++": {
+          "commands": "c++",
+          "linker": "ld.bfd",
+          "name": "gcc",
+          "version": "14.2.1"
+        },
+        "cython": {
+          "commands": "cython",
+          "linker": "cython",
+          "name": "cython",
+          "version": "3.2.1"
+        }
+      },
+      "Machine Information": {
+        "build": {
+          "cpu": "x86_64",
+          "endian": "little",
+          "family": "x86_64",
+          "system": "linux"
+        },
+        "host": {
+          "cpu": "x86_64",
+          "endian": "little",
+          "family": "x86_64",
+          "system": "linux"
+        }
+      },
+      "Python Information": {
+        "path": "/tmp/build-env-w_be3r90/bin/python",
+        "version": "3.13"
+      },
+      "SIMD Extensions": {
+        "baseline": [
+          "SSE",
+          "SSE2",
+          "SSE3"
+        ],
+        "found": [
+          "SSSE3",
+          "SSE41",
+          "POPCNT",
+          "SSE42",
+          "AVX",
+          "F16C",
+          "FMA3",
+          "AVX2"
+        ],
+        "not found": [
+          "AVX512F",
+          "AVX512CD",
+          "AVX512_KNL",
+          "AVX512_KNM",
+          "AVX512_SKX",
+          "AVX512_CLX",
+          "AVX512_CNL",
+          "AVX512_ICL",
+          "AVX512_SPR"
+        ]
+      }
+    },
+    "platform": "Linux-7.0.0-1014-gcp-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.13.14 (main, Jul 18 2026, 17:02:37) [Clang 22.1.3 ]",
+    "source_revision": null,
+    "thread_settings": {
+      "MKL_NUM_THREADS": null,
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "kind": "official_metric_execution",
+  "logs": {
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "6030b1355f893a7a7ee8bf0023d4907bde7b441c7df180e73313c649d9425f90"
+  },
+  "official_results": {
+    "claim": "sampled circuit acceptance under local salt and official metric; no coherent proof",
+    "completed": true,
+    "confirmation_observed": {
+      "k": 1,
+      "n": 102400
+    },
+    "costs": {
+      "dfthcsos": 244220532.91585553,
+      "dqi": 306442885057.3403,
+      "invsqrt": 60127.76805286866
+    },
+    "counts_note": "Counters require explicit source-reconciled mappings into real verifier returns.",
+    "coverage_counts": {
+      "dfthcsos": {
+        "completed": 78016,
+        "expected": 78016
+      },
+      "dqi": {
+        "completed": 102400,
+        "expected": 102400
+      },
+      "invsqrt": {
+        "completed": 200540928,
+        "expected": 200540928
+      }
+    },
+    "max_rss_platform_units": 9143972,
+    "pid": 1647,
+    "raw_verifier_results": {
+      "dfthcsos": {
+        "batch_size": 5,
+        "brot": 7,
+        "lambda_eff": 46.861490637288696,
+        "metrics": {
+          "E_SOS": -22144.188248005,
+          "E_gap": 3.914898005001305,
+          "Lambda": 282.4244371517825,
+          "error_1": 0.01999999000000062,
+          "error_2": 0.019999990000000075,
+          "gap_in_domain": true,
+          "lambda_eff": 46.861490637288696
+        },
+        "num_circuits": 15,
+        "num_ops": 610131,
+        "num_qubits": 405,
+        "reaction_depth": 1193,
+        "resources": {
+          "angles_persistent_qubits": 35,
+          "angles_qubits": 128,
+          "angles_selection_qubits": 11,
+          "angles_temporary_qubits": 82,
+          "angles_toffoli": 6446.0,
+          "angles_toffoli_per_pass": 3223.0,
+          "angles_within_cap": true,
+          "brot": 7,
+          "givens_rotations_toffoli": 1950,
+          "heuristic_persistent_qubits": 83,
+          "heuristic_qubits": 370,
+          "heuristic_temporary_qubits": 287,
+          "heuristic_toffoli": 6422,
+          "inner_state_prep_persistent_qubits": 43,
+          "inner_state_prep_qubits": 330,
+          "inner_state_prep_temporary_qubits": 287,
+          "inner_state_prep_toffoli": 4137,
+          "keep_bits": 10,
+          "outer_state_prep_persistent_qubits": 40,
+          "outer_state_prep_qubits": 130,
+          "outer_state_prep_temporary_qubits": 90,
+          "outer_state_prep_toffoli": 335,
+          "persistent_qubits": 118,
+          "qubits": 405,
+          "temporary_qubits": 287,
+          "toffoli": 12868.0
+        },
+        "score": 244220532.91585553,
+        "status": "PASS",
+        "submission_sha256": "3c53a75c46aa9cf4bb4fc58633b03335884241401f597d1ed6349b145c2a9368",
+        "toffoli_count": 12868.0,
+        "verified_shots": 78016
+      },
+      "dqi": {
+        "circuit_sha256": "ed4acd2f02b136dcc762cd7ab0f3c905e64139ca7c7979135c086b203c63c30f",
+        "degree": 12,
+        "effective_error_rate": 0.0009104197583220583,
+        "empirical_error_rate": 9.765625e-06,
+        "log2_delta": -128.0,
+        "m": 4095,
+        "max_toffoli_count": 318972,
+        "mean_error_weight": 31.046737331746634,
+        "n": 70,
+        "num_bits": 691866,
+        "num_ops": 69730976,
+        "num_qubits": 900,
+        "phase_errors": 0,
+        "r": 2016,
+        "reaction_depth": 40915,
+        "repetition_factor": 1.1967314991687559,
+        "score": 306442885057.3403,
+        "shot_operation_counts": {
+          "BIT_INVERT": 925941254564,
+          "BIT_STORE0": 425368582374,
+          "BIT_STORE1": 914456532,
+          "CCX": 31695616779,
+          "CCZ": 676251005,
+          "CX": 3752914950515,
+          "CZ": 90866492442,
+          "HMR": 8194851968,
+          "NEG": 11902367,
+          "POP_CONDITION": 72796774400,
+          "PUSH_CONDITION": 72796774400,
+          "R": 4167438629,
+          "SWAP": 16601439150,
+          "X": 20401806612,
+          "Z": 13960946456
+        },
+        "status": "PASS",
+        "toffoli_count": 316131.521328125,
+        "value_errors": 1,
+        "verified_shots": 102400
+      },
+      "invsqrt": {
+        "circuit_sha256": "1e3077c34b0888390dbaeff60eda4748d7e47a14359cff04137bda3495743019",
+        "max_toffoli_count": 1762,
+        "num_ops": 35426,
+        "num_qubits": 36,
+        "reaction_depth": 1640,
+        "rotation_count": 33.0,
+        "rotation_eps": 3.0347144704407255e-13,
+        "score": 60127.76805286866,
+        "status": "PASS",
+        "t_count": 4.499772729684387,
+        "toffoli_count": 1433.2500455019338,
+        "toffoli_equivalent": 1670.2157792463518,
+        "verified_shots": 200540928,
+        "worst_error_over_tolerance": 0.9988234118045383,
+        "worst_x": 484
+      }
+    },
+    "rss_units": "bytes on macOS, KiB on Linux",
+    "verification_shot_divisor": 1
+  },
+  "remote_accepted": false,
+  "request_hash": "4a66812ef2cf528f071b62f7871a5f3570338f6508c2af07be9b6878b078042e",
+  "role": "development",
+  "schema_version": 1,
+  "seed_policy": {
+    "distribution": "paired full metric comparison with retained public companions",
+    "role": "development",
+    "salt": "6f52948c6799ede383859aa923b56c0baf046f06997d15d7264649a6cabd5339"
+  },
+  "status": "passed",
+  "tier": "full"
+}

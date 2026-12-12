@@ -65,3 +65,44 @@ def test_exact_decimal_threshold(triple):
     costs = dict.fromkeys(checker.COVERAGE, 5)
     assert checker.meets_target(baseline, costs)
     assert not checker.meets_target(baseline, {**costs, "dqi": 5.000000000000001})
+
+
+def test_paired_comparison_rejects_tampering(triple, project_root, tmp_path):
+    checker = import_module("dqi_triple_compare")
+    evidence = project_root / "docs/evidence/dqi-triple-fusion-20261212"
+    for path in evidence.glob("*.json"):
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    result = checker.compare(tmp_path)
+    assert not result["paired_target_met"]
+    assert not result["matched_cost_gate"]
+    assert result["scores"]["development"] == pytest.approx(33.5749017257)
+    comparison = tmp_path / "confirmation-comparison.json"
+    original = triple.read_json(comparison)
+    triple.write_json(comparison, {**original, "archive": "0" * 64}, replace=True)
+    with pytest.raises(ValueError, match="confirmation comparison"):
+        checker.compare(tmp_path)
+    triple.write_json(comparison, original, replace=True)
+    report = tmp_path / "development-verification.json"
+    incomplete = triple.read_json(report)
+    incomplete["official_results"]["coverage_counts"]["dqi"]["completed"] -= 1
+    triple.write_json(report, incomplete, replace=True)
+    with pytest.raises(ValueError, match="development verification"):
+        checker.compare(tmp_path)
+
+
+def test_replay_matches_development_failure(triple, project_root):
+    evidence = project_root / "docs/evidence/dqi-triple-fusion-20261212"
+    replay = triple.read_json(evidence / "development-replay.json")
+    receipt = triple.read_json(evidence / "development-verification.json")
+    dqi = receipt["official_results"]["raw_verifier_results"]["dqi"]
+    assert replay["registration"] == triple.sha256(evidence / "registration.json")
+    assert replay["candidate"] == dqi["circuit_sha256"]
+    assert replay["control"] == triple.RELEASE
+    assert dqi["value_errors"] == len(replay["witnesses"]) == 1
+    witness = replay["witnesses"][0]
+    assert witness["candidate"] == witness["control"]
+    assert witness["candidate"]["value"] == [254]
+    assert witness["batch_start"] + 254 == 17406
+    assert not witness["candidate"]["raw_phase"]
+    assert witness["value_error_weights"] == [30]
+    assert len(witness["candidate"]["syndrome_changes"]) == 427

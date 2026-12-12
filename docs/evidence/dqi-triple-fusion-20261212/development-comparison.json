@@ -1,0 +1,13 @@
+{
+  "archive": "53e79b1f7962a78d2cd599e50eb3ca651323157e3f32a08848d8a575bca818b4",
+  "at_least_33_6": false,
+  "costs": {
+    "dfthcsos": 244220532.91585553,
+    "dqi": 306442885057.3403,
+    "invsqrt": 60127.76805286866
+  },
+  "registration": "a7fcca8b6c6b95c9f5d8db4cf4cc52d000514119cc897e58d866b9228702ce91",
+  "role": "development",
+  "score": 33.57490172569852,
+  "verification": "b881f7540463658b81a8bbe08b0a7986aec30f217fd5a9455e7c03ccb203437e"
+}
