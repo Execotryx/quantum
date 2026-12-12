@@ -105,7 +105,7 @@ def _router_tape(member: Member, *, inverse: bool) -> tuple[GateEvent, ...]:
     return tuple(tape.events)
 
 
-def _member_ledger(member: Member, cost: int) -> dict:
+def _member_ledger(member: Member, cost: int, selector: int = SELECTOR) -> dict:
     if (
         member.allocation.width != _WIDTH
         or len(member.prepared.active) != 95
@@ -119,7 +119,8 @@ def _member_ledger(member: Member, cost: int) -> dict:
     pivot = len(writer) // 2
     if (
         len(writer) % 2 != 1
-        or writer[pivot] != GateEvent("X", (SELECTOR,))
+        or selector not in member.prepared.active
+        or writer[pivot] != GateEvent("X", (selector,))
         or writer[pivot + 1 :] != tuple(reversed(writer[:pivot]))
     ):
         raise ValueError("Original ANGLE family writer is missing its literal unitary inverse")
@@ -315,6 +316,7 @@ def verify_original_family(
     policy: dict,
     *,
     official_math_path: Path | None = None,
+    selector_wires: Sequence[int] | None = None,
 ) -> dict:
     """Prove the original family and operator handoffs from exact reopened members."""
     economy = policy["economics"]
@@ -333,7 +335,13 @@ def verify_original_family(
     words, edges = _consumer(consumer_path)
     decoder = _decoder(consumer_path, official_math_path)
     expected_slots = paired_slots(words)
-    ledgers = tuple(_member_ledger(member, cost) for member, cost in zip(members, encoder_costs, strict=True))
+    selectors = (SELECTOR,) * _MEMBERS if selector_wires is None else tuple(selector_wires)
+    if len(selectors) != _MEMBERS:
+        raise ValueError("Original ANGLE family requires one bound selector per member")
+    ledgers = tuple(
+        _member_ledger(member, cost, selector)
+        for member, cost, selector in zip(members, encoder_costs, selectors, strict=True)
+    )
     observed, visits = _live_composition(members, expected_slots, bits=_BROT, words=_PACKET)
     if not np.array_equal(observed, words):
         raise ValueError("Live ANGLE forward packets differ from the exact original consumer inputs")
