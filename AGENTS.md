@@ -627,3 +627,10 @@
 - Keep completion identity separate from legal endpoint identity. Compare the
   complete scheduled costs under equal phase-specific limits, preserve confluence
   and censored outcomes, and bind actual circuit/backend authors to every tape.
+
+For the pinned DQI field-3 bridge, preserve all original phase readers of
+X before changing its basis. Allocate fresh outcome and kernel bits, bind
+both zero-loan cuts, and preserve the ordered syndrome endpoints through
+the entry and exit placements. Align original measurement draws when
+pricing the rewrite. Keep local packed width, complete declared width,
+and full DQI verification separate in the comparison.

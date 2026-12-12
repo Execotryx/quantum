@@ -506,3 +506,10 @@ See `docs/baseline-campaign-02-11-2026-01-19-10.md` for measurement definitions.
   literal unitary inverse before transferring the decoder ceilings, and
   verify every fitted predicate on its current transformed support.
   Keep the native counter calibration separate from candidate verification.
+
+For the pinned DQI field-3 bridge, preserve all original phase readers of
+X before changing its basis. Allocate fresh outcome and kernel bits, bind
+both zero-loan cuts, and preserve the ordered syndrome endpoints through
+the entry and exit placements. Align original measurement draws when
+pricing the rewrite. Keep local packed width, complete declared width,
+and full DQI verification separate in the comparison.
