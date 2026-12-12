@@ -1,0 +1,16 @@
+{
+  "angle_proposals": 64,
+  "angle_refits": 32,
+  "angle_sweeps": 20,
+  "control": "77dc37e6dea3f5efef5474d617e7503334142192f461aaf7ccbf96bad1d93f75",
+  "dqi_interventions_per_class": 1,
+  "memory_gib": 7.6,
+  "models_per_size": 1,
+  "replay_limit": 12,
+  "seconds_per_size": 240,
+  "seed": 36071,
+  "source": "b6288c9237f9b4af17e2055c11d42befd39e855bc0d3f3d35618e67718429e4e",
+  "state_limit": 100000,
+  "version": "4.15.4",
+  "workers": 1
+}

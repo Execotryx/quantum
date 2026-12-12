@@ -9,6 +9,37 @@
 A Python toolchain for reproducible quantum-circuit compilation experiments,
 independent mathematical checks, and local verification against pinned evaluators.
 
+## v259 portfolio screen for 33.6
+
+**13 December 2026.** Neither combination cleared the required one-error
+screen. The [selection record](docs/evidence/v259-336-20261213/selection.json)
+stopped the run before archive freeze or cloud verification. The previous
+paired scores remain the latest full results.
+
+| Components with the original Q36 | Development | Confirmation | Evidence |
+|---|---:|---:|---|
+| Triple-fusion Q900 and v245 | 33.57490173 | 33.57497245 | [Full metric](docs/evidence/dqi-triple-fusion-20261212/registration.json) |
+| Triple-fusion Q900 and v259 | 33.57994040 | 33.58001114 | Prior DQI prices and measured chemistry |
+| Public Q900 and v259 | **33.58128238** | **33.58128199** | Larger of two matched DQI means and one modeled error |
+
+The best projection falls 0.01872 points short. [Chemistry](docs/evidence/v259-336-20261213/control.json)
+passed all 78,016 trajectories and reduced cost from 244,220,532.92 to
+244,110,613.38. [The public decoder](docs/evidence/v259-336-20261213/public.json)
+saved 29.86 and 28.49 mean gates per shot against the
+[retained decoder](docs/evidence/v259-336-20261213/retained.json). Both reproduced
+all four historical failures. The two bounded sign searches timed out and
+none of the 640 ANGLE proposals qualified. See the
+[implementation, measurements and limitations](docs/v259-screen-13-12-2026-01-29-23.md)
+and [OpenSpec checklist](openspec/changes/qualify-v259-portfolio-336/tasks.md).
+
+The [public catalog v259](https://www.kaggle.com/datasets/manwithacat/vqcc-apache-public-circuits/versions/259)
+is maintained by James Barlow. This comparison uses
+[Márcio Santos's Q36](https://www.kaggle.com/code/mos3santos/quantum-ai-vqcc-33-62344),
+[Sargis Khachatryan's refit](https://www.kaggle.com/code/avazaku/gauge-prox-sign-copy-qrom),
+[maoxin123's ANGLE loaders](https://www.kaggle.com/code/maoxin123/qcc-33-632-3-220-ccx-chemistry-loader)
+and [Vladislav Lavrentev's decoder](https://www.kaggle.com/code/lightningv08/bezout-schur-5-word-qrom).
+The retained decoder derives from [Tony Li and Areeb Ali's v2 generator](https://www.kaggle.com/datasets/tonylica/quantum-ai-32-85306-task-generators/versions/2).
+
 ## DQI restoration comparison
 
 **[2026-12-12 22:12:57 +05:00](https://github.com/Execotryx/quantum/commit/9e24591daa9e64414c43d096ac50911e641f21a9)**

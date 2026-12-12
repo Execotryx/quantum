@@ -228,7 +228,7 @@ def prove(source, km, ops, regs, xs):
     return fit(sim.value(operands[:-1]).astype(int), sim.value(operands[-1:]).astype(int))
 
 
-def splice(source, terms):
+def splice(source, terms, custom=None):
     lines = source.splitlines()
     if max(map(int, re.findall(r"b(\d+)", source))) >= LOAN:
         raise ValueError("Classical bit collision")
@@ -250,7 +250,11 @@ def splice(source, terms):
         paths.append(compare(i, inner, out.lines[offset:]))
         previous = end
     before = len(out.lines)
-    out.recovery([tuple(q for i, q in enumerate(KEY) if m >> i & 1) for m in terms])
+    if custom is None:
+        out.recovery([tuple(q for i, q in enumerate(KEY) if m >> i & 1) for m in terms])
+    else:
+        terms, emit = custom
+        emit(out)
     out.emit(f"Z q35 if b{LOAN}")
     check_recovery(out.lines[before:], terms)
     cost = sum(t.startswith("CCX ") for t in out.lines[before:])
@@ -283,7 +287,7 @@ def validate(km, api, cir, xs, seed):
     return [api.half_turns_to_units(sim.read_shot_phase(j)) for j in range(len(xs))]
 
 
-def run(backend: Path, assembly: Path, output: Path):
+def run(backend: Path, assembly: Path, output: Path, *, custom=None):
     member = assembly.with_suffix(".kmb")
     if sha256(member) != Q36 or sha256(assembly) != SOURCE or sha256(SIMULATOR) != SIMULATOR_SHA:
         raise ValueError("Unexpected source or simulator")
@@ -305,7 +309,9 @@ def run(backend: Path, assembly: Path, output: Path):
     ops, regs = model.parse(source)
     xs = np.arange(1, MAX_X + 1, dtype=np.uint64)
     fit_result = prove(source, model, ops, regs, xs)
-    rewritten, charge, paths = splice(source, fit_result["terms"])
+    rewritten, charge, paths = splice(source, fit_result["terms"], custom)
+    if custom is not None:
+        fit_result["realized_terms"] = custom[0]
     print("Recovery", fit_result["keys"], charge, flush=True)
     old, new = price(source), price(rewritten)
     print("Charges", old, new, flush=True)

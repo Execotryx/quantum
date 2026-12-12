@@ -22,8 +22,11 @@ def test_native_arithmetic_round_and_reverse(project_root, monkeypatch, tmp_path
     tool.build(backend, tmp_path / "reverse", adjoint=True)
     forward = km.Circuit.from_file(str(tmp_path / "forward/arithmetic-round.kmb"))
     reverse = km.Circuit.from_file(str(tmp_path / "reverse/arithmetic-round.kmb"))
-    assert forward.operation_statistics().num_toffoli_like == 948
-    assert reverse.operation_statistics().num_toffoli_like == 948
+    # The November 8 fixture predates the 75-gate subtower inverse. Each
+    # direction has eight multiplies, four inverses and 108 routing gates.
+    expected_charge = 8 * 54 + 4 * 75 + 108
+    assert forward.operation_statistics().num_toffoli_like == expected_charge
+    assert reverse.operation_statistics().num_toffoli_like == expected_charge
     shots = 256
     rng = np.random.default_rng(4557)
     values = {name: rng.integers(0, 1 << len(reg), size=shots) for name, reg in forward.register_data.items()}

@@ -654,3 +654,8 @@ extrapolated roots, measured mask responses and restoration failures.
 For a Q36 carry loan, check the borrowed sign and all recovery operands
 for outcome dependence. Include low inputs, intermediate measurement
 repayments and the delayed sign. Price reconstruction with the rows.
+
+For v259, keep historical role costs separate from two-panel DQI estimates.
+Require the one-error margin in both roles before freezing any archive.
+Treat a solver timeout as inconclusive, and a reference polynomial repair
+as distinct from native restoration. Check q29 at the stated cut.
