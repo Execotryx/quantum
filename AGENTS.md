@@ -645,3 +645,8 @@ control. A passing value replay still needs raw phase and clean scratch.
 The temporary reciprocal borrows its source until both measured product
 halves have been repaid in tower coordinates. Never charge that saving
 against a decoder that did not compute the second inverse.
+
+For Q900 scan diagnostics, infer position labels and word maps on separate
+calibration lanes before checking the witnesses. Preserve the native guards
+and compare the instrumented execution with the complete KMB. Distinguish
+extrapolated roots, measured mask responses and restoration failures.
