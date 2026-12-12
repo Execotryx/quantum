@@ -1,5 +1,10 @@
 # Project guidance
 
+- In ANGLE selector-late v4, promote the selector only from a replayed
+  constant-one discrepancy. Verify all four map constraints jointly and
+  bind the same dense parity bank to both frames of a slot. Require the
+  verified eight-plus-eight late trajectory gate before building a pilot.
+
 For v3 low-cost ANGLE synthesis, evaluate products on full endpoint
 values before projecting their paired discrepancy. Verify the exact
 fixed-prefix budgets and reopen each saved candidate before continuation.

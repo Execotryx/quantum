@@ -1,0 +1,140 @@
+{
+  "schema": "angle-selector-late-policy-v4",
+  "status": "planned",
+  "reviewed_main_sha": "1f8713663b1391d8bc9dfabd411b5e85899698ad",
+  "control_archive_sha256": "49ea61a32b79f6a34e24600a5d4edf04b7d234b898d1902f02acf23941eb5d69",
+  "control_independent_decision_sha256": "a0c7f157cbdcf19a954cbc7619296ef666cd14d1f24e8e04add77021865cf3a4",
+  "prior_numeric_policy_sha256": "ccb3d9f5912f88f72ed443af770f6a928c81aee743935752cf837d60068002f0",
+  "branches": {
+    "implementation": "codex/angle-selector-late-v4",
+    "screen": "codex/angle-selector-late-screen-v4",
+    "pilot": "codex/angle-selector-late-pilot-v4",
+    "family": "codex/angle-selector-late-family-v4"
+  },
+  "physical": {
+    "original_slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "visits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "physical_pairs": 2380,
+    "endpoint_states": 4760,
+    "allowed_parity_coordinates": 106,
+    "allocated_width": 128,
+    "work_bits": 21,
+    "excluded_raw_child": 7,
+    "control_selector": 22
+  },
+  "economics": {
+    "allowance_numerator": "582742458555921292389229649440140519200791684070552548",
+    "allowance_denominator": "233029415298307618550116011457479067038719762966125",
+    "raw_rank_floors": [
+      95,
+      90,
+      90,
+      90,
+      90
+    ],
+    "wrapper_family_ccx": 160,
+    "encoder_sum_ceiling": 585,
+    "ordinary_body_price_multiplier": 2,
+    "encoder_excess_family_ceiling": 130
+  },
+  "search": {
+    "bank_cap": 79,
+    "minimum_max_factor_weight_for_pairs": 3,
+    "cell_order": [
+      [
+        0,
+        "late"
+      ],
+      [
+        0,
+        "q22"
+      ],
+      [
+        1,
+        "late"
+      ],
+      [
+        1,
+        "q22"
+      ]
+    ],
+    "depth_per_cell": 8,
+    "max_cell_expanded_nodes": 15,
+    "max_cell_queries": 48000,
+    "max_cell_eliminations": 768000,
+    "max_member_queries": 200000,
+    "max_member_eliminations": 1000000,
+    "max_complete_body_events": 250000,
+    "node_seconds": 120,
+    "beam_width": 2,
+    "children_per_node": 2,
+    "minimum_depth_per_late_seed": 8,
+    "max_combined_late_excess": 4
+  },
+  "execution": {
+    "workers": 1,
+    "numerical_threads": 1,
+    "process_tree_memory_bytes": 4294967296,
+    "conditional_route_seconds": 29700,
+    "conditional_route_artifact_mib": 6336,
+    "conditional_route_closeout_mib": 240
+  },
+  "reservations": {
+    "capability": {
+      "phases_seconds": {
+        "controls": 600,
+        "planted_shape": 600,
+        "independent": 300,
+        "closeout": 120
+      },
+      "artifact_mib": 128,
+      "closeout_mib": 8
+    },
+    "cell": {
+      "phases_seconds": {
+        "intake": 120,
+        "search": 900,
+        "independent": 300,
+        "closeout": 120
+      },
+      "artifact_mib": 256,
+      "closeout_mib": 16
+    },
+    "member": {
+      "phases_seconds": {
+        "intake": 120,
+        "search": 3000,
+        "serialize": 480,
+        "independent": 600,
+        "closeout": 120
+      },
+      "artifact_mib": 1024,
+      "closeout_mib": 32
+    },
+    "family": {
+      "phases_seconds": {
+        "composition": 600,
+        "closeout": 120
+      },
+      "artifact_mib": 64,
+      "closeout_mib": 8
+    }
+  }
+}
