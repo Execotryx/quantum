@@ -1033,6 +1033,13 @@ exhausted 43,680 fixed-target systems. Neither produced a witness on the
 registered original slot-zero cut. The pilot and family gates stayed closed.
 [Original witness results and exact receipts](docs/angle-research/angle-low-cost-v3-original-witness-12-12-2026-04-57-16.md)
 
+**2026-12-12 05:55:10 +05:00 — ANGLE v4 matched screen.**
+
+The late-selector and fixed-q22 frames both exhausted their registered
+dictionaries on slots zero and one. Across **12,638 queries**, neither
+frame found a rank-reducing witness. The pilot gate stayed closed.
+[Matched results and receipts](docs/angle-research/angle-selector-late-v4-matched-12-12-2026-05-55-10.md)
+
 **[2026-11-26 03:08:26 +05:00](https://github.com/Execotryx/quantum/commit/5d3053f525404f6dfcc4203a1fb9564f93a7ca98)**
 [Research index and branch audit](docs/research-and-branch-audit-26-11-2026-03-03-28.md)
 
