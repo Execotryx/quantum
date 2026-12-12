@@ -1,0 +1,80 @@
+{
+  "contractions": {
+    "inverse_survivors": 2145,
+    "minimum_distance": {
+      "6": 121,
+      "8": 2756,
+      "10": 24041,
+      "12": 22852
+    }
+  },
+  "rows": [
+    {
+      "representatives": 1289925,
+      "slope": 1,
+      "target_changes": 0,
+      "witnesses": []
+    },
+    {
+      "representatives": 1289925,
+      "slope": 2,
+      "target_changes": 0,
+      "witnesses": []
+    },
+    {
+      "representatives": 1289925,
+      "slope": 3,
+      "target_changes": 0,
+      "witnesses": []
+    },
+    {
+      "representatives": 1289925,
+      "slope": 4,
+      "target_changes": 0,
+      "witnesses": []
+    },
+    {
+      "representatives": 1289925,
+      "slope": 5,
+      "target_changes": 0,
+      "witnesses": []
+    },
+    {
+      "representatives": 1289925,
+      "slope": 6,
+      "target_changes": 0,
+      "witnesses": []
+    },
+    {
+      "representatives": 1289925,
+      "slope": 7,
+      "target_changes": 0,
+      "witnesses": []
+    },
+    {
+      "representatives": 1289925,
+      "slope": 8,
+      "target_changes": 0,
+      "witnesses": []
+    },
+    {
+      "representatives": 1289925,
+      "slope": 9,
+      "target_changes": 0,
+      "witnesses": []
+    },
+    {
+      "representatives": 1289925,
+      "slope": 10,
+      "target_changes": 0,
+      "witnesses": []
+    },
+    {
+      "representatives": 1289925,
+      "slope": 11,
+      "target_changes": 0,
+      "witnesses": []
+    }
+  ],
+  "scope": "three complete paired orbits of order 13 plus at most two arbitrary terms"
+}

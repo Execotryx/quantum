@@ -209,16 +209,15 @@ def _change_basis(builder: Any, words: Any, columns: tuple[int, ...], *, undo: b
             builder.cx(words[i], words[j])
 
 
-def inverse_xor(
-    builder: Any, source: Any, target: Any, *, borrow_source: bool = False, compact_inner: bool = False
-) -> None:
-    """XOR the GF(4096) inverse on disjoint registers, with clean scratch."""
-    if len(source) != 12 or len(target) != 12:
-        raise ValueError("subtower inversion requires two 12-bit registers")
+@contextmanager
+def _inverse_factors(
+    builder: Any, source: Any, *, borrow_source: bool, compact_inner: bool
+) -> Iterator[tuple[Any, Any, Any]]:
+    """Hold both conjugate coordinates and the reciprocal norm until repayment."""
     field = GF4096()
     outer = tower()
     maps = subtower()
-    low_basis, high_basis = outer.basis[:6], outer.basis[6:]
+    low_basis = outer.basis[:6]
     square = tuple(linear(outer.coordinates, field.mul(v, v)) for v in low_basis)
     square_norm = tuple(
         linear(outer.coordinates, field.mul(outer.quadratic_norm, field.mul(v, v))) for v in low_basis
@@ -235,9 +234,7 @@ def inverse_xor(
     _product_xor(builder, a, b, norm, outer.subfield_terms)
     with _reciprocal64(builder, norm, maps, borrow_source=compact_inner) as inv:
         _xor_map(builder, b, a, tuple(1 << i for i in range(6)))
-        for factor, columns in ((a, low_basis), (b, high_basis)):
-            terms = tuple((x, y, linear(columns, word)) for x, y, word in outer.subfield_terms)
-            _product_xor(builder, factor, inv, target, terms)
+        yield a, b, inv
         _xor_map(builder, b, a, tuple(1 << i for i in range(6)))
     _xor_map(builder, a, norm, square)
     _xor_map(builder, b, norm, square_norm)
@@ -249,3 +246,36 @@ def inverse_xor(
     builder.free(norm)
     if not borrow_source:
         builder.free(ab)
+
+
+def inverse_xor(
+    builder: Any, source: Any, target: Any, *, borrow_source: bool = False, compact_inner: bool = False
+) -> None:
+    """XOR the GF(4096) inverse on disjoint registers, with clean scratch."""
+    if len(source) != 12 or len(target) != 12:
+        raise ValueError("subtower inversion requires two 12-bit registers")
+    outer = tower()
+    with _inverse_factors(builder, source, borrow_source=borrow_source, compact_inner=compact_inner) as (
+        a,
+        b,
+        inv,
+    ):
+        for factor, columns in ((a, outer.basis[:6]), (b, outer.basis[6:])):
+            terms = tuple((x, y, linear(columns, word)) for x, y, word in outer.subfield_terms)
+            _product_xor(builder, factor, inv, target, terms)
+
+
+@contextmanager
+def temporary_reciprocal(builder: Any, source: Any, target: Any) -> Iterator[None]:
+    """Lend inverse(source) in a clean target. Only target is readable inside."""
+    if len(source) != 12 or len(target) != 12:
+        raise ValueError("Expected two GF(4096) words")
+    outer = tower()
+    with _inverse_factors(builder, source, borrow_source=True, compact_inner=True) as (a, b, inv):
+        _product_xor(builder, a, inv, target[:6], outer.subfield_terms)
+        _product_xor(builder, b, inv, target[6:], outer.subfield_terms)
+        _change_basis(builder, target, outer.coordinates, undo=True)
+        yield
+        _change_basis(builder, target, outer.coordinates, undo=False)
+        erase_bilinear(builder, a, inv, target[:6], outer.subfield_terms)
+        erase_bilinear(builder, b, inv, target[6:], outer.subfield_terms)

@@ -1,0 +1,81 @@
+{
+  "constant_phase": 0,
+  "lane": 1,
+  "sensitive_outcomes": [],
+  "source": "1d5e4bfbedd0f33859331765b1cb293ef374da206184e4d2c4cc6d7fc8e3da8e",
+  "stages": [
+    {
+      "outcomes": 12016,
+      "single_flips": 2214,
+      "stage": 3,
+      "varying": 0
+    },
+    {
+      "outcomes": 12028,
+      "single_flips": 2214,
+      "stage": 4,
+      "varying": 0
+    },
+    {
+      "outcomes": 12299,
+      "single_flips": 2244,
+      "stage": 5,
+      "varying": 0
+    },
+    {
+      "outcomes": 12359,
+      "single_flips": 2251,
+      "stage": 6,
+      "varying": 0
+    },
+    {
+      "outcomes": 15854,
+      "single_flips": 2802,
+      "stage": 7,
+      "varying": 0
+    },
+    {
+      "outcomes": 15854,
+      "single_flips": 2802,
+      "stage": 8,
+      "varying": 0
+    },
+    {
+      "outcomes": 19154,
+      "single_flips": 2367,
+      "stage": 9,
+      "varying": 0
+    },
+    {
+      "outcomes": 19154,
+      "single_flips": 2367,
+      "stage": 10,
+      "varying": 0
+    },
+    {
+      "outcomes": 20695,
+      "single_flips": 2214,
+      "stage": 11,
+      "varying": 0
+    },
+    {
+      "outcomes": 20707,
+      "single_flips": 2214,
+      "stage": 12,
+      "varying": 0
+    },
+    {
+      "outcomes": 39298,
+      "single_flips": 0,
+      "stage": 13,
+      "varying": 0
+    },
+    {
+      "outcomes": 39298,
+      "single_flips": 0,
+      "stage": 14,
+      "varying": 0
+    }
+  ],
+  "wrong_values": []
+}

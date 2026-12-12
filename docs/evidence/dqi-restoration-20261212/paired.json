@@ -1,0 +1,118 @@
+{
+  "assembly": "1d5e4bfbedd0f33859331765b1cb293ef374da206184e4d2c4cc6d7fc8e3da8e",
+  "calls": 1106,
+  "lanes": [
+    {
+      "changed_calls": 1106,
+      "changed_qubits": 427,
+      "first_control": [
+        11490538,
+        431563,
+        42
+      ],
+      "first_product": [
+        11490538,
+        431563,
+        42
+      ],
+      "lane": 0
+    },
+    {
+      "changed_calls": 0,
+      "changed_qubits": 0,
+      "first_control": null,
+      "first_product": null,
+      "lane": 1
+    },
+    {
+      "changed_calls": 609,
+      "changed_qubits": 405,
+      "first_control": [
+        10066861,
+        2172309,
+        42
+      ],
+      "first_product": [
+        10067321,
+        2173230,
+        42
+      ],
+      "lane": 2
+    },
+    {
+      "changed_calls": 0,
+      "changed_qubits": 0,
+      "first_control": null,
+      "first_product": null,
+      "lane": 3
+    },
+    {
+      "changed_calls": 443,
+      "changed_qubits": 417,
+      "first_control": [
+        10090190,
+        2124628,
+        42
+      ],
+      "first_product": [
+        10090190,
+        2124628,
+        42
+      ],
+      "lane": 4
+    },
+    {
+      "changed_calls": 443,
+      "changed_qubits": 408,
+      "first_control": [
+        10090190,
+        2124628,
+        42
+      ],
+      "first_product": [
+        10090190,
+        2124628,
+        42
+      ],
+      "lane": 5
+    },
+    {
+      "changed_calls": 384,
+      "changed_qubits": 419,
+      "first_control": [
+        7041888,
+        11442506,
+        42
+      ],
+      "first_product": [
+        7041888,
+        11442506,
+        42
+      ],
+      "lane": 6
+    },
+    {
+      "changed_calls": 0,
+      "changed_qubits": 0,
+      "first_control": null,
+      "first_product": null,
+      "lane": 7
+    },
+    {
+      "changed_calls": 13,
+      "changed_qubits": 0,
+      "first_control": [
+        8755240,
+        5185962,
+        42
+      ],
+      "first_product": [
+        8755240,
+        5185962,
+        42
+      ],
+      "lane": 1440
+    }
+  ],
+  "ordering_lanes": 2040
+}

@@ -9,6 +9,18 @@
 A Python toolchain for reproducible quantum-circuit compilation experiments,
 independent mathematical checks, and local verification against pinned evaluators.
 
+## DQI restoration comparison
+
+**[2026-12-12 22:12:57 +05:00](https://github.com/Execotryx/quantum/commit/9e24591daa9e64414c43d096ac50911e641f21a9)**
+The [fixed-history decoder](docs/dqi-restoration-12-12-2026-22-10-42.md)
+restored values and raw phase on all four archived failures. Measuring
+the reciprocal during cleanup saved 307,125 charged gates per shot.
+Both versions passed 19,200 local checks each. The [cloud cost screen](docs/dqi-arithmetic-12-12-2026-22-27-38.md)
+confirmed 956,846 mandatory gates at 2,721 qubits for the cheaper version,
+above the 34,667-gate boundary. The earlier Q900 decoder still has the
+best paired comparison here at 33.57490 and 33.57497. Neither arithmetic
+search qualified a Q900 replacement. The 33.6 target remains open.
+
 ## Licensing and third-party sources
 
 **[2026-11-26 02:55:28 +05:00](https://github.com/Execotryx/quantum/commit/b2b4cffdffc460e6e4b4b4aa1b6bc4441b799056)**

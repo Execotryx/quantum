@@ -518,3 +518,9 @@ For DQI forward triple rewrites, preserve each reset expression and the
 ordered outcome destinations. Count CX changes separately from charged gates.
 A paired score comparison with public Q36 and v245 members does not establish
 source qualification or an improvement to DQI.
+
+For DQI restoration, distinguish the fixed-history reference from the Q900
+control. A passing value replay still needs raw phase and clean scratch.
+The temporary reciprocal borrows its source until both measured product
+halves have been repaid in tower coordinates. Never charge that saving
+against a decoder that did not compute the second inverse.

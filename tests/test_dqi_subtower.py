@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from qcompile.dqi.field import GF4096
-from qcompile.dqi.subtower import erase_bilinear, inverse_xor, subtower
+from qcompile.dqi.subtower import erase_bilinear, inverse_xor, subtower, temporary_reciprocal
 from qcompile.dqi.tower import _product_xor, linear, tower
 from qcompile.reference import field as polynomial
 
@@ -114,3 +114,37 @@ def test_native_subtower_inverse_exhaustive(project_root, monkeypatch, tmp_path,
         np.testing.assert_array_equal(sim.read_across_shots(target), ((output[None, :] >> bits) & 1))
         assert not sim.read_phase_flipped_across_shots().any()
         assert not len(scratch) or not sim.read_across_shots(scratch).any()
+
+
+@pytest.mark.official
+def test_temporary_reciprocal_all_words(project_root, monkeypatch, tmp_path):
+    if not sys.platform.startswith("linux") or not (project_root / "vendor/backend.json").is_file():
+        pytest.skip("pinned native Linux backend required")
+    monkeypatch.syspath_prepend(str(project_root / "vendor/official/kickmix"))
+    km = import_module("kickmix")
+    builder = km.CircuitBuilder()
+    source = builder.create_quantum_register(12, "source")
+    output = builder.create_quantum_register(12, "output")
+    target = builder.alloc_qubits(12)
+    with temporary_reciprocal(builder, source, target):
+        builder.cx(target, output)
+    path = tmp_path / "temporary.kmb"
+    builder.finish_circuit().to_file(path, format="kmb")
+    circuit = km.Circuit.from_file(str(path))
+    assert circuit.operation_statistics().num_toffoli_like == 75
+    source, output = (circuit.register_data[key] for key in ("source", "output"))
+    live = {q.id for word in (source, output) for q in word}
+    scratch = km.array([km.q(i) for i in range(circuit.num_qubits) if i not in live])
+    values = np.arange(4096)
+    expected = np.array([0] + [polynomial.inverse(i) for i in range(1, 4096)])
+    bits = np.arange(12)[:, None]
+    for seed in (36071, 36073):
+        sim = km.Simulator(batch_size=4096, seed=seed)
+        sim.use_same_registers_as(circuit)
+        original = ((values[None, :] >> bits) & 1).astype(bool)
+        sim.write_across_shots(source, original)
+        sim.do(circuit)
+        np.testing.assert_array_equal(sim.read_across_shots(source), original)
+        np.testing.assert_array_equal(sim.read_across_shots(output), (expected[None, :] >> bits) & 1)
+        assert not sim.read_across_shots(scratch).any()
+        assert not sim.read_phase_flipped_across_shots().any()

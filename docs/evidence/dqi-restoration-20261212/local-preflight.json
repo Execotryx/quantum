@@ -1,0 +1,46 @@
+{
+  "backend": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+  "bounds": {
+    "confirmation": {
+      "excluded_at_fixed_prices": true,
+      "zero_error_ceiling": 34666.670553804644
+    },
+    "development": {
+      "excluded_at_fixed_prices": true,
+      "zero_error_ceiling": 34666.67175874105
+    }
+  },
+  "kmb": "75ea4cd2251175b32033b9aeafe0917b9fad4058f9969eab7cb159ec039cb7f2",
+  "kmx": "d285037d1c0a08d99804d75abe3119536071fec0dac36c7dc7da1771dcf6408e",
+  "mandatory": 1263971,
+  "native": [
+    {
+      "errors": {
+        "mask": 0,
+        "phase": 0,
+        "raw_phase": 0,
+        "scratch": 0,
+        "syndrome": 0,
+        "syndrome_changes": 0,
+        "value": 0
+      },
+      "seed": 36071,
+      "shots": 256
+    },
+    {
+      "errors": {
+        "mask": 0,
+        "phase": 0,
+        "raw_phase": 0,
+        "scratch": 0,
+        "syndrome": 0,
+        "syndrome_changes": 0,
+        "value": 0
+      },
+      "seed": 36073,
+      "shots": 256
+    }
+  ],
+  "scope": "cost exclusion with prior companion prices and native smoke tests",
+  "width": 2721
+}

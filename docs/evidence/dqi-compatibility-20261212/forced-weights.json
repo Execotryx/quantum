@@ -1,0 +1,368 @@
+{
+ "decoder": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+ "shots_each": 256,
+ "seed_base": 94000,
+ "sim_seed": 36071,
+ "rows": [
+  {
+   "weight": 0,
+   "mass": 2.780228537975125e-26,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 123,
+   "value": 0,
+   "phase": 123
+  },
+  {
+   "weight": 1,
+   "mass": 3.2189514824430357e-24,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 140,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 2,
+   "mass": 1.8316802667839313e-22,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 133,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 3,
+   "mass": 6.826980337528092e-21,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 127,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 4,
+   "mass": 1.8741124698112702e-19,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 125,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 5,
+   "mass": 4.039784851319238e-18,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 122,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 6,
+   "mass": 7.118851154094687e-17,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 114,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 7,
+   "mass": 1.054227396331635e-15,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 121,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 8,
+   "mass": 1.3384993349543821e-14,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 128,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 9,
+   "mass": 1.47915501080913e-13,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 118,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 10,
+   "mass": 1.4394855462951297e-12,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 116,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 11,
+   "mass": 1.2451774702808448e-11,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 126,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 12,
+   "mass": 9.645618823782764e-11,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 122,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 13,
+   "mass": 6.73193911939026e-10,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 117,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 14,
+   "mass": 4.254162087538326e-09,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 133,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 15,
+   "mass": 2.444040255733925e-08,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 134,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 16,
+   "mass": 1.2806984820342887e-07,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 106,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 17,
+   "mass": 6.137128587596327e-07,
+   "syndrome": 256,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 123,
+   "value": 256,
+   "phase": 0
+  },
+  {
+   "weight": 18,
+   "mass": 2.6948947265704517e-06,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 19,
+   "mass": 1.0859706166376939e-05,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 20,
+   "mass": 4.019842156200869e-05,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 21,
+   "mass": 0.00013674285581971197,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 22,
+   "mass": 0.0004274273617783159,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 23,
+   "mass": 0.0012268397157756093,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 24,
+   "mass": 0.0032292589876330813,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 25,
+   "mass": 0.007778458076314293,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 26,
+   "mass": 0.01709348778542807,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 27,
+   "mass": 0.03412301687257705,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 28,
+   "mass": 0.06150981429662289,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 29,
+   "mass": 0.09928181765490621,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 30,
+   "mass": 0.14176218342866162,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 31,
+   "mass": 0.17582952814299865,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 32,
+   "mass": 0.1839425887216461,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 33,
+   "mass": 0.1539462712442605,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 34,
+   "mass": 0.09199211642402692,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  },
+  {
+   "weight": 35,
+   "mass": 0.027665924148120646,
+   "syndrome": 0,
+   "mask": 0,
+   "scratch": 0,
+   "raw_phase": 0,
+   "value": 0,
+   "phase": 0
+  }
+ ]
+}

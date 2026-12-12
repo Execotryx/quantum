@@ -1,0 +1,231 @@
+{
+ "original": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+ "cases": [
+  {
+   "case": "development",
+   "weight": 30,
+   "results": {
+    "scale": {
+     "value": 256,
+     "phase": 0,
+     "raw": 136
+    },
+    "shift": {
+     "value": 1,
+     "phase": 0,
+     "raw": 0
+    },
+    "random_values": {
+     "value": 256,
+     "phase": 0,
+     "raw": 129
+    },
+    "move_one": {
+     "value": 0,
+     "phase": 0,
+     "raw": 0,
+     "passing_positions": [
+      2377,
+      3056,
+      1103,
+      3818,
+      2718,
+      2381,
+      2058,
+      1364,
+      577,
+      863,
+      297,
+      1836,
+      2292,
+      737,
+      800,
+      392,
+      717,
+      1377,
+      3645,
+      3398,
+      471,
+      2228,
+      3153,
+      3670,
+      1050,
+      1330,
+      2984,
+      1847,
+      2778,
+      3133
+     ]
+    },
+    "change_one": {
+     "value": 256,
+     "phase": 0,
+     "raw": 121
+    }
+   }
+  },
+  {
+   "case": "confirmation",
+   "weight": 30,
+   "results": {
+    "scale": {
+     "value": 256,
+     "phase": 0,
+     "raw": 130
+    },
+    "shift": {
+     "value": 1,
+     "phase": 0,
+     "raw": 0
+    },
+    "random_values": {
+     "value": 0,
+     "phase": 0,
+     "raw": 0
+    },
+    "move_one": {
+     "value": 0,
+     "phase": 0,
+     "raw": 0,
+     "passing_positions": [
+      3740,
+      3333,
+      2985,
+      4050,
+      3899,
+      3894,
+      520,
+      2530,
+      1,
+      1125,
+      999,
+      3223,
+      3412,
+      2726,
+      1803,
+      2142,
+      3858,
+      3776,
+      367,
+      569,
+      2297,
+      975,
+      1798,
+      2765,
+      3590,
+      1634,
+      724,
+      1015,
+      2054,
+      744
+     ]
+    },
+    "change_one": {
+     "value": 0,
+     "phase": 0,
+     "raw": 0
+    }
+   }
+  },
+  {
+   "case": "bridge-67584",
+   "weight": 17,
+   "results": {
+    "scale": {
+     "value": 256,
+     "phase": 0,
+     "raw": 131
+    },
+    "shift": {
+     "value": 256,
+     "phase": 0,
+     "raw": 132
+    },
+    "random_values": {
+     "value": 256,
+     "phase": 0,
+     "raw": 136
+    },
+    "move_one": {
+     "value": 256,
+     "phase": 0,
+     "raw": 126,
+     "passing_positions": []
+    },
+    "change_one": {
+     "value": 256,
+     "phase": 0,
+     "raw": 139
+    }
+   }
+  },
+  {
+   "case": "bridge-74496",
+   "weight": 33,
+   "results": {
+    "scale": {
+     "value": 256,
+     "phase": 0,
+     "raw": 122
+    },
+    "shift": {
+     "value": 1,
+     "phase": 0,
+     "raw": 1
+    },
+    "random_values": {
+     "value": 0,
+     "phase": 0,
+     "raw": 0
+    },
+    "move_one": {
+     "value": 0,
+     "phase": 0,
+     "raw": 0,
+     "passing_positions": [
+      4050,
+      396,
+      1948,
+      3242,
+      1031,
+      4030,
+      1252,
+      156,
+      3644,
+      3274,
+      1878,
+      3859,
+      1151,
+      1219,
+      129,
+      754,
+      3183,
+      283,
+      2139,
+      3975,
+      318,
+      3517,
+      947,
+      2565,
+      3756,
+      1072,
+      3157,
+      657,
+      3515,
+      3255,
+      3870,
+      433,
+      3249
+     ]
+    },
+    "change_one": {
+     "value": 0,
+     "phase": 0,
+     "raw": 0
+    }
+   }
+  }
+ ],
+ "sim_seed": 36071,
+ "rng": 210712
+}

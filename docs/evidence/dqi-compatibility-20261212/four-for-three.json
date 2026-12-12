@@ -1,0 +1,57 @@
+{
+  "constraints_sha256": "61e4df33cb9b7e40bc6666c5852b2f359745dc49b91ea9984acdbc5759fe2375",
+  "scope": "Four removed forms in one mode, three nonempty XOR combinations of those four with repetition, opposite modes free",
+  "deletions_per_mode": 111930,
+  "replacements_per_deletion": 680,
+  "positive_control": "All six unedited mode lists satisfy the inverse test",
+  "rows": [
+    {
+      "template_sites": 2187,
+      "mode": 0,
+      "weight12_survivors": 55755,
+      "distance_survivors": 31662,
+      "distinct_deletions": 16326,
+      "inverse_survivors": 0
+    },
+    {
+      "template_sites": 2187,
+      "mode": 1,
+      "weight12_survivors": 55755,
+      "distance_survivors": 31662,
+      "distinct_deletions": 16326,
+      "inverse_survivors": 0
+    },
+    {
+      "template_sites": 2187,
+      "mode": 2,
+      "weight12_survivors": 87303,
+      "distance_survivors": 48135,
+      "distinct_deletions": 21612,
+      "inverse_survivors": 0
+    },
+    {
+      "template_sites": 1308,
+      "mode": 0,
+      "weight12_survivors": 55755,
+      "distance_survivors": 31662,
+      "distinct_deletions": 16326,
+      "inverse_survivors": 0
+    },
+    {
+      "template_sites": 1308,
+      "mode": 1,
+      "weight12_survivors": 55755,
+      "distance_survivors": 31662,
+      "distinct_deletions": 16326,
+      "inverse_survivors": 0
+    },
+    {
+      "template_sites": 1308,
+      "mode": 2,
+      "weight12_survivors": 87303,
+      "distance_survivors": 48135,
+      "distinct_deletions": 21612,
+      "inverse_survivors": 0
+    }
+  ]
+}

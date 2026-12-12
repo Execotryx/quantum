@@ -1,0 +1,26 @@
+{
+  "assembly": "1d5e4bfbedd0f33859331765b1cb293ef374da206184e4d2c4cc6d7fc8e3da8e",
+  "operations": {
+    "CCX": 146790,
+    "CX": 12457768,
+    "X": 1868,
+    "SWAP": 374
+  },
+  "groups": [
+    [
+      "0x13f3",
+      false,
+      2187
+    ],
+    [
+      "0x1897",
+      false,
+      741
+    ],
+    [
+      "0x1897",
+      true,
+      567
+    ]
+  ]
+}

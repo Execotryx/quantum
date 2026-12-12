@@ -1,0 +1,37 @@
+{
+ "original": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+ "sim_seed": 36073,
+ "shots_each": 1024,
+ "rows": [
+  {
+   "w": 30,
+   "fixed": 1330,
+   "seed": 94130,
+   "value": [],
+   "phase": []
+  },
+  {
+   "w": 30,
+   "fixed": 4050,
+   "seed": 96850,
+   "value": [
+    726
+   ],
+   "phase": []
+  },
+  {
+   "w": 33,
+   "fixed": 4050,
+   "seed": 96853,
+   "value": [],
+   "phase": []
+  },
+  {
+   "w": 30,
+   "fixed": null,
+   "seed": 92800,
+   "value": [],
+   "phase": []
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "backend": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+  "bits": 49153,
+  "bytes": 596431689,
+  "candidate": "75ea4cd2251175b32033b9aeafe0917b9fad4058f9969eab7cb159ec039cb7f2",
+  "instructions": 62147092,
+  "operations": {
+    "BIT_STORE0": 162180,
+    "CCX": 1165271,
+    "CCZ": 49140,
+    "CSWAP": 49560,
+    "CX": 52962324,
+    "CZ": 2239047,
+    "HMR": 1320031,
+    "INFO_TAG": 1164372,
+    "POP_CONDITION": 163860,
+    "PUSH_CONDITION": 163860,
+    "R": 1157851,
+    "SWAP": 1342392,
+    "X": 206644,
+    "Z": 560
+  },
+  "scope": "independent fixed-history BM restoration reference",
+  "static": 1263971,
+  "width": 2721
+}
