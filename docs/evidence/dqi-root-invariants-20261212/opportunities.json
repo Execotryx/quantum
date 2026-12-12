@@ -1,0 +1,142 @@
+{
+  "assembly": "1d5e4bfbedd0f33859331765b1cb293ef374da206184e4d2c4cc6d7fc8e3da8e",
+  "concatenated": {
+    "ccx": 312254,
+    "ccx_savings_ceiling": 335,
+    "first_opportunity": {
+      "byte_offset": 949268647,
+      "target": 73
+    },
+    "lines": 69836333,
+    "peak_dimension": 60,
+    "transparent_phase_and_classical": 29732388,
+    "unguarded_measurements": 39167
+  },
+  "independent_stages": [
+    {
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 54145
+    },
+    {
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 19845490,
+      "transparent_phase_and_classical": 19845490
+    },
+    {
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 138583,
+      "transparent_phase_and_classical": 138583
+    },
+    {
+      "ccx": 90670,
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 12419616,
+      "peak_dimension": 60,
+      "transparent_phase_and_classical": 335335,
+      "unguarded_measurements": 12016
+    },
+    {
+      "ccx": 196,
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 52915,
+      "peak_dimension": 12,
+      "transparent_phase_and_classical": 724,
+      "unguarded_measurements": 12
+    },
+    {
+      "ccx": 2893,
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 831418,
+      "peak_dimension": 24,
+      "transparent_phase_and_classical": 8222,
+      "unguarded_measurements": 271
+    },
+    {
+      "ccx": 250,
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 69814,
+      "peak_dimension": 12,
+      "transparent_phase_and_classical": 4600,
+      "unguarded_measurements": 60
+    },
+    {
+      "ccx": 73010,
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 9093322,
+      "peak_dimension": 48,
+      "transparent_phase_and_classical": 2367013,
+      "unguarded_measurements": 3495
+    },
+    {
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 73,
+      "transparent_phase_and_classical": 73
+    },
+    {
+      "ccx": 23643,
+      "ccx_savings_ceiling": 31,
+      "first_opportunity": {
+        "byte_offset": 67054252,
+        "target": 73
+      },
+      "lines": 4431050,
+      "peak_dimension": 48,
+      "transparent_phase_and_classical": 1031662,
+      "unguarded_measurements": 3300
+    },
+    {
+      "ccx": 208,
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 19925
+    },
+    {
+      "ccx": 13766,
+      "ccx_savings_ceiling": 10,
+      "first_opportunity": {
+        "byte_offset": 85416,
+        "target": 328
+      },
+      "lines": 3053935,
+      "peak_dimension": 47,
+      "transparent_phase_and_classical": 1218056,
+      "unguarded_measurements": 1541
+    },
+    {
+      "ccx": 196,
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 21410,
+      "peak_dimension": 12,
+      "transparent_phase_and_classical": 840,
+      "unguarded_measurements": 12
+    },
+    {
+      "ccx": 107422,
+      "ccx_savings_ceiling": 294,
+      "first_opportunity": {
+        "byte_offset": 246982405,
+        "target": 618
+      },
+      "lines": 19804589,
+      "peak_dimension": 60,
+      "transparent_phase_and_classical": 4781742,
+      "unguarded_measurements": 18460
+    },
+    {
+      "ccx_savings_ceiling": 0,
+      "first_opportunity": null,
+      "lines": 48,
+      "transparent_phase_and_classical": 48
+    }
+  ]
+}
