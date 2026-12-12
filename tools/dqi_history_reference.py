@@ -66,7 +66,7 @@ def build(backend: Path, output: Path, repay: bool = False) -> None:
         {
             "scope": "independent fixed-history BM restoration reference",
             "backend": digest,
-            "measured_reciprocal": repay,
+            **({"measured_reciprocal": True} if repay else {}),
             "candidate": sha256(path),
             "width": circuit.num_qubits,
             "bits": circuit.num_bits,
