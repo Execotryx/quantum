@@ -1,0 +1,358 @@
+{
+  "build": "95e4c6cf412578add5bda05c7d40efef85497feb120d2fc9d9eca3bc411f3741",
+  "rows": [
+    {
+      "errors": 0,
+      "gate_ceiling": 317577.5898581035,
+      "net_required_from_q900": -1446,
+      "role": "development",
+      "width": 899
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 316872.25395173964,
+      "net_required_from_q900": -740,
+      "role": "development",
+      "width": 900
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 316169.2652520865,
+      "net_required_from_q900": -37,
+      "role": "development",
+      "width": 901
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 315468.6133560173,
+      "net_required_from_q900": 663,
+      "role": "development",
+      "width": 902
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 314074.278649597,
+      "net_required_from_q900": 2058,
+      "role": "development",
+      "width": 904
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 34666.67175874105,
+      "net_required_from_q900": 281465,
+      "role": "development",
+      "trial_excess": 1229305,
+      "trial_projection": 10.132834676263265,
+      "width": 2721
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 316125.7371188812,
+      "net_required_from_q900": 6,
+      "role": "development",
+      "width": 899
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 315423.625759527,
+      "net_required_from_q900": 708,
+      "role": "development",
+      "width": 900
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 314723.8508762824,
+      "net_required_from_q900": 1408,
+      "role": "development",
+      "width": 901
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 314026.4021135797,
+      "net_required_from_q900": 2106,
+      "role": "development",
+      "width": 902
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 312638.4418136905,
+      "net_required_from_q900": 3494,
+      "role": "development",
+      "width": 904
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 34508.18796152117,
+      "net_required_from_q900": 281624,
+      "role": "development",
+      "trial_excess": 1229463,
+      "trial_projection": 10.117369836821085,
+      "width": 2721
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 314900.43876420433,
+      "net_required_from_q900": 1232,
+      "role": "development",
+      "width": 899
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 314201.04877736873,
+      "net_required_from_q900": 1931,
+      "role": "development",
+      "width": 900
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 313503.98621049826,
+      "net_required_from_q900": 2628,
+      "role": "development",
+      "width": 901
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 312809.24074816337,
+      "net_required_from_q900": 3323,
+      "role": "development",
+      "width": 902
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 311426.6601604333,
+      "net_required_from_q900": 4705,
+      "role": "development",
+      "width": 904
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 34374.43477104232,
+      "net_required_from_q900": 281758,
+      "role": "development",
+      "trial_excess": 1229597,
+      "trial_projection": 10.104281323474066,
+      "width": 2721
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 313804.368410452,
+      "net_required_from_q900": 2328,
+      "role": "development",
+      "width": 899
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 313107.41278234037,
+      "net_required_from_q900": 3025,
+      "role": "development",
+      "width": 900
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 312412.77647316974,
+      "net_required_from_q900": 3719,
+      "role": "development",
+      "width": 901
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 311720.44920341554,
+      "net_required_from_q900": 4412,
+      "role": "development",
+      "width": 902
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 310342.6809481162,
+      "net_required_from_q900": 5789,
+      "role": "development",
+      "width": 904
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 34254.7880692867,
+      "net_required_from_q900": 281877,
+      "role": "development",
+      "trial_excess": 1229717,
+      "trial_projection": 10.092544409949944,
+      "width": 2721
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 317577.5788198128,
+      "net_required_from_q900": -1448,
+      "role": "confirmation",
+      "width": 899
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 316872.24293796485,
+      "net_required_from_q900": -742,
+      "role": "confirmation",
+      "width": 900
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 316169.2542627461,
+      "net_required_from_q900": -39,
+      "role": "confirmation",
+      "width": 901
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 315468.60239102994,
+      "net_required_from_q900": 661,
+      "role": "confirmation",
+      "width": 902
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 314074.2677330737,
+      "net_required_from_q900": 2056,
+      "role": "confirmation",
+      "width": 904
+    },
+    {
+      "errors": 0,
+      "gate_ceiling": 34666.670553804644,
+      "net_required_from_q900": 281463,
+      "role": "confirmation",
+      "trial_excess": 1229305,
+      "trial_projection": 10.132834558864998,
+      "width": 2721
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 316125.7261310537,
+      "net_required_from_q900": 4,
+      "role": "confirmation",
+      "width": 899
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 315423.6147961034,
+      "net_required_from_q900": 706,
+      "role": "confirmation",
+      "width": 900
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 314723.8399371813,
+      "net_required_from_q900": 1406,
+      "role": "confirmation",
+      "width": 901
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 314026.39119872043,
+      "net_required_from_q900": 2104,
+      "role": "confirmation",
+      "width": 902
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 312638.4309470736,
+      "net_required_from_q900": 3492,
+      "role": "confirmation",
+      "width": 904
+    },
+    {
+      "errors": 1,
+      "gate_ceiling": 34508.18676209331,
+      "net_required_from_q900": 281622,
+      "role": "confirmation",
+      "trial_excess": 1229463,
+      "trial_projection": 10.117369719601996,
+      "width": 2721
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 314900.42781896546,
+      "net_required_from_q900": 1230,
+      "role": "confirmation",
+      "width": 899
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 314201.0378564391,
+      "net_required_from_q900": 1929,
+      "role": "confirmation",
+      "width": 900
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 313503.975313797,
+      "net_required_from_q900": 2626,
+      "role": "confirmation",
+      "width": 901
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 312809.2298756099,
+      "net_required_from_q900": 3321,
+      "role": "confirmation",
+      "width": 902
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 311426.6493359353,
+      "net_required_from_q900": 4703,
+      "role": "confirmation",
+      "width": 904
+    },
+    {
+      "errors": 2,
+      "gate_ceiling": 34374.433576263415,
+      "net_required_from_q900": 281756,
+      "role": "confirmation",
+      "trial_excess": 1229597,
+      "trial_projection": 10.104281206406615,
+      "width": 2721
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 313804.3575033101,
+      "net_required_from_q900": 2326,
+      "role": "confirmation",
+      "width": 899
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 313107.4018994231,
+      "net_required_from_q900": 3023,
+      "role": "confirmation",
+      "width": 900
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 312412.76561439654,
+      "net_required_from_q900": 3717,
+      "role": "confirmation",
+      "width": 901
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 311720.43836870603,
+      "net_required_from_q900": 4410,
+      "role": "confirmation",
+      "width": 902
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 310342.6701612948,
+      "net_required_from_q900": 5787,
+      "role": "confirmation",
+      "width": 904
+    },
+    {
+      "errors": 3,
+      "gate_ceiling": 34254.786878666455,
+      "net_required_from_q900": 281875,
+      "role": "confirmation",
+      "trial_excess": 1229717,
+      "trial_projection": 10.092544293018479,
+      "width": 2721
+    }
+  ],
+  "scope": "conditional projections, fixed companions"
+}

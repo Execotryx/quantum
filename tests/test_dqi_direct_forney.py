@@ -26,7 +26,8 @@ def test_native_direct_forney_all_weights(project_root, monkeypatch, tmp_path, m
     circuit = km.Circuit.from_file(str(output / "direct-forney.kmb"))
     t = n // 2
     if not inplace:
-        assert circuit.operation_statistics().num_toffoli_like == 108 * t * (t + 1) // 2 + 227 * m
+        # Per root, two 75-gate subtower inverses, 11 flag ANDs and 12 controlled phases.
+        assert circuit.operation_statistics().num_toffoli_like == 108 * t * (t + 1) // 2 + (2 * 75 + 11 + 12) * m
     shots = t + 1
     rng = random.Random(5920 + n)
     field = GF4096()

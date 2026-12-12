@@ -9,10 +9,12 @@ from typing import Any
 from .field import GF4096
 from .inplace_evaluator import inplace_evaluator
 from .scan import evaluator_xor, phase_at_position
-from .subtower import inverse_xor
+from .subtower import inverse_xor, temporary_reciprocal
 
 
-def direct_scan(builder: Any, field: Any, locator: list[Any], omega: list[Any], masks: list[Any]) -> None:
+def direct_scan(
+    builder: Any, field: Any, locator: list[Any], omega: list[Any], masks: list[Any], *, repay: bool = False
+) -> None:
     """Apply all runtime-mask phases, restoring locator and evaluator words.
 
     The locator is nonzero and square-free for nonzero errors. The weight-zero
@@ -43,9 +45,13 @@ def direct_scan(builder: Any, field: Any, locator: list[Any], omega: list[Any], 
         # Multiplying odd terms by 1/X yields sigma'(X).
         if position:
             builder.gf2_imul(powers[position], target=derivative, field=field)
-        inverse_xor(builder, derivative, reciprocal)
-        phase_at_position(builder, evaluated_sigma, evaluated_omega, reciprocal, mask)
-        inverse_xor(builder, derivative, reciprocal)
+        if repay:
+            with temporary_reciprocal(builder, derivative, reciprocal):
+                phase_at_position(builder, evaluated_sigma, evaluated_omega, reciprocal, mask)
+        else:
+            inverse_xor(builder, derivative, reciprocal)
+            phase_at_position(builder, evaluated_sigma, evaluated_omega, reciprocal, mask)
+            inverse_xor(builder, derivative, reciprocal)
         if position:
             builder.gf2_idiv(powers[position], target=derivative, field=field)
         evaluate()
@@ -75,7 +81,13 @@ def evaluator_and_scan(
 
 
 def inplace_evaluator_and_scan(
-    builder: Any, field: Any, locator: list[Any], syndromes: list[Any], masks: list[Any]
+    builder: Any,
+    field: Any,
+    locator: list[Any],
+    syndromes: list[Any],
+    masks: list[Any],
+    *,
+    repay: bool = False,
 ) -> None:
     """Use the first syndrome words as scan workspace, then restore them."""
     count = len(locator) - 1
@@ -83,5 +95,5 @@ def inplace_evaluator_and_scan(
         raise ValueError("invalid in-place direct scan shape")
     omega = syndromes[:count]
     inplace_evaluator(builder, locator, omega)
-    direct_scan(builder, field, locator, omega, masks)
+    direct_scan(builder, field, locator, omega, masks, repay=repay)
     inplace_evaluator(builder, locator, omega, adjoint=True)
