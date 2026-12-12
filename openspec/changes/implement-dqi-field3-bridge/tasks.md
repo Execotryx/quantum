@@ -10,5 +10,5 @@
 
 - [x] 2.1 Run Pyright, Ruff, focused tests and strict OpenSpec validation.
 - [x] 2.2 Rebuild twice and compare bytes. Run both outcome-aligned development panels.
-- [ ] 2.3 Register and run full-strength DQI verification. Evaluate the complete-width and pricing gates.
-- [ ] 2.4 Record the measured comparison and verification scope, update project guidance and push the branch.
+- [x] 2.3 Register and run full-strength DQI verification. Evaluate the complete-width and pricing gates.
+- [x] 2.4 Record the measured comparison and verification scope, update project guidance and push the branch.
