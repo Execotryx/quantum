@@ -21,6 +21,14 @@ above the 34,667-gate boundary. The earlier Q900 decoder still has the
 best paired comparison here at 33.57490 and 33.57497. Neither arithmetic
 search qualified a Q900 replacement. The 33.6 target remains open.
 
+## Q36 carry comparison
+
+**2026-12-12 23:37:34 +05:00** The [four-wire carry experiment](docs/q36-carry-12-12-2026-23-37-34.md)
+on Márcio Santos’s retuning of Ertuğrul Özer’s circuit passed both native
+panels and the full fixed-outcome replay. Reconstructing the borrowed sign
+cost 67 gates against 9.75 saved. The projected scores fell to 33.19982 and
+33.19989. The retained portfolio and certification status are unchanged.
+
 ## Licensing and third-party sources
 
 **[2026-11-26 02:55:28 +05:00](https://github.com/Execotryx/quantum/commit/b2b4cffdffc460e6e4b4b4aa1b6bc4441b799056)**
