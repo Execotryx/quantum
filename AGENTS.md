@@ -1,5 +1,10 @@
 # Project instructions
 
+- In ANGLE selector-late v4, promote the selector only from a replayed
+  constant-one discrepancy. Verify all four map constraints jointly and
+  bind the same dense parity bank to both frames of a slot. Require the
+  verified eight-plus-eight late trajectory gate before building a pilot.
+
 - In ANGLE v3, independently reopen all five fixed q22 prefixes before
   measuring the operative pilot ceiling. Debit each prefix once and
   use the same proved tape at the later member cut.
