@@ -577,3 +577,8 @@ For normalized field products, verify coverage of the cross-bracket
 matrices before fixing either endpoint plane. Apply ordering only to
 unfixed pairs. Replay a third-product conflict across every allowed
 matrix and distinguish the control's native results from the candidate.
+
+For the three-product screen, condition all determinants on the same
+anchor assignment. Passing third products separately leaves their mutual
+compatibility open. Reopen every anchor branch during synthesis and count
+the actual sizes of binary basis orbits when auditing exclusions.

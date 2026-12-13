@@ -38,6 +38,13 @@ conflict at product 1. The recovered 42-product control reproduced both
 native hashes. No 41-product circuit advanced to native testing.
 Of the 51 classes from the previous screen, 48 remain unresolved.
 
+The [three-product screen](docs/dqi-triples41-13-12-2026-19-04-17.md)
+excluded 26 of those 48 classes, including the earlier five-minute
+timeout. Joint synthesis excluded all five highest-ranked survivors
+when a fourth product was required. That leaves 17 classes open.
+Only the 42-product control reached both native layouts. The archive
+and measured scores are unchanged.
+
 ## v259 portfolio screen for 33.6
 
 **13 December 2026.** Neither combination cleared the required one-error
