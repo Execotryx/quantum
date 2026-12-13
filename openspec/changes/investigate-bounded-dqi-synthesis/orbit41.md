@@ -1,0 +1,8 @@
+# Full-field 41-product follow-up
+
+Created 13-12-2026-18-24-31, Asia/Qyzylorda. This separate experiment preserves the original patch protocol and its one-second results.
+
+1. Pin the earlier orbit and seven-point records, backend, scripts, seed 36071 and environment before solving. Run serially with a **300 second** solver limit per list, excluding construction and independent replay. Target the canonical 39-member subgroup plus 2048 and 1430 first. If excluded or capped, also check the previously recorded 2 and 373 fallback. Use no new verifier draws.
+2. Reduce all diagonal and joint field equations to a particular solution and an explicit nullspace. Reproduce rank 469 and 23 free bits on the primary. Enforce determinants and all cross-product orthogonality conditions on shared tight slices. Where seven or more independent shared constraints are available, test the span of pairwise field products in the common nullspace. Retain an independently checkable conflict if that test fails.
+3. Match every alternating coefficient with mixed endpoints. Repay the Boolean diagonal separately. Require the known 42-product formula to satisfy the endpoint encoding and reproduce the serialized controls in both native layouts before attempting 41. Test originals too. Admit a recovered witness only after exact polynomial checks and both dirty-accumulator layouts, including phase and restoration.
+4. Record the solver status separately from any algebraic exclusion, replay the affine space and compare both companion prices. Treat timeouts as unresolved. Publish the receipts and comparison without changing the decoder or archive.

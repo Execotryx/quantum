@@ -23,6 +23,14 @@ used the prior contradictions as solver constraints. The same 112 cases
 produced 108 new lists and no repeats. All 108 failed exact inverse
 pairing. Runtime increased from 48.52 to 97.92 seconds.
 
+The [four-dimensional audit](docs/dqi-four-dimensional-obstruction-13-12-2026-18-03-46.md)
+led to two full-field 41-product candidates. The [endpoint study](docs/dqi-orbit41-endpoints-13-12-2026-18-24-31.md)
+rules out the first by a determinant identity. The second timed out
+after five minutes. The original and seven-point controls passed both
+native layouts at 42 CCXs and 36 qubits. Neither search produced a
+41-product circuit. The projected one-error score for such a circuit
+at full coverage is 33.70447, below 33.8.
+
 ## v259 portfolio screen for 33.6
 
 **13 December 2026.** Neither combination cleared the required one-error

@@ -562,3 +562,13 @@ budget and dictionary. Recompute the tight selectors and check the
 image restrictions and odd dependency before installing a cut. Keep the
 original 24-term control feasible. Retain usable solver incumbents and
 record their limit status separately from algebraic rejection.
+
+For the four-block audit, separate the 18 small masks from the larger
+families. Apply the field trace equations in canonical coordinates.
+Count only nonzero pivots. A consistent joint system constrains the
+determinants of the input pairs and still requires actual endpoint synthesis.
+
+For orbit endpoint synthesis, project both determinants from the same
+affine solution. Derive cross-bracket restrictions only from shared tight
+selectors. Preserve algebraic exclusions separately from solver timeouts.
+Test exact formulas on both dirty-accumulator layouts before pricing.
