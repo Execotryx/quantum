@@ -45,6 +45,13 @@ when a fourth product was required. That leaves 17 classes open.
 Only the 42-product control reached both native layouts. The archive
 and measured scores are unchanged.
 
+The [final 17 searches](docs/dqi-joint17-13-12-2026-19-20-41.md)
+excluded 16 classes directly. An independent enumeration excluded all
+17, including the one that timed out. That closes the 39-member orbit
+with two extra directions for a single layer of mixed binary products.
+Other output families and deeper circuits remain open. No 41-product
+formula reached native testing.
+
 ## v259 portfolio screen for 33.6
 
 **13 December 2026.** Neither combination cleared the required one-error

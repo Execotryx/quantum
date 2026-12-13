@@ -1,0 +1,101 @@
+[
+  {
+    "errors": 0,
+    "projected": {
+      "confirmation": 33.631137153365906,
+      "development": 33.63113985843443
+    },
+    "q36_net": 0,
+    "removed": 0,
+    "width": 900,
+    "worse": 33.631137153365906
+  },
+  {
+    "errors": 1,
+    "projected": {
+      "confirmation": 33.57980895617809,
+      "development": 33.57981165711813
+    },
+    "q36_net": 0,
+    "removed": 0,
+    "width": 900,
+    "worse": 33.57980895617809
+  },
+  {
+    "errors": 2,
+    "projected": {
+      "confirmation": 33.53636784600795,
+      "development": 33.53637054345386
+    },
+    "q36_net": 0,
+    "removed": 0,
+    "width": 900,
+    "worse": 33.53636784600795
+  },
+  {
+    "errors": 0,
+    "projected": {
+      "confirmation": 33.755993721632635,
+      "development": 33.75599643674382
+    },
+    "q36_net": 0,
+    "removed": 3495,
+    "width": 900,
+    "worse": 33.755993721632635
+  },
+  {
+    "errors": 1,
+    "projected": {
+      "confirmation": 33.70447496702992,
+      "development": 33.704477677997275
+    },
+    "q36_net": 0,
+    "removed": 3495,
+    "width": 900,
+    "worse": 33.70447496702992
+  },
+  {
+    "errors": 2,
+    "projected": {
+      "confirmation": 33.660872580483286,
+      "development": 33.660875287943554
+    },
+    "q36_net": 0,
+    "removed": 3495,
+    "width": 900,
+    "worse": 33.660872580483286
+  },
+  {
+    "errors": 0,
+    "projected": {
+      "confirmation": 33.857655773474036,
+      "development": 33.857658521441394
+    },
+    "q36_net": 15,
+    "removed": 3495,
+    "width": 900,
+    "worse": 33.857655773474036
+  },
+  {
+    "errors": 1,
+    "projected": {
+      "confirmation": 33.80598186117268,
+      "development": 33.80598460494607
+    },
+    "q36_net": 15,
+    "removed": 3495,
+    "width": 900,
+    "worse": 33.80598186117268
+  },
+  {
+    "errors": 2,
+    "projected": {
+      "confirmation": 33.76224815844801,
+      "development": 33.762250898671866
+    },
+    "q36_net": 15,
+    "removed": 3495,
+    "width": 900,
+    "worse": 33.76224815844801
+  }
+]

@@ -582,3 +582,8 @@ For the three-product screen, condition all determinants on the same
 anchor assignment. Passing third products separately leaves their mutual
 compatibility open. Reopen every anchor branch during synthesis and count
 the actual sizes of binary basis orbits when auditing exclusions.
+
+For the 17-class continuation, retain each bounded search status even
+when the independent tight-selector replay resolves a timeout. The
+replay permits independent determinants and omits the two added planes.
+Only exhaustive failure of that relaxation establishes an exclusion.
