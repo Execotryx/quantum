@@ -99,7 +99,8 @@ def map_pair(word, table):
     return table[word & 4095] | table[word >> 12] << 12
 
 
-def solve(f, labels, active, words, cuts, fixed=None):
+def solve(f, labels, active, words, cuts, fixed=None, *, domains=None):
+    """Fixed entries are binary-mask terms. Optional endpoint domains use packed trace coordinates."""
     z = import_module("z3")
     s = z.SolverFor("QF_BV")
     s.set(timeout=1000 * SECONDS, random_seed=SEED)
@@ -128,11 +129,14 @@ def solve(f, labels, active, words, cuts, fixed=None):
         a, b = halves(u)
         c, d = halves(v)
         s.add(multiply(a, d) ^ multiply(b, c) == g)
-        if fixed is not None:
+        if fixed is not None and fixed[i] is not None:
             x, y, _ = fixed[i]
             s.add(u == map_pair(x, f.reverse), v == map_pair(y, f.reverse))
         else:
             s.add(u != 0, z.ULT(u, v), z.ULT(v, u ^ v))
+        if domains and i in domains:
+            for endpoint in (u, v):
+                s.add(z.Or(*[endpoint == value for value in domains[i]]))
     for cut in cuts:
         i, j = cut["indices"]
         s.add(z.Or(*[z.And(determinants[i] == a, determinants[j] == b) for a, b in cut["valid"]]))

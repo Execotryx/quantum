@@ -1,0 +1,41 @@
+{
+  "backend": "4767a68584b091b64d88e96e665930a5bf413fe23625322b86c48d1a40087a49",
+  "control": "486cfbba25d022e5fe582c531e0e1b6877a0921ed1cf51963481ce44eed770a7",
+  "design": "586cd2091071c7a6c9043774a58793a84746a8d16c2fcbb9da7c6b18a67d2d7b",
+  "queue": [
+    [
+      99,
+      299
+    ],
+    [
+      99,
+      328
+    ],
+    [
+      299,
+      328
+    ]
+  ],
+  "registry": "74561edcba21538bc6968fa5b982123e861b83ae59cce2c6e3dc84fc5d2ba13a",
+  "seconds_per_solve": 300,
+  "seed": 36071,
+  "survey": "3ea5c272f304c05d506b217e211e3c74fe8ec170c075228dd95b13b91d8ad9aa",
+  "tools": {
+    "dqi_bounded_synthesis.py": "99146b00aa489cb9f02bd4d4bc99cc92b7b6b34080fe3f0998f9afbcb3109447",
+    "dqi_history_depth.py": "363ecda9118c633b6086a0492db8aa61281d24a785d5cb4fb2285cc36f26a2d9",
+    "dqi_mixed_patch_bound.py": "eb7bc5fcb71f8143b21a1f220867267a4e2988823f62ad2a81e52a3a758f585c",
+    "dqi_normalized41.py": "58a7020953814ca1357d6f6d4d679c52e148f236a95f47ceffefa55eef51556d",
+    "dqi_obstruction_audit.py": "0c55fd567dcf25e272ff6d05236c7fe49e57e2046bdd7b3e74a5a7b20147cab2",
+    "dqi_orbit41.py": "81f9693f15f3517feaa442dfcda28e4ed8af4769acf4994b16ead6b5bdeb86f0",
+    "dqi_patch_product.py": "4d42b26c5faa778eadd67e7e88730134767bb5f7cb18bbb90490d53b93f8de0d",
+    "dqi_patch_solver.py": "3682203f6b23ee9d0e9ce7f99d1b2640ef717570a35fc7d70b3db2149d24a981",
+    "dqi_product_frame.py": "a7c4e77084cf7f89e32cc3758c10a84fedb2f54aeb9913505b28a9803ec1c920"
+  },
+  "versions": [
+    "3.13.15",
+    "2.3.5",
+    "1.17.0",
+    "4.15.4"
+  ],
+  "worker_count": 1
+}

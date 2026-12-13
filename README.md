@@ -31,6 +31,13 @@ native layouts at 42 CCXs and 36 qubits. Neither search produced a
 41-product circuit. The projected one-error score for such a circuit
 at full coverage is 33.70447, below 33.8.
 
+The [normalized searches](docs/dqi-normalized41-13-12-2026-18-47-41.md)
+excluded all three rank-466 lists in 20.60–22.15 seconds of solver
+time each. All 36 allowed cross-bracket matrices give the same
+conflict at product 1. The recovered 42-product control reproduced both
+native hashes. No 41-product circuit advanced to native testing.
+Of the 51 classes from the previous screen, 48 remain unresolved.
+
 ## v259 portfolio screen for 33.6
 
 **13 December 2026.** Neither combination cleared the required one-error

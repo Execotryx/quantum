@@ -572,3 +572,8 @@ For orbit endpoint synthesis, project both determinants from the same
 affine solution. Derive cross-bracket restrictions only from shared tight
 selectors. Preserve algebraic exclusions separately from solver timeouts.
 Test exact formulas on both dirty-accumulator layouts before pricing.
+
+For normalized field products, verify coverage of the cross-bracket
+matrices before fixing either endpoint plane. Apply ordering only to
+unfixed pairs. Replay a third-product conflict across every allowed
+matrix and distinguish the control's native results from the candidate.

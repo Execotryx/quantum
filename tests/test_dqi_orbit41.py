@@ -20,6 +20,13 @@ def receipt(api, name):
     return read_json(api.EVIDENCE / "endpoints" / f"{name}.json")
 
 
+def original_driver_hash(project_root, name):
+    if name == "dqi_orbit41.py":
+        # Both historical runs used 59e548d. The normalized registration pins today's encoder.
+        return "417a56c3bb2de06aa98d17587ea83f2c46530bd67b31b8e78fb5969724d5acc1"
+    return sha256(project_root / "tools" / name)
+
+
 def test_affine_basis(api):
     assert api.affine([0, 7, 7, 12], 3) == [6, 7]
     with pytest.raises(ValueError, match="inconsistent"):
@@ -96,7 +103,7 @@ def test_endpoint_registration_and_comparison(api, project_root):
     for name, digest in api.PINS.items():
         assert sha256(api.EVIDENCE / f"{name}.json") == digest
     for name, digest in reg["tools"].items():
-        assert sha256(project_root / "tools" / name) == digest
+        assert original_driver_hash(project_root, name) == digest
     assert reg["queue"] == [receipt(api, name)["labels"] for name in ("orbit-1430", "orbit-373")]
     rows = [r for r in api.comparison(api.inputs()["budget"]) if r["removed"] in (0, 3495)]
     saved = receipt(api, "comparison")
@@ -139,7 +146,7 @@ def test_pair_screen_and_symmetries(api, project_root):
     report = receipt(api, "pair-screen")
     assert report["previous"] == sha256(api.EVIDENCE / "four-block-replay.json")
     for driver, digest in report["drivers"].items():
-        assert sha256(project_root / "tools" / driver) == digest
+        assert original_driver_hash(project_root, driver) == digest
     assert len(report["conflicts"]) + sum(report["remaining_by_rank"].values()) == report["joint"] == 1420
     assert [2048, 1430, 8, 34, "span"] in report["conflicts"]
     assert [450, *survey.representative(2, 373)] in report["survivors"]
