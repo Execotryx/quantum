@@ -9,12 +9,22 @@
 A Python toolchain for reproducible quantum-circuit compilation experiments,
 independent mathematical checks, and local verification against pinned evaluators.
 
+## Bounded DQI synthesis for 33.8
+
+**13 December 2026.** Both 42-product control formulas passed in both
+native layouts. The [bounded study](docs/dqi-bounded-synthesis-13-12-2026-15-38-41.md)
+found no 40- or 41-product replacement across 112 cases.
+The [case records](docs/evidence/score338-20261213/bounded.json) separate
+the mathematical rejections from the restricted searches. The decoder
+and archive are unchanged.
+
 ## v259 portfolio screen for 33.6
 
 **13 December 2026.** Neither combination cleared the required one-error
 screen. The [selection record](docs/evidence/v259-336-20261213/selection.json)
-stopped the run before archive freeze or cloud verification. The previous
-paired scores remain the latest full results.
+stopped the original run before archive freeze or cloud verification.
+A [separate follow-up](docs/v259-paired-submission-13-12-2026-03-28-30.md)
+verified the fallback archive at 33.58101574 and 33.63235573.
 
 | Components with the original Q36 | Development | Confirmation | Evidence |
 |---|---:|---:|---|

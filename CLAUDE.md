@@ -550,3 +550,9 @@ matches enter scheduling. Never count partial fits as gate savings.
 For mixed DQI multiplication bounds, keep each complete triplet intact
 when selecting the original terms. Count possible repeated output masks
 in the projection test. These bounds cover a single nonlinear layer only.
+
+For bounded DQI synthesis, pin the two output dictionaries separately
+at 22 and 23 products. A rank-feasible list still needs the tight-slice
+inverse check and exact mixed-input coefficients. Repay Boolean squares
+with linear gates. Require both dirty accumulator layouts to restore
+operands and phase before reporting a physical product improvement.
