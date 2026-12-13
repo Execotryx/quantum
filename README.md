@@ -18,6 +18,11 @@ The [case records](docs/evidence/score338-20261213/bounded.json) separate
 the mathematical rejections from the restricted searches. The decoder
 and archive are unchanged.
 
+The [inverse-pairing rerun](docs/dqi-inverse-feedback-13-12-2026-15-48-17.md)
+used the prior contradictions as solver constraints. The same 112 cases
+produced 108 new lists and no repeats. All 108 failed exact inverse
+pairing. Runtime increased from 48.52 to 97.92 seconds.
+
 ## v259 portfolio screen for 33.6
 
 **13 December 2026.** Neither combination cleared the required one-error

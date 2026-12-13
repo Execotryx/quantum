@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "openspec/changes/investigate-bounded-dqi-synthesis"
 PIN = "74561edcba21538bc6968fa5b982123e861b83ae59cce2c6e3dc84fc5d2ba13a"
 TEMPLATES = (1308, 2187)
+BASELINE = ROOT / "docs/evidence/score338-20261213/bounded.json"
+BASELINE_SHA = "0032b233ab9817626af941b4bfba141a664f587f1fc0d2d3a1e05e998bc79cf8"
 
 
 def inputs():
@@ -66,6 +68,8 @@ def queue(challenge):
 
 
 def registration(backend, data) -> dict:
+    if sha256(BASELINE) != BASELINE_SHA:
+        raise ValueError("Prior campaign changed")
     if sha256(backend) != data["product-frames"]["backend"]:
         raise ValueError("Unexpected backend")
     versions = [
@@ -88,6 +92,8 @@ def registration(backend, data) -> dict:
     ]
     return dict(
         registry=PIN,
+        baseline=BASELINE_SHA,
+        feedback="verified-inverse-cuts-v1",
         design=sha256(SPEC / "design.md"),
         backend=sha256(backend),
         tools={name: sha256(ROOT / "tools" / name) for name in drivers},
@@ -177,12 +183,21 @@ def comparison(budget):
     return rows
 
 
-def process(km, cases, job):
+def process(km, cases, job, previous):
     started = time.monotonic()
     sites, mask = job["sites"], job["mask"]
     modes = cases[sites][0]
     patch = Patch(modes, mask)
-    result = search(patch, job["cost"], job["alphabet22"] == 36, job["seed"])
+    if job != previous["job"]:
+        raise ValueError("Cannot transfer a conflict between jobs")
+    result = search(
+        patch,
+        job["cost"],
+        job["alphabet22"] == 36,
+        job["seed"],
+        previous,
+        include_control=(sites, mask, job["cost"]) == (2187, 4066, 22),
+    )
     for item in result["attempts"]:
         if item["status"] == "model":
             unchanged = [t for i, t in enumerate(original(modes)) if not mask >> (i // 3) & 1]
@@ -237,16 +252,21 @@ def run(backend: Path, work: Path):
     start = time.monotonic()
     data = inputs()
     reg = registration(backend, data)
+    previous = read_json(BASELINE)
+    if summarize(reg["jobs"], previous["cases"]) != previous["summary"]:
+        raise ValueError("Prior cases incomplete")
     work.mkdir(parents=True, exist_ok=False)
     write_json(work / "registration.json", reg)
     _, km, _, _ = runtime(backend)
     cases = templates(data)
     control = controls(km, cases)
+    if identity(control) != identity(previous["controls"]):
+        raise ValueError("Native control drift")
     write_json(work / "controls.json", control)
     print("Native controls passed", flush=True)
     results = []
     for i, job in enumerate(reg["jobs"]):
-        receipt = process(km, cases, job)
+        receipt = process(km, cases, job, previous["cases"][i])
         write_json(work / f"case-{i:03d}.json", receipt)
         results.append(receipt)
         if (i + 1) % 8 == 0:

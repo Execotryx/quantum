@@ -4,6 +4,7 @@ import copy
 import importlib
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from qcompile.io import read_json, sha256
@@ -137,8 +138,14 @@ def test_campaign_replay(api, project_root):
     reg = study["registration"]
     assert reg["registry"] == api.run.PIN
     assert reg["design"] == sha256(api.run.SPEC / "design.md")
+    # The historical run predates feedback. Pin its two superseded drivers to
+    # their original identities and check current sources against the follow-up.
+    original = {
+        "dqi_bounded_synthesis.py": "a8b1fdaf583037ea0a4406a130865ed857b58cf7ecf151835e699493e13180c2",
+        "dqi_patch_solver.py": "6573cc67e8c5f8529e1d10c7d163f460b8615c6fac51bfa3de5c2f70ae136fa8",
+    }
     for name, digest in reg["tools"].items():
-        assert sha256(project_root / "tools" / name) == digest
+        assert original.get(name, sha256(project_root / "tools" / name)) == digest
     data = api.run.inputs()
     jobs = api.run.queue(data["challenge"])
     assert jobs == reg["jobs"]
@@ -174,3 +181,123 @@ def test_campaign_replay(api, project_root):
                 assert rejection.items() <= item.items()
     for expected, row in zip(api.run.comparison(data["budget"]), study["projections"], strict=True):
         assert expected["worse"] == pytest.approx(row["worse"], abs=1e-10)
+
+
+def test_inverse_proof_and_mutations(api):
+    solver = api.solver
+    patch = solver.Patch(common(api), 4066)
+    labels = solver.FALSE_LIST
+    proof = patch.screen(labels, proof=True)
+    support = patch.verify_conflict(labels, proof)
+    assert set(support) == set(proof["odd"] + proof["reducers"])
+    assert len(proof["odd"]) % 2 == 1
+    # Independent three-slice witness from the original challenge.
+    known = dict(label=1, reducers=[13, 25], odd=[1011, 1013, 1017])
+    assert patch.verify_conflict(labels, known) == (13, 25, 1011, 1013, 1017)
+    for mut in [dict(odd=[1011, 1013]), dict(odd=[1011]), dict(label=2), dict(reducers=[0])]:
+        with pytest.raises(ValueError):
+            patch.verify_conflict(labels, known | mut)
+    with pytest.raises(ValueError, match="tight"):
+        patch.verify_conflict(labels + [1], known)
+
+
+def test_integer_cut_is_conditional_and_counts_repetitions(api):
+    # Columns 1 and 2 activate both selectors. Each has its own multiplicity bound.
+    hits = np.array([[0, 0, 0, 0], [1, 1, 1, 0], [1, 1, 0, 1]])
+    caps = np.array([2, 1, 3, 3])
+    rows, lower = api.solver.conflict_rows(hits, np.array([0, 2, 2]), caps, (1, 2))
+    for counts in np.ndindex(*(caps + 1)):
+        weights = hits @ counts
+        if min(weights[1:]) < 2:
+            continue
+        allowed = not (counts[0] or counts[1]) or max(weights[1:]) > 2
+        assert bool(np.all(rows @ counts >= lower)) == allowed
+
+
+def test_conflict_enters_next_integer_solve(api, monkeypatch):
+    solver = api.solver
+    patch = solver.Patch(common(api), 4066)
+    labels = solver.FALSE_LIST
+    seen = []
+
+    def fake_milp(*args, constraints, **kwargs):
+        hits = constraints[0].A
+        # Column order for this probe is the sorted distinct false list.
+        x = np.ones(hits.shape[1])
+        seen.append(len(constraints))
+        if len(seen) == 1:
+            return SimpleNamespace(status=0, x=x)
+        assert any(np.any(c.A @ x < c.lb) for c in constraints[2:])
+        return SimpleNamespace(status=1, x=x)
+
+    monkeypatch.setattr(solver, "milp", fake_milp)
+    cuts = set()
+    stream = patch.propose(labels, 22, 2, solver.SEED, cuts)
+    assert next(stream)["labels"] == labels
+    cuts.add(patch.verify_conflict(labels, patch.screen(labels, proof=True)))
+    with pytest.raises(ValueError, match="forbidden"):
+        next(stream)
+    assert seen == [2, 3]
+
+
+def test_feedback_campaign(api, project_root):
+    """Recompute all proof supports and check each later list against the implication."""
+    path = project_root / "docs/evidence/score338-20261213/inverse-cuts.json"
+    assert sha256(path) == "eafe9817503db6aaa02e098d06aba69e3dd46305bb353c85c1906e5c35a00770"
+    baseline = read_json(api.run.BASELINE)
+    study = read_json(path)
+    reg = study["registration"]
+    assert reg["baseline"] == sha256(api.run.BASELINE) == api.run.BASELINE_SHA
+    for key in (
+        "jobs",
+        "backend",
+        "versions",
+        "seed",
+        "registry",
+        "design",
+        "proposals",
+        "seconds_per_solve",
+    ):
+        assert reg[key] == baseline["registration"][key]
+    for name, digest in reg["tools"].items():
+        assert sha256(project_root / "tools" / name) == digest
+    assert study["controls"] == baseline["controls"]
+    assert study["projections"] == baseline["projections"]
+    assert api.run.summarize(reg["jobs"], study["cases"]) == study["summary"]
+    templates = api.run.templates(api.run.inputs())
+    seeded = learned = fresh = 0
+    for old, case in zip(baseline["cases"], study["cases"], strict=True):
+        job = case["job"]
+        assert old["job"] == job and old["dictionary"] == case["dictionary"]
+        patch = api.solver.Patch(templates[job["sites"]][0], job["mask"])
+        pool = api.solver.dictionary_for(patch, job["alphabet22"] == 36, job["cost"], job["seed"])
+        expected = [i for i, a in enumerate(old["attempts"]) if a["status"] == "inverse"]
+        if (job["sites"], job["mask"], job["cost"]) == (2187, 4066, 22):
+            expected = ["control", *expected]
+        assert [p["index"] for p in case["prior"]] == expected
+        cuts = set()
+        for proof in case["prior"]:
+            idx = proof["index"]
+            labels = api.solver.FALSE_LIST if idx == "control" else old["attempts"][idx]["labels"]
+            assert proof == dict(index=idx, **patch.screen(labels, proof=True))
+            cuts.add(patch.verify_conflict(labels, proof))
+            seeded += 1
+        initial = len(cuts)
+        for item in case["attempts"]:
+            assert item["active_conflicts"] == len(cuts)
+            learned += int(len(cuts) > initial)
+            if item["status"] == "solver_no_list":
+                assert item["solver"] == 2
+                continue
+            labels = item["labels"]
+            assert item["solver"] in (0, 1) and len(labels) == job["cost"] and set(labels) <= set(pool)
+            assert not any(a.get("labels") == labels for a in old["attempts"])
+            for support in cuts:
+                hits = api.solver.activity(np.array(support), labels)
+                assert not hits.all(axis=0).any() or np.any(hits.sum(axis=1) > patch.rank[list(support)])
+            assert item["status"] == "inverse"
+            proof = patch.screen(labels, proof=True)
+            assert all(item[k] == v for k, v in proof.items())
+            cuts.add(patch.verify_conflict(labels, item))
+            fresh += 1
+    assert (seeded, learned, fresh) == (111, 72, 108)

@@ -556,3 +556,9 @@ at 22 and 23 products. A rank-feasible list still needs the tight-slice
 inverse check and exact mixed-input coefficients. Repay Boolean squares
 with linear gates. Require both dirty accumulator layouts to restore
 operands and phase before reporting a physical product improvement.
+
+Scope inverse-pairing feedback to the exact template, mask, product
+budget and dictionary. Recompute the tight selectors and check the
+image restrictions and odd dependency before installing a cut. Keep the
+original 24-term control feasible. Retain usable solver incumbents and
+record their limit status separately from algebraic rejection.
