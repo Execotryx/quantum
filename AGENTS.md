@@ -659,3 +659,15 @@ For v259, keep historical role costs separate from two-panel DQI estimates.
 Require the one-error margin in both roles before freezing any archive.
 Treat a solver timeout as inconclusive, and a reference polynomial repair
 as distinct from native restoration. Check q29 at the stated cut.
+
+For the separately requested full-budget submission check, bind both 1,800-second
+Q36 checkpoints before ranking. A fallback may pass both full verification roles
+while missing 33.6. Preserve the original screen and report both decisions.
+
+For incremental Q36 retries, keep each registration separate. Check partial
+graphs against all observed keys and add the first mismatch. Only exact
+matches enter scheduling. Never count partial fits as gate savings.
+
+For mixed DQI multiplication bounds, keep each complete triplet intact
+when selecting the original terms. Count possible repeated output masks
+in the projection test. These bounds cover a single nonlinear layer only.

@@ -188,7 +188,9 @@ def resume_or_solve(work, n, registration, generate):
     return result
 
 
-def run(audit: Path, work: Path):
+def run(audit: Path, work: Path, seconds_per_size: int = 240):
+    if type(seconds_per_size) is not int or not 1 <= seconds_per_size <= 1800:
+        raise ValueError("Each search requires a budget of 1 to 1800 seconds")
     path = audit / "sign-bound.json"
     control = read_json(work / "control.json")
     if (
@@ -203,7 +205,7 @@ def run(audit: Path, work: Path):
         control=sha256(work / "control.json"),
         version=import_module("z3").get_version_string(),
         seed=36071,
-        seconds_per_size=240,
+        seconds_per_size=seconds_per_size,
         models_per_size=256,
         workers=1,
         replay_limit=12,
@@ -253,4 +255,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audit", type=Path)
     parser.add_argument("work", type=Path)
+    parser.add_argument("--seconds-per-size", type=int, default=240)
     run(**vars(parser.parse_args()))

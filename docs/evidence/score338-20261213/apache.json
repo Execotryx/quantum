@@ -1,0 +1,135 @@
+{
+  "eligible": {
+    "chemistry": 591,
+    "dqi": 174,
+    "invsqrt": 165
+  },
+  "licence": {
+    "Apache-2.0": 930,
+    "CC0-1.0": 6
+  },
+  "minima": {
+    "chemistry_local_task_score": [
+      591,
+      "0234c74d1bec",
+      244110511.43239897
+    ],
+    "dqi_dqi_zero_failure_cost": [
+      174,
+      "7bfa5695b582",
+      305012153052.13837
+    ],
+    "dqi_local_task_score": [
+      174,
+      "7bfa5695b582",
+      305012153052.13837
+    ],
+    "invsqrt_local_task_score": [
+      165,
+      "1e3077c34b08",
+      60127.72656482887
+    ]
+  },
+  "npz_changed_entries": {
+    "H1_I": 0,
+    "H2_I": 405,
+    "Hsym_lower": 0,
+    "U": 0,
+    "W": 51435,
+    "angle_words": 0,
+    "tree_edges": 0
+  },
+  "selection": [
+    {
+      "author": "Tony Li (Entangled Team)",
+      "dqi_zero_failure_cost": "305041647011.3978",
+      "licence": "Apache-2.0",
+      "licence_evidence": "https://www.kaggle.com/code/tonylica/quantum-ai-32-85306-ready: notebook public; page footer read 2026-10-28: released under the Apache 2.0 open source license (confirmed per notebook by the owner flag)",
+      "local_task_score": "305041647011.3978",
+      "sha12": "4b5721411adc",
+      "sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+      "source_kind": "outputs-only",
+      "source_notebook_url": "https://www.kaggle.com/code/tonylica/quantum-ai-32-85306-ready",
+      "source_notebook_version": "1",
+      "task": "dqi"
+    },
+    {
+      "author": "Vladislav Lavrentev",
+      "dqi_zero_failure_cost": "305012153052.13837",
+      "licence": "Apache-2.0",
+      "licence_evidence": "https://www.kaggle.com/code/lightningv08/bezout-schur-5-word-qrom: notebook public; page footer read 2026-12-12: released under the Apache 2.0 open source license (confirmed per notebook by the owner flag)",
+      "local_task_score": "305012153052.13837",
+      "sha12": "7bfa5695b582",
+      "sha256": "7bfa5695b5829c31d1b16bd0d6a098b5c28139ced9e386c85ef0e2a5852581c0",
+      "source_kind": "unclassified",
+      "source_notebook_url": "https://www.kaggle.com/code/lightningv08/bezout-schur-5-word-qrom",
+      "source_notebook_version": "16",
+      "task": "dqi"
+    },
+    {
+      "author": "M\u00e1rcio Santos",
+      "licence": "Apache-2.0",
+      "licence_evidence": "https://www.kaggle.com/code/mos3santos/quantum-ai-vqcc-33-62344: notebook public; page footer read 2026-12-05: released under the Apache 2.0 open source license (confirmed per notebook by the owner flag)",
+      "local_task_score": "60127.72656482887",
+      "sha12": "1e3077c34b08",
+      "sha256": "1e3077c34b0888390dbaeff60eda4748d7e47a14359cff04137bda3495743019",
+      "source_kind": "unclassified",
+      "source_notebook_url": "https://www.kaggle.com/code/mos3santos/quantum-ai-vqcc-33-62344",
+      "source_notebook_version": "12",
+      "task": "invsqrt"
+    },
+    {
+      "author": "Areeb Ali",
+      "licence": "Apache-2.0",
+      "licence_evidence": "https://www.kaggle.com/code/areebbb/qai-same-gates-better-chemistry-32-87767: notebook public; page footer read 2026-10-28: released under the Apache 2.0 open source license (confirmed per notebook by the owner flag)",
+      "local_task_score": "61696.23146663024",
+      "sha12": "68eb8c13ebc7",
+      "sha256": "68eb8c13ebc75c5e443ed5a8c6357c2c77e6676c499ed1324108bf025faf1489",
+      "source_kind": "outputs-only",
+      "source_notebook_url": "https://www.kaggle.com/code/areebbb/qai-same-gates-better-chemistry-32-87767",
+      "source_notebook_version": "13",
+      "task": "invsqrt"
+    },
+    {
+      "author": "Areeb Ali",
+      "factorization_sha256": "17ab64d3a77b86d184a622d445b574b206738dc2c8f28b3637af6c8576db0f4a",
+      "licence": "Apache-2.0",
+      "licence_evidence": "https://www.kaggle.com/code/areebbb/qai-trim-the-loader-tune-the-circuit-33-63239: notebook public; page footer read 2026-12-12: released under the Apache 2.0 open source license (confirmed per notebook by the owner flag)",
+      "local_task_score": "244110511.43239897",
+      "sha12": "0234c74d1bec",
+      "sha256": "0234c74d1becf42e4302fa516e7ce1fec89d388ac3edd11aea9bc0fd9e3d6616",
+      "source_kind": "unclassified",
+      "source_notebook_url": "https://www.kaggle.com/code/areebbb/qai-trim-the-loader-tune-the-circuit-33-63239",
+      "source_notebook_version": "71",
+      "task": "chemistry"
+    },
+    {
+      "author": "Sargis Khachatryan",
+      "factorization_sha256": "e4fe563a6f99879c74d5560020166c5cde3a4a507e79a195f2c021797c239229",
+      "licence": "Apache-2.0",
+      "licence_evidence": "https://www.kaggle.com/code/avazaku/gauge-prox-sign-copy-qrom: notebook public; page footer read 2026-12-12: released under the Apache 2.0 open source license (confirmed per notebook by the owner flag)",
+      "local_task_score": "244110613.38183853",
+      "sha12": "70fc24505963",
+      "sha256": "70fc24505963407e6ff683a4a596803c4c6e41440ff2f78e8e61ee06ad872a19",
+      "source_kind": "unclassified",
+      "source_notebook_url": "https://www.kaggle.com/code/avazaku/gauge-prox-sign-copy-qrom",
+      "source_notebook_version": "18",
+      "task": "chemistry"
+    },
+    {
+      "author": "maoxin123",
+      "factorization_sha256": "b324f7ea853eea2a1cbb56e799875edd67be472b9c05e495bc257370499433cb",
+      "licence": "Apache-2.0",
+      "licence_evidence": "https://www.kaggle.com/code/maoxin123/qcc-33-632-3-220-ccx-chemistry-loader: notebook public; page footer read 2026-12-10: released under the Apache 2.0 open source license (confirmed per notebook by the owner flag)",
+      "local_task_score": "244114635.97508943",
+      "sha12": "8ab213a7a8ea",
+      "sha256": "8ab213a7a8ead35a9a09f534c000ca99bfb00ec5313e24d2a04ff733994d42f7",
+      "source_kind": "unclassified",
+      "source_notebook_url": "https://www.kaggle.com/code/maoxin123/qcc-33-632-3-220-ccx-chemistry-loader",
+      "source_notebook_version": "5",
+      "task": "chemistry"
+    }
+  ],
+  "sha256": "6832f7b43127381314a10f10eb3616f73741520118a2cd2f21b1e44d68af79d9",
+  "url": "https://www.kaggle.com/datasets/manwithacat/vqcc-apache-public-circuits/versions/262"
+}

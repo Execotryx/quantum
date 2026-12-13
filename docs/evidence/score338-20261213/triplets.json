@@ -1,0 +1,734 @@
+{
+  "checks": {
+    "1308": {
+      "counts": {
+        "1": {
+          "rank_sum": 14
+        },
+        "2": {
+          "rank_sum": 91
+        },
+        "3": {
+          "inverse": 3,
+          "rank_sum": 361
+        },
+        "4": {
+          "direct_sum": 33,
+          "rank_sum": 968
+        },
+        "5": {
+          "direct_sum": 165,
+          "rank_sum": 1806,
+          "spread": 31
+        },
+        "6": {
+          "dual": 4,
+          "exact_rank_sum": 485,
+          "rank_sum": 2511,
+          "split": 3
+        },
+        "7": {
+          "dual": 2,
+          "empty_core": 145,
+          "exact_rank_sum": 803,
+          "rank_sum": 2428,
+          "split": 54
+        }
+      },
+      "details": [
+        {
+          "capacity": 10000002,
+          "columns": 51,
+          "demand": 165000010,
+          "mask": 9425
+        },
+        {
+          "capacity": 10000002,
+          "columns": 51,
+          "demand": 165000004,
+          "mask": 12342
+        },
+        {
+          "columns": 30,
+          "mask": 4220,
+          "split": 4116
+        },
+        {
+          "capacity": 10000000,
+          "columns": 51,
+          "demand": 165000000,
+          "mask": 4508
+        },
+        {
+          "capacity": 10000000,
+          "columns": 51,
+          "demand": 165000000,
+          "mask": 1644
+        },
+        {
+          "columns": 30,
+          "mask": 13460,
+          "split": 4116
+        },
+        {
+          "columns": 30,
+          "mask": 9448,
+          "split": 104
+        },
+        {
+          "columns": 60,
+          "mask": 12343,
+          "split": 1
+        },
+        {
+          "columns": 60,
+          "mask": 9427,
+          "split": 2
+        },
+        {
+          "columns": 33,
+          "mask": 4221,
+          "split": 1
+        },
+        {
+          "columns": 60,
+          "mask": 4509,
+          "split": 1
+        },
+        {
+          "columns": 60,
+          "mask": 1645,
+          "split": 1
+        },
+        {
+          "columns": 60,
+          "mask": 9429,
+          "split": 4
+        },
+        {
+          "columns": 33,
+          "mask": 13461,
+          "split": 1
+        },
+        {
+          "columns": 60,
+          "mask": 9433,
+          "split": 8
+        },
+        {
+          "columns": 33,
+          "mask": 9449,
+          "split": 1
+        },
+        {
+          "columns": 60,
+          "mask": 9457,
+          "split": 32
+        },
+        {
+          "columns": 60,
+          "mask": 9681,
+          "split": 256
+        },
+        {
+          "columns": 60,
+          "mask": 9937,
+          "split": 512
+        },
+        {
+          "capacity": 10000002,
+          "columns": 60,
+          "demand": 195000002,
+          "mask": 11473
+        },
+        {
+          "columns": 60,
+          "mask": 13521,
+          "split": 4096
+        },
+        {
+          "columns": 33,
+          "mask": 4222,
+          "split": 2
+        },
+        {
+          "columns": 60,
+          "mask": 12350,
+          "split": 8
+        },
+        {
+          "columns": 60,
+          "mask": 4510,
+          "split": 2
+        },
+        {
+          "capacity": 10000000,
+          "columns": 60,
+          "demand": 194999968,
+          "mask": 1646
+        },
+        {
+          "columns": 60,
+          "mask": 12406,
+          "split": 64
+        },
+        {
+          "columns": 60,
+          "mask": 12470,
+          "split": 128
+        },
+        {
+          "columns": 60,
+          "mask": 12598,
+          "split": 256
+        },
+        {
+          "columns": 60,
+          "mask": 12854,
+          "split": 512
+        },
+        {
+          "columns": 60,
+          "mask": 13366,
+          "split": 1024
+        },
+        {
+          "columns": 60,
+          "mask": 14390,
+          "split": 2048
+        },
+        {
+          "columns": 33,
+          "mask": 13462,
+          "split": 2
+        },
+        {
+          "columns": 33,
+          "mask": 9450,
+          "split": 2
+        },
+        {
+          "columns": 33,
+          "mask": 4348,
+          "split": 128
+        },
+        {
+          "columns": 33,
+          "mask": 4476,
+          "split": 256
+        },
+        {
+          "columns": 60,
+          "mask": 1660,
+          "split": 16
+        },
+        {
+          "columns": 33,
+          "mask": 4732,
+          "split": 512
+        },
+        {
+          "columns": 33,
+          "mask": 5244,
+          "split": 1024
+        },
+        {
+          "columns": 33,
+          "mask": 6268,
+          "split": 2048
+        },
+        {
+          "columns": 33,
+          "mask": 12412,
+          "split": 8192
+        },
+        {
+          "columns": 60,
+          "mask": 4540,
+          "split": 32
+        },
+        {
+          "columns": 60,
+          "mask": 4572,
+          "split": 64
+        },
+        {
+          "columns": 60,
+          "mask": 5020,
+          "split": 512
+        },
+        {
+          "columns": 60,
+          "mask": 5532,
+          "split": 1024
+        },
+        {
+          "columns": 60,
+          "mask": 6556,
+          "split": 2048
+        },
+        {
+          "columns": 60,
+          "mask": 12700,
+          "split": 8192
+        },
+        {
+          "columns": 33,
+          "mask": 13468,
+          "split": 8
+        },
+        {
+          "columns": 60,
+          "mask": 1772,
+          "split": 128
+        },
+        {
+          "columns": 33,
+          "mask": 9452,
+          "split": 4
+        },
+        {
+          "columns": 60,
+          "mask": 1900,
+          "split": 256
+        },
+        {
+          "columns": 60,
+          "mask": 3692,
+          "split": 2048
+        },
+        {
+          "columns": 60,
+          "mask": 5740,
+          "split": 4096
+        },
+        {
+          "columns": 60,
+          "mask": 9836,
+          "split": 8192
+        },
+        {
+          "columns": 33,
+          "mask": 13492,
+          "split": 32
+        },
+        {
+          "columns": 33,
+          "mask": 13524,
+          "split": 64
+        },
+        {
+          "columns": 33,
+          "mask": 13716,
+          "split": 256
+        },
+        {
+          "columns": 33,
+          "mask": 13972,
+          "split": 512
+        },
+        {
+          "columns": 33,
+          "mask": 15508,
+          "split": 2048
+        },
+        {
+          "columns": 33,
+          "mask": 9464,
+          "split": 16
+        },
+        {
+          "columns": 33,
+          "mask": 9704,
+          "split": 256
+        },
+        {
+          "columns": 33,
+          "mask": 9960,
+          "split": 512
+        },
+        {
+          "columns": 33,
+          "mask": 11496,
+          "split": 2048
+        },
+        {
+          "columns": 33,
+          "mask": 13544,
+          "split": 4096
+        }
+      ],
+      "triangles": [
+        4116,
+        104,
+        9344
+      ]
+    },
+    "2187": {
+      "counts": {
+        "1": {
+          "rank_sum": 14
+        },
+        "2": {
+          "rank_sum": 91
+        },
+        "3": {
+          "inverse": 3,
+          "rank_sum": 361
+        },
+        "4": {
+          "direct_sum": 33,
+          "rank_sum": 968
+        },
+        "5": {
+          "direct_sum": 165,
+          "rank_sum": 1806,
+          "spread": 31
+        },
+        "6": {
+          "dual": 4,
+          "exact_rank_sum": 485,
+          "rank_sum": 2511,
+          "split": 3
+        },
+        "7": {
+          "dual": 2,
+          "empty_core": 145,
+          "exact_rank_sum": 803,
+          "rank_sum": 2428,
+          "split": 54
+        }
+      },
+      "details": [
+        {
+          "capacity": 10000000,
+          "columns": 51,
+          "demand": 165000000,
+          "mask": 3905
+        },
+        {
+          "capacity": 10000002,
+          "columns": 51,
+          "demand": 165000000,
+          "mask": 8674
+        },
+        {
+          "capacity": 10000003,
+          "columns": 51,
+          "demand": 165000016,
+          "mask": 14884
+        },
+        {
+          "capacity": 10000003,
+          "columns": 51,
+          "demand": 165000022,
+          "mask": 6032
+        },
+        {
+          "columns": 30,
+          "mask": 2016,
+          "split": 224
+        },
+        {
+          "columns": 30,
+          "mask": 14560,
+          "split": 224
+        },
+        {
+          "columns": 30,
+          "mask": 16128,
+          "split": 1792
+        },
+        {
+          "columns": 60,
+          "mask": 8675,
+          "split": 1
+        },
+        {
+          "columns": 60,
+          "mask": 3907,
+          "split": 2
+        },
+        {
+          "capacity": 10000004,
+          "columns": 60,
+          "demand": 194999998,
+          "mask": 14885
+        },
+        {
+          "columns": 60,
+          "mask": 3909,
+          "split": 4
+        },
+        {
+          "columns": 60,
+          "mask": 3913,
+          "split": 8
+        },
+        {
+          "columns": 60,
+          "mask": 3921,
+          "split": 16
+        },
+        {
+          "columns": 60,
+          "mask": 6033,
+          "split": 1
+        },
+        {
+          "columns": 33,
+          "mask": 2017,
+          "split": 1
+        },
+        {
+          "columns": 33,
+          "mask": 14561,
+          "split": 1
+        },
+        {
+          "columns": 60,
+          "mask": 3937,
+          "split": 32
+        },
+        {
+          "columns": 60,
+          "mask": 4033,
+          "split": 128
+        },
+        {
+          "columns": 60,
+          "mask": 8001,
+          "split": 4096
+        },
+        {
+          "columns": 60,
+          "mask": 12097,
+          "split": 8192
+        },
+        {
+          "columns": 33,
+          "mask": 16129,
+          "split": 1
+        },
+        {
+          "columns": 60,
+          "mask": 8678,
+          "split": 4
+        },
+        {
+          "columns": 60,
+          "mask": 14886,
+          "split": 2
+        },
+        {
+          "capacity": 10000004,
+          "columns": 60,
+          "demand": 195000020,
+          "mask": 8682
+        },
+        {
+          "columns": 60,
+          "mask": 8690,
+          "split": 16
+        },
+        {
+          "columns": 60,
+          "mask": 6034,
+          "split": 2
+        },
+        {
+          "columns": 33,
+          "mask": 2018,
+          "split": 2
+        },
+        {
+          "columns": 60,
+          "mask": 9186,
+          "split": 512
+        },
+        {
+          "columns": 60,
+          "mask": 9698,
+          "split": 1024
+        },
+        {
+          "columns": 60,
+          "mask": 10722,
+          "split": 2048
+        },
+        {
+          "columns": 60,
+          "mask": 12770,
+          "split": 4096
+        },
+        {
+          "columns": 33,
+          "mask": 14562,
+          "split": 2
+        },
+        {
+          "columns": 33,
+          "mask": 16130,
+          "split": 2
+        },
+        {
+          "columns": 60,
+          "mask": 14892,
+          "split": 8
+        },
+        {
+          "columns": 60,
+          "mask": 14900,
+          "split": 16
+        },
+        {
+          "columns": 60,
+          "mask": 6036,
+          "split": 4
+        },
+        {
+          "columns": 33,
+          "mask": 2020,
+          "split": 4
+        },
+        {
+          "columns": 33,
+          "mask": 14564,
+          "split": 4
+        },
+        {
+          "columns": 60,
+          "mask": 14948,
+          "split": 64
+        },
+        {
+          "columns": 60,
+          "mask": 15012,
+          "split": 128
+        },
+        {
+          "columns": 60,
+          "mask": 15140,
+          "split": 256
+        },
+        {
+          "columns": 60,
+          "mask": 15908,
+          "split": 1024
+        },
+        {
+          "columns": 33,
+          "mask": 16132,
+          "split": 4
+        },
+        {
+          "columns": 60,
+          "mask": 6040,
+          "split": 8
+        },
+        {
+          "columns": 33,
+          "mask": 2024,
+          "split": 8
+        },
+        {
+          "columns": 33,
+          "mask": 14568,
+          "split": 8
+        },
+        {
+          "columns": 33,
+          "mask": 16136,
+          "split": 8
+        },
+        {
+          "columns": 33,
+          "mask": 2032,
+          "split": 16
+        },
+        {
+          "columns": 33,
+          "mask": 14576,
+          "split": 16
+        },
+        {
+          "columns": 60,
+          "mask": 6064,
+          "split": 32
+        },
+        {
+          "columns": 60,
+          "mask": 6096,
+          "split": 64
+        },
+        {
+          "columns": 60,
+          "mask": 8080,
+          "split": 2048
+        },
+        {
+          "columns": 60,
+          "mask": 14224,
+          "split": 8192
+        },
+        {
+          "columns": 33,
+          "mask": 16144,
+          "split": 16
+        },
+        {
+          "columns": 33,
+          "mask": 4064,
+          "split": 2048
+        },
+        {
+          "columns": 33,
+          "mask": 6112,
+          "split": 4096
+        },
+        {
+          "columns": 33,
+          "mask": 10208,
+          "split": 8192
+        },
+        {
+          "columns": 33,
+          "mask": 14816,
+          "split": 256
+        },
+        {
+          "columns": 33,
+          "mask": 15072,
+          "split": 512
+        },
+        {
+          "columns": 33,
+          "mask": 15584,
+          "split": 1024
+        },
+        {
+          "columns": 33,
+          "mask": 16160,
+          "split": 32
+        },
+        {
+          "columns": 33,
+          "mask": 16192,
+          "split": 64
+        },
+        {
+          "columns": 33,
+          "mask": 16256,
+          "split": 128
+        }
+      ],
+      "triangles": [
+        224,
+        1792,
+        14336
+      ]
+    }
+  },
+  "driver": "eb7bc5fcb71f8143b21a1f220867267a4e2988823f62ad2a81e52a3a758f585c",
+  "templates": "61e4df33cb9b7e40bc6666c5852b2f359745dc49b91ea9984acdbc5759fe2375"
+}
