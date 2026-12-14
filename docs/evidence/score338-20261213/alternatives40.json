@@ -1,0 +1,1278 @@
+{
+  "parent_sha256": "db2b88f7b99d089b2fc15b911f11d97d949d12305a8eaa82e510e00ad81d73f1",
+  "rows": [
+    {
+      "offsets": [
+        11,
+        85,
+        51
+      ],
+      "rank": 432,
+      "result": "excluded 2 336 48",
+      "start": 36,
+      "tight": 27
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        160
+      ],
+      "rank": 430,
+      "result": "excluded 1 2744 18",
+      "start": 29,
+      "tight": 27
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        300
+      ],
+      "rank": 427,
+      "result": "excluded 2 2880 894",
+      "start": 27,
+      "tight": 27
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        147
+      ],
+      "rank": 426,
+      "result": "excluded 4 20",
+      "start": 14,
+      "tight": 33
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        5
+      ],
+      "rank": 425,
+      "result": "excluded 1 144",
+      "start": 37,
+      "tight": 27
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        227
+      ],
+      "rank": 418,
+      "result": "excluded 4 2400 78",
+      "start": 14,
+      "tight": 29
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        167
+      ],
+      "rank": 418,
+      "result": "excluded 4 20",
+      "start": 16,
+      "tight": 29
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        95
+      ],
+      "rank": 416,
+      "result": "time_limit 4 3465 142777 2780",
+      "start": 33,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        27
+      ],
+      "rank": 416,
+      "result": "excluded 2 600 1458",
+      "start": 28,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        189
+      ],
+      "rank": 415,
+      "result": "excluded 4 2736 132",
+      "start": 13,
+      "tight": 27
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        305
+      ],
+      "rank": 413,
+      "result": "excluded 2 2580 48",
+      "start": 34,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        195
+      ],
+      "rank": 412,
+      "result": "excluded 2 5736 30",
+      "start": 35,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        56
+      ],
+      "rank": 412,
+      "result": "excluded 2 5168 696",
+      "start": 37,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        168
+      ],
+      "rank": 411,
+      "result": "excluded 2 120",
+      "start": 29,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        141
+      ],
+      "rank": 410,
+      "result": "excluded 2 5584 1962",
+      "start": 32,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        75
+      ],
+      "rank": 409,
+      "result": "excluded 2 378 6",
+      "start": 28,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        60
+      ],
+      "rank": 409,
+      "result": "excluded 2 258 144",
+      "start": 33,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        42
+      ],
+      "rank": 409,
+      "result": "excluded 8 39824 984",
+      "start": 23,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        232
+      ],
+      "rank": 408,
+      "result": "excluded 8 1640 48",
+      "start": 8,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        184
+      ],
+      "rank": 407,
+      "result": "excluded 4 21808 4092",
+      "start": 38,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        172
+      ],
+      "rank": 407,
+      "result": "excluded 8 52 12",
+      "start": 1,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        247
+      ],
+      "rank": 406,
+      "result": "excluded 8 1640",
+      "start": 0,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        20
+      ],
+      "rank": 404,
+      "result": "excluded 2 5136 36",
+      "start": 33,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        307
+      ],
+      "rank": 402,
+      "result": "excluded 8 1272",
+      "start": 5,
+      "tight": 27
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        187
+      ],
+      "rank": 402,
+      "result": "excluded 4 20",
+      "start": 17,
+      "tight": 27
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        157
+      ],
+      "rank": 402,
+      "result": "excluded 8 1652",
+      "start": 4,
+      "tight": 27
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        222
+      ],
+      "rank": 402,
+      "result": "excluded 8 10384 12",
+      "start": 4,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        132
+      ],
+      "rank": 402,
+      "result": "excluded 4 20",
+      "start": 16,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        40
+      ],
+      "rank": 401,
+      "result": "excluded 2 150",
+      "start": 27,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        87
+      ],
+      "rank": 401,
+      "result": "excluded 4 11576",
+      "start": 14,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        268
+      ],
+      "rank": 397,
+      "result": "excluded 8 136 180",
+      "start": 5,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        193
+      ],
+      "rank": 397,
+      "result": "excluded 8 10384 972",
+      "start": 2,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        256
+      ],
+      "rank": 396,
+      "result": "excluded 16 21488 25534",
+      "start": 1,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        253
+      ],
+      "rank": 396,
+      "result": "excluded 4 984 12",
+      "start": 23,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        261
+      ],
+      "rank": 396,
+      "result": "excluded 4 22976 29352 24",
+      "start": 31,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        220
+      ],
+      "rank": 396,
+      "result": "excluded 2 4976 738",
+      "start": 38,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        144
+      ],
+      "rank": 396,
+      "result": "excluded 1 60 12",
+      "start": 33,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        73
+      ],
+      "rank": 396,
+      "result": "excluded 1 2656 60",
+      "start": 33,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        65
+      ],
+      "rank": 396,
+      "result": "excluded 4 5256 2640",
+      "start": 37,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        16
+      ],
+      "rank": 395,
+      "result": "excluded 8 10384 102",
+      "start": 5,
+      "tight": 25
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        314
+      ],
+      "rank": 395,
+      "result": "excluded 4 87040 57384",
+      "start": 34,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        311
+      ],
+      "rank": 395,
+      "result": "excluded 2 5120 2280",
+      "start": 27,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        296
+      ],
+      "rank": 395,
+      "result": "excluded 4 22288 62032",
+      "start": 38,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        150
+      ],
+      "rank": 395,
+      "result": "excluded 2 120",
+      "start": 30,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        131
+      ],
+      "rank": 395,
+      "result": "time_limit 1 3942 172703 104",
+      "start": 27,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        9
+      ],
+      "rank": 395,
+      "result": "excluded 8 2640 3216 6",
+      "start": 28,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        223
+      ],
+      "rank": 394,
+      "result": "excluded 4 22000 2226",
+      "start": 29,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        219
+      ],
+      "rank": 394,
+      "result": "excluded 4 43840 8652",
+      "start": 32,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        159
+      ],
+      "rank": 394,
+      "result": "excluded 4 5896 342",
+      "start": 37,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        114
+      ],
+      "rank": 394,
+      "result": "excluded 4 20896 750",
+      "start": 33,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        99
+      ],
+      "rank": 394,
+      "result": "excluded 2 10688 112320 6",
+      "start": 28,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        97
+      ],
+      "rank": 394,
+      "result": "dimension_limit 1",
+      "start": 35,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        91
+      ],
+      "rank": 394,
+      "result": "excluded 4 21376 3378",
+      "start": 26,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        36
+      ],
+      "rank": 394,
+      "result": "excluded 8 11296 2988",
+      "start": 38,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        28
+      ],
+      "rank": 394,
+      "result": "excluded 4 11232 1712",
+      "start": 31,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        2
+      ],
+      "rank": 394,
+      "result": "excluded 2 5808 14040",
+      "start": 30,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        253
+      ],
+      "rank": 393,
+      "result": "time_limit 1 13999 153110",
+      "start": 20,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        218
+      ],
+      "rank": 393,
+      "result": "excluded 4 10592 126",
+      "start": 30,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        208
+      ],
+      "rank": 393,
+      "result": "excluded 4 608 7632",
+      "start": 29,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        107
+      ],
+      "rank": 393,
+      "result": "excluded 4 11152 8466",
+      "start": 34,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        100
+      ],
+      "rank": 393,
+      "result": "excluded 2 132",
+      "start": 26,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        244
+      ],
+      "rank": 392,
+      "result": "excluded 4 10880 14010",
+      "start": 36,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        224
+      ],
+      "rank": 392,
+      "result": "excluded 2 10928 2040",
+      "start": 35,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        181
+      ],
+      "rank": 392,
+      "result": "excluded 4 10776 8220",
+      "start": 38,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        154
+      ],
+      "rank": 392,
+      "result": "excluded 2 42016 107268",
+      "start": 27,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        109
+      ],
+      "rank": 392,
+      "result": "excluded 4 10904 13254",
+      "start": 28,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        82
+      ],
+      "rank": 392,
+      "result": "excluded 8 39824 24702",
+      "start": 25,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        31
+      ],
+      "rank": 392,
+      "result": "time_limit 2 8754 184936 110",
+      "start": 36,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        21
+      ],
+      "rank": 392,
+      "result": "excluded 4 42816 57524",
+      "start": 34,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        291
+      ],
+      "rank": 392,
+      "result": "excluded 8 10384 392",
+      "start": 8,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        183
+      ],
+      "rank": 392,
+      "result": "excluded 8 1728 492",
+      "start": 3,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        156
+      ],
+      "rank": 392,
+      "result": "excluded 8 2152 12",
+      "start": 5,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        137
+      ],
+      "rank": 392,
+      "result": "excluded 8 2464 42",
+      "start": 1,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        107
+      ],
+      "rank": 392,
+      "result": "excluded 8 1640 24",
+      "start": 0,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        93
+      ],
+      "rank": 392,
+      "result": "excluded 8 10384 2910",
+      "start": 5,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        77
+      ],
+      "rank": 392,
+      "result": "excluded 8 1640",
+      "start": 4,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        233
+      ],
+      "rank": 391,
+      "result": "dimension_limit 1",
+      "start": 36,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        199
+      ],
+      "rank": 391,
+      "result": "excluded 4 22304 222",
+      "start": 32,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        188
+      ],
+      "rank": 391,
+      "result": "excluded 16 43648 114266",
+      "start": 31,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        161
+      ],
+      "rank": 391,
+      "result": "time_limit 6 31155 162553 202",
+      "start": 30,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        136
+      ],
+      "rank": 391,
+      "result": "excluded 4 20864 1488",
+      "start": 36,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        35
+      ],
+      "rank": 391,
+      "result": "time_limit 1 7546 162544 10",
+      "start": 24,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        302
+      ],
+      "rank": 391,
+      "result": "excluded 8 2152 12",
+      "start": 10,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        287
+      ],
+      "rank": 391,
+      "result": "excluded 8 20",
+      "start": 9,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        246
+      ],
+      "rank": 391,
+      "result": "excluded 8 5184 102",
+      "start": 10,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        228
+      ],
+      "rank": 391,
+      "result": "excluded 4 1640 24",
+      "start": 13,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        182
+      ],
+      "rank": 391,
+      "result": "excluded 8 1640 48",
+      "start": 0,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        74
+      ],
+      "rank": 390,
+      "result": "excluded 4 11192 10578",
+      "start": 27,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        25
+      ],
+      "rank": 390,
+      "result": "excluded 2 5280 6186",
+      "start": 26,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        23
+      ],
+      "rank": 389,
+      "result": "excluded 4 10896 882",
+      "start": 31,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        10
+      ],
+      "rank": 389,
+      "result": "excluded 4 5336 13298",
+      "start": 38,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        11,
+        85,
+        212
+      ],
+      "rank": 388,
+      "result": "excluded 4 42016 14394",
+      "start": 34,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        207
+      ],
+      "rank": 388,
+      "result": "excluded 8 44 54",
+      "start": 7,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        162
+      ],
+      "rank": 388,
+      "result": "excluded 8 10384 972",
+      "start": 11,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        308
+      ],
+      "rank": 387,
+      "result": "excluded 8 5184 2592",
+      "start": 1,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        261
+      ],
+      "rank": 387,
+      "result": "excluded 8 10384 1176",
+      "start": 11,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        203
+      ],
+      "rank": 387,
+      "result": "excluded 8 5312 7764",
+      "start": 14,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        98
+      ],
+      "rank": 387,
+      "result": "excluded 16 11008 54894 6",
+      "start": 3,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        81
+      ],
+      "rank": 387,
+      "result": "excluded 8 22384 14978",
+      "start": 7,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        72
+      ],
+      "rank": 387,
+      "result": "excluded 4 11576 12",
+      "start": 21,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        56
+      ],
+      "rank": 387,
+      "result": "excluded 4 1960",
+      "start": 22,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        36
+      ],
+      "rank": 387,
+      "result": "excluded 4 20 18",
+      "start": 21,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        266
+      ],
+      "rank": 386,
+      "result": "excluded 16 20960 5688",
+      "start": 0,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        288
+      ],
+      "rank": 385,
+      "result": "excluded 16 5568 450",
+      "start": 0,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        198
+      ],
+      "rank": 385,
+      "result": "excluded 16 4992 576",
+      "start": 0,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        161
+      ],
+      "rank": 385,
+      "result": "excluded 4 2312 78",
+      "start": 15,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        18
+      ],
+      "rank": 385,
+      "result": "excluded 8 4704 90",
+      "start": 17,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        239
+      ],
+      "rank": 383,
+      "result": "excluded 8 10384 210",
+      "start": 0,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        200
+      ],
+      "rank": 383,
+      "result": "excluded 8 2136",
+      "start": 9,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        170
+      ],
+      "rank": 383,
+      "result": "empty_active",
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        74
+      ],
+      "rank": 383,
+      "result": "excluded 4 1652",
+      "start": 18,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        44
+      ],
+      "rank": 383,
+      "result": "empty_active",
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        297
+      ],
+      "rank": 382,
+      "result": "excluded 16 21488 52798 6",
+      "start": 8,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        117
+      ],
+      "rank": 382,
+      "result": "excluded 8 5568 234",
+      "start": 17,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        50
+      ],
+      "rank": 382,
+      "result": "excluded 8 1652",
+      "start": 4,
+      "tight": 23
+    },
+    {
+      "offsets": [
+        1,
+        152,
+        27
+      ],
+      "rank": 381,
+      "result": "empty_active",
+      "tight": 23
+    }
+  ]
+}

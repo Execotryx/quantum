@@ -1,0 +1,148 @@
+{
+  "alignment": "input only",
+  "controls": [
+    {
+      "batch": "97bd9f5b290127eca91d274216f259ce8b83b6417d1bd31027c1fbdb367e5b80",
+      "case": "development",
+      "forced": false,
+      "lane": 254,
+      "measurement_seed": "67726876547869092117835060942138802808635134529726319075556626305547055161922",
+      "neighbor": 2,
+      "seed": "107195590515106419489969019307552216507500986765866346185879069279335637796021",
+      "weight": 30
+    },
+    {
+      "batch": "2565457f768457a079c7c619dddd5a9ef81b9e5984de9cd001f6d270eef8026f",
+      "case": "confirmation",
+      "forced": false,
+      "lane": 134,
+      "measurement_seed": "60727847300357900743683382429189103897585479987354138565396686407053302193284",
+      "neighbor": 3,
+      "seed": "17485862459943989486258759499353888684321786373926616932286068712555000375474",
+      "weight": 30
+    },
+    {
+      "batch": "36589a52c1b8d97a860d4e76eb60e7a7db37447239fa1fd9c7071416019027a5",
+      "case": "bridge-67584",
+      "forced": true,
+      "lane": 236,
+      "measurement_seed": "3980291818843966280209684122518480958450546091483467978764382206050327527103",
+      "neighbor": 0,
+      "seed": "6901040695855676417317812308937861761416445505127024662902462285512124409437",
+      "weight": 17
+    },
+    {
+      "batch": "5ad2682ac983f226767928555ca43a68af79cc88391357996ac11f59fe8ac511",
+      "case": "bridge-74496",
+      "forced": false,
+      "lane": 143,
+      "measurement_seed": "50138714494998452467773457791778688559902035506062978722893833479048933790280",
+      "neighbor": 0,
+      "seed": "70414883701054018257714501154908893848118312729184668522775359456565144451024",
+      "weight": 33
+    }
+  ],
+  "elapsed": 108.19630616100002,
+  "historical": [
+    {
+      "case": "development",
+      "flips": 427,
+      "input": "97bd9f5b290127eca91d274216f259ce8b83b6417d1bd31027c1fbdb367e5b80",
+      "lane": 254,
+      "mask": [],
+      "phase": [],
+      "raw_phase": [],
+      "scratch": [],
+      "support": "7301616fa6cc37e671dd69a4631f6062763aa2cea85d5168a6fd752480f9c2c8",
+      "syndrome": [
+        254
+      ],
+      "value": [
+        254
+      ]
+    },
+    {
+      "case": "confirmation",
+      "flips": 405,
+      "input": "2565457f768457a079c7c619dddd5a9ef81b9e5984de9cd001f6d270eef8026f",
+      "lane": 134,
+      "mask": [],
+      "phase": [],
+      "raw_phase": [],
+      "scratch": [],
+      "support": "bc391ee2f02f8458983fe38a70e6f96a176367ccc8e9cee8b662cf9718f67bcc",
+      "syndrome": [
+        134
+      ],
+      "value": [
+        134
+      ]
+    },
+    {
+      "case": "bridge-67584",
+      "flips": 417,
+      "input": "36589a52c1b8d97a860d4e76eb60e7a7db37447239fa1fd9c7071416019027a5",
+      "lane": 236,
+      "mask": [],
+      "phase": [],
+      "raw_phase": [],
+      "scratch": [],
+      "support": "32a91b11217aec0079f9873b6d188559714670af6552a716c998d0e4a113779e",
+      "syndrome": [
+        236
+      ],
+      "value": [
+        236
+      ]
+    },
+    {
+      "case": "bridge-74496",
+      "flips": 419,
+      "input": "5ad2682ac983f226767928555ca43a68af79cc88391357996ac11f59fe8ac511",
+      "lane": 143,
+      "mask": [],
+      "phase": [],
+      "raw_phase": [],
+      "scratch": [],
+      "support": "c832da252973a09a71ae859baf2edbf5696852e3f0f79792ee2b46052959b45e",
+      "syndrome": [
+        143
+      ],
+      "value": [
+        143
+      ]
+    }
+  ],
+  "member": "7bfa5695b5829c31d1b16bd0d6a098b5c28139ced9e386c85ef0e2a5852581c0",
+  "panels": [
+    {
+      "charged": 1294719480,
+      "input": "09b94e93a7c4e8de772791b9456c66cb2f626cd1232afd62349b48f7e735107f",
+      "mask": 0,
+      "phase": 0,
+      "raw_phase": 0,
+      "scratch": 0,
+      "seconds": 26.056392276999986,
+      "seed": 36071,
+      "shots": 4096,
+      "syndrome": 0,
+      "value": 0
+    },
+    {
+      "charged": 1294688926,
+      "input": "a27ff26ebec5502047d1ed726866b3ad9112c72b0e8862fd8a9beb3a674fbf72",
+      "mask": 0,
+      "phase": 0,
+      "raw_phase": 0,
+      "scratch": 0,
+      "seconds": 25.109083091000002,
+      "seed": 36073,
+      "shots": 4096,
+      "syndrome": 0,
+      "value": 0
+    }
+  ],
+  "peak_rss_kib": 3262808,
+  "registration": "923cdefbb6bdb3d2a82793732918938bfcef6fdc3667aff4f1b9bc2f11ef4183",
+  "width": 900
+}

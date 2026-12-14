@@ -1,0 +1,12 @@
+{
+  "case": [
+    388,
+    299,
+    3165
+  ],
+  "seconds": 300.149398808,
+  "solver": {
+    "reason": "timeout",
+    "status": "unknown"
+  }
+}

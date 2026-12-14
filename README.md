@@ -9,6 +9,98 @@
 A Python toolchain for reproducible quantum-circuit compilation experiments,
 independent mathematical checks, and local verification against pinned evaluators.
 
+## Five-to-three DQI results at 33.7
+
+**14 December 2026.** Both native 42-product controls passed. Across
+29,376 representatives, the new tests exclude every three-layer network.
+The [reversible circuit check](docs/dqi-337-14-12-2026-06-12-17.md) also
+excludes the prescribed normalized seeds in the clean affine and CCX
+model at any depth, including one extra CCX. Other models remain open.
+
+| Verified archive | Development | Confirmation | Both ≥ 33.7 |
+|---|---:|---:|---|
+| Public Q900 and v259, unchanged | 33.58101574 | 33.63235573 | No |
+
+The [comparison](docs/evidence/dqi-337-20261214/comparison.json) reuses the
+original full receipts. No new decoder qualified for paired verification.
+The [implementation plan](openspec/changes/qualify-dqi-337/tasks.md) and
+[per-case results](docs/dqi-depth3-14-12-2026-06-08-21.md) document the tests.
+
+## Bounded DQI synthesis for 33.8
+
+**13 December 2026.** Both 42-product control formulas passed in both
+native layouts. The [bounded study](docs/dqi-bounded-synthesis-13-12-2026-15-38-41.md)
+found no 40- or 41-product replacement across 112 cases.
+The [case records](docs/evidence/score338-20261213/bounded.json) separate
+the mathematical rejections from the restricted searches. The decoder
+and archive are unchanged.
+
+The [inverse-pairing rerun](docs/dqi-inverse-feedback-13-12-2026-15-48-17.md)
+used the prior contradictions as solver constraints. The same 112 cases
+produced 108 new lists and no repeats. All 108 failed exact inverse
+pairing. Runtime increased from 48.52 to 97.92 seconds.
+
+The [four-dimensional audit](docs/dqi-four-dimensional-obstruction-13-12-2026-18-03-46.md)
+led to two full-field 41-product candidates. The [endpoint study](docs/dqi-orbit41-endpoints-13-12-2026-18-24-31.md)
+rules out the first by a determinant identity. The second timed out
+after five minutes. The original and seven-point controls passed both
+native layouts at 42 CCXs and 36 qubits. Neither search produced a
+41-product circuit. The projected one-error score for such a circuit
+at full coverage is 33.70447, below 33.8.
+
+The [normalized searches](docs/dqi-normalized41-13-12-2026-18-47-41.md)
+excluded all three rank-466 lists in 20.60–22.15 seconds of solver
+time each. All 36 allowed cross-bracket matrices give the same
+conflict at product 1. The recovered 42-product control reproduced both
+native hashes. No 41-product circuit advanced to native testing.
+Of the 51 classes from the previous screen, 48 remain unresolved.
+
+The [three-product screen](docs/dqi-triples41-13-12-2026-19-04-17.md)
+excluded 26 of those 48 classes, including the earlier five-minute
+timeout. Joint synthesis excluded all five highest-ranked survivors
+when a fourth product was required. That leaves 17 classes open.
+Only the 42-product control reached both native layouts. The archive
+and measured scores are unchanged.
+
+The [final 17 searches](docs/dqi-joint17-13-12-2026-19-20-41.md)
+excluded 16 classes directly. An independent enumeration excluded all
+17, including the one that timed out. That closes the 39-member orbit
+with two extra directions for a single layer of mixed binary products.
+Other output families and deeper circuits remain open. No 41-product
+formula reached native testing.
+
+## v259 portfolio screen for 33.6
+
+**13 December 2026.** Neither combination cleared the required one-error
+screen. The [selection record](docs/evidence/v259-336-20261213/selection.json)
+stopped the original run before archive freeze or cloud verification.
+A [separate follow-up](docs/v259-paired-submission-13-12-2026-03-28-30.md)
+verified the fallback archive at 33.58101574 and 33.63235573.
+
+| Components with the original Q36 | Development | Confirmation | Evidence |
+|---|---:|---:|---|
+| Triple-fusion Q900 and v245 | 33.57490173 | 33.57497245 | [Full metric](docs/evidence/dqi-triple-fusion-20261212/registration.json) |
+| Triple-fusion Q900 and v259 | 33.57994040 | 33.58001114 | Prior DQI prices and measured chemistry |
+| Public Q900 and v259 | **33.58128238** | **33.58128199** | Larger of two matched DQI means and one modeled error |
+
+The best projection falls 0.01872 points short. [Chemistry](docs/evidence/v259-336-20261213/control.json)
+passed all 78,016 trajectories and reduced cost from 244,220,532.92 to
+244,110,613.38. [The public decoder](docs/evidence/v259-336-20261213/public.json)
+saved 29.86 and 28.49 mean gates per shot against the
+[retained decoder](docs/evidence/v259-336-20261213/retained.json). Both reproduced
+all four historical failures. The two bounded sign searches timed out and
+none of the 640 ANGLE proposals qualified. See the
+[implementation, measurements and limitations](docs/v259-screen-13-12-2026-01-29-23.md)
+and [OpenSpec checklist](openspec/changes/qualify-v259-portfolio-336/tasks.md).
+
+The [public catalog v259](https://www.kaggle.com/datasets/manwithacat/vqcc-apache-public-circuits/versions/259)
+is maintained by James Barlow. This comparison uses
+[Márcio Santos's Q36](https://www.kaggle.com/code/mos3santos/quantum-ai-vqcc-33-62344),
+[Sargis Khachatryan's refit](https://www.kaggle.com/code/avazaku/gauge-prox-sign-copy-qrom),
+[maoxin123's ANGLE loaders](https://www.kaggle.com/code/maoxin123/qcc-33-632-3-220-ccx-chemistry-loader)
+and [Vladislav Lavrentev's decoder](https://www.kaggle.com/code/lightningv08/bezout-schur-5-word-qrom).
+The retained decoder derives from [Tony Li and Areeb Ali's v2 generator](https://www.kaggle.com/datasets/tonylica/quantum-ai-32-85306-task-generators/versions/2).
+
 ## DQI restoration comparison
 
 **[2026-12-12 22:12:57 +05:00](https://github.com/Execotryx/quantum/commit/9e24591daa9e64414c43d096ac50911e641f21a9)**

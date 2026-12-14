@@ -1,0 +1,22 @@
+{
+  "design": "cf1be5733ccc77b4560cf975e48bdcd8ee4325b1e5c72cad6a227a55f0add0df",
+  "driver": "e2e3fd1952448475b45eefa5ddc3112cea1877d8cf7234525b0b3e35bb830250",
+  "inputs": {
+    "controls.json": "2859e3863c76290cb8cd2ce642a33a108c9948385268447659ef5f299fedd733",
+    "registration.json": "e8d056047294d94ae9f1f8ef37dd9bb913e8bf0d3afdf193b5cad8cab7548671",
+    "screen.json": "e7446c8c5b45eda5d453121905d53c588cada32bcaa4e7334f6c2d4c28dbdf5a"
+  },
+  "queue": [
+    [
+      449,
+      396,
+      272
+    ],
+    [
+      449,
+      396,
+      2291
+    ]
+  ],
+  "seconds_per_search": 300
+}

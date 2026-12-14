@@ -1,0 +1,861 @@
+{
+  "control": "control_ok",
+  "depth_replay": [
+    "supports 213009",
+    "[15, 19, 2048, 2048, 431, 431] [24, 28, 2258, 2258, 506, 506] [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 23, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41] [16, 17, 18, 20, 21, 22, 25, 26, 27, 29, 30, 31] []",
+    "Counter({('mixed', 2): 1944, (26, 12, 0): 972, ('forced', 12): 972, ('both', 4): 948, ('terminal', 1): 315, ('terminal', 0): 243, ('terminal', 2): 222, ('terminal', 3): 111, ('terminal', 4): 60, ('both', 3): 21, ('terminal', 6): 6, ('terminal', 7): 3, ('both', 2): 3, ('terminal', 8): 3, ('terminal', 10): 3, ('terminal', 11): 3, ('terminal', 9): 3})",
+    "supports 213009",
+    "[6, 13, 256, 256, 48, 48] [9, 15, 2048, 2048, 128, 128] [0, 1, 2, 3, 4, 5, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 39, 40, 41] [7, 8, 10, 11, 12, 14, 16, 17, 18, 20, 36, 38] []",
+    "Counter({('mixed', 2): 1944, (26, 12, 0): 972, ('forced', 12): 972, ('both', 4): 948, ('terminal', 1): 315, ('terminal', 0): 243, ('terminal', 2): 222, ('terminal', 3): 111, ('terminal', 4): 60, ('both', 3): 21, ('terminal', 6): 6, ('terminal', 10): 3, ('terminal', 8): 3, ('terminal', 9): 3, ('terminal', 11): 3, ('terminal', 7): 3, ('both', 2): 3})"
+  ],
+  "extra": [
+    [
+      1,
+      2,
+      3,
+      52,
+      28,
+      450
+    ],
+    [
+      1,
+      4,
+      28,
+      52,
+      26,
+      429
+    ],
+    [
+      1,
+      17,
+      126,
+      52,
+      26,
+      424
+    ],
+    [
+      1,
+      38,
+      60,
+      39,
+      23,
+      393
+    ],
+    [
+      1,
+      39,
+      5,
+      39,
+      23,
+      395
+    ],
+    [
+      1,
+      48,
+      2,
+      52,
+      24,
+      408
+    ],
+    [
+      1,
+      49,
+      10,
+      52,
+      26,
+      427
+    ],
+    [
+      1,
+      51,
+      4,
+      52,
+      24,
+      408
+    ],
+    [
+      1,
+      53,
+      7,
+      52,
+      28,
+      444
+    ],
+    [
+      1,
+      63,
+      43,
+      52,
+      24,
+      407
+    ]
+  ],
+  "extra-pairs": [
+    [
+      1,
+      2,
+      3,
+      0,
+      0
+    ],
+    [
+      1,
+      4,
+      28,
+      0,
+      0
+    ],
+    [
+      1,
+      17,
+      126,
+      0,
+      0
+    ],
+    [
+      1,
+      38,
+      60,
+      0,
+      0
+    ],
+    [
+      1,
+      39,
+      5,
+      0,
+      0
+    ],
+    [
+      1,
+      48,
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      49,
+      10,
+      0,
+      0
+    ],
+    [
+      1,
+      51,
+      4,
+      0,
+      0
+    ],
+    [
+      1,
+      53,
+      7,
+      0,
+      0
+    ],
+    [
+      1,
+      63,
+      43,
+      0,
+      0
+    ]
+  ],
+  "extra-probes": [
+    {
+      "elapsed": 0.247,
+      "offsets": [
+        1,
+        2,
+        3
+      ],
+      "outcome": "excluded 156 42 2 5856 204",
+      "seconds": 4,
+      "start": 36,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.217,
+      "offsets": [
+        1,
+        4,
+        28
+      ],
+      "outcome": "excluded 7514 102 4 11512 276",
+      "seconds": 4,
+      "start": 11,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.018,
+      "offsets": [
+        1,
+        17,
+        126
+      ],
+      "outcome": "excluded 66 0 1 66",
+      "seconds": 4,
+      "start": 16,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.635,
+      "offsets": [
+        1,
+        38,
+        60
+      ],
+      "outcome": "excluded 21744 19050 4 21664 32154",
+      "seconds": 4,
+      "start": 0,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.073,
+      "offsets": [
+        1,
+        39,
+        5
+      ],
+      "outcome": "excluded 0 390 4 1436 396",
+      "seconds": 4,
+      "start": 18,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.022,
+      "offsets": [
+        1,
+        48,
+        2
+      ],
+      "outcome": "excluded 444 0 4 630",
+      "seconds": 4,
+      "start": 26,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.035,
+      "offsets": [
+        1,
+        49,
+        10
+      ],
+      "outcome": "excluded 1148 12 2 1496 306",
+      "seconds": 4,
+      "start": 25,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.527,
+      "offsets": [
+        1,
+        51,
+        4
+      ],
+      "outcome": "excluded 3008 2994 4 10000 6812",
+      "seconds": 4,
+      "start": 23,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.044,
+      "offsets": [
+        1,
+        53,
+        7
+      ],
+      "outcome": "excluded 0 0 2 776",
+      "seconds": 4,
+      "start": 27,
+      "weight": 14
+    },
+    {
+      "elapsed": 4.01,
+      "offsets": [
+        1,
+        63,
+        43
+      ],
+      "outcome": "time_limit 8658 7847 3 106527 18720",
+      "seconds": 4,
+      "start": 14,
+      "weight": 14
+    }
+  ],
+  "first": [
+    {
+      "elapsed": 6.016,
+      "offsets": [
+        11,
+        85,
+        95
+      ],
+      "outcome": "time_limit 930166 236226 25 28771 1170316 54",
+      "seconds": 6,
+      "start": 33,
+      "weight": 14
+    },
+    {
+      "elapsed": 6.015,
+      "offsets": [
+        11,
+        85,
+        95
+      ],
+      "outcome": "time_limit 0 0 5 4297 176767 3408",
+      "seconds": 6,
+      "start": 33,
+      "weight": 12
+    },
+    {
+      "elapsed": 6.016,
+      "offsets": [
+        11,
+        85,
+        131
+      ],
+      "outcome": "time_limit 170189 126697 4 18766 444363 122",
+      "seconds": 6,
+      "start": 27,
+      "weight": 14
+    },
+    {
+      "elapsed": 6.017,
+      "offsets": [
+        11,
+        85,
+        131
+      ],
+      "outcome": "time_limit 0 0 2 5274 231716 134",
+      "seconds": 6,
+      "start": 27,
+      "weight": 12
+    },
+    {
+      "elapsed": 6.017,
+      "offsets": [
+        11,
+        85,
+        97
+      ],
+      "outcome": "time_limit 934841 280657 1 6315 1291736 744",
+      "seconds": 6,
+      "start": 35,
+      "weight": 14
+    },
+    {
+      "elapsed": 6.018,
+      "offsets": [
+        11,
+        85,
+        97
+      ],
+      "outcome": "time_limit 0 0 1 691 225324 1551",
+      "seconds": 6,
+      "start": 35,
+      "weight": 12
+    },
+    {
+      "elapsed": 6.014,
+      "offsets": [
+        11,
+        85,
+        253
+      ],
+      "outcome": "time_limit 236505 61430 2 28144 302818",
+      "seconds": 6,
+      "start": 20,
+      "weight": 14
+    },
+    {
+      "elapsed": 6.015,
+      "offsets": [
+        11,
+        85,
+        253
+      ],
+      "outcome": "time_limit 0 0 1 12726 139561",
+      "seconds": 6,
+      "start": 20,
+      "weight": 12
+    },
+    {
+      "elapsed": 2.562,
+      "offsets": [
+        11,
+        85,
+        31
+      ],
+      "outcome": "excluded 168206 60588 4 21920 232954",
+      "seconds": 6,
+      "start": 36,
+      "weight": 14
+    },
+    {
+      "elapsed": 6.009,
+      "offsets": [
+        11,
+        85,
+        31
+      ],
+      "outcome": "time_limit 0 0 2 7761 163548 96",
+      "seconds": 6,
+      "start": 36,
+      "weight": 12
+    },
+    {
+      "elapsed": 6.01,
+      "offsets": [
+        11,
+        85,
+        233
+      ],
+      "outcome": "time_limit 4050 6641 2 135014 12445",
+      "seconds": 6,
+      "start": 36,
+      "weight": 14
+    },
+    {
+      "elapsed": 6.008,
+      "offsets": [
+        11,
+        85,
+        233
+      ],
+      "outcome": "time_limit 0 0 2 131010 12097",
+      "seconds": 6,
+      "start": 36,
+      "weight": 12
+    },
+    {
+      "elapsed": 1.799,
+      "offsets": [
+        11,
+        85,
+        161
+      ],
+      "outcome": "excluded 67108 65712 8 44544 129338 6",
+      "seconds": 6,
+      "start": 30,
+      "weight": 14
+    },
+    {
+      "elapsed": 6.009,
+      "offsets": [
+        11,
+        85,
+        161
+      ],
+      "outcome": "time_limit 0 0 7 34985 183928 226",
+      "seconds": 6,
+      "start": 30,
+      "weight": 12
+    },
+    {
+      "elapsed": 6.011,
+      "offsets": [
+        11,
+        85,
+        35
+      ],
+      "outcome": "time_limit 211695 266543 3 23229 495259",
+      "seconds": 6,
+      "start": 24,
+      "weight": 14
+    },
+    {
+      "elapsed": 6.01,
+      "offsets": [
+        11,
+        85,
+        35
+      ],
+      "outcome": "time_limit 0 0 1 7340 158119 9",
+      "seconds": 6,
+      "start": 24,
+      "weight": 12
+    },
+    {
+      "elapsed": 0.034,
+      "offsets": [
+        1,
+        152,
+        170
+      ],
+      "outcome": "excluded 298 0 4 924",
+      "seconds": 6,
+      "start": 19,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.042,
+      "offsets": [
+        1,
+        152,
+        170
+      ],
+      "outcome": "excluded 0 0 4 924",
+      "seconds": 6,
+      "start": 19,
+      "weight": 12
+    },
+    {
+      "elapsed": 0.048,
+      "offsets": [
+        1,
+        152,
+        44
+      ],
+      "outcome": "excluded 394 0 4 1272",
+      "seconds": 6,
+      "start": 18,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.058,
+      "offsets": [
+        1,
+        152,
+        44
+      ],
+      "outcome": "excluded 0 0 4 1272",
+      "seconds": 6,
+      "start": 18,
+      "weight": 12
+    },
+    {
+      "elapsed": 0.749,
+      "offsets": [
+        1,
+        152,
+        27
+      ],
+      "outcome": "excluded 29476 3894 4 42368 12072",
+      "seconds": 6,
+      "start": 18,
+      "weight": 14
+    },
+    {
+      "elapsed": 2.223,
+      "offsets": [
+        1,
+        152,
+        27
+      ],
+      "outcome": "excluded 0 0 4 42368 28466",
+      "seconds": 6,
+      "start": 18,
+      "weight": 12
+    }
+  ],
+  "fourth": [
+    {
+      "elapsed": 31.824,
+      "offsets": [
+        11,
+        85,
+        253
+      ],
+      "outcome": "excluded 1443230 367002 32 172224 1837886",
+      "seconds": 79,
+      "start": 19,
+      "weight": 14
+    },
+    {
+      "elapsed": 93.415,
+      "offsets": [
+        11,
+        85,
+        97
+      ],
+      "outcome": "excluded 13803720 5786682 8 1396288 18852652 21984",
+      "seconds": 150,
+      "start": 37,
+      "weight": 14
+    }
+  ],
+  "hashes": {
+    "alternatives.json": "db2b88f7b99d089b2fc15b911f11d97d949d12305a8eaa82e510e00ad81d73f1",
+    "alternatives40.json": "2335ad92d87bc992a21b7babdc9012cc4f7422d5ac481b63bfac9a6922b89b72",
+    "budget.json": "a20b958f2b2ecd4b531d808ba229295f5cc5a59901f1c18ffd9f4c5a5d5a6643"
+  },
+  "price": [
+    {
+      "gates_saved": 0,
+      "q": 900,
+      "scores": [
+        33.631137153365906,
+        33.57980895617809,
+        33.53636784600795,
+        33.49741273017925
+      ]
+    },
+    {
+      "gates_saved": 6990,
+      "q": 900,
+      "scores": [
+        33.88272532075176,
+        33.831013147042235,
+        33.787247062154556,
+        33.74800053048235
+      ]
+    },
+    {
+      "gates_saved": 6933.48,
+      "q": 899,
+      "scores": [
+        33.90578072941791,
+        33.85403336829985,
+        33.81023750289826,
+        33.770964266029885
+      ]
+    },
+    {
+      "gates_saved": 7418,
+      "q": 900,
+      "scores": [
+        33.89837622742995,
+        33.84664016714113,
+        33.80285386608419,
+        33.763589205887826
+      ]
+    },
+    {
+      "gates_saved": 3438.48,
+      "q": 894,
+      "scores": [
+        33.904815797123355,
+        33.85306990869518,
+        33.809275289690035,
+        33.77000317050761
+      ]
+    }
+  ],
+  "repeat": [
+    {
+      "elapsed": 6.569,
+      "offsets": [
+        1,
+        63,
+        43
+      ],
+      "outcome": "excluded 13556 13134 4 174624 30218",
+      "seconds": 45,
+      "start": 14,
+      "weight": 14
+    },
+    {
+      "elapsed": 12.556,
+      "offsets": [
+        11,
+        85,
+        31
+      ],
+      "outcome": "excluded 0 0 4 21920 487946 444",
+      "seconds": 25,
+      "start": 36,
+      "weight": 12
+    },
+    {
+      "elapsed": 6.641,
+      "offsets": [
+        11,
+        85,
+        161
+      ],
+      "outcome": "excluded 0 0 8 44544 234610 276",
+      "seconds": 25,
+      "start": 30,
+      "weight": 12
+    }
+  ],
+  "second": [
+    {
+      "elapsed": 7.751,
+      "offsets": [
+        11,
+        85,
+        95
+      ],
+      "outcome": "excluded 4818 2130 4 177728 7260",
+      "seconds": 9,
+      "start": 27,
+      "weight": 14
+    },
+    {
+      "elapsed": 8.103,
+      "offsets": [
+        11,
+        85,
+        131
+      ],
+      "outcome": "excluded 190058 140388 8 21200 493984 138",
+      "seconds": 9,
+      "start": 30,
+      "weight": 14
+    },
+    {
+      "elapsed": 9.009,
+      "offsets": [
+        11,
+        85,
+        97
+      ],
+      "outcome": "time_limit 901777 434891 1 116989 1267864 1584",
+      "seconds": 9,
+      "start": 37,
+      "weight": 14
+    },
+    {
+      "elapsed": 9.009,
+      "offsets": [
+        11,
+        85,
+        253
+      ],
+      "outcome": "time_limit 290322 66408 7 33802 361104",
+      "seconds": 9,
+      "start": 19,
+      "weight": 14
+    },
+    {
+      "elapsed": 3.739,
+      "offsets": [
+        11,
+        85,
+        31
+      ],
+      "outcome": "excluded 168206 60588 8 21920 232954",
+      "seconds": 9,
+      "start": 33,
+      "weight": 14
+    },
+    {
+      "elapsed": 9.013,
+      "offsets": [
+        11,
+        85,
+        233
+      ],
+      "outcome": "time_limit 25098 10000 3 196183 35422",
+      "seconds": 9,
+      "start": 37,
+      "weight": 14
+    },
+    {
+      "elapsed": 1.827,
+      "offsets": [
+        11,
+        85,
+        161
+      ],
+      "outcome": "excluded 67108 65712 8 44544 129338 6",
+      "seconds": 9,
+      "start": 27,
+      "weight": 14
+    },
+    {
+      "elapsed": 7.954,
+      "offsets": [
+        11,
+        85,
+        35
+      ],
+      "outcome": "excluded 192818 207444 2 171968 428000",
+      "seconds": 9,
+      "start": 38,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.036,
+      "offsets": [
+        1,
+        152,
+        170
+      ],
+      "outcome": "excluded 298 0 4 924",
+      "seconds": 9,
+      "start": 19,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.047,
+      "offsets": [
+        1,
+        152,
+        44
+      ],
+      "outcome": "excluded 394 0 4 1272",
+      "seconds": 9,
+      "start": 18,
+      "weight": 14
+    },
+    {
+      "elapsed": 0.303,
+      "offsets": [
+        1,
+        152,
+        27
+      ],
+      "outcome": "excluded 13212 660 4 21104 882",
+      "seconds": 9,
+      "start": 22,
+      "weight": 14
+    }
+  ],
+  "sha256_depth": "b0faba86c3c0a0eb2f963cb41fc99bd1daedb2b8f43f047fc0b8b0fae678d3cc",
+  "sha256_probe": "4554358c936bc901fc1e7c15b5e44e10b5823d4d3da7e1d7a108a2d9ce5349a0",
+  "source": "18022bacaf30d57aa5cb805cd36be23fbba6c1a8",
+  "third": [
+    {
+      "elapsed": 35.014,
+      "offsets": [
+        11,
+        85,
+        253
+      ],
+      "outcome": "time_limit 1368191 343390 31 162711 1737581",
+      "seconds": 35,
+      "start": 19,
+      "weight": 14
+    },
+    {
+      "elapsed": 12.179,
+      "offsets": [
+        11,
+        85,
+        233
+      ],
+      "outcome": "excluded 43062 17958 4 346496 61554",
+      "seconds": 35,
+      "start": 37,
+      "weight": 14
+    },
+    {
+      "elapsed": 50.014,
+      "offsets": [
+        11,
+        85,
+        97
+      ],
+      "outcome": "time_limit 6645138 2784671 5 744585 9004569 8913",
+      "seconds": 50,
+      "start": 37,
+      "weight": 14
+    },
+    {
+      "elapsed": 7.462,
+      "offsets": [
+        11,
+        85,
+        95
+      ],
+      "outcome": "excluded 0 0 4 177728 7260",
+      "seconds": 20,
+      "start": 27,
+      "weight": 12
+    }
+  ]
+}

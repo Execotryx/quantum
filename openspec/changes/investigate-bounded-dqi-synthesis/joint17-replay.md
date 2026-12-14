@@ -1,0 +1,5 @@
+# Independent enumeration of the joint exclusions
+
+Created 13-12-2026-19-26-09, Asia/Qyzylorda. The rank-400 search reached five planes, beyond the previous replay's three-plane ceiling. Implement a separate bounded enumerator with field arithmetic derived directly from modulus 0x1053. Rebuild the 39-member orbit, selectors and parity constraints without importing the Python search's determinant projections, basis traversal or solver results.
+
+Use each registered pair to select only the first normalized term. Permit any endpoint determinant satisfying that term's own tight equations. Recursively visit the smallest remaining plane space, breaking ties by smallest determinant domain then index. Check all binary bases modulo exchange and XOR. The final two output directions participate in computing tight selectors but their own endpoints may remain free. Exhaustion of this relaxation suffices for exclusion. A depth limit, wall limit or compatible assignment leaves the check open. Preserve the earlier search receipts separately. Use a positive 42-product fixture to exercise the pairing conventions.

@@ -1,0 +1,283 @@
+{
+  "policy": "b9755d9b205751eba6119b1df97272b770fc2865ee17aba8494cfcd4339efdd8",
+  "results": [
+    {
+      "case": [
+        448,
+        396,
+        220
+      ],
+      "first": 3,
+      "seconds": 0.01778502699994533,
+      "source": "315236eda2ae1d1ee6d1e8f178f08209deb28d7d15fbe2be700715c80f829518",
+      "status": "excluded",
+      "visits": [
+        4,
+        36,
+        6
+      ]
+    },
+    {
+      "case": [
+        448,
+        396,
+        336
+      ],
+      "first": 3,
+      "seconds": 0.018039063000060196,
+      "source": "40b145c0572b6c408c9d48f99b9f8316c892e9f3e9f5bc3984814128ca53ae2b",
+      "status": "excluded",
+      "visits": [
+        4,
+        36,
+        6
+      ]
+    },
+    {
+      "case": [
+        445,
+        247,
+        854
+      ],
+      "first": 18,
+      "seconds": 0.017109108999989076,
+      "source": "db509d90c05df9afdde16018b3828af92ee77b099d59404924aa8b3a6a871e5d",
+      "status": "excluded",
+      "visits": [
+        8,
+        120,
+        54
+      ]
+    },
+    {
+      "case": [
+        445,
+        247,
+        929
+      ],
+      "first": 18,
+      "seconds": 0.015942224000013994,
+      "source": "b620188e9589efccf867681578ec63f53ef3bd0955e8c68fad7405d019f55f4b",
+      "status": "excluded",
+      "visits": [
+        8,
+        120,
+        54
+      ]
+    },
+    {
+      "case": [
+        445,
+        396,
+        1131
+      ],
+      "first": 10,
+      "seconds": 0.04038132999994559,
+      "source": "b9426d352f3185c019957f85394491b3484b706afa5f0aec4362592bc0afcbe5",
+      "status": "excluded",
+      "visits": [
+        4,
+        716,
+        408
+      ]
+    },
+    {
+      "case": [
+        445,
+        396,
+        1511
+      ],
+      "first": 10,
+      "seconds": 0.0386973399999988,
+      "source": "86c05fc65aad06966755ffe49d1c08b1d02523f6ff65898f961fe10c92c51871",
+      "status": "excluded",
+      "visits": [
+        4,
+        716,
+        408
+      ]
+    },
+    {
+      "case": [
+        445,
+        396,
+        737
+      ],
+      "first": 0,
+      "seconds": 0.4632358659999909,
+      "source": "345eca44838e721749db6638879abdab9d3bd5d02f3481dbba6faf8f20778670",
+      "status": "excluded",
+      "visits": [
+        8,
+        11616,
+        1140
+      ]
+    },
+    {
+      "case": [
+        445,
+        396,
+        877
+      ],
+      "first": 0,
+      "seconds": 0.4765776970000388,
+      "source": "49f2f7a19cabefa249f60363a2bf91160420d163ddb7a401ae53372fdebb4e1a",
+      "status": "excluded",
+      "visits": [
+        8,
+        11616,
+        1140
+      ]
+    },
+    {
+      "case": [
+        426,
+        99,
+        693
+      ],
+      "first": 4,
+      "seconds": 0.022221580000064023,
+      "source": "5e4fd5aa1d074b9cd9b16281ee7afad6bb809b1abcd9ffaf578cef75e1237412",
+      "status": "excluded",
+      "visits": [
+        2,
+        314,
+        6
+      ]
+    },
+    {
+      "case": [
+        426,
+        99,
+        726
+      ],
+      "first": 4,
+      "seconds": 0.02456322300008651,
+      "source": "6c513ce4e2958e5fc32dd5913538c720ab791c479373987b6e4028028e85b460",
+      "status": "excluded",
+      "visits": [
+        2,
+        314,
+        6
+      ]
+    },
+    {
+      "case": [
+        426,
+        396,
+        1515
+      ],
+      "first": 10,
+      "seconds": 0.028982168999959868,
+      "source": "bba6dfb22858e1347058d44e0de98445b1837642b3098b7be612405b8ccd9d77",
+      "status": "excluded",
+      "visits": [
+        4,
+        314,
+        6
+      ]
+    },
+    {
+      "case": [
+        408,
+        396,
+        2197
+      ],
+      "first": 0,
+      "seconds": 0.5771263289999524,
+      "source": "6dba032160af49adb092102f5a6a9aafa3e26feb4e72e7ffe2128f4e207a9258",
+      "status": "excluded",
+      "visits": [
+        16,
+        9952,
+        1674
+      ]
+    },
+    {
+      "case": [
+        408,
+        396,
+        2329
+      ],
+      "first": 0,
+      "seconds": 0.5949546709999822,
+      "source": "419b6ac570cc12ffd2febf65bef89b64d889a42b9f7ba1fd0a387d3b61c9de55",
+      "status": "excluded",
+      "visits": [
+        16,
+        9952,
+        1674
+      ]
+    },
+    {
+      "case": [
+        407,
+        299,
+        1557
+      ],
+      "first": 1,
+      "seconds": 0.04945994199999859,
+      "source": "81d5582ed775232c80bedbb96754213e89e019a33a176fc3ccac9b18e366118d",
+      "status": "excluded",
+      "visits": [
+        2,
+        1472,
+        228
+      ]
+    },
+    {
+      "case": [
+        407,
+        396,
+        3402
+      ],
+      "first": 10,
+      "seconds": 0.04519611600005646,
+      "source": "f1109d76f695336909a903619c4d7dc4b072bcf84f342780a15d7e672bf48ef6",
+      "status": "excluded",
+      "visits": [
+        2,
+        1472,
+        228
+      ]
+    },
+    {
+      "case": [
+        400,
+        396,
+        1614
+      ],
+      "first": 0,
+      "seconds": 1.1949661390000301,
+      "source": "78f898ff01f36de5affc531924f615df923710236b9d6f7b247b6df709be7f88",
+      "status": "excluded",
+      "visits": [
+        1,
+        796,
+        5980,
+        63046,
+        34168,
+        6120
+      ]
+    },
+    {
+      "case": [
+        388,
+        299,
+        3165
+      ],
+      "first": 9,
+      "seconds": 19.582253535000063,
+      "source": "058b89e3a2fc72a8e4f15477998a39f85d092d7ade6c9b56e00d551b40229642",
+      "status": "excluded",
+      "visits": [
+        4,
+        16432,
+        295024,
+        1222580,
+        293630,
+        16888
+      ]
+    }
+  ]
+}

@@ -654,3 +654,64 @@ extrapolated roots, measured mask responses and restoration failures.
 For a Q36 carry loan, check the borrowed sign and all recovery operands
 for outcome dependence. Include low inputs, intermediate measurement
 repayments and the delayed sign. Price reconstruction with the rows.
+
+For v259, keep historical role costs separate from two-panel DQI estimates.
+Require the one-error margin in both roles before freezing any archive.
+Treat a solver timeout as inconclusive, and a reference polynomial repair
+as distinct from native restoration. Check q29 at the stated cut.
+
+For the separately requested full-budget submission check, bind both 1,800-second
+Q36 checkpoints before ranking. A fallback may pass both full verification roles
+while missing 33.6. Preserve the original screen and report both decisions.
+
+For incremental Q36 retries, keep each registration separate. Check partial
+graphs against all observed keys and add the first mismatch. Only exact
+matches enter scheduling. Never count partial fits as gate savings.
+
+For mixed DQI multiplication bounds, keep each complete triplet intact
+when selecting the original terms. Count possible repeated output masks
+in the projection test. These bounds cover a single nonlinear layer only.
+
+For bounded DQI synthesis, pin the two output dictionaries separately
+at 22 and 23 products. A rank-feasible list still needs the tight-slice
+inverse check and exact mixed-input coefficients. Repay Boolean squares
+with linear gates. Require both dirty accumulator layouts to restore
+operands and phase before reporting a physical product improvement.
+
+Scope inverse-pairing feedback to the exact template, mask, product
+budget and dictionary. Recompute the tight selectors and check the
+image restrictions and odd dependency before installing a cut. Keep the
+original 24-term control feasible. Retain usable solver incumbents and
+record their limit status separately from algebraic rejection.
+
+For the four-block audit, separate the 18 small masks from the larger
+families. Apply the field trace equations in canonical coordinates.
+Count only nonzero pivots. A consistent joint system constrains the
+determinants of the input pairs and still requires actual endpoint synthesis.
+
+For orbit endpoint synthesis, project both determinants from the same
+affine solution. Derive cross-bracket restrictions only from shared tight
+selectors. Preserve algebraic exclusions separately from solver timeouts.
+Test exact formulas on both dirty-accumulator layouts before pricing.
+
+For normalized field products, verify coverage of the cross-bracket
+matrices before fixing either endpoint plane. Apply ordering only to
+unfixed pairs. Replay a third-product conflict across every allowed
+matrix and distinguish the control's native results from the candidate.
+
+For the three-product screen, condition all determinants on the same
+anchor assignment. Passing third products separately leaves their mutual
+compatibility open. Reopen every anchor branch during synthesis and count
+the actual sizes of binary basis orbits when auditing exclusions.
+
+For the 17-class continuation, retain each bounded search status even
+when the independent tight-selector replay resolves a timeout. The
+replay permits independent determinants and omits the two added planes.
+Only exhaustive failure of that relaxation establishes an exclusion.
+
+For the 37+3 DQI family, regenerate both Rust inputs with
+`tools/dqi_five_to_three.py`. Keep conditional missing-gate outcomes
+separate from exclusions. The private-axis proof requires the fixed
+normalized seeds and reversible restoration. Changes involving measured
+scratch require independent checks. Reprice both v259 receipts against
+the exact 337/10 floor and preserve the original archive bytes.

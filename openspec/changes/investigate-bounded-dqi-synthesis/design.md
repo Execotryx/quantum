@@ -1,0 +1,27 @@
+# Design and experiment contract
+
+## Evidence and boundaries
+
+Read [the challenge](../../../docs/score338-challenge-13-12-2026-15-19-09.md) and [input registry](inputs.json). Use the editable control with mean 316135.1499511719. The public submission is a separate reference. Check SHA-256 before reading the two templates, control frames, price inputs or mask inventory. The 22-product shortlist is conditional on one nonlinear layer and all other terms frozen. The 23-product probe uses the same locations for comparison. A 22-product exclusion does not prune a 23-product formula.
+
+## Ordered experiment
+
+1. Use Linux Python 3.13, locked NumPy and SciPy, isolated Z3 4.15.4, seed 36071 and single-threaded numerical libraries. Record versions, driver digests, backend, registry, policy and exact queue before controls. Create a fresh directory per run. Never reuse a partial record as a pass.
+2. Remove a complete three-product group from each 42-term formula. Solve for the missing contribution using its output directions and the remaining target polynomial. Recheck the complete result. Independently transfer each original formula to the opposite coordinate system via the pinned GF(4096) embeddings. Exercise both original and transferred controls. Require the rank-feasible false positive for 2187 mask 4066 to fail the inverse check after passing every rank.
+3. Include both templates in each stage, in increasing call-count and mask order. For each of the nine small masks per template, recompute the rank profile and 22-column candidate alphabet. Then probe the same masks at 23. Repeat both stages for the nineteen larger masks per template. This gives 112 mask and size combinations before symmetry. Collapse cases only with a proved transformation and replay. Keeping both gives a useful cross-check.
+4. Use at most four distinct ranked label lists per small 22 case, two per other case. Allow at most one second per integer optimization and one second per endpoint solve. Use all 36 live labels for small 22. For other cases bound the dictionary to at most 80 labels, seeded with the original directions and sampled alternatives. Use a fresh dictionary for 23. Time limits apply to solver calls. Include setup and exact checks in measured elapsed time. Keep the solver serial. An interrupted campaign is incomplete. Store completed case receipts individually.
+5. Use integer multiplicities for nonzero labels, including repeats. For every nonzero output selector require activity at least the cross-matrix rank. Round and independently check integer proposals. Vary the objective or exclude previous proposals. Keep all valid lists through the next gate, subject to the budget. Report restricted dictionaries, repeated lists, infeasible solver results and caps separately. Avoid any global impossibility claim.
+6. At a tight selector the two halves of both endpoints must lie in the column and row images of its slice. Intersect these images across a label's tight selectors. For symmetric slices, solve Mx = v on that intersection. The inverse polar pairing of the two endpoints must be one on every active tight slice. If the restricted matrices admit no linear functional mapping all to one, reject that list. Use the three-selector contradiction in the challenge as a regression. Reject repeated active columns only when proved inconsistent.
+7. Solve for two independent parities per surviving label over the combined input banks. Match the alternating bilinear coefficients, including cancellation of all same-bank pairs. A satisfying model supplies the candidate. Preserve the linear correction for Boolean squares. Restore the 18 unselected products. Lift compressed directions into original coordinates. Reject mismatched constants, any of 24 linear or 276 quadratic coefficients, or a singular frame. Check the stated 40 or 41 complete products. Keep exact models inspectable.
+
+## Lowering and qualification
+
+A product updates an arbitrary 12-bit accumulator by XOR, leaving both operands fixed. Use reversible row operations for the two controls and target direction, one CCX and inverse row operations, then repay the linear correction. Test each surviving formula and its transfer on 36 wires in native serialized form. Require 144 basis pairs and 112 seeded lanes with dirty outputs, exact values, phase and second-application restoration. Count CX and charged products separately. Reject any saving that relies on free scratch or a changed accumulator. This is a physical field-product test. Actual decoder wire placement, live guards, measurement history, two builds, historical replay, matched panels and two full archive roles remain downstream obligations.
+
+## Comparison and decisions
+
+Use both historical companion prices, their worse projection and the editable mean. Evaluate 42, 41 and 40 at full coverage and Q900, plus 40 at Q901 and Q902 and the 3,069 / 3,070 boundary. Show zero, one and two DQI errors. Keep hypothetical two- and three-gate Q36 margins separate. The 33.8 one-error product ceiling controls any recommendation for further integration. A 41 result may be valuable without clearing that threshold. A cap or an incomplete dictionary leaves the broader question open. No verifier salts are consumed.
+
+## Delivery
+
+Commit research and validated proposal on the existing portfolio branch. Branch `codex/dqi-bounded-synthesis` from that commit. Publish code, tests, controls, actual outcomes and a dated comparison on the implementation branch. Do not alter the parent experiment or merge branches.

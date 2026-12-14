@@ -1,0 +1,33 @@
+{
+  "bound": {
+    "degree_four": false,
+    "hits": 0,
+    "rank": 163,
+    "subspaces": 97155
+  },
+  "fallback": {
+    "mean": "41/4",
+    "replays": 12,
+    "states": 7458,
+    "status": "completed"
+  },
+  "registration": "923cdefbb6bdb3d2a82793732918938bfcef6fdc3667aff4f1b9bc2f11ef4183",
+  "results": [
+    {
+      "cpu_seconds": 240.166,
+      "keys": 191,
+      "products": 5,
+      "reason": "timeout",
+      "solver": "4.15.4",
+      "status": "capped"
+    },
+    {
+      "cpu_seconds": 240.305,
+      "keys": 191,
+      "products": 6,
+      "reason": "timeout",
+      "solver": "4.15.4",
+      "status": "capped"
+    }
+  ]
+}
