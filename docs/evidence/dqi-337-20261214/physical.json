@@ -1,0 +1,28 @@
+{
+  "groups": {
+    "ambiguous": 607,
+    "deeper": 19122,
+    "multiple": 100,
+    "observed": 43,
+    "prior": 6018,
+    "terminal": 3486
+  },
+  "layouts": {
+    "1308": {
+      "dictionary_triples": 24804,
+      "excluded_direct": 24804,
+      "excluded_with_extra": 22356,
+      "registered_direct": 29376,
+      "registered_with_extra": 29376
+    },
+    "2187": {
+      "dictionary_triples": 24804,
+      "excluded_direct": 24804,
+      "excluded_with_extra": 22356,
+      "registered_direct": 29376,
+      "registered_with_extra": 29376
+    }
+  },
+  "representatives": 29376,
+  "scope": "fixed normalized axis seeds, reversible CCX and affine, all workspace restored"
+}

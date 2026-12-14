@@ -587,3 +587,10 @@ For the 17-class continuation, retain each bounded search status even
 when the independent tight-selector replay resolves a timeout. The
 replay permits independent determinants and omits the two added planes.
 Only exhaustive failure of that relaxation establishes an exclusion.
+
+For the 37+3 DQI family, regenerate both Rust inputs with
+`tools/dqi_five_to_three.py`. Keep conditional missing-gate outcomes
+separate from exclusions. The private-axis proof requires the fixed
+normalized seeds and reversible restoration. Changes involving measured
+scratch require independent checks. Reprice both v259 receipts against
+the exact 337/10 floor and preserve the original archive bytes.

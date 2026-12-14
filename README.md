@@ -9,6 +9,23 @@
 A Python toolchain for reproducible quantum-circuit compilation experiments,
 independent mathematical checks, and local verification against pinned evaluators.
 
+## Five-to-three DQI results at 33.7
+
+**14 December 2026.** Both native 42-product controls passed. Across
+29,376 representatives, the new tests exclude every three-layer network.
+The [reversible circuit check](docs/dqi-337-14-12-2026-06-12-17.md) also
+excludes the prescribed normalized seeds in the clean affine and CCX
+model at any depth, including one extra CCX. Other models remain open.
+
+| Verified archive | Development | Confirmation | Both ≥ 33.7 |
+|---|---:|---:|---|
+| Public Q900 and v259, unchanged | 33.58101574 | 33.63235573 | No |
+
+The [comparison](docs/evidence/dqi-337-20261214/comparison.json) reuses the
+original full receipts. No new decoder qualified for paired verification.
+The [implementation plan](openspec/changes/qualify-dqi-337/tasks.md) and
+[per-case results](docs/dqi-depth3-14-12-2026-06-08-21.md) document the tests.
+
 ## Bounded DQI synthesis for 33.8
 
 **13 December 2026.** Both 42-product control formulas passed in both

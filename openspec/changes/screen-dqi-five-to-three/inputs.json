@@ -1,0 +1,269 @@
+{
+  "base": "18022bacaf30d57aa5cb805cd36be23fbba6c1a8",
+  "sha256": {
+    "docs/evidence/dqi-product-audit-20261212/constraints.json": "61e4df33cb9b7e40bc6666c5852b2f359745dc49b91ea9984acdbc5759fe2375",
+    "docs/evidence/score338-20261213/alternatives.json": "db2b88f7b99d089b2fc15b911f11d97d949d12305a8eaa82e510e00ad81d73f1",
+    "docs/evidence/score338-20261213/field93.json": "f04bd0dd57dee6cf1b07b42135b7f0cca537d6d14e71b4462cac59275f6eb1aa",
+    "docs/evidence/score338-20261213/joint-four-to-two.json": "cea1ca16a43a2d136e7fe3a82f03b1187f843b6a723cf2be91dbd857a8a678cd",
+    "docs/evidence/score338-20261213/asymmetric-affine.json": "894613bb36756036bbbde01c0f0e16d034d080918f221799f1abc9673525b146",
+    "docs/evidence/score338-20261213/four-layer.json": "c13292ef087600e438f21d4c4267f14d6b0bcc9c4cc99b6014be3e059855a82e",
+    "docs/evidence/score338-20261213/five-layer.json": "46f9a854a864f869588733604a106f2ea871350e0a6817061313d920e9aaedbf",
+    "docs/evidence/score338-20261213/five-to-three-pilot.json": "afacc6c8ed5c707441fd537ed3bacd819ddf41b5ac603af4852799ff81084e1d",
+    "docs/evidence/score338-20261213/budget.json": "a20b958f2b2ecd4b531d808ba229295f5cc5a59901f1c18ffd9f4c5a5d5a6643",
+    "docs/evidence/score338-20261213/five-layer-replay.md": "bc4eabaf2cb31303f7f90cd0f55c1c28f33dfe54c7a09591b8fc0fe2a88d2b64",
+    "docs/evidence/score338-20261213/five-to-three-pilot.md": "14dfd568c5e0ed09c566b4117f859db6a990869ca8f2795a06bfcfea8a1e3578",
+    "tools/dqi_patch_product.py": "4d42b26c5faa778eadd67e7e88730134767bb5f7cb18bbb90490d53b93f8de0d",
+    "tools/dqi_product_frame.py": "a7c4e77084cf7f89e32cc3758c10a84fedb2f54aeb9913505b28a9803ec1c920"
+  },
+  "classification_sha256": "b3a8419d17d3038834cd8840aaddf0218d0ad497395efeddac7017abfd9cae2a",
+  "queue_sha256": "02e2c153fb6c1519b94232735d31bb769d4edee0a5b27ec26818cc086bc28c52",
+  "counts": {
+    "triples": 24804,
+    "omissions": 13806,
+    "covers": 88128,
+    "orbits": 29376,
+    "exclusions_at_singleton_screen": 120
+  },
+  "calibration": [
+    {
+      "profile": [
+        1,
+        1,
+        2
+      ],
+      "count": 648,
+      "omit": [
+        15,
+        19,
+        23,
+        24,
+        28
+      ],
+      "triple": [
+        0,
+        3,
+        18
+      ]
+    },
+    {
+      "profile": [
+        1,
+        2,
+        2
+      ],
+      "count": 12960,
+      "omit": [
+        15,
+        19,
+        23,
+        24,
+        28
+      ],
+      "triple": [
+        0,
+        7,
+        18
+      ]
+    },
+    {
+      "profile": [
+        1,
+        2,
+        3
+      ],
+      "count": 3240,
+      "omit": [
+        15,
+        19,
+        23,
+        24,
+        28
+      ],
+      "triple": [
+        0,
+        4,
+        18
+      ]
+    },
+    {
+      "profile": [
+        1,
+        3,
+        3
+      ],
+      "count": 1102,
+      "omit": [
+        15,
+        19,
+        20,
+        21,
+        24
+      ],
+      "triple": [
+        0,
+        7,
+        18
+      ]
+    },
+    {
+      "profile": [
+        1,
+        4,
+        4
+      ],
+      "count": 2170,
+      "omit": [
+        15,
+        16,
+        20,
+        23,
+        24
+      ],
+      "triple": [
+        1,
+        12,
+        18
+      ]
+    },
+    {
+      "profile": [
+        2,
+        2,
+        2
+      ],
+      "count": 540,
+      "omit": [
+        15,
+        19,
+        24,
+        28,
+        30
+      ],
+      "triple": [
+        0,
+        18,
+        25
+      ]
+    },
+    {
+      "profile": [
+        2,
+        2,
+        3
+      ],
+      "count": 5042,
+      "omit": [
+        15,
+        16,
+        20,
+        24,
+        28
+      ],
+      "triple": [
+        1,
+        12,
+        18
+      ]
+    },
+    {
+      "profile": [
+        2,
+        2,
+        4
+      ],
+      "count": 24,
+      "omit": [
+        15,
+        19,
+        23,
+        24,
+        28
+      ],
+      "triple": [
+        3,
+        8,
+        19
+      ]
+    },
+    {
+      "profile": [
+        2,
+        3,
+        3
+      ],
+      "count": 3596,
+      "omit": [
+        15,
+        16,
+        20,
+        24,
+        28
+      ],
+      "triple": [
+        3,
+        14,
+        18
+      ]
+    },
+    {
+      "profile": [
+        2,
+        3,
+        4
+      ],
+      "count": 30,
+      "omit": [
+        15,
+        19,
+        23,
+        25,
+        32
+      ],
+      "triple": [
+        7,
+        16,
+        22
+      ]
+    },
+    {
+      "profile": [
+        2,
+        4,
+        4
+      ],
+      "count": 18,
+      "omit": [
+        15,
+        19,
+        20,
+        25,
+        32
+      ],
+      "triple": [
+        7,
+        16,
+        22
+      ]
+    },
+    {
+      "profile": [
+        3,
+        3,
+        3
+      ],
+      "count": 6,
+      "omit": [
+        15,
+        19,
+        25,
+        27,
+        32
+      ],
+      "triple": [
+        7,
+        16,
+        22
+      ]
+    }
+  ]
+}

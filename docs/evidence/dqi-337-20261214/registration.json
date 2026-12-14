@@ -1,0 +1,28 @@
+{
+  "calibration": [
+    2357,
+    2361,
+    2358,
+    1440,
+    0,
+    3718,
+    360,
+    2374,
+    361,
+    2645,
+    1843,
+    4095
+  ],
+  "data": "3eb1bd3397ab22ec4de007f2974ca41187e1947c012edd25872a55a1bc8c334c",
+  "groups": {
+    "ambiguous": 607,
+    "deeper": 19122,
+    "multiple": 100,
+    "observed": 43,
+    "prior": 6018,
+    "terminal": 3486
+  },
+  "ledger": "e592ef893194372fb66cb965fc27c4983f4f16b85dda03bf6d6b18249e332b38",
+  "queue": "02e2c153fb6c1519b94232735d31bb769d4edee0a5b27ec26818cc086bc28c52",
+  "source": "65810ed03d2d55b3c8657fa5a4e76a1529a0f471312dd97a6bf55089ebfa514c"
+}

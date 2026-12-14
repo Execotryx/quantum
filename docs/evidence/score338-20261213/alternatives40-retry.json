@@ -1,0 +1,78 @@
+{
+  "parent_sha256": "2335ad92d87bc992a21b7babdc9012cc4f7422d5ac481b63bfac9a6922b89b72",
+  "rows": [
+    {
+      "attempts": [],
+      "offsets": [
+        11,
+        85,
+        95
+      ]
+    },
+    {
+      "attempts": [
+        [
+          30,
+          "time_limit 2 4006 168259 142"
+        ]
+      ],
+      "offsets": [
+        11,
+        85,
+        131
+      ]
+    },
+    {
+      "attempts": [
+        [
+          19,
+          "time_limit 3 12742 139007"
+        ]
+      ],
+      "offsets": [
+        11,
+        85,
+        253
+      ]
+    },
+    {
+      "attempts": [
+        [
+          33,
+          "time_limit 3 8236 179611 111"
+        ]
+      ],
+      "offsets": [
+        11,
+        85,
+        31
+      ]
+    },
+    {
+      "attempts": [
+        [
+          27,
+          "time_limit 6 32160 165090 212"
+        ]
+      ],
+      "offsets": [
+        11,
+        85,
+        161
+      ]
+    },
+    {
+      "attempts": [
+        [
+          25,
+          "time_limit 1 7526 165444 14"
+        ]
+      ],
+      "offsets": [
+        11,
+        85,
+        35
+      ]
+    }
+  ]
+}

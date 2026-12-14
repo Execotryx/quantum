@@ -1,0 +1,53 @@
+{
+  "archive": "dbacb6512c73de9abcee829eb329a34a61cc5281436009c51704aab351a6ea49",
+  "coverage": {
+    "dfthcsos": 78016,
+    "dqi": 102400,
+    "invsqrt": 200540928
+  },
+  "members": 18,
+  "paired_pass": false,
+  "provenance": "Repriced frozen v259 receipts. No new draws or upload.",
+  "public_comparison": {
+    "digest": "f349c61d865fc87dc98d0ebd278a4b0e9029d6b8a49cfaa35251bb8d8eefa1a6",
+    "eligible": 950,
+    "minima": {
+      "dfthcsos": {
+        "cost": 244110470.20812583,
+        "sha256": "4aef9ea9c0e029bf12761ab1b2503d191e12e59ac75ca85d5c5adda628a1955d",
+        "source": "https://www.kaggle.com/code/dennis6886/qcc-verified-circuit-refit-lab"
+      },
+      "dqi": {
+        "cost": 304968979924.5785,
+        "sha256": "6ca2def695f1296de64cbec5a7e42cd5ea98a9d9dd1304e71d9138e2ce0e5ab1",
+        "source": "https://www.kaggle.com/code/lightningv08/33-63237-dqi-early-measurement-qubit-reuse"
+      },
+      "invsqrt": {
+        "cost": 60123.27967828963,
+        "sha256": "8c58a7af66c0adc664575d1183191e2656abe8203934c81a6c8616391d0e9d86",
+        "source": "https://www.kaggle.com/code/avazaku/gauge-prox-sign-copy-qrom"
+      }
+    },
+    "projected_only": 33.63479391724066,
+    "version": 269
+  },
+  "roles": {
+    "confirmation": {
+      "ceiling": "12272436898656580093671937917014913145696114690125/2757842498387888526327808",
+      "errors": 0,
+      "passes": false,
+      "product": "10570824903262072441072275023689973657476058409/2361183241434822606848",
+      "score": 33.632355725228585,
+      "verification": "af3f57edc014b363b189c9336da9658da697e896ba77985d1094304fb602d3d0"
+    },
+    "development": {
+      "ceiling": "12272436898656580093671937917014913145696114690125/2757842498387888526327808",
+      "errors": 1,
+      "passes": false,
+      "product": "2654845587818457675122095122382550647757917637/590295810358705651712",
+      "score": 33.581015738645746,
+      "verification": "7c1b94352d569c1758af5eca1674d2d09478e8b25aa02e057eacf37639b59dd2"
+    }
+  },
+  "target": "337/10"
+}
