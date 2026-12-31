@@ -1,0 +1,80 @@
+[
+  {
+    "role": "development",
+    "id": 156540939,
+    "version": 1,
+    "ref": "viktoriyaperepletki/dqipair-3112-1328-development",
+    "status": "COMPLETE",
+    "private": true,
+    "gpu": false,
+    "tpu": false,
+    "internet": false,
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "source_confirmed": true
+  },
+  {
+    "role": "confirmation",
+    "id": 156540943,
+    "version": 1,
+    "ref": "viktoriyaperepletki/dqipair-3112-1328-confirmation",
+    "status": "COMPLETE",
+    "private": true,
+    "gpu": false,
+    "tpu": false,
+    "internet": false,
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "source_confirmed": true
+  },
+  {
+    "role": "control",
+    "id": 156542461,
+    "version": 1,
+    "ref": "viktoriyaperepletki/dqi99-3112-1328-control",
+    "status": "COMPLETE",
+    "private": true,
+    "gpu": false,
+    "tpu": false,
+    "internet": false,
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "source_confirmed": true
+  },
+  {
+    "role": "chemistry",
+    "id": 156546267,
+    "version": 1,
+    "ref": "viktoriyaperepletki/dqi99-3112-1328-chemistry",
+    "status": "COMPLETE",
+    "private": true,
+    "gpu": false,
+    "tpu": false,
+    "internet": false,
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "source_confirmed": true
+  },
+  {
+    "role": "export",
+    "id": 156541167,
+    "version": 1,
+    "ref": "viktoriyaperepletki/dqi99-3112-1328-export",
+    "status": "COMPLETE",
+    "private": true,
+    "gpu": false,
+    "tpu": false,
+    "internet": false,
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "source_confirmed": true
+  },
+  {
+    "role": "short",
+    "id": 156544475,
+    "version": 1,
+    "ref": "viktoriyaperepletki/dqi99-3112-1328-short",
+    "status": "COMPLETE",
+    "private": true,
+    "gpu": false,
+    "tpu": false,
+    "internet": false,
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "source_confirmed": true
+  }
+]

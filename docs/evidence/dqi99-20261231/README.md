@@ -1,0 +1,18 @@
+# Reproducing the private controls
+
+The [investigation](../../dqi99-portfolio-31-12-2026-14-04-00.md) explains the comparisons. The competition upload and every subsequent test use separate paths. These experiments use Kaggle CPU scripts with GPU, TPU and internet turned off. They never submit an archive.
+
+## Inputs
+
+1. Use [restore.json](restore.json) and the [builder](../../../tools/restore_dqi99.py) to recover the submitted 18 members. The decoder alone is mounted as a binary named `repaired`. Its complete digest starts with `89e4534223a8`.
+2. [public.json](public.json) pins the versions and hashes of all 18 members of the public control. The notebook source is [J5 version 44](https://www.kaggle.com/code/ozertuu/qcc-j5-portfolio-gm-33-824940/output). Its catalogue provided the candidate leads. All third-party circuits were loaded as data. The unmodified competition binaries and verifiers came from the competition input.
+3. For each portfolio store its 17 other members in `original.bin` or `alternate.bin`. These are regular ZIP files, with paths sorted lexicographically, created with Python 3.13 `ZipInfo(name)`, `create_system=0`, default permissions and DEFLATE compression. The scripts check archive hashes and record per-member hashes. ZIP metadata and deflate implementations can vary. Reuse the pinned bundles in the private input dataset for byte replay.
+4. The private chemistry test also mounts the output of [refit.py](refit.py) under the name `coefficient.bin`. Its SHA-256 is bound in [verify_fit.py](verify_fit.py). The smaller [fit report](fit.json) contains the local full precision checks. The intermediate matrix cache is unnecessary.
+
+## Runs
+
+* Run [paired.py](paired.py) for each of its two role strings. Only the `ROLE` value changes. Each run checks both inverse circuits and both complete chemistry families at full verifier coverage, then verifies one common decoder. Reusing a verified result within the same role isolates the changed component. The loader checks, energy formulas and decoder score are those of the competition. The aggregate uses project reference costs. The local copies of all four direct verifier and simulator files matched both cloud hash records.
+* Run [public_control.py](public_control.py) with the public source archive attached. The broad `target_error` condition includes mask preservation. Read the four per-batch counts in [control.json](control.json) before classifying a scored failure. Run [verify_fit.py](verify_fit.py) with the public non-decoder bundle and fitted coefficients to reproduce the matched chemistry tests.
+* [export_inverse.py](export_inverse.py) confirms that the two text exports can be recompiled to the exact binary originals. With the checkout and its `src` directory on the Python path, supply `alternate.kmx` to [phase_screen.py](phase_screen.py). The compact [phase evidence](phase-check.json) retains the certificates and collision witnesses. Unsuccessful offsets from the solver are omitted.
+* [shorten.py](shorten.py) applies a local cancellation rule to the public inverse and chemistry circuits. It compares the ordered list of unaffected instructions, checks width and static charge, recompiles, and sends changed components through the verifiers. No candidate DQI commands are edited.
+* Recompute the primary [table](comparison.json) with [compare.py](compare.py). Keep assertions enabled for the research scripts. All [alternative file hashes](archives.json) are relative to the public manifest. Use the restoration hash for a decoder replacement and the chemistry hash for an NPZ replacement. There are no score or archive changes to the approved upload.
