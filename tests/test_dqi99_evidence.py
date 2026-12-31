@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -48,13 +49,18 @@ def test_commuting_and_charged_gates():
 def test_receipts_match(capsys):
     compare.main()
     result = json.loads(capsys.readouterr().out)
-    assert result == compare.read("comparison.json")
+    expected = compare.read("comparison.json")
     for role in ("development", "confirmation"):
+        # Only the three-error projections varied across platforms, by up to two ULPs.
+        for row in expected[role]["combinations"].values():
+            value = row["at_three_errors"]
+            row["at_three_errors"] = pytest.approx(value, rel=0, abs=2 * math.ulp(value))
         rows = result[role]["combinations"]
         assert not rows["original_alternate"]["above_33_7"]
         assert rows["alternate_original"]["errors_passing"] == list(range(6))
         assert rows["alternate_alternate"]["errors_passing"] == list(range(8))
         assert result[role]["refit"]["chemistry_saving"] > 0
+    assert result == expected
     assert result["public_fixtures"] == {"batches": 6, "mask_changes": 1536, "scored_failures": 0}
 
 
