@@ -9,6 +9,23 @@
 A Python toolchain for reproducible quantum-circuit compilation experiments,
 independent mathematical checks, and local verification against pinned evaluators.
 
+## DQI99 refit release
+
+**Submitted 2026-12-31 14:28:45 +05:00** · [Kaggle submission 60764034](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/submissions) · [Verified receipt](docs/evidence/dqi99-20261231/kaggle-refit.json)
+
+Kaggle accepted the 18-file archive for scoring. The downloaded ZIP matched the tested candidate byte for byte.
+
+The release keeps the 900-qubit DQI decoder from submission 60761443, including
+both guard repairs and all 428 blocks of 99 products. It replaces the inverse
+square root and 15 angle circuits with the [J5 v44 components](https://www.kaggle.com/code/ozertuu/qcc-j5-portfolio-gm-33-824940/output)
+and refits the chemistry weights `W` and `H2_I`. The inverse accounts for most
+of the measured improvement.
+
+The [paired verification](docs/dqi99-portfolio-31-12-2026-14-04-00.md) estimated
+**33.93646** on development and **33.98832** on confirmation, both above 33.7.
+The two runs recorded one and zero DQI value errors respectively.
+The [release notes](docs/dqi99-refit-submission-31-12-2026-14-32-24.md) cover assembly, attribution and the archive checks.
+
 ## Five-to-three DQI results at 33.7
 
 **14 December 2026.** Both native 42-product controls passed. Across

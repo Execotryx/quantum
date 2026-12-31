@@ -20,7 +20,8 @@
   },
   {
     "filename": "dqi99-refit.zip",
-    "submitted": false,
+    "submitted": true,
+    "kaggle_ref": 60764034,
     "sha256": "02a084d752e21ed2dc0f82f8a056e5734392de3d9e90442e2180c52c7ecc1d77",
     "size": 151517195,
     "changes_from_public": [
