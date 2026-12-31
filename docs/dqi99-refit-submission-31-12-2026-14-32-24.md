@@ -4,7 +4,7 @@ Created 31-12-2026-14-32-24 (UTC+05:00). Kaggle received the archive at 2026-12-
 
 ## Release
 
-[Kaggle submission 60764034](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/submissions) was accepted for scoring. The [receipt](evidence/dqi99-20261231/kaggle-refit.json) records the upload and the independent download.
+[Kaggle submission 60764034](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/submissions) scored **33.93633**, exceeding 33.7 by **0.23633** and improving on 60761443 by **0.35139**. We verified the [receipt](evidence/dqi99-20261231/kaggle-refit.json) at 2026-12-31 15:02:00 +05:00. Kaggle reported the aggregate score without a per-component error count.
 
 The first [restoration](restore-dqi99-31-12-2026-13-09-06.md) fixed the two known regressions but scored 33.58494 on [submission 60761443](evidence/dqi99-20261231/kaggle.json). The [paired comparison](dqi99-portfolio-31-12-2026-14-04-00.md) identified a cheaper inverse as the largest improvement compatible with the original decoder. This release uses the refit from [commit 23205af](https://github.com/Execotryx/quantum/commit/23205afe346dc7563b20906392d2747c68116bfa). The two releases have separate archives.
 

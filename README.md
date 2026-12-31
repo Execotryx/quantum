@@ -13,7 +13,10 @@ independent mathematical checks, and local verification against pinned evaluator
 
 **Submitted 2026-12-31 14:28:45 +05:00** · [Kaggle submission 60764034](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/submissions) · [Verified receipt](docs/evidence/dqi99-20261231/kaggle-refit.json)
 
-Kaggle accepted the 18-file archive for scoring. The downloaded ZIP matched the tested candidate byte for byte.
+**Public score 33.93633** · Verified 2026-12-31 15:02:00 +05:00
+
+The score clears 33.7 by **0.23633** and improves on the previous upload
+by **0.35139**. All 18 members of the Kaggle download match the tested archive.
 
 The release keeps the 900-qubit DQI decoder from submission 60761443, including
 both guard repairs and all 428 blocks of 99 products. It replaces the inverse
@@ -24,7 +27,9 @@ of the measured improvement.
 The [paired verification](docs/dqi99-portfolio-31-12-2026-14-04-00.md) estimated
 **33.93646** on development and **33.98832** on confirmation, both above 33.7.
 The two runs recorded one and zero DQI value errors respectively.
-The [release notes](docs/dqi99-refit-submission-31-12-2026-14-32-24.md) cover assembly, attribution and the archive checks.
+The [release notes](docs/dqi99-refit-submission-31-12-2026-14-32-24.md) cover assembly and attribution.
+The [cross-platform test](docs/dqi99-portable-projections-31-12-2026-14-38-18.md) allows rounding differences only in the
+hypothetical three-error projections. The threshold comparisons remain exact.
 
 ## Five-to-three DQI results at 33.7
 
