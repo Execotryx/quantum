@@ -76,5 +76,20 @@
     "internet": false,
     "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
     "source_confirmed": true
+  },
+  {
+    "role": "rebuild",
+    "id": 156550302,
+    "version": 1,
+    "ref": "viktoriyaperepletki/dqi99-3112-1328-rebuild",
+    "status": "COMPLETE",
+    "private": true,
+    "gpu": false,
+    "tpu": false,
+    "internet": false,
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "source_confirmed": true,
+    "matched_changed_members": 15,
+    "scope": "Recompile with the faster pass and compare each new KMB to the two-salt short run."
   }
 ]

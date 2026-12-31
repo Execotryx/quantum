@@ -20,7 +20,9 @@ SALTS = {
 
 def remove_pairs(lines):
     # Each pair must have an identical guard. Stop at every condition or classical write.
-    pool: dict[str, tuple[int, set[str], set[str]]] = {}
+    pool: dict[str, int] = {}
+    last_read: dict[str, int] = {}
+    last_write: dict[str, int] = {}
     deleted = set()
     for i, line in enumerate(lines):
         t = line.split()
@@ -42,14 +44,20 @@ def remove_pairs(lines):
             reads = q
             writes = q
         # Target flips commute with each other. A read of a written wire blocks a move.
-        if can and line in pool:
-            deleted.update((pool.pop(line)[0], i))
+        previous = pool.get(line)
+        if (
+            previous is not None
+            and all(last_read.get(q, -1) < previous for q in writes)
+            and all(last_write.get(q, -1) < previous for q in reads)
+        ):
+            deleted.update((pool.pop(line), i))
             continue
-        for key, (_, r, w) in list(pool.items()):
-            if (r & writes) or (w & reads):
-                del pool[key]
+        for wire in reads:
+            last_read[wire] = i
+        for wire in writes:
+            last_write[wire] = i
         if can:
-            pool[line] = (i, reads, writes)
+            pool[line] = i
     return [t for i, t in enumerate(lines) if i not in deleted]
 
 
