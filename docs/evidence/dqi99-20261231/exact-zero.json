@@ -1,0 +1,13 @@
+{
+  "inputs": 3133452,
+  "branch": "all HMR outcomes zero",
+  "phase_and_predicates_identical": true,
+  "clean_return": true,
+  "source": "9d217480050125c04f5911977a9e11dd17333f4da2ae7135994bb5d076787193",
+  "shortened": "0ccbac7e497597043c7719eb7705de13aee9a42605bb33147242f7259ccb08ff",
+  "removed": {
+    "X": 1388,
+    "CX": 1634,
+    "CZ": 8
+  }
+}

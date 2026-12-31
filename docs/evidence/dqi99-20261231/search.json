@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "run_id": "DQI99-20261231-082604",
+  "question": "Which independently published optimization mechanisms justify testing changes to the inverse, chemistry and decoder while keeping circuit verification?",
+  "as_of": "2026-12-31",
+  "scope": [
+    "public:literature",
+    "public:kaggle"
+  ],
+  "mode": "mixed",
+  "accounting": "advisory",
+  "limits": {
+    "queries": 6,
+    "opens": 12
+  },
+  "spent": {
+    "queries": 6,
+    "opens": 11
+  },
+  "methods": [
+    "deep-search-identity",
+    "deep-search-origin",
+    "deep-search-replication",
+    "deep-search-challenge"
+  ],
+  "status": "complete",
+  "stop": "sufficient",
+  "answer": "Use the benchmark verifier [C1] after a fixed-point inverse screen [C2]. Evaluate the chemistry gap along with normalization [C3]. Check phase corrections before moving measurements [C4]. Test reuse [C5] and cleanup [C6] as separate opportunities.",
+  "sources": [
+    {
+      "id": "S1",
+      "locator": "https://arxiv.org/abs/2610.23832v2",
+      "version": "v2",
+      "accessed_at": "2026-12-31T08:48:49Z",
+      "access": "abstract",
+      "capture": "permitted_excerpt"
+    },
+    {
+      "id": "S2",
+      "locator": "https://arxiv.org/abs/2612.20052v1",
+      "version": "v1",
+      "accessed_at": "2026-12-31T08:56:16Z",
+      "access": "abstract",
+      "capture": "permitted_excerpt"
+    },
+    {
+      "id": "S3",
+      "locator": "https://arxiv.org/abs/2502.15882v1",
+      "version": "v1",
+      "accessed_at": "2026-12-31T08:48:49Z",
+      "access": "abstract",
+      "capture": "permitted_excerpt"
+    },
+    {
+      "id": "S4",
+      "locator": "https://arxiv.org/abs/2611.02345v1",
+      "version": "v1",
+      "accessed_at": "2026-12-31T08:26:26Z",
+      "access": "abstract",
+      "capture": "permitted_excerpt"
+    },
+    {
+      "id": "S5",
+      "locator": "https://arxiv.org/abs/2210.08039v1",
+      "version": "v1",
+      "accessed_at": "2026-12-31T08:26:26Z",
+      "access": "abstract",
+      "capture": "permitted_excerpt"
+    },
+    {
+      "id": "S6",
+      "locator": "https://arxiv.org/abs/1709.06648v3",
+      "version": "v3",
+      "accessed_at": "2026-12-31T08:56:16Z",
+      "access": "abstract",
+      "capture": "permitted_excerpt"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O1",
+      "source": "S1",
+      "position": "arXiv abstract, rendered lines 16–19",
+      "evidence": "The authors describe efficient classical checks for reversible and phase circuits in the three benchmark applications.",
+      "conditions": "Results as reported by the authors. No replication of their experiments claimed."
+    },
+    {
+      "id": "O2",
+      "source": "S2",
+      "position": "arXiv abstract, rendered lines 17–20",
+      "evidence": "The author screened inverse-square-root candidates in a fixed-point model and then ran the official verifier. Reported competition-scale costs exceed one million.",
+      "conditions": "Results as reported by the authors. No replication of their experiments claimed."
+    },
+    {
+      "id": "O3",
+      "source": "S3",
+      "position": "arXiv abstract, rendered lines 16–19",
+      "evidence": "The authors relate spectrum amplification to the energy gap and block encoding normalization in a sum-of-squares factorization.",
+      "conditions": "Results as reported by the authors. No replication of their experiments claimed."
+    },
+    {
+      "id": "O4",
+      "source": "S4",
+      "position": "arXiv abstract, rendered lines 16–20",
+      "evidence": "The authors combine a test of measurement validity with phase correction and evaluate it on 22 benchmarks.",
+      "conditions": "Results as reported by the authors. No replication of their experiments claimed."
+    },
+    {
+      "id": "O5",
+      "source": "S5",
+      "position": "arXiv abstract, rendered lines 16–20",
+      "evidence": "The authors study qubit recycling by early measurement and reset with exact and greedy scheduling algorithms.",
+      "conditions": "Results as reported by the authors. No replication of their experiments claimed."
+    },
+    {
+      "id": "O6",
+      "source": "S6",
+      "position": "arXiv abstract, rendered lines 16",
+      "evidence": "The temporary AND example uses four T gates to compute its value and none to erase it.",
+      "conditions": "Results as reported by the authors. No replication of their experiments claimed."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "An end-to-end verifier is the relevant test for these subroutines.",
+      "state": "supported",
+      "support": [
+        "O1"
+      ],
+      "contrary": [],
+      "lineage": [
+        {
+          "observation": "O1",
+          "origin": "S1",
+          "path": [
+            "S1"
+          ],
+          "basis": "Direct abstract of the cited version."
+        }
+      ],
+      "dependence": "single",
+      "dimension": "Author-reported mechanism",
+      "assessment": "The authors describe the benchmarks and their assumptions. This cannot predict a submission result.",
+      "next_check": null
+    },
+    {
+      "id": "C2",
+      "statement": "A fixed-point screen can reject inverse changes before a native run.",
+      "state": "supported",
+      "support": [
+        "O2"
+      ],
+      "contrary": [],
+      "lineage": [
+        {
+          "observation": "O2",
+          "origin": "S2",
+          "path": [
+            "S2"
+          ],
+          "basis": "Direct abstract of the cited version."
+        }
+      ],
+      "dependence": "single",
+      "dimension": "Author-reported mechanism",
+      "assessment": "This supports the test sequence. The reported designs are costlier than the 36-qubit candidate.",
+      "next_check": null
+    },
+    {
+      "id": "C3",
+      "statement": "Both normalization and energy gap matter when refitting chemistry coefficients.",
+      "state": "supported",
+      "support": [
+        "O3"
+      ],
+      "contrary": [],
+      "lineage": [
+        {
+          "observation": "O3",
+          "origin": "S3",
+          "path": [
+            "S3"
+          ],
+          "basis": "Direct abstract of the cited version."
+        }
+      ],
+      "dependence": "single",
+      "dimension": "Author-reported mechanism",
+      "assessment": "The competition specifies the exact formula and thresholds. The paper motivates the variables.",
+      "next_check": null
+    },
+    {
+      "id": "C4",
+      "statement": "Moving a measurement requires checking the phase correction too.",
+      "state": "supported",
+      "support": [
+        "O4"
+      ],
+      "contrary": [],
+      "lineage": [
+        {
+          "observation": "O4",
+          "origin": "S4",
+          "path": [
+            "S4"
+          ],
+          "basis": "Direct abstract of the cited version."
+        }
+      ],
+      "dependence": "single",
+      "dimension": "Author-reported mechanism",
+      "assessment": "Reported T savings are for other circuits. No measured improvement on this decoder follows.",
+      "next_check": null
+    },
+    {
+      "id": "C5",
+      "statement": "Qubit reuse is an alternative to reducing the product count.",
+      "state": "supported",
+      "support": [
+        "O5"
+      ],
+      "contrary": [],
+      "lineage": [
+        {
+          "observation": "O5",
+          "origin": "S5",
+          "path": [
+            "S5"
+          ],
+          "basis": "Direct abstract of the cited version."
+        }
+      ],
+      "dependence": "single",
+      "dimension": "Author-reported mechanism",
+      "assessment": "The demonstrated circuits are different. A new schedule and resource check would be needed here.",
+      "next_check": null
+    },
+    {
+      "id": "C6",
+      "statement": "A cheaper cleanup can leave the forward product unchanged.",
+      "state": "supported",
+      "support": [
+        "O6"
+      ],
+      "contrary": [],
+      "lineage": [
+        {
+          "observation": "O6",
+          "origin": "S6",
+          "path": [
+            "S6"
+          ],
+          "basis": "Direct abstract of the cited version."
+        }
+      ],
+      "dependence": "single",
+      "dimension": "Author-reported mechanism",
+      "assessment": "This concerns adder ancillas. It does not establish reducible gates in this 99-product block.",
+      "next_check": null
+    }
+  ],
+  "gaps": []
+}

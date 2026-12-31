@@ -1,0 +1,277 @@
+{
+  "parent": "a5fb340be1859ef02764728852c83ad1bfcd8081d24b89c5c6414d89a5f32452",
+  "changes": {
+    "invsqrt.kmb": {
+      "counts": {
+        "X": 1388,
+        "CX": 1634,
+        "CZ": 8
+      },
+      "before": 29766,
+      "after": 26736,
+      "sha256": "c587366056940d2babcc283f6fabb2b5d43138178c2dc1000041f9c19b0524fd"
+    },
+    "dfthcsos/angle_k_1.kmb": {
+      "counts": {
+        "CX": 3558,
+        "X": 68
+      },
+      "before": 57104,
+      "after": 53478,
+      "sha256": "e519b01a3ef4238f1f4c0dcfed121f5c34143612f1cf2d8afa128bfb2ef24ec9"
+    },
+    "dfthcsos/angle_k_2.kmb": {
+      "counts": {
+        "CX": 2956
+      },
+      "before": 44308,
+      "after": 41352,
+      "sha256": "74e4cf83882b53210c39aa218f325141623b7396d66de9c94329930c65810c7f"
+    },
+    "dfthcsos/angle_k_3.kmb": {
+      "counts": {
+        "CX": 2034
+      },
+      "before": 43626,
+      "after": 41592,
+      "sha256": "0fb4e1d699e0ba35844b06d72f31f8f503669a5af7d2b4d69af9a0fc691f1769"
+    },
+    "dfthcsos/angle_k_4.kmb": {
+      "counts": {
+        "CX": 2106
+      },
+      "before": 43754,
+      "after": 41648,
+      "sha256": "d73e580a3598e2493c713f5f0d51102f039319d3274cc1af4eb09d1e63d32e2c"
+    },
+    "dfthcsos/angle_k_5.kmb": {
+      "counts": {
+        "CX": 3880,
+        "X": 72
+      },
+      "before": 57270,
+      "after": 53318,
+      "sha256": "a459745c19f200573b3d3d66a5fa70c11eef803926c2467b2b78dca863b93904"
+    },
+    "dfthcsos/angle_k_6.kmb": {
+      "counts": {
+        "CX": 2240
+      },
+      "before": 48102,
+      "after": 45862,
+      "sha256": "630c537c85438cd158fb1335e8ff892b4e2b2c88ca0bae6cff8df0a34ba646ad"
+    },
+    "dfthcsos/angle_k_7.kmb": {
+      "counts": {
+        "CX": 4328,
+        "X": 98
+      },
+      "before": 57604,
+      "after": 53178,
+      "sha256": "f3ada895bc3d77951f7db924041b9b73c0b27501b1670bab4cf405ff53e63e3f"
+    },
+    "dfthcsos/angle_k_8.kmb": {
+      "counts": {
+        "CX": 2732
+      },
+      "before": 44826,
+      "after": 42094,
+      "sha256": "f2cc0b86e4d1054dc0187bebc4efdc0931c151dbe73d286912d31d97e10f7715"
+    },
+    "dfthcsos/angle_k_9.kmb": {
+      "counts": {
+        "CX": 2096
+      },
+      "before": 49491,
+      "after": 47395,
+      "sha256": "5b8bc4dac69e50af84497eb17a83129f356bb07e923a2095ff3a6a757dcfc5dd"
+    },
+    "dfthcsos/angle_k_10.kmb": {
+      "counts": {
+        "CX": 2482
+      },
+      "before": 47917,
+      "after": 45435,
+      "sha256": "8835ec4a80cec3576df06a3ff61c82b1082eb077d183588efeda5ed23f256fc7"
+    },
+    "dfthcsos/angle_k_11.kmb": {
+      "counts": {
+        "CX": 3814,
+        "X": 94
+      },
+      "before": 57585,
+      "after": 53677,
+      "sha256": "198d1f8c743143cac94f6b23529f9aaedc0c025071378aa1c69ca0c777ed2c32"
+    },
+    "dfthcsos/angle_k_12.kmb": {
+      "counts": {
+        "CX": 2200
+      },
+      "before": 46005,
+      "after": 43805,
+      "sha256": "f51716ec3c24f5325bc5693ba678b44a33676ed9216e660c114790af14f272ae"
+    },
+    "dfthcsos/angle_k_13.kmb": {
+      "counts": {
+        "CX": 2182
+      },
+      "before": 48873,
+      "after": 46691,
+      "sha256": "fa3cbc2869ab5488d0aa2a094d34232b6f613cdb3f56026ffcaad77a438cb00b"
+    },
+    "dfthcsos/angle_k_14.kmb": {
+      "counts": {
+        "CX": 2140
+      },
+      "before": 47546,
+      "after": 45406,
+      "sha256": "604da6718b1bb6a41bbbfab62b8a9532c7ae65853faf1864cfb822970446cf1f"
+    }
+  },
+  "salts": {
+    "development": "83ae05ea65ab95c13353d1fa684495a0b314efefdc9dae68b6b1e670d773a835",
+    "confirmation": "d4b03a44a55eae2b66f096f59dd73a98a9168af294a619d1737894e08d26f8ef"
+  },
+  "tests": {
+    "development": {
+      "dfthcsos": {
+        "status": "PASS",
+        "score": 242895129.49325058,
+        "lambda_eff": 46.86209255173948,
+        "toffoli_count": 12798.0,
+        "num_qubits": 405,
+        "brot": 7,
+        "batch_size": 5,
+        "num_circuits": 15,
+        "reaction_depth": 1658,
+        "num_ops": 688904,
+        "verified_shots": 78016,
+        "submission_sha256": "77b333a5f17150361b5cb6556c56950342db01f1f9068b7c95c791309f568b43",
+        "resources": {
+          "brot": 7,
+          "keep_bits": 10,
+          "angles_toffoli_per_pass": 3188.0,
+          "angles_toffoli": 6376.0,
+          "angles_qubits": 128,
+          "angles_selection_qubits": 11,
+          "angles_persistent_qubits": 35,
+          "angles_temporary_qubits": 82,
+          "outer_state_prep_toffoli": 335,
+          "inner_state_prep_toffoli": 4137,
+          "givens_rotations_toffoli": 1950,
+          "outer_state_prep_persistent_qubits": 40,
+          "outer_state_prep_temporary_qubits": 90,
+          "outer_state_prep_qubits": 130,
+          "inner_state_prep_persistent_qubits": 43,
+          "inner_state_prep_temporary_qubits": 287,
+          "inner_state_prep_qubits": 330,
+          "heuristic_persistent_qubits": 83,
+          "heuristic_temporary_qubits": 287,
+          "heuristic_toffoli": 6422,
+          "heuristic_qubits": 370,
+          "persistent_qubits": 118,
+          "temporary_qubits": 287,
+          "toffoli": 12798.0,
+          "qubits": 405,
+          "angles_within_cap": true
+        },
+        "metrics": {
+          "error_1": 0.01999999999960563,
+          "error_2": 0.019999999999610028,
+          "Lambda": 282.43164249447676,
+          "E_SOS": -22144.188248000002,
+          "E_gap": 3.9148980000027223,
+          "lambda_eff": 46.86209255173948,
+          "gap_in_domain": true
+        }
+      },
+      "invsqrt": {
+        "status": "PASS",
+        "score": 58450.34007118833,
+        "toffoli_equivalent": 1623.620557533009,
+        "toffoli_count": 1384.5695298966602,
+        "max_toffoli_count": 1539,
+        "t_count": 5.500084546332607,
+        "rotation_count": 33.0,
+        "rotation_eps": 2.304298946563805e-13,
+        "num_qubits": 36,
+        "reaction_depth": 1431,
+        "num_ops": 26736,
+        "verified_shots": 200540928,
+        "worst_error_over_tolerance": 0.9987437422238269,
+        "worst_x": 957,
+        "circuit_sha256": "c587366056940d2babcc283f6fabb2b5d43138178c2dc1000041f9c19b0524fd"
+      }
+    },
+    "confirmation": {
+      "dfthcsos": {
+        "status": "PASS",
+        "score": 242895129.49325058,
+        "lambda_eff": 46.86209255173948,
+        "toffoli_count": 12798.0,
+        "num_qubits": 405,
+        "brot": 7,
+        "batch_size": 5,
+        "num_circuits": 15,
+        "reaction_depth": 1658,
+        "num_ops": 688904,
+        "verified_shots": 78016,
+        "submission_sha256": "77b333a5f17150361b5cb6556c56950342db01f1f9068b7c95c791309f568b43",
+        "resources": {
+          "brot": 7,
+          "keep_bits": 10,
+          "angles_toffoli_per_pass": 3188.0,
+          "angles_toffoli": 6376.0,
+          "angles_qubits": 128,
+          "angles_selection_qubits": 11,
+          "angles_persistent_qubits": 35,
+          "angles_temporary_qubits": 82,
+          "outer_state_prep_toffoli": 335,
+          "inner_state_prep_toffoli": 4137,
+          "givens_rotations_toffoli": 1950,
+          "outer_state_prep_persistent_qubits": 40,
+          "outer_state_prep_temporary_qubits": 90,
+          "outer_state_prep_qubits": 130,
+          "inner_state_prep_persistent_qubits": 43,
+          "inner_state_prep_temporary_qubits": 287,
+          "inner_state_prep_qubits": 330,
+          "heuristic_persistent_qubits": 83,
+          "heuristic_temporary_qubits": 287,
+          "heuristic_toffoli": 6422,
+          "heuristic_qubits": 370,
+          "persistent_qubits": 118,
+          "temporary_qubits": 287,
+          "toffoli": 12798.0,
+          "qubits": 405,
+          "angles_within_cap": true
+        },
+        "metrics": {
+          "error_1": 0.01999999999960563,
+          "error_2": 0.019999999999610028,
+          "Lambda": 282.43164249447676,
+          "E_SOS": -22144.188248000002,
+          "E_gap": 3.9148980000027223,
+          "lambda_eff": 46.86209255173948,
+          "gap_in_domain": true
+        }
+      },
+      "invsqrt": {
+        "status": "PASS",
+        "score": 58450.39126844818,
+        "toffoli_equivalent": 1623.621979679116,
+        "toffoli_count": 1384.5709434285654,
+        "max_toffoli_count": 1539,
+        "t_count": 5.500119003139349,
+        "rotation_count": 33.0,
+        "rotation_eps": 2.304298946563805e-13,
+        "num_qubits": 36,
+        "reaction_depth": 1431,
+        "num_ops": 26736,
+        "verified_shots": 200540928,
+        "worst_error_over_tolerance": 0.9987437422238269,
+        "worst_x": 957,
+        "circuit_sha256": "c587366056940d2babcc283f6fabb2b5d43138178c2dc1000041f9c19b0524fd"
+      }
+    }
+  }
+}

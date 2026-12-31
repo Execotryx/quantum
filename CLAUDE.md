@@ -594,3 +594,15 @@ separate from exclusions. The private-axis proof requires the fixed
 normalized seeds and reversible restoration. Changes involving measured
 scratch require independent checks. Reprice both v259 receipts against
 the exact 337/10 floor and preserve the original archive bytes.
+
+Use `tools/restore_dqi99.py` for the 31 December restoration. Preserve
+the original 99 products and both Q900 guard changes. Bind the archive
+to the verified 18-member list. Keep targeted replay results distinct
+from the larger sample-dependent error panels and the Kaggle score.
+
+For the DQI99 follow-up in `docs/evidence/dqi99-20261231/`, pair the
+same verified decoder result with all component controls within each salt.
+Distinguish classical mask preservation from the three scored output checks.
+Use unrounded executed counts and the complete error penalty. Check both
+chemistry residuals, the strict gap floor and the assignment after every
+coefficient refit. Keep experimental portfolios out of the upload path.

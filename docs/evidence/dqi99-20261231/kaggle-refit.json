@@ -1,0 +1,30 @@
+{
+  "competition": "google-verifiable-quantum-circuit-compilation",
+  "candidate_commit": "23205afe346dc7563b20906392d2747c68116bfa",
+  "candidate": "dqi99-refit.zip",
+  "archive_sha256": "02a084d752e21ed2dc0f82f8a056e5734392de3d9e90442e2180c52c7ecc1d77",
+  "archive_size": 151517195,
+  "kaggle_download_sha256": "02a084d752e21ed2dc0f82f8a056e5734392de3d9e90442e2180c52c7ecc1d77",
+  "prior_submission": 60761443,
+  "prior_score": 33.58494,
+  "unchanged_from_prior": [
+    "dqi.kmb"
+  ],
+  "member_inventory": {
+    "base": "public.json",
+    "overrides": "archives.json",
+    "entry": "dqi99-refit.zip",
+    "count": 18
+  },
+  "kaggle": {
+    "ref": 60764034,
+    "description": "dqi99-refit 02a084d752e2",
+    "date": "2026-12-31T09:28:45.483Z",
+    "file_name": "submission.zip",
+    "total_bytes": "151517195",
+    "status": "COMPLETE",
+    "public_score": "33.93633"
+  },
+  "change_vs_prior": 0.35139,
+  "margin_over_33_7": 0.23633
+}

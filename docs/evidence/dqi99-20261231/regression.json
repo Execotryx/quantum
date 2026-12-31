@@ -1,0 +1,67 @@
+{
+  "kmb": "89e4534223a82faddb816f77135f96da7ad39e241fc8d9fa52c0ae10156a8879",
+  "width": 900,
+  "static": 319472,
+  "rows": [
+    {
+      "target": 22435,
+      "target_error": false,
+      "errors": 0,
+      "syndrome": 0,
+      "mask": 0,
+      "scratch": 0,
+      "raw_phase": 0,
+      "mean": 316638.39453125
+    },
+    {
+      "target": 58979,
+      "target_error": false,
+      "errors": 0,
+      "syndrome": 0,
+      "mask": 0,
+      "scratch": 0,
+      "raw_phase": 0,
+      "mean": 316663.75390625
+    },
+    {
+      "target": 0,
+      "target_error": false,
+      "errors": 0,
+      "syndrome": 0,
+      "mask": 0,
+      "scratch": 0,
+      "raw_phase": 0,
+      "mean": 316649.97265625
+    },
+    {
+      "target": 17408,
+      "target_error": false,
+      "errors": 0,
+      "syndrome": 0,
+      "mask": 0,
+      "scratch": 0,
+      "raw_phase": 0,
+      "mean": 316603.125
+    },
+    {
+      "target": 47360,
+      "target_error": false,
+      "errors": 0,
+      "syndrome": 0,
+      "mask": 0,
+      "scratch": 0,
+      "raw_phase": 0,
+      "mean": 316591.015625
+    },
+    {
+      "target": 82176,
+      "target_error": false,
+      "errors": 0,
+      "syndrome": 0,
+      "mask": 0,
+      "scratch": 0,
+      "raw_phase": 0,
+      "mean": 316643.85546875
+    }
+  ]
+}

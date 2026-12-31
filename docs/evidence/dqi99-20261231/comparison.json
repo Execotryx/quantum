@@ -1,0 +1,185 @@
+{
+  "development": {
+    "repaired": {
+      "failed_shots": 1,
+      "executed": 32423800366,
+      "shots": 102400,
+      "mean": 316638.6754492188
+    },
+    "chemistry_margins": {
+      "original": {
+        "first": 5.000393293874694e-10,
+        "second": 4.995475179347952e-10,
+        "gap": 5.011253634279456e-10,
+        "cap": 0,
+        "norm": 233.43352320607784,
+        "upper": 560.9521484116545
+      },
+      "alternate": {
+        "first": 3.943720350285673e-13,
+        "second": 3.8997277629349014e-13,
+        "gap": 2.722266856380884e-12,
+        "cap": 0,
+        "norm": 233.43164249447676,
+        "upper": 560.9483869889508
+      }
+    },
+    "combinations": {
+      "original_original": {
+        "estimate": 33.5850605464282,
+        "above_33_7": false,
+        "errors_passing": [],
+        "at_three_errors": 33.50265143437578
+      },
+      "original_alternate": {
+        "estimate": 33.640988929232456,
+        "above_33_7": false,
+        "errors_passing": [],
+        "at_three_errors": 33.55844258329418
+      },
+      "alternate_original": {
+        "estimate": 33.88003869058244,
+        "above_33_7": true,
+        "errors_passing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "at_three_errors": 33.79690577793121
+      },
+      "alternate_alternate": {
+        "estimate": 33.936458293301044,
+        "above_33_7": true,
+        "errors_passing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "at_three_errors": 33.85318694143646
+      }
+    },
+    "public_control": {
+      "failed_shots": 1,
+      "executed": 32294819205,
+      "shots": 102400,
+      "mean": 315379.09379882814
+    },
+    "refit": {
+      "chemistry_saving": 0.0017196834087371826,
+      "repaired_decoder": {
+        "estimate": 33.93645829338113,
+        "above_33_7": true
+      },
+      "public_decoder": {
+        "estimate": 33.9815774954301,
+        "above_33_7": true
+      }
+    },
+    "public_score_estimate": {
+      "estimate": 33.9815774953499,
+      "above_33_7": true
+    }
+  },
+  "confirmation": {
+    "repaired": {
+      "failed_shots": 0,
+      "executed": 32423815873,
+      "shots": 102400,
+      "mean": 316638.82688476564
+    },
+    "chemistry_margins": {
+      "original": {
+        "first": 5.000393293874694e-10,
+        "second": 4.995475179347952e-10,
+        "gap": 5.011253634279456e-10,
+        "cap": 0,
+        "norm": 233.43352320607784,
+        "upper": 560.9521484116545
+      },
+      "alternate": {
+        "first": 3.943720350285673e-13,
+        "second": 3.8997277629349014e-13,
+        "gap": 2.722266856380884e-12,
+        "cap": 0,
+        "norm": 233.43164249447676,
+        "upper": 560.9483869889508
+      }
+    },
+    "combinations": {
+      "original_original": {
+        "estimate": 33.63638733265411,
+        "above_33_7": false,
+        "errors_passing": [],
+        "at_three_errors": 33.50264203365842
+      },
+      "original_alternate": {
+        "estimate": 33.69240118870455,
+        "above_33_7": false,
+        "errors_passing": [],
+        "at_three_errors": 33.558433166922036
+      },
+      "alternate_original": {
+        "estimate": 33.931813657708965,
+        "above_33_7": true,
+        "errors_passing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "at_three_errors": 33.79689368196262
+      },
+      "alternate_alternate": {
+        "estimate": 33.98831948001849,
+        "above_33_7": true,
+        "errors_passing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "at_three_errors": 33.85317482532476
+      }
+    },
+    "public_control": {
+      "failed_shots": 0,
+      "executed": 32294982597,
+      "shots": 102400,
+      "mean": 315380.68942382815
+    },
+    "refit": {
+      "chemistry_saving": 0.0017196834087371826,
+      "repaired_decoder": {
+        "estimate": 33.988319480098696,
+        "above_33_7": true
+      },
+      "public_decoder": {
+        "estimate": 34.03345566220597,
+        "above_33_7": true
+      }
+    },
+    "public_score_estimate": {
+      "estimate": 34.03345566212565,
+      "above_33_7": true
+    }
+  },
+  "public_fixtures": {
+    "scored_failures": 0,
+    "mask_changes": 1536,
+    "batches": 6
+  }
+}

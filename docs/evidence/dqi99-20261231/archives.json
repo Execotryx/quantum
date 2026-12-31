@@ -1,0 +1,50 @@
+[
+  {
+    "filename": "all-public.zip",
+    "submitted": false,
+    "sha256": "86d852299265e2c98359e84d883bd7313c353e1314b03cef1bcf7295af38d5ef",
+    "size": 93271096,
+    "changes_from_public": []
+  },
+  {
+    "filename": "dqi99-public-pair.zip",
+    "submitted": false,
+    "sha256": "d9682b671e16fd9015b299427fc2458fb33f618e29a47fde62879a816811c0f8",
+    "size": 151517241,
+    "changes_from_public": [
+      {
+        "member": "dqi.kmb",
+        "sha256": "89e4534223a82faddb816f77135f96da7ad39e241fc8d9fa52c0ae10156a8879"
+      }
+    ]
+  },
+  {
+    "filename": "dqi99-refit.zip",
+    "submitted": true,
+    "kaggle_ref": 60764034,
+    "sha256": "02a084d752e21ed2dc0f82f8a056e5734392de3d9e90442e2180c52c7ecc1d77",
+    "size": 151517195,
+    "changes_from_public": [
+      {
+        "member": "dqi.kmb",
+        "sha256": "89e4534223a82faddb816f77135f96da7ad39e241fc8d9fa52c0ae10156a8879"
+      },
+      {
+        "member": "dfthcsos/submission.npz",
+        "sha256": "1046a5a8d52de2528627c8551b8bd3e50654710f7cc2fc789952d13ef4d16375"
+      }
+    ]
+  },
+  {
+    "filename": "public-decoder-refit.zip",
+    "submitted": false,
+    "sha256": "b3bf82422e32fdd3efaf26754685e7d153e417a9af0e775f72fd27e86745eddb",
+    "size": 93271050,
+    "changes_from_public": [
+      {
+        "member": "dfthcsos/submission.npz",
+        "sha256": "1046a5a8d52de2528627c8551b8bd3e50654710f7cc2fc789952d13ef4d16375"
+      }
+    ]
+  }
+]
